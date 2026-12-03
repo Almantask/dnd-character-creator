@@ -1,0 +1,168 @@
+import { useEffect, useId, useRef, type ReactNode } from 'react';
+import glossary from '../data/glossary-lt.json';
+import type { Ability, Label, SkillId } from '../data/types';
+import { useStore } from '../store/characterStore';
+
+/** Bracketed bilingual label honouring the LT/EN toggle: "Ugnies kamuolys (Fireball)". */
+export function useLabel() {
+  const lang = useStore((s) => s.lang);
+  return (l: Label | undefined) => {
+    if (!l) return '';
+    if (l.lt === l.en) return l.lt;
+    return lang === 'lt' ? `${l.lt} (${l.en})` : `${l.en} (${l.lt})`;
+  };
+}
+
+export const abilityLabel = (a: Ability) => glossary.abilities[a];
+export const skillLabel = (s: string) => (glossary.skills as Record<string, { lt: string; en: string }>)[s as SkillId];
+export const toolLabel = (t: string): Label =>
+  (glossary.tools as Record<string, Label>)[t] ?? (glossary.armorCategories as Record<string, Label>)[t] ?? (glossary.weaponCategories as Record<string, Label>)[t] ?? { lt: t, en: t };
+
+/** Pure path-data ornament registry: renders identically in the DOM and (later) in @react-pdf. */
+export const ORNAMENTS = {
+  saulute: 'M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8',
+  juosta: 'M0 6l6-6l6 6l6-6l6 6l6-6l6 6l6-6l6 6M0 6l6 6l6-6l6 6l6-6l6 6l6-6l6 6l6-6',
+  zaltys: 'M0 8 C 8 0, 16 16, 24 8 S 40 0, 48 8 S 64 16, 72 8 S 88 0, 96 8',
+  perkunas: 'M12 2l7 7l-7 7l-7-7zM12 6l3 3l-3 3l-3-3z',
+  ugnis: 'M12 22c-4 0-6-3-6-6c0-4 4-6 4-10c3 2 4 4 4 6c1-1 2-2 2-4c2 2 2 5 2 8c0 3-2 6-6 6z',
+} as const;
+
+export function Ornament({ name, className = '', size = 24 }: { name: keyof typeof ORNAMENTS; className?: string; size?: number }) {
+  const wide = name === 'juosta' || name === 'zaltys';
+  return (
+    <svg aria-hidden="true" className={className} width={wide ? size * 4 : size} height={size} viewBox={wide ? '0 0 96 16' : '0 0 24 24'} fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
+      <path d={ORNAMENTS[name]} />
+    </svg>
+  );
+}
+
+export function Divider() {
+  return (
+    <div className="flex items-center justify-center gap-2 text-amber/70 my-3" aria-hidden="true">
+      <Ornament name="zaltys" size={12} />
+      <Ornament name="saulute" size={18} />
+      <Ornament name="zaltys" size={12} />
+    </div>
+  );
+}
+
+/** "?" button with a native popover (modern-web-guidance: popover, Rule 3). */
+export function InfoPopover({ title, children, label = 'Daugiau informacijos' }: { title: string; children: ReactNode; label?: string }) {
+  const id = useId().replace(/:/g, '');
+  return (
+    <>
+      <button
+        type="button"
+        popoverTarget={id}
+        aria-label={`${label}: ${title}`}
+        onClick={(e) => e.stopPropagation()}
+        className="inline-grid place-items-center w-6 h-6 rounded-full border-2 border-ink-line bg-scroll text-ink ui text-xs font-bold shrink-0"
+      >
+        ?
+      </button>
+      <div id={id} popover="auto" className="info-pop text-left">
+        <h3 className="display text-lg mb-2">{title}</h3>
+        <div className="text-[0.95rem] leading-snug space-y-2">{children}</div>
+        <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-dark mt-3">Uždaryti</button>
+      </div>
+    </>
+  );
+}
+
+/** Native modal dialog (modern-web-guidance: dialog Rule 1). Opened with showModal(), closes on Esc / backdrop. */
+export function Modal({ open, onClose, title, children, footer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const headingId = useId();
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  return (
+    <dialog ref={ref} aria-labelledby={headingId} onClose={onClose} {...{ closedby: 'any' }}>
+      <div className="p-5 border-b-2 border-ink-line flex items-center justify-between gap-4 bg-scroll">
+        <h1 id={headingId} className="display text-xl">{title}</h1>
+        <button type="button" className="btn btn-ghost" onClick={onClose} aria-label="Uždaryti">✕</button>
+      </div>
+      <div className="p-5 overflow-auto">{children}</div>
+      {footer && <div className="p-4 border-t-2 border-ink-line flex flex-wrap gap-2 justify-end">{footer}</div>}
+    </dialog>
+  );
+}
+
+export function StepHeading({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {
+  return (
+    <header className="mb-4">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="display text-2xl md:text-3xl text-parchment">{title}</h2>
+          {subtitle && <p className="text-linen/80 italic mt-1">{subtitle}</p>}
+        </div>
+        {children}
+      </div>
+      <Divider />
+    </header>
+  );
+}
+
+export function Panel({ title, children, className = '', aside }: { title?: string; children: ReactNode; className?: string; aside?: ReactNode }) {
+  return (
+    <section className={`ink-card p-4 ${className}`}>
+      {title && (
+        <div className="flex items-center justify-between gap-2 mb-3">
+          <h3 className="display text-lg">{title}</h3>
+          {aside}
+        </div>
+      )}
+      {children}
+    </section>
+  );
+}
+
+export function SourcePill({ source }: { source: string }) {
+  return <span className="pill pill-src">{source}</span>;
+}
+
+/** Multi-select chip group with a max count. */
+export function ChipSelect({
+  options, selected, max, onChange, disabled = () => false, render,
+}: {
+  options: string[];
+  selected: string[];
+  max: number;
+  onChange: (next: string[]) => void;
+  disabled?: (id: string) => boolean;
+  render: (id: string) => string;
+}) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {options.map((id) => {
+        const on = selected.includes(id);
+        const blocked = !on && (selected.length >= max || disabled(id));
+        return (
+          <button
+            key={id}
+            type="button"
+            className="chip"
+            aria-pressed={on}
+            disabled={blocked}
+            style={blocked ? { opacity: 0.45 } : undefined}
+            onClick={() => onChange(on ? selected.filter((x) => x !== id) : max === 1 ? [id] : [...selected, id])}
+          >
+            {on ? '✓ ' : ''}{render(id)}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function Counter({ have, need, label }: { have: number; need: number; label: string }) {
+  const done = have === need;
+  return (
+    <span className={`pill ${done ? 'pill-moss' : have > need ? 'pill-crimson' : 'pill-amber'}`}>
+      {label}: {have}/{need} {need - have > 0 ? `(liko ${need - have})` : ''}
+    </span>
+  );
+}

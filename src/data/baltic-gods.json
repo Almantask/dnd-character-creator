@@ -1,0 +1,4395 @@
+{
+  "counts": {
+    "Creature": 11,
+    "God": 143,
+    "Person": 15
+  },
+  "entries": [
+    {
+      "slug": "aitvaras",
+      "name": "Aitvaras",
+      "role": "Creature",
+      "major": true,
+      "epithet": {
+        "lt": "Ugninis turtus nešantis žaltys",
+        "en": "Fiery serpent of stolen plenty"
+      },
+      "summary": {
+        "lt": "Aitvaras — naminis dvasinis būtis, pasirodantis kaip skrendantis ugninis žaltys ar kometos pėdsakas naktiniame danguje, atnešantis grūdų ir turtų šeimininkui, vogiant iš kaimynų.",
+        "en": "The Aitvaras is a household spirit appearing as a flying fiery serpent or comet-streak across the night sky, bringing grain and wealth to its master by stealing from neighbouring households."
+      },
+      "altNames": "Aitvaras, Pūķis",
+      "keywords": [
+        "fire",
+        "serpent",
+        "wealth",
+        "household",
+        "Pūķis",
+        "dragon"
+      ],
+      "accent": "#e06030",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/aitvaras"
+    },
+    {
+      "slug": "algis",
+      "name": "Algis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Algis — pasiuntinio dvasia ir tarpininkas",
+        "en": "Algis — Messenger Spirit & Divine Intermediary"
+      },
+      "summary": {
+        "lt": "Žemaičių dievų pasiuntinys ir dvasinis tarpininkas, Jono Lasickio (1582) paminėtas kaip 'Algi tanquam angelum', nunešantis žmonių maldas aukštiesiems dievams (J. Lasickis 1582, N. Vėlius 1996, A. J. Greimas 1990).",
+        "en": "Samogitian messenger spirit and divine intermediary recorded by Jan Łasicki (1582) as 'Algi tanquam angelum', conveying prayers from mortals to the celestial realm (Łasicki 1582, Vėlius 1996, Greimas 1990)."
+      },
+      "altNames": "Algis",
+      "keywords": [
+        "Messenger",
+        "Intermediary",
+        "Prayer carrier",
+        "Divine will",
+        "Sacred mediation"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/algis"
+    },
+    {
+      "slug": "apideme",
+      "name": "Apideme",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Sodybos ribų sargė — aptvarų, sodybvietės pakeitimo ir slenksčio perimetro valdovė",
+        "en": "Guardian of Homestead Boundaries — Sovereign of Enclosures, Changed Dwellings, and Threshold Perimeters"
+      },
+      "summary": {
+        "lt": "Apidėmė (Jano Lasickio 1582 m. užfiksuota kaip Apidome mutati domicilii deum – gyvenamosios vietos pakeitimo dievybė) yra baltų sodybos ribų, tvoros aptvaro ir slenksčio perimetro dvasia. Jos vardas kilęs iš žodžio „apidėmė“ (sodybvietė, žemės plotas aplink namus ar buvusi sodyba), žyminčio šventą ribą, skiriančią žmogaus sukurtą tvarką nuo miško erdvės.",
+        "en": "Apidėmė (recorded in 1582 by Jan Łasicki as Apidome mutati domicilii deum, the deity of changed dwellings) is the Baltic guardian spirit of the homestead boundary, fence enclosure, and domestic threshold. Deriving from the Lithuanian term apidėmė (an ancestral homestead plot or enclosed yard territory), she marks the sacred boundary dividing human agricultural order from the wild forest."
+      },
+      "altNames": "Apidėmė, Apidome, Apydėmė, Sodybos ribų ir buveinės dvasia",
+      "keywords": [
+        "Homestead",
+        "Boundaries",
+        "Fences",
+        "Threshold",
+        "Moving",
+        "Enclosure",
+        "Łasicki"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/apideme"
+    },
+    {
+      "slug": "aspelenie",
+      "name": "Aspelenie",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Krosnies kampo ir namų ugnies dvasia",
+        "en": "Spirit of the Hearth Corner and Domestic Fire"
+      },
+      "summary": {
+        "lt": "Aspelenie (Užpelenė / Aslapelė) yra lietuvių krosnies kampo ir namų žalčio dvasia (Lasickio Aspelenie angularis), sauganti užkrosnio ramybę.",
+        "en": "Aspelenie is the Lithuanian domestic guardian of the hearth corner and the sacred house snake (Łasicki's Aspelenie angularis), presiding over the recess behind the ash pit."
+      },
+      "altNames": "Aspelenie",
+      "keywords": [
+        "Hearth",
+        "Domestic peace",
+        "Grass snake",
+        "Ash pit",
+        "Oven corner"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/aspelenie"
+    },
+    {
+      "slug": "asvieniai",
+      "name": "Asvieniai",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Dieviškieji arklių dvyniai",
+        "en": "The Divine Horse Twins"
+      },
+      "summary": {
+        "lt": "Ašvieniai yra baltų dieviškieji arklių dvyniai, traukiantys Saulės vežimą per dangų ir saugantys namus, įamžinti tradicinių namų žirgeliais ant kraigo.",
+        "en": "Ašvieniai are the Baltic divine horse twins who pull the chariot of the Sun goddess Saulė across the sky, guardians of the solar cycle, immortalized in the crossed horse-head roof finials of traditional Baltic homes."
+      },
+      "altNames": "Ašvieniai, Dieva dēli, Dievo sūneliai",
+      "keywords": [
+        "Solar chariot",
+        "Horse twins",
+        "Divine protection",
+        "Dawn",
+        "Žirgeliai",
+        "Dieva dēli",
+        "Divine twins",
+        "Horses"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/asvieniai"
+    },
+    {
+      "slug": "atlaibos",
+      "name": "Atlaibos",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Istoriniuose šaltiniuose užfiksuotas dievavardis",
+        "en": "Obscure Chronicle-Attested Theonym"
+      },
+      "summary": {
+        "lt": "Atlaibos yra Jano Lasickio Žemaitijoje (1582 m.) užrašytas dievavardis, šiuolaikinėje baltų kalbotyroje analizuojamas kaip galimas žemdirbystės ar klojimų terminų iškraipymas.",
+        "en": "Atlaibos is an obscure 16th-century theonym recorded by Jan Łasicki in Samogitia (1582), analyzed in modern Baltic linguistics as a probable corruption of agricultural or threshing terms."
+      },
+      "altNames": "Atlaibos",
+      "keywords": [
+        "Jan Łasicki",
+        "1582 Chronicle",
+        "De diis Samagitarum",
+        "Samogitia",
+        "Etymological study"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/atlaibos"
+    },
+    {
+      "slug": "auschauts",
+      "name": "Auschauts",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Sveikatos ir pasveikimo nuo ligų globėjas",
+        "en": "Guardian of health and recovery from sickness"
+      },
+      "summary": {
+        "lt": "Auschauts (Aušautas) — senprūsių sveikatos ir gydymo dievas, XVI a. šaltiniuose minimas kaip sergančiųjų ir sveikųjų globėjas, nubaidantis ligas ir sugrąžinantis kūno gajumą.",
+        "en": "Auschauts is the Old Prussian deity of health and healing, recorded in 16th-century chronicles as the guardian of the sick and healthy who dispels illness and restores bodily vitality."
+      },
+      "altNames": "Aušautas, Auschlavis",
+      "keywords": [
+        "health",
+        "healing",
+        "medicine",
+        "wellness",
+        "vitality"
+      ],
+      "accent": "#5aad9e",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/auschauts"
+    },
+    {
+      "slug": "austeja",
+      "name": "Austėja",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Bičių ir žydinčių pakraščių valdovė",
+        "en": "Mistress of bees and blooming edges"
+      },
+      "summary": {
+        "lt": "Bičių deivė spiečiaus ir austų korių — šaukiama, kai aviliai kyla ir imamas medus.",
+        "en": "Bee goddess of the swarm and the woven comb, called on when hives rise and honey is taken."
+      },
+      "altNames": "Austėja",
+      "keywords": [
+        "bees",
+        "honey",
+        "linden",
+        "meadow"
+      ],
+      "accent": "#b2c37a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/austeja"
+    },
+    {
+      "slug": "ausra",
+      "name": "Aušra",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Aušra — auštančios dienos šviesos deivė",
+        "en": "Aušra — Goddess of Breaking Dawn"
+      },
+      "summary": {
+        "lt": "Aušra yra baltų auštančio ryto šviesos personifikacija, Jono Lasickio (1582 m. / 1615 m. kaip Ausca) užrašyta greta Brėkštos ir Bežlėjos.",
+        "en": "Aušra is the Baltic dawn goddess recorded by Jan Łasicki (1582; publ. 1615 as Ausca) as the personification of breaking morning light and celestial gate opener."
+      },
+      "altNames": "Aušra",
+      "keywords": [
+        "Dawn light",
+        "New beginnings",
+        "Solar gates",
+        "Morning purification",
+        "Celestial herald"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/ausra"
+    },
+    {
+      "slug": "ausrine",
+      "name": "Aušrinė",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Ryto žvaigždė, uždeganti Saulės ugnį",
+        "en": "Morning star who kindles Saulė’s fire"
+      },
+      "summary": {
+        "lt": "Lietuvių Veneros ryto žvaigždės deivė, prakuranti Saulei ugnį; latviškas atitikmuo Auseklis – jaunas vyriškas Dieva sūnus ir dangiškųjų vestuvių piršlys.",
+        "en": "Lithuanian morning-star goddess of Venus who kindles Saulė’s fire; her Latvian counterpart Auseklis is a young male Dieva dēls and suitor in the heavenly-wedding cycle."
+      },
+      "altNames": "Aušrinė, Auseklis",
+      "keywords": [
+        "dawn",
+        "morning star",
+        "Venus",
+        "Auseklis",
+        "celestial wedding"
+      ],
+      "accent": "#f0c060",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/ausrine"
+    },
+    {
+      "slug": "autrimpas",
+      "name": "Autrimpas",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Prūsų sąrašų jūrų ir marių dievas",
+        "en": "Sea and lagoon god of the Prussian lists"
+      },
+      "summary": {
+        "lt": "Autrimpas yra senprūsių jūrų ir marių dievybė, įrašyta Sūduvių knygelėje ir Maleckio, tapatinama su Neptūnu ir minima greta Patrimpo bei Bardaičio.",
+        "en": "Autrimpas is the Old Prussian sea and lagoon deity named in the Sudovian Book and by Malecki, equated with Neptune and listed beside Patrimpas and Bardaitis."
+      },
+      "altNames": "Autrimpas, Autrimpus, Antrimpas, Autrympus, Natrimpe",
+      "keywords": [
+        "sea",
+        "lagoon",
+        "prussian",
+        "sudovian book",
+        "neptune",
+        "patrimpas",
+        "bardaitis"
+      ],
+      "accent": "#2055a0",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/autrimpas"
+    },
+    {
+      "slug": "bangputys",
+      "name": "Bangpūtys",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Marių audros bangų pūtėjas",
+        "en": "Storm-wave blower of the lagoon"
+      },
+      "summary": {
+        "lt": "Mažosios Lietuvos žvejai bijojo jo ūmaus pykčio Kuršių mariose ir degino šaukštą, kad audra liktų nuošaly.",
+        "en": "Lithuania Minor fishermen feared his sudden anger over the Curonian Lagoon and burned a spoon to keep the storm at bay."
+      },
+      "altNames": "Bangpūtys",
+      "keywords": [
+        "wind",
+        "sea",
+        "storm",
+        "sail"
+      ],
+      "accent": "#7bb4d1",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/bangputys"
+    },
+    {
+      "slug": "bangu-mate",
+      "name": "Bangu māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Bangų motina — bangų valdovė",
+        "en": "Bangu māte — Mother of Waves"
+      },
+      "summary": {
+        "lt": "Bangų motina yra latvių bangų motinos dvasia (K. Barono dainos, P. Šmits 1918).",
+        "en": "Bangu māte is the Latvian mother spirit of the waves (Barons Dainas, Šmits 1918)."
+      },
+      "altNames": "Bangų motina",
+      "keywords": [
+        "Waves",
+        "Sea",
+        "Shore",
+        "Ocean power",
+        "Fishermen's patron"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/bangu-mate"
+    },
+    {
+      "slug": "bendikas",
+      "name": "Bendikas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Bendikas — kelionių globėjas",
+        "en": "Bendikas — Protector of Journeys"
+      },
+      "summary": {
+        "lt": "Žemaičių tolimų kelionių ir saugaus perėjimo dievybė, Jono Lasickio (1582) paminėta kaip 'Bendim pro peregrinatione' (J. Lasickis 1582, K. Būga 1958, N. Vėlius 1996).",
+        "en": "Samogitian guardian deity of journeys abroad and border crossing recorded by Jan Łasicki (1582) as 'Bendim pro peregrinatione' (Łasicki 1582, Būga 1958, Vėlius 1996)."
+      },
+      "altNames": "Bendikas, Bentis",
+      "keywords": [
+        "Journey protection",
+        "Safe travel",
+        "Navigation",
+        "Return",
+        "Threshold crossing",
+        "Bentis",
+        "Social harmony",
+        "Travel"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/bendikas"
+    },
+    {
+      "slug": "birute",
+      "name": "Birutė",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Šventoji vaidilutė ir Lietuvos kunigaikštienė",
+        "en": "Sacred Priestess and Duchess of Lithuania"
+      },
+      "summary": {
+        "lt": "Birutė buvo Palangos šventoji vaidilutė, tapusi Didžiojo kunigaikščio Kęstučio žmona ir Vytauto Didžiojo motina, gerbiama kaip Lietuvos pakrantės saugotoja.",
+        "en": "Birutė was the sacred priestess of Palanga who became wife of Grand Duke Kęstutis and mother of Vytautas the Great, venerated as a guardian spirit of the Lithuanian coast."
+      },
+      "altNames": "Birutė",
+      "keywords": [
+        "Sacred fire",
+        "Devotion",
+        "Ancestry",
+        "Priesthood"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/birute"
+    },
+    {
+      "slug": "birzulis",
+      "name": "Biržulis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Beržynų ir pavasario atgimimo dvasia",
+        "en": "Spirit of the Birch Groves and Vernal Renewal"
+      },
+      "summary": {
+        "lt": "Biržulis (arba Beržulis) — baltų beržynų ir pavasario atgimimo dvasia, minima Jano Lasickio (1582 m.). Mokslo tyrimuose vertinamas kaip dendrolatrinis beržų kulto globėjas arba toponiminė sąsaja su sakraliuoju Biržulio ežero kraštovaizdžiu Žemaitijoje.",
+        "en": "Biržulis (also Beržulis) is the Baltic spirit of birch groves and spring renewal, recorded by Jan Łasicki (1582). Modern scholarship analyzes the figure as a dendrolatric birch numen or a 16th-century toponymic recording connected with the sacred prehistoric landscape of Lake Biržulis in Samogitia."
+      },
+      "altNames": "Biržulis, Beržulis",
+      "keywords": [
+        "Birch forest",
+        "Spring sap",
+        "Renewal",
+        "White birch",
+        "Spring",
+        "Lake Biržulis",
+        "Samogitia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/birzulis"
+    },
+    {
+      "slug": "bubilas",
+      "name": "Bubilas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Bičių meistras ir medaus dievas",
+        "en": "Bee-Master and Honey God"
+      },
+      "summary": {
+        "lt": "Bubilas yra lietuvių bičių, tranų ir medaus gausos dievas (Lasickio Bebilus), vyriškasis Austėjos atitikmuo, rūpinantis avilio stiprumu.",
+        "en": "Bubilas is the Lithuanian god of bees, drones, and honey production (Łasicki's Bebilus), the masculine counterpart to Austėja."
+      },
+      "altNames": "Bubilas, Babilas, Babilos",
+      "keywords": [
+        "Bees",
+        "Drones",
+        "Honey",
+        "Mead",
+        "Hive",
+        "Austėja",
+        "Babilos",
+        "Swarming"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/bubilas"
+    },
+    {
+      "slug": "cela-mate",
+      "name": "Ceļa māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Kelio motina — keliautojų, kryžkelių ir saugaus sugrįžimo globėja",
+        "en": "Mother of the Road — Guardian of Wayfarers, Crossroads, and Safe Return"
+      },
+      "summary": {
+        "lt": "Ceļa māte (Kelio motina) — latvių kelių, takų, vežimų, kryžkelių ir keliauninkų dvasia bei globėja. Užrašyta XVII a. Paulio Einhorno kronikoje ir dainose šlovinama kaip turtinga, nenuilstanti ir riedanti kaustytais vežimo ratais (dzelžiem kalti ritenīši), ji lydi išvykstančius per namų slenkstį, saugo nuo kelio pavojų bei laiduoja laimingą sugrįžimą.",
+        "en": "Ceļa māte is the Latvian guardian deity of roads, paths, wayfarers, wagons, and crossroads. Recorded in Paul Einhorn's 1649 Historia Lettica and celebrated in dainas as wealthy and tireless with iron-rimmed carriage wheels (dzelžiem kalti ritenīši), she presides over threshold departures, protects travelers from road perils and exhaustion, and guarantees safe return across the home threshold."
+      },
+      "altNames": "Ceļa māte, Kelio motina, Keliautojų globėja",
+      "keywords": [
+        "Travel",
+        "Roads",
+        "Crossroads",
+        "Wayfarers",
+        "Threshold",
+        "Wagons",
+        "Kurzeme",
+        "Latvia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/cela-mate"
+    },
+    {
+      "slug": "cerklicing",
+      "name": "Cerklicing",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Latgalos žemdirbystės ir virtuvės židinio dvasia",
+        "en": "Latgalian Spirit of Agricultural Harvest and Kitchen Hearth"
+      },
+      "summary": {
+        "lt": "Ceroklis (Cerklicing) yra Rytų Latvijos (Latgalos) žemdirbystės ir virtuvės židinio dvasia, užregistruota 1606 m. jezuito Jono Stribingo ir 1649 m. Paulo Einhorno. Žemdirbiai jam aukojo juodus gaidžius, alų ir pirmus maisto kąsnius.",
+        "en": "Cerklicing (Ceroklis) is an East Latvian (Latgalian) agricultural and kitchen fire spirit documented in 1606 Jesuit reports by Joannes Stribingus and 1649 records by Paul Einhorn. Farmers offered him black roosters, beer, and first food morsels."
+      },
+      "altNames": "Ceroklis",
+      "keywords": [
+        "agriculture",
+        "kitchen hearth",
+        "harvest",
+        "Latgale",
+        "offerings"
+      ],
+      "accent": "#d78d52",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/cerklicing"
+    },
+    {
+      "slug": "dalia",
+      "name": "Dalia",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Asmeninė laimės dalis, einanti su kiekvienu gyvenimu",
+        "en": "The personal share of fortune each life carries"
+      },
+      "summary": {
+        "lt": "Dalia yra lietuvių įasmeninta likimo ir materialiosios sėkmės dalis. Šalia Laimos platesnio gyvenimo kelio ji įkūnija kiekvienam skirtą žemiškųjų gėrybių dalį.",
+        "en": "Dalia is the Lithuanian personified share of fate and material fortune. Beside Laima’s broader life-course, she figures each person’s allotted portion of earthly goods and prosperity."
+      },
+      "altNames": "Dalia, Laimė–Dalia (laimės dalis)",
+      "keywords": [
+        "fate",
+        "portion",
+        "wealth",
+        "destiny",
+        "material fortune",
+        "dalis",
+        "swan"
+      ],
+      "accent": "#5892a8",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/dalia"
+    },
+    {
+      "slug": "dausos",
+      "name": "Dausos",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šviesioji anapasaulis — sielų kalnas",
+        "en": "The Luminous Afterlife — Mountain of Souls"
+      },
+      "summary": {
+        "lt": "Dausos yra baltų šviesiojo pomirtinio rojaus personifikacija — dangiškoji karalystė ant stiklo kalno viršūnės, kur vėlės ilsisi amžinajame pavasaryje.",
+        "en": "Dausos is the Baltic personification of the luminous afterlife paradise atop the cosmic Glass Mountain where ancestral spirits (vėlės) rest in eternal spring."
+      },
+      "altNames": "Dausos",
+      "keywords": [
+        "Afterlife",
+        "Soul paradise",
+        "Glass mountain",
+        "Ancestor realm",
+        "Eternal spring",
+        "Milky Way"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/dausos"
+    },
+    {
+      "slug": "debess-mate",
+      "name": "Debess māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Dangaus motina — dangaus skliauto valdovė",
+        "en": "Debess māte — Mother of Sky Vault"
+      },
+      "summary": {
+        "lt": "Dangaus motina yra latvių dangaus skliauto dvasia (K. Barono dainos, H. Biezais 1972).",
+        "en": "Debess māte is the Latvian mother spirit of the sky firmament (Barons Dainas, Biezais 1972)."
+      },
+      "altNames": "Dangaus motina",
+      "keywords": [
+        "Sky vault",
+        "Firmament",
+        "Stars",
+        "Celestial container",
+        "Divine feminine"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/debess-mate"
+    },
+    {
+      "slug": "debesu-kareivis",
+      "name": "Debesų Kareivis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Debesų kareivis — Perkūno dangiškieji kariai",
+        "en": "Debesų Kareivis — Cloud Forces of Perkūnas"
+      },
+      "summary": {
+        "lt": "Perkūno ir jo dangiškųjų sūnų audros debesų, vežimų bei griaustinio dangiškoji personifikacija (N. Vėlius 1987, K. Barons 1894).",
+        "en": "Folkloric atmospheric personification of the celestial forces of Perkūnas and Pērkona dēli driving storm clouds and thunder chariots (Vėlius 1987, Barons 1894)."
+      },
+      "altNames": "Debesų kareivis",
+      "keywords": [
+        "Celestial warrior",
+        "Perkūnas army",
+        "Storm personification",
+        "Divine justice",
+        "Anti-Velnias fighter"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/debesu-kareivis"
+    },
+    {
+      "slug": "deive",
+      "name": "Deivė",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Dieviškasis moteriškumas ir šventųjų alkų dvasios",
+        "en": "The Divine Feminine and Sacred Nature Numina"
+      },
+      "summary": {
+        "lt": "Deivė yra indoeuropietiškos kilmės baltų dievavardis (*deiwā), žymintis moteriškąsias dievybes, alkų, vandenų ir šventųjų akmenų dvasias.",
+        "en": "Deivė is the Proto-Indo-European derived Baltic theonym (*deiwā) designating female deities and sacred numina of groves, waters, and stones."
+      },
+      "altNames": "Deivė, Deivės (kaimo kultas), Deivės (Rural Cult)",
+      "keywords": [
+        "Female deity",
+        "Sacred grove",
+        "Footprint stones",
+        "Linen sashes",
+        "Nature numina",
+        "Deivės (Rural Cult)",
+        "Deives (lauku kults)",
+        "Women's cult"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/deive"
+    },
+    {
+      "slug": "deives-valdytojos",
+      "name": "Deivės Valdytojos",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Septynios žmogaus likimo audėjos",
+        "en": "The Seven Weavers of Human Destiny"
+      },
+      "summary": {
+        "lt": "Deivės Valdytojos yra baltų tautosakos likimo deivių grupė, verpianti, metanti, audžianti ir kerpanti gyvenimo giją pagal Laimos valią.",
+        "en": "The Deivės Valdytojos are the collective fate goddesses recorded in Baltic folklore who spin, measure, weave, and cut the life thread under Laima's decree."
+      },
+      "altNames": "Deivės Valdytojos",
+      "keywords": [
+        "Fate",
+        "Destiny",
+        "Loom",
+        "Spindle",
+        "Life thread",
+        "Laima"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/deives-valdytojos"
+    },
+    {
+      "slug": "dekla",
+      "name": "Dēkla",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šūpučio ir kūdikių laimės globėja",
+        "en": "Guardian of the Cradle and Infant Luck"
+      },
+      "summary": {
+        "lt": "Dēkla yra baltų (Kuršo) likimo deivė, globojanti naujagimius, šūpulius ir kūdikių sveikatą. Kartu su Laima ir Karta ji priklauso likimo triadai ir užtiesia šilko drobę virš gimstančio šūpučio.",
+        "en": "Dēkla is the Baltic (Kurzemian) fate goddess of newborns, cradles, and infant health. A core member of the fate triad alongside Laima and Kārta, she lays silk cloths over the cradle at birth."
+      },
+      "altNames": "Dėkla",
+      "keywords": [
+        "cradle",
+        "fate",
+        "newborn",
+        "infant luck",
+        "Kurzeme"
+      ],
+      "accent": "#9cc29b",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/dekla"
+    },
+    {
+      "slug": "devintos",
+      "name": "Devintos",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šventasis devynetas — kosminio išbaigtumo ir devynžolių dvasia",
+        "en": "The Sacred Nine — Principle of Cosmic Totality and Healing"
+      },
+      "summary": {
+        "lt": "Devintos (Dewingis) yra baltų sakraliojo skaičiaus devyni (3x3) personifikacija, įkūnijanti kosminį išbaigtumą, apeiginį pastiprinimą ir devynžolių gydymą.",
+        "en": "Devintos (Dewingis) is the Baltic personification of the sacred number nine (3x3), representing cosmic totality, ritual amplification, and nine-herb healing."
+      },
+      "altNames": "Devingis",
+      "keywords": [
+        "Sacred number",
+        "Ritual multiplication",
+        "Completion",
+        "Agricultural increase",
+        "Magic"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/devintos"
+    },
+    {
+      "slug": "dienas-mate",
+      "name": "Dienas māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Dienos motina — dienos valdovė",
+        "en": "Dienas māte — Mother of Daylight"
+      },
+      "summary": {
+        "lt": "Dienos motina yra latvių dienos šviesos dvasia (K. Barono dainos, H. Biezais 1972).",
+        "en": "Dienas māte is the Latvian spirit of daylight hours (Barons Dainas, Biezais 1972)."
+      },
+      "altNames": "Dienos motina",
+      "keywords": [
+        "Daylight",
+        "Noon",
+        "Field labor",
+        "Full light",
+        "Watchfulness"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/dienas-mate"
+    },
+    {
+      "slug": "dievas",
+      "name": "Dievas",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Aukštėjas Visagistis / Dievas Senelis",
+        "en": "The Highest All-Powerful One / Sky Father"
+      },
+      "summary": {
+        "lt": "Tolima, kantri esatis, jaučiama pauzėje tarp vėjo gūsių ir varpų skambėjimo.",
+        "en": "A distant, patient presence felt in the pause between wind gusts and bell chimes."
+      },
+      "altNames": "Dievas, Andajus, Andajas, Andojus, Nunadievis, Nonadievis, Nanadievis, Numadievis, Dievaitis, Praamžius, Pramžius, Prakorimas, Okopirmas, Ukapirmas, Pats Pirmasis, Okopirmus",
+      "keywords": [
+        "sky",
+        "order",
+        "stillness",
+        "bells",
+        "Andajus",
+        "Andajs",
+        "Nunadievis",
+        "Dievaitis"
+      ],
+      "accent": "#b3c0c9",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/dievas"
+    },
+    {
+      "slug": "dimstipatis",
+      "name": "Dimstipatis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Sodybos ir namų ugnies viešpats",
+        "en": "Lord of the homestead and household fire"
+      },
+      "summary": {
+        "lt": "Dimstipatis — lietuvių sodybos ir židinio viešpats, saugantis būstą nuo gaisro ir ginantis turtą bei šeimyną.",
+        "en": "Dimstipatis is the Lithuanian lord of the homestead and hearth fire, guarding the dwelling from blaze and securing property and family."
+      },
+      "altNames": "Dimstipatis, Dimstipan; latvių atitikmuo Mājas kungs / mājas gars",
+      "keywords": [
+        "household",
+        "farmstead",
+        "hearth",
+        "fire-protection",
+        "homestead"
+      ],
+      "accent": "#9e8b68",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/dimstipatis"
+    },
+    {
+      "slug": "drebkulys",
+      "name": "Drebkulys",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Žemės drebintojas — požemio drebulių, požeminių dundesių ir chtoninių virpesių dvasia",
+        "en": "The Earth-Trembler — Subterranean Spirit of Quakes, Shaking, and Chthonic Tremors"
+      },
+      "summary": {
+        "lt": "Drebkulys (XVII a. pabaigos šaltiniuose Mato Pretorijaus užfiksuotas kaip Drebkulis ir žodynininkų įvardytas kaip Erderschütterer – Žemės drebintojas) yra baltų chtoninė žemės drebėjimo, požeminių dundesių ir gelmių virpesių dvasia. Būdamas požemio valdovo Pikulo palydovas, Drebkulys įkūnija paslaptingas žemės gelmių jėgas, gebančias sujudinti piliakalnių pylimus.",
+        "en": "Drebkulys (recorded in 17th-century Baltic chronicles by Matthäus Praetorius as Drebkulis and defined by historical lexicographers as Erderschütterer / Earth-shaker) is the Baltic chthonic spirit of earth tremors, rumblings, and subterranean vibrations. Serving in the retinue of Pikulas (the sovereign of the underworld), Drebkulys embodies the mysterious trembling forces beneath the soil that shake hillfort ramparts and herald chthonic shifts."
+      },
+      "altNames": "Drebkulys, Drebkulis, Drebkullis, Žemės drebintojas",
+      "keywords": [
+        "Earthquake",
+        "Chthonic",
+        "Tremor",
+        "Underworld",
+        "Pikulas",
+        "Praetorius",
+        "Subterranean"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/drebkulys"
+    },
+    {
+      "slug": "duobkasis",
+      "name": "Duobkasis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Duobkasis — kapo ramybės globa",
+        "en": "Duobkasis — Guardian of the Grave Threshold"
+      },
+      "summary": {
+        "lt": "Baltų laidojimo apeigų ir kapinių papročių personifikacija, reiškianti sakralų kūno atidavimą Žemynai ir Kapu māte globai (J. Balys 1981, P. Šmits 1940).",
+        "en": "Personification of Baltic cemetery and burial customs, representing the sacred earthen reception of the deceased under Žemyna and Kapu māte (Balys 1981, Šmits 1940)."
+      },
+      "altNames": "Duobkasis",
+      "keywords": [
+        "Death herald",
+        "Grave preparation",
+        "Cemetery guardian",
+        "Psychopomp",
+        "Soul's steward"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/duobkasis"
+    },
+    {
+      "slug": "egle",
+      "name": "Eglė",
+      "role": "Person",
+      "major": true,
+      "epithet": {
+        "lt": "Žalčių karalienė",
+        "en": "Queen of Serpents"
+      },
+      "summary": {
+        "lt": "Eglė yra lietuvių archetipinės mitologinės pasakos Eglė žalčių karalienė herojė. Ji išteka už žalčių karaliaus Žilvino, o po jo išdavystės ir nužudymo paverčiama medžiais kartu su vaikais.",
+        "en": "Eglė is the heroine of Lithuania's most archetypal myth, Eglė žalčių karalienė. She marries the serpent king Žilvinas and, after his betrayal and murder, transforms herself and her children into trees."
+      },
+      "altNames": "Eglė",
+      "keywords": [
+        "Transformation",
+        "Oath",
+        "Serpent world",
+        "Metamorphosis",
+        "Trees"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/egle"
+    },
+    {
+      "slug": "ejaguste",
+      "name": "Ejagustė",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Laimingo tako dvasia — medžioklės sėkmės ir palankaus ėjimo globėja",
+        "en": "Spirit of the Fortunate Trail — Numen of Hunting Luck and Favorable Encounter"
+      },
+      "summary": {
+        "lt": "Ejagustė (tautosakos studijose minima ir kaip Eagustis / Ėjagustė) — situacinės medžioklės sėkmės, laimingo tako ir palankaus ėjimo (medžioklės laimės) personifikacija. Baltų tautosakoje ir XVI a. šaltiniotyroje (J. Lasickio studijose) ši figūra atspindi medžiotojo nuojautą, šviežių pėdsakų atradimą sniege ar samanose ir sėkmingą susitikimą su žvėrimi didžiosios miško deivės Medeinos valioje.",
+        "en": "Ejagustė (also referenced in folklore studies as Eagustis / Ėjagustė) represents the personification of situational hunting fortune and favorable gait (medžioklės laimė / sėkmė) along forest trails. In Baltic folklore and 16th-century source analysis (Łasicki), this concept reflects the hunter's intuitive perception, the discovery of fresh animal tracks in snow or moss, and the delicate moment of encounter governed under the overarching sovereignty of the forest goddess Medeina."
+      },
+      "altNames": "Ejagustė, Eagustis, Ėjagustė",
+      "keywords": [
+        "Hunting luck",
+        "Fortune",
+        "Trail",
+        "Chase",
+        "Samogitia",
+        "Animal tracks",
+        "Forest path"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/ejaguste"
+    },
+    {
+      "slug": "erketus",
+      "name": "Erketus",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Erškėčių ir apsauginių kliūčių dvasia",
+        "en": "Spirit of Thorns and Protective Barriers"
+      },
+      "summary": {
+        "lt": "Erketus yra žemaičių erškėčių ir dygliuotų kliūčių dvasia (Lasickio Erkettus), apsauginių gyvatvorių sargas, skiriantis sodybą nuo miško.",
+        "en": "Erketus is the Samogitian spirit of thorns and briers (Łasicki's Erkettus), divine guardian of protective hedges separating the farmstead from the wilderness."
+      },
+      "altNames": "Erketus",
+      "keywords": [
+        "Thorns",
+        "Briers",
+        "Protective barriers",
+        "Boundaries",
+        "Hawthorn"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/erketus"
+    },
+    {
+      "slug": "ezeru-seimininke",
+      "name": "Ežerų Šeimininkė",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Ežerų šeimininkė — ežerų valdovė",
+        "en": "Ežerų Šeimininkė — Mistress of the Lakes"
+      },
+      "summary": {
+        "lt": "Ežerų šeimininkė (arba Ežerinis) yra baltų ežerų dvasia, valdanti vandenis ir žūklės sėkmę (J. Lasickis 1582, J. Balys 1956).",
+        "en": "Ežerų šeimininkė (or Ežerinis) is the personified Baltic lake spirit governing inland waters and fishing luck (Łasicki 1582, Balys 1956)."
+      },
+      "altNames": "Ežerų šeimininkė",
+      "keywords": [
+        "Lake rulership",
+        "Fishing luck",
+        "Underwater kingdom",
+        "Drowned souls",
+        "Water protection"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/ezeru-seimininke"
+    },
+    {
+      "slug": "gabija",
+      "name": "Gabija",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Žarija židinyje",
+        "en": "Ember in the hearth"
+      },
+      "summary": {
+        "lt": "Ji rangosi žarijose, saugodama slenkščius ir šiluma rišdama namus.",
+        "en": "She curls in coals, guarding thresholds and keeping homes knit together with heat."
+      },
+      "altNames": "Gabija, Gabijos ugnis",
+      "keywords": [
+        "fire",
+        "home",
+        "hearth",
+        "protection",
+        "Gabijos Ugnis",
+        "Gabijas uguns",
+        "Sacred fire",
+        "Domestic protection"
+      ],
+      "accent": "#d78d52",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/gabija"
+    },
+    {
+      "slug": "gabjauja",
+      "name": "Gabjauja",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Jaujos ugnies ir nuimto derliaus deivė",
+        "en": "Goddess of the Threshing Barn and Harvest Kiln"
+      },
+      "summary": {
+        "lt": "Gabjauja (Gabjaujė, Gabjaujis) — baltų jaujos ugnies ir nuimto derliaus deivė. Kaip Gabijos funkcinė hipostazė, ji saugo džiūstančius javus nuo pražūtingų gaisrų, pelėsio ir drėgmės, užtikrindama bendruomenės išlikimą žiemą.",
+        "en": "Gabjauja (also Gabjaujė, Gabjaujis) is the Baltic goddess of the threshing barn (jauja) and harvest fire. As a specialized hypostasis of Gabija, she protects drying grain from destructive fires, rot, and dampness, ensuring the community's winter survival."
+      },
+      "altNames": "Gabjauja, Gabjaujė, Gabjaujis",
+      "keywords": [
+        "Harvest",
+        "Grain barn",
+        "Fire",
+        "Agricultural safety",
+        "Threshing",
+        "Jauja",
+        "Rija"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/gabjauja"
+    },
+    {
+      "slug": "ganiklis",
+      "name": "Ganiklis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Piemenų globėjas",
+        "en": "Master of Shepherds"
+      },
+      "summary": {
+        "lt": "Ganiklis (Goniglis Dziewos) yra lietuvių piemenų ir ganymo dievas, aprašytas M. Strijkovskio (1582 m.) ir J. Lasickio, kuriam ant ganyklos akmenų aukota prašant apginti gyvulius nuo vilkų.",
+        "en": "Ganiklis (Goniglis Dziewos) is the Lithuanian deity of shepherds and livestock grazing recorded by Maciej Stryjkowski (1582) and Jan Łasicki, invoked upon pasture stones to protect flocks from wolves."
+      },
+      "altNames": "Ganiklis",
+      "keywords": [
+        "Shepherds",
+        "Livestock",
+        "Grazing",
+        "Pastures"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/ganiklis"
+    },
+    {
+      "slug": "gardaitis",
+      "name": "Gardaitis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Laivų ir jūreivių globėjas — pajūrio laivybos ir saugaus uosto dievybė",
+        "en": "Guardian of Ships and Sailors — Sovereign of Coastal Navigation and Harbor Sanctuary"
+      },
+      "summary": {
+        "lt": "Gardaitis (senosios Prūsijos šaltiniuose užrašytas kaip Bardoayts „laivų dievas“ Sūduvių knygelėje ~1520 m. ir kaip Gardiun J. Lasickio 1582 m. veikale) — baltų pajūrio laivų, jūreivių ir žvejų dievybė. Garbintas Baltijos pajūryje ir Kuršių mariose, jis priimdavo pirmųjų sugautų žuvų aukas ir laivų palaiminimus prieš išplaukiant, kad nuramintų bangas ir saugiai parvestų įgulas į uostą.",
+        "en": "Gardaitis (authentically documented as Old Prussian Bardoayts 'dei schyffe Gott' in the 16th-century Sudovian Book and as Gardiun 'pro nautis' by Jan Łasicki in 1582) is the Baltic maritime deity protecting boats, sailing vessels, fishermen, and seafaring crews. Residing along the Baltic coast and Curonian Lagoon, he receives offerings of first-catch fish and pre-departure boat blessings to calm turbulent waves and guide vessels safely into harbor."
+      },
+      "altNames": "Gardaitis, Bardaitis, Bardoayts, Gardiun, Gardoaitis, Bardoaits",
+      "keywords": [
+        "Boats",
+        "Sailors",
+        "Bardoayts",
+        "Sudovian Book",
+        "Curonian Lagoon",
+        "Sambia",
+        "Baltic Sea",
+        "Fishermen"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/gardaitis"
+    },
+    {
+      "slug": "gegute",
+      "name": "Gegute",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Likimo pranašė gegutė",
+        "en": "Oracle Cuckoo of Fate"
+      },
+      "summary": {
+        "lt": "Gegutė (latv. Dzeguze) yra šventas paukštis baltų mitologijoje, likimo deivės Laimos pranašė ir zoomorfinis pavidalas, kurios kukavimas skelbia gyvenimo trukmę, vedybų metą ir metų sėkmę.",
+        "en": "Gegutė (Latvian Dzeguze) is the sacred cuckoo bird in Baltic mythology, an avatar and living oracle of the fate goddess Laima whose call predicts life spans, marriage fortune, and the seasons."
+      },
+      "altNames": "Gegutė",
+      "keywords": [
+        "Fate",
+        "Prophecy",
+        "Spring",
+        "Transformation",
+        "Laima"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/gegute"
+    },
+    {
+      "slug": "giltine",
+      "name": "Giltinė",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Mirties moteris su nuodingu liežuviu",
+        "en": "Death-woman with the venomous tongue"
+      },
+      "summary": {
+        "lt": "Lietuvių mirties personifikacija ir Laimos sesuo; senyva moteris baltais drabužiais, kuri geldama ilgu nuodingu liežuviu nutraukia gyvenimą, kai ateina skirtasis laikas.",
+        "en": "Lithuanian personification of death and sister of Laima; an elderly woman in white who stings the dying with a long poisonous tongue when their allotted time has come."
+      },
+      "altNames": "Giltinė",
+      "keywords": [
+        "death",
+        "white",
+        "tongue",
+        "Laima"
+      ],
+      "accent": "#8898aa",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/giltine"
+    },
+    {
+      "slug": "giraitis",
+      "name": "Giraitis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šventosios giraitės sergėtojas — šventgirių, gojų ir senųjų ąžuolų dvasia",
+        "en": "Guardian of the Sacred Grove — Spirit of Inviolable Woodlands and Ancient Oaks"
+      },
+      "summary": {
+        "lt": "Giraitis (arba Girinis, M. Pretorijaus veikale aprašytas kaip miško dievas Girstis / Silvanas) — baltų šventųjų giraičių (alkų, gojų) ir sengirių dvasia bei sergėtojas. Globodamas šventuosius ąžuolus ir liepas, jis saugo šventvietės neliečiamumo tabu (draudimą kirsti medžius ar medžioti) bei palaiko šventąją ramybę, kur bendruomenės duodavo priesaikas ir taikiai spręsdavo ginčus.",
+        "en": "Giraitis (also known as Girinis, recorded in early modern treatises by Matthäus Prætorius as Girstis / Silvanus) is the Baltic tutelary spirit and guardian of sacred groves (giraitės / alkai / gojai) and deciduous woodlands. Presiding over ancient oaks and lindens, he enforces the sacred taboo against felling trees or shedding blood in the sanctuary, maintaining the inviolable peace where tribal assemblies swore solemn oaths and resolved disputes."
+      },
+      "altNames": "Giraitis, Girinis, Girystis, Girstis",
+      "keywords": [
+        "Sacred grove",
+        "Alkas",
+        "Gojus",
+        "Oak",
+        "Linden",
+        "Forest peace",
+        "Taboo",
+        "Samogitia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/giraitis"
+    },
+    {
+      "slug": "gulbi",
+      "name": "Gulbi",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Gerasis dvasios sergėtojas — sakralus dangiškosios šviesos paukštis",
+        "en": "The Tutelary Guardian Spirit — Avian Avatar of Divine Grace"
+      },
+      "summary": {
+        "lt": "Gulbi (Gulbi dzievos) yra baltų asmeninė dvasia sergėtoja (genius bonus), J. Lasickio (1582 m.) ir M. Strijkovskio (1582 m.) aprašyta kaip kiekvieno žmogaus angelas sargas ir sielos vedlys.",
+        "en": "Gulbi (Gulbi dzievos) is the Baltic personal guardian spirit (genius bonus) recorded by Jan Łasicki (1582) and Maciej Stryjkowski (1582), protecting individual destiny and soul light."
+      },
+      "altNames": "Gulbi dievas, Gulbis",
+      "keywords": [
+        "Personal guardian",
+        "Genius bonus",
+        "Soul guide",
+        "Swan symbolism",
+        "Luminous protection",
+        "Destiny",
+        "Gulbis",
+        "Personal protection"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/gulbi"
+    },
+    {
+      "slug": "herkus-monte",
+      "name": "Herkus Monte",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Didžiojo prūsų sukilimo vadovas (1260–1274)",
+        "en": "Leader of the Great Prussian Insurrection (1260–1274)"
+      },
+      "summary": {
+        "lt": "Herkus Mantas (Herkus Monte) yra istorinis ir sumitologintas prūsų natangų vadas, vadovavęs Didžiajam prūsų sukilimui (1260–1274 m.) prieš Kryžiuočių ordiną, plačiai aprašytas Petro Dusburgiečio.",
+        "en": "Herkus Monte (Herkus Mantas) is the historical and mythologized leader of the Natangian Prussians who commanded the Great Prussian Insurrection (1260–1274) against the Teutonic Order, documented extensively by Peter von Dusburg."
+      },
+      "altNames": "Herkus Mantas",
+      "keywords": [
+        "Herkus Mantas",
+        "Prussian uprising",
+        "Natangia",
+        "Teutonic Order",
+        "hero"
+      ],
+      "accent": "#d78d52",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/herkus-monte"
+    },
+    {
+      "slug": "indraja",
+      "name": "Indraja",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Saulės duktė — Jupiterio personifikacija (XX a. rekonstrukcija)",
+        "en": "Daughter of the Sun — Personification of Jupiter (20th-c. Reconstruction)"
+      },
+      "summary": {
+        "lt": "Indraja yra XX a. lietuvių literatūrinė-mitologinė rekonstrukcija (išpopuliarinta E. Šimkūnaitės ir P. Tarasenkos), personifikuojanti Jupiterio planetą kaip Saulės dukterį. Akademinėje folkloristikoje šis tėlas vertinamas kaip moderni rekonstrukcija, o ne autentiškas istorinis panteono dėmuo.",
+        "en": "Indraja is a 20th-century Lithuanian literary-mythological reconstruction (popularized by Eugenija Šimkūnaitė and Petras Tarasenka) personifying the planet Jupiter as a daughter of Saulė. Academic folklorists classify the figure as modern narrative reconstruction rather than archaic chronicle-attested paganism."
+      },
+      "altNames": "Indraja",
+      "keywords": [
+        "Jupiter",
+        "Celestial light",
+        "Cosmic order",
+        "Planets",
+        "Reconstruction"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/indraja"
+    },
+    {
+      "slug": "janis",
+      "name": "Jānis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Vasaros saulėgrįžos ugnies ir ilgosios nakties giesmės valdovas",
+        "en": "Lord of midsummer fire and the long night's song"
+      },
+      "summary": {
+        "lt": "Jānis — latvių vasarvidžio dievas, kurio šventė Jāņi surenka visą tautą laužų kurti, ąžuolų lapų vainikų pinti ir giedoti trumpą saulėgrįžos naktį.",
+        "en": "Jānis is the Latvian deity of midsummer whose festival, Jāņi, draws an entire people out to build bonfires, weave oak-leaf wreaths, and sing through the brief solstice night."
+      },
+      "altNames": "Jānis, Janiai",
+      "keywords": [
+        "midsummer",
+        "solstice",
+        "bonfire",
+        "fertility"
+      ],
+      "accent": "#e0b840",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/janis"
+    },
+    {
+      "slug": "javine",
+      "name": "Javine",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Javų ir kluono deivė",
+        "en": "Goddess of Grain and Barns"
+      },
+      "summary": {
+        "lt": "Javinė yra lietuvių deivė, saugojanti nupjautus ir klojime sukrautus javus, paliudyta XVIII a. leksikografų J. Brodovskio ir P. Ruigio.",
+        "en": "Javinė is the Lithuanian deity who protects harvested grain in the threshing barn (klojimas), documented by 18th-century lexicographers Jokūbas Brodovskis and Pilypas Ruigys."
+      },
+      "altNames": "Javinė",
+      "keywords": [
+        "Grain",
+        "Harvest",
+        "Barns",
+        "Food preservation"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/javine"
+    },
+    {
+      "slug": "jievaras",
+      "name": "Jievaras",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Rugių dvasia ir Jievaro tilto pynė",
+        "en": "Grain Spirit of the Harvest Bridge"
+      },
+      "summary": {
+        "lt": "Jievaras yra lietuvių javų dvasia ir derliaus pabaigtuvių apeiginis tiltas (Jievaro tiltas), supinamas iš paskutiniųjų nenupjautų rugių stiebų gyvybinei galiai Žemynai sugrąžinti.",
+        "en": "Jievaras is the Lithuanian agrarian grain spirit embodied in the final uncut patch of rye, braided into the ritual Jievaro tiltas (Harvest Bridge) to return fertility to Žemyna."
+      },
+      "altNames": "Jievaras",
+      "keywords": [
+        "Harvest end",
+        "Jievaro tiltas",
+        "Rye braid",
+        "Žemyna",
+        "Sutartinės"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/jievaras"
+    },
+    {
+      "slug": "jumis",
+      "name": "Jumis",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Dviguba derliaus palaima",
+        "en": "Double-stalked blessing of the harvest"
+      },
+      "summary": {
+        "lt": "Jumis randamas javų laukuose kaip dvigalvė stiebas — du stiebai, augantys iš vieno šakniagumbio — ir ūkininkas, jį radęs, gaus gausybės palaiminimą metams.",
+        "en": "Jumis is found in grain fields as a double-headed stalk — two stalks grown from one root — and the farmer who finds it is blessed with abundance for the year."
+      },
+      "altNames": "Jumis",
+      "keywords": [
+        "grain",
+        "harvest",
+        "double",
+        "fertility",
+        "last-sheaf"
+      ],
+      "accent": "#d4a94b",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/jumis"
+    },
+    {
+      "slug": "junda",
+      "name": "Junda",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Tariama karo ir pergalės deivė (XIX a. romantinė rekonstrukcija)",
+        "en": "Purported Goddess of War and Victory (19th-Century Romantic Reconstruction)"
+      },
+      "summary": {
+        "lt": "Junda yra tariama lietuvių karo ir pergalės deivė, XIX a. išpopuliarinta romantiko Teodoro Narbuto (1835 m.). Šiuolaikinis akademinis mokslas (K. Būga, N. Vėlius, G. Beresnevičius, VLE) patvirtina, kad Junda nėra autentiška ikikrikščioniškoji dievybė — ji sukurta T. Narbutui klaidingai palaikius 1258 m. Ipatijaus metraštyje minimą karių šūksnį „yanda“ atskira karo deive.",
+        "en": "Junda is a purported Lithuanian goddess of war and martial victory popularized by 19th-century Romantic historian Teodor Narbutt (1835). Contemporary academic scholarship (Kazimieras Būga, Norbertas Vėlius, Gintaras Beresnevičius, VLE) confirms that Junda is not an authentic pre-Christian deity, but originated from Narbutt's misinterpretation of the war-cry 'yanda' recorded in the 1258 Hypatian Chronicle."
+      },
+      "altNames": "Junda, Yanda (Literatūrinė rekonstrukcija)",
+      "keywords": [
+        "War",
+        "Victory",
+        "Disputed",
+        "Romantic reconstruction",
+        "Narbutt",
+        "Hypatian Chronicle"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/junda"
+    },
+    {
+      "slug": "juras-mate",
+      "name": "Jūras māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Jūros motina, vandenų gelmių valdovė",
+        "en": "Mother of the Sea, Sovereign of the Oceanic Depths"
+      },
+      "summary": {
+        "lt": "Jūras māte (liet. Jūros motina) — aukščiausioji Baltijos jūros deivė latvių mitologijoje, valdanti vandenų gelmes, bangas, povandenines sroves bei žuvų kaimenes. Gyvendama jūros dugne, kur matuoja sidabro dūlerius ir į krantą meta gintarą, ji yra pakrantės žvejų globėja ir teisėja, kuriai prieš išplaukiant buvo liejamos alaus ir pieno libacijos.",
+        "en": "Jūras māte is the supreme goddess of the Baltic Sea in Latvian mythology, commanding marine depths, currents, swells, and fish shoals. Residing at the seabed where she measures silver coins and casts golden amber ashore, she serves as the revered protector and arbiter of coastal fishermen who offer her beer and bread libations before setting sail."
+      },
+      "altNames": "Jūras māte, Jūros motina, Jūros motė",
+      "keywords": [
+        "Sea",
+        "Waves",
+        "Fish",
+        "Amber",
+        "Sailors",
+        "Fishermen",
+        "Mātes",
+        "Baltic Sea"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/juras-mate"
+    },
+    {
+      "slug": "kangars",
+      "name": "Kangars",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Latvių epo žynys išdavikas",
+        "en": "Traitor Priest of the Latvian Epic"
+      },
+      "summary": {
+        "lt": "Kangars yra archetipinis išdaviko personažas latvių epe (Pumpurs 1888 m.). Buvęs pagonių žynys, jis išdavė Lāčplėsio ausų paslaptį kryžiuočiams iš pavydo.",
+        "en": "Kangars is the archetypal traitor figure in Latvian literary mythology (Pumpurs 1888). Originally a pagan priest, he betrayed Lāčplēsis' secret weakness (his bear ears) to the Crusaders out of jealousy and thirst for power."
+      },
+      "altNames": "Kangaras",
+      "keywords": [
+        "traitor",
+        "Kangars",
+        "treachery",
+        "crusaders",
+        "epic"
+      ],
+      "accent": "#8fa687",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/kangars"
+    },
+    {
+      "slug": "kapu-mate",
+      "name": "Kapu māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Kapų motina — kapinių ramybės, kapo vartų ir protėvių poilsio sergėtoja",
+        "en": "Mother of Graves — Guardian of the Burial Ground, Cemetery Gate, and Solemn Rest"
+      },
+      "summary": {
+        "lt": "Kapu māte (Kapų motina) — latvių kapinių, kapaviečių ir protėvių amžinojo poilsio sergėtoja. Paliudyta XVII a. Paulio Einhorno veikale ir dainose, ji saugo kapo vartų raktą (kapa atslēdziņa) velioniui priimti, prižiūri kapinių ramybę ir veikia šalia Veļu mātes (vėlių valdovės anapilyje) bei Smilšu mātes (smėlio kapo duobės motinos).",
+        "en": "Kapu māte is the Latvian guardian spirit of physical burial grounds, cemetery gates, and grave mounds. Documented in Paul Einhorn's 1649 treatise and throughout Latvian dainas, she holds the golden key (kapa atslēdziņa) to unlock the grave for the departed, maintaining solemn sanctity over skeletal resting places while operating distinctly from Veļu māte (ruler of souls in the otherworld) and Smilšu māte (the sandy grave soil)."
+      },
+      "altNames": "Kapu māte, Kapų motina, Kapinių sergėtoja",
+      "keywords": [
+        "Graves",
+        "Burial",
+        "Cemetery",
+        "Kapu atslēdziņa",
+        "Veļi",
+        "Smilšu māte",
+        "Latgale",
+        "Latvia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/kapu-mate"
+    },
+    {
+      "slug": "karta",
+      "name": "Kārta",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Gyvenimo gijų ir trukmės audėja",
+        "en": "Weaver of Life Strands and Duration"
+      },
+      "summary": {
+        "lt": "Kārta yra baltų likimo deivė, tvarkanti gyvenimo gijų trukmę ir lemties eilę. Kuršo likimo triadoje su Laima ir Dėkla ji sudeda pagalvėlę ir nustato žmogaus amžiaus trukmę.",
+        "en": "Kārta is the Baltic fate goddess of life thread duration and lot arrangement. Operating in the Kurzemian fate triad with Laima and Dēkla, she sets the pillow and determines the span of human life."
+      },
+      "altNames": "Karta",
+      "keywords": [
+        "fate",
+        "weaving",
+        "life strand",
+        "duration",
+        "lot"
+      ],
+      "accent": "#9cc29b",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/karta"
+    },
+    {
+      "slug": "kaukas",
+      "name": "Kaukas",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Namų žemės nykštukas ir turtus nešanti dvasia",
+        "en": "Household Earth Dwarf and Wealth-Bringing Wight"
+      },
+      "summary": {
+        "lt": "Kaukas (daugiskaita: Kaukai) yra požeminis namų nykštukas ir javų bei sėkmės nešėjas baltų tautosakoje. Pirmą kartą paminėtas Martyno Mažvydo 1547 m. ir Jono Lasickio 1582 m.",
+        "en": "Kaukas (plural: Kaukai) is the subterranean household dwarf and bringer of grain and luck in Baltic folklore. First recorded by Martynas Mažvydas in 1547 and Jan Łasicki in 1582, Kaukai dwell under stove thresholds and granary floors, rewarding respectful farmers with abundant crops."
+      },
+      "altNames": "Kaukas, Kaukai, Barzdukai",
+      "keywords": [
+        "Kaukas",
+        "household spirit",
+        "gnome",
+        "Mažvydas 1547",
+        "granary",
+        "Kaukai",
+        "Kauki",
+        "Barzdukai"
+      ],
+      "accent": "#9bb07a",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/kaukas"
+    },
+    {
+      "slug": "kaupolis",
+      "name": "Kaupolis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Suvešėjusios augmenijos dievas — Rasų žydėjimo ir vaistažolių globėjas",
+        "en": "Deity of Flourishing Vegetation — Spirit of Blooming Nature and Midsummer Solstice"
+      },
+      "summary": {
+        "lt": "Kaupolis (poruojamas su moteriškąja Kupole) — lietuvių vešlios augmenijos, žydinčių pasėlių, vaistažolių ir vasaros saulėgrįžos (Rasų / Kupolinių) dievybė. Kildinamas iš šaknies kupėti (vešėti, kunkuliuoti gyvybe), Kaupolis įkūnija gamtos gyvybinės ir saulės galios viršūnę, simbolizuojamą trišake kupolės kartimi bei per kupoliavimą pintais vainikais.",
+        "en": "Kaupolis (paired with the female deity Kupolė) is the Lithuanian deity of luxuriant vegetation, budding crops, medicinal herbs, and the summer solstice (Rasos / Kupolinės). Derived from the Baltic root kupėti (to swell, boil over with vitality), Kaupolis embodies the zenith of vegetative and solar power, symbolized by the three-branched kupolė pole and floral wreaths gathered during solstice eve kupoliavimas."
+      },
+      "altNames": "Kaupolis, Kupolė, Kupolis, Kupolinis",
+      "keywords": [
+        "Midsummer",
+        "Rasos",
+        "Kupolinės",
+        "Herbs",
+        "Blooming",
+        "Solstice pole",
+        "Kupoliavimas"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/kaupolis"
+    },
+    {
+      "slug": "kelukis",
+      "name": "Kelukis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Kelių ir keliautojų globėjas",
+        "en": "Guardian of Roads and Wayfarers"
+      },
+      "summary": {
+        "lt": "Kelukis (Pretorijaus apie 1690 m. ir Strijkovskio 1582 m. Kelių dievas) yra baltų kelių ir keliautojų dievaitis, saugantis saugią kelionę.",
+        "en": "Kelukis (recorded by Praetorius c. 1690 and Stryjkowski 1582 as Kielu Dziewos) is the Baltic road spirit protecting travellers and wayfarers on journeys."
+      },
+      "altNames": "Kelukis",
+      "keywords": [
+        "Roads",
+        "Travel",
+        "Crossroads",
+        "Wayfarers",
+        "Safe return"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/kelukis"
+    },
+    {
+      "slug": "kempe",
+      "name": "Kempe",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Pinties ir medžio kempės numenas",
+        "en": "Botanical Tinder and Tree Fungus Numen"
+      },
+      "summary": {
+        "lt": "Kempė yra baltų mitologijos sąrašų vardas, atspindintis lietuvių kalbos žodį kempė (medžio grybas, pintis) ir analizuojamas lyginamojoje mitologijoje.",
+        "en": "Kempe is an entry in Baltic mythological lists reflecting the Lithuanian botanical noun kempė (bracket/tinder fungus), historically distinguished from genuine chronicled tree spirits."
+      },
+      "altNames": "Kempė",
+      "keywords": [
+        "Tree fungus",
+        "Polypore",
+        "Tinder",
+        "Forest botany",
+        "Woodland"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/kempe"
+    },
+    {
+      "slug": "kirnis",
+      "name": "Kirnis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Krūmynų, vyšnių ir sodų globėjas",
+        "en": "Guardian of Copses, Cherry Trees, and Orchard Flora"
+      },
+      "summary": {
+        "lt": "Kirnis Jano Lasickio XVI a. traktate (1582 m.) įvardytas kaip prie paežerės tvirtovės augančių vyšnių globėjas. Šiuolaikinis mokslas jį vertina kaip krūmynų ir pelkėtų lūžtvių dendrolatrinę dvasią (iš baltų *kirna), kurios atitikmuo latvių tradicijoje yra Krūmu māte.",
+        "en": "Kirnis is recorded in Jan Łasicki's 16th-century treatise (1582) as the guardian spirit of cherry trees at a Samogitian lake fortress. Modern scholarship analyzes Kirnis as a dendrolatric numen of marshy copses and brushwood derived from Baltic *kirna ('waterlogged thicket, stump'), paralleled by Latvian Krūmu māte."
+      },
+      "altNames": "Kirnis, Kirnys",
+      "keywords": [
+        "Cherry trees",
+        "Orchards",
+        "Harvest",
+        "Fruit",
+        "Spring blossom",
+        "Plateliai",
+        "Samogitia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/kirnis"
+    },
+    {
+      "slug": "kizmas",
+      "name": "Kizmas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Malkų rietuvės sargas — žiemos malkų, sausų skiedrų ir židinio kuro atsargų globėjas",
+        "en": "Guardian of the Woodpile — Sovereign of Winter Firewood, Dry Kindling, and Hearth Fuel Reserves"
+      },
+      "summary": {
+        "lt": "Kizmas baltų tradicijoje įkūnija namų ūkio dvasinį sargą, globojantį malkų rietuves, sausas balanas bei žiemos kuro atsargas. Veikdamas kartu su šventosios ugnies deive Gabija ir latvių Uguns māte, šis sargas saugo sukrautą medieną nuo drėgmės, puvimo ir netinkamo sudegimo per ilgąsias žiemos šalnas.",
+        "en": "Kizmas embodies the Baltic domestic spirit presiding over the firewood stack, dry kindling splinters (skiedros / skalos), and winter fuel reserves. Operating in close cooperation with Gabija (the sacred hearth fire) and the Latvian Uguns māte, this domestic guardian protects stored timber from dampness, rotting, and wasteful combustion during long Baltic winters."
+      },
+      "altNames": "Kizmas, Malkų ir žiemos kuro sargas",
+      "keywords": [
+        "Firewood",
+        "Woodpiles",
+        "Kindling",
+        "Winter fuel",
+        "Gabija",
+        "Uguns māte",
+        "Hearth"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/kizmas"
+    },
+    {
+      "slug": "kovas",
+      "name": "Kovas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Kovos ir pavasario žygių dvasia — karių narsos ir žirgų globėjas",
+        "en": "Numen of Combat and Spring Campaign Awakening — Patron of Battle Courage"
+      },
+      "summary": {
+        "lt": "Kovas (kilęs iš šaknies *kova ir kovo mėnesio pavadinimo) įkūnija pavasarinių karo žygių pabudimą, karių narsą ir kovos ryžtą. XVI a. J. Lasickio šaltinyje sietas su karo žirgų dvasia Chaurirari / Kaurirariu, o vėliau T. Narbuto susistemintas, Kovas personifikuoja metą, kai nutirpus ledui atsiverdavo keliai karo žygiams.",
+        "en": "Kovas (rooted in Baltic *kova, combat/struggle, and the campaigning month of March / *kovas) embodies the martial energy of spring campaign muster and warrior courage. Associated in 16th-century source criticism (Łasicki's Chaurirari / warhorse spirit) and later 19th-century historiography (Narbutt), Kovas represents the seasonal transition when breaking river ice opened roads for tribal expeditions."
+      },
+      "altNames": "Kovas, Kauriraris, Kowas",
+      "keywords": [
+        "War",
+        "Combat",
+        "March",
+        "Kaurirari",
+        "Warhorse",
+        "Kernavė",
+        "Military valor",
+        "Kauriraris"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/kovas"
+    },
+    {
+      "slug": "krumine",
+      "name": "Krumine",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Javų krūmijimosi ir pirmųjų varpų deivė",
+        "en": "Goddess of Cereal Tillering and First Grain Ears"
+      },
+      "summary": {
+        "lt": "Krūminė yra lietuvių žemdirbystės javų krūmijimosi ir pirmųjų varpų deivė (Strijkovskis 1582 m., Lasickis 1582/1615 m.), šaukta rudeninės rugiasėjės metu vešlumui laiduoti.",
+        "en": "Krūminė is the Lithuanian agricultural deity of cereal tillering and emerging grain ears (Stryjkowski 1582, Łasicki 1582/1615), invoked during rye sowing for bountiful, bushy growth."
+      },
+      "altNames": "Krūminė",
+      "keywords": [
+        "Cereal tillering",
+        "Grain ears",
+        "Rye sowing",
+        "Žemyna",
+        "Agricultural fertility"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/krumine"
+    },
+    {
+      "slug": "kurbads",
+      "name": "Kurbads",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Kumelės gimdytas herojaus ir monstrų nugalėtojas",
+        "en": "Mare-Born Hero and Monster Slayer of Folktales"
+      },
+      "summary": {
+        "lt": "Kurbadas yra legendinis pasakų herojus, gimęs iš kumelės, prarijusios stebuklingą žuvį. Ansis Lerhis-Puškaitis Džūkste–Pienavos apylinkėse aprašė, kaip jis geležine kuoka nugalėjo daugiagalvius velnius, slibinus ir pievas valdantį Sumpurnį, griebtą už šuns gerklės.",
+        "en": "Kurbads is a legendary fairytale hero born from a mare who swallowed a magical fish. Recorded by Ansis Lerhis-Puškaitis around Džūkste–Pienava, he wields an iron club against multi-headed devils, dragons, and a meadow-owning Sumpurnis seized by the dog throat."
+      },
+      "altNames": "Kurbadas",
+      "keywords": [
+        "fairytale hero",
+        "mare-born",
+        "iron club",
+        "Kurbads",
+        "dragon-slayer",
+        "Sumpurnis"
+      ],
+      "accent": "#d78d52",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/kurbads"
+    },
+    {
+      "slug": "kurke",
+      "name": "Kurke",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Javų dvasia ir derliaus gausos sargybinis",
+        "en": "Guardian of the granary and harvest bounty"
+      },
+      "summary": {
+        "lt": "Kurke (Curche) — senprūsių javų, derliaus ir augalijos vaisingumo dievas, 1249 m. Christburgo sutartyje paminėtas kaip kasmetinis derliaus stabas, nupintas iš paskutinio lauko pėdo.",
+        "en": "Kurke is the Old Prussian deity of grain, harvest, and vegetative fertility, famously recorded in the 1249 Treaty of Christburg as an annual harvest idol woven from the last sheaf of the field."
+      },
+      "altNames": "Kurke, Curche, Kurko, Kurka, Curcho, Kurkas, Kiurchas, Kirkis",
+      "keywords": [
+        "grain",
+        "harvest",
+        "food",
+        "granary",
+        "fertility",
+        "crops",
+        "Curche",
+        "Kurķis"
+      ],
+      "accent": "#c8a044",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/kurke"
+    },
+    {
+      "slug": "kurvaitis",
+      "name": "Kurvaitis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Veršelių ir ėriukų globėjas",
+        "en": "Guardian of Calves and Lambs"
+      },
+      "summary": {
+        "lt": "Kurvaitis (Lasickio Kurvvaiczin Eraiczin) atstovauja baltų gyvulininkystės globėjus Karvaitį ir Ėraitį, saugančius atvestus veršelius ir ėriukus.",
+        "en": "Kurvaitis (Łasicki's Kurvvaiczin Eraiczin) represents the Baltic pastoral guardian pair Karvaitis and Ėraitis, protecting young calves and lambs in the farmstead."
+      },
+      "altNames": "Kurvaitis",
+      "keywords": [
+        "Calves",
+        "Lambs",
+        "Livestock",
+        "Barnyard",
+        "Pastoral protection"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/kurvaitis"
+    },
+    {
+      "slug": "lacplesis",
+      "name": "Lāčplēsis",
+      "role": "Person",
+      "major": true,
+      "epithet": {
+        "lt": "Meškaskerys — latvių tautinis herojus",
+        "en": "Bear-Slayer — Latvian National Hero"
+      },
+      "summary": {
+        "lt": "Lāčplēsis (Meškaskerys) yra latvių tautinio epo centras. Žmogaus ir meškos sūnus, jo antgamtinė jėga buvo ausyse — tai buvo jo galios ir jo žlugimo šaltinis.",
+        "en": "Lāčplēsis (Bear-Slayer) is the central hero of the Latvian national epic. Son of a man and a bear, his supernatural strength in his ears was the source of his power and ultimately his downfall."
+      },
+      "altNames": "Lāčplēsis",
+      "keywords": [
+        "Bear-ears",
+        "Strength",
+        "National hero",
+        "Daugava",
+        "Resistance"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/lacplesis"
+    },
+    {
+      "slug": "ladutis",
+      "name": "Ladutis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Ladutis — polifoninės darnos ir vestuvių dainų priedainis",
+        "en": "Ladutis — Refrain Vocable of Polyphonic Harmony & Weddings"
+      },
+      "summary": {
+        "lt": "Archajiškas baltų dainų priedainis ir garsažodis, personifikuojantis bendruomenės darną ir vedybų palaiminimą sutartinėse bei dainose (A. J. Greimas 1990, Z. Slaviūnas 1958).",
+        "en": "Archaic Baltic refrain vocable and personification of communal harmony (darna) and matrimonial blessing in sutartinės and calendar dainas (Greimas 1990, Slaviūnas 1958)."
+      },
+      "altNames": "Ladutis",
+      "keywords": [
+        "Harmony",
+        "Love",
+        "Fertility",
+        "Spring",
+        "Wedding"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/ladutis"
+    },
+    {
+      "slug": "laima",
+      "name": "Laima",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Likimo lėmėja prie gimimo slenksčio",
+        "en": "Allotter of fate at the birth threshold"
+      },
+      "summary": {
+        "lt": "Ji užantspauduoja nepakeičiamą amžių prie pirties durų, kur susitinka višta, liepos šluotelė ir ištarta dalia.",
+        "en": "She seals an unalterable lifespan at the bathhouse door, where hen, linden broom, and spoken lot meet."
+      },
+      "altNames": "Laima, Laimė",
+      "keywords": [
+        "fate",
+        "linden",
+        "pirts",
+        "cuckoo",
+        "childbirth",
+        "Laimė (Abstract)",
+        "Laime (abstrakta)",
+        "Fortune"
+      ],
+      "accent": "#9cc29b",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/laima"
+    },
+    {
+      "slug": "lauksargis",
+      "name": "Lauksargis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Laukų sargas",
+        "en": "Guardian of the Fields"
+      },
+      "summary": {
+        "lt": "Lauksargis yra baltų laukų sargo dievybė (Mažvydo Lauksargus), pasėlių ir žemės ribų globėjas, šaukiamas prieš sėją užtikrinti derliaus saugumą.",
+        "en": "Lauksargis is the Baltic field guardian deity (Mažvydas's Lauksargus), protector of crops and agricultural boundaries, invoked before sowing to ensure the land's safety."
+      },
+      "altNames": "Lauksargis",
+      "keywords": [
+        "Fields",
+        "Crops",
+        "Boundaries",
+        "Plowing",
+        "Harvest protection",
+        "Mažvydas"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/lauksargis"
+    },
+    {
+      "slug": "laumes",
+      "name": "Laumės",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Likimo verpėjos ir naktinių vandenų sergėtojos",
+        "en": "Weavers of fate and guardians of moonlit waters"
+      },
+      "summary": {
+        "lt": "Laumės (latv. Laumas) — senosios baltų mitinės būtybės ir moteriškos dvasios, siejamos su atmosferos vandenimis, verpimu, audimu, gimdymu ir moraliniu teisingumu, apdovanojančios darbščiuosius ir baudžiančios tinginystę.",
+        "en": "The Laumės (Latvian: Laumas) are ancient Baltic female nature spirits and fate beings associated with atmospheric waters, textile craft, childbirth, and moral reciprocity, rewarding diligent spinners and punishing greed."
+      },
+      "altNames": "Laumė, Laumės",
+      "keywords": [
+        "fate",
+        "weaving",
+        "forest",
+        "spirits",
+        "water",
+        "textiles",
+        "spinning"
+      ],
+      "accent": "#9060c0",
+      "motif": "moon",
+      "url": "https://baltic-gods.lt/pantheon/laumes"
+    },
+    {
+      "slug": "lazdona",
+      "name": "Lazdona",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Lazdynų ir riešutų deivė",
+        "en": "Goddess of Hazel Trees and Nuts"
+      },
+      "summary": {
+        "lt": "Lazdona yra baltų lazdynų ir riešutų derliaus deivė (Lasickis 1582 m., latvių Lazdu māte), šventųjų lazdynų globėja, kurios mediena saugo nuo žaibo ir gyvačių.",
+        "en": "Lazdona is the Baltic deity of hazel groves and nuts (Łasicki 1582, Latvian Lazdu māte), guardian of sacred hazel stands whose wood wards off lightning and vipers."
+      },
+      "altNames": "Lazdona",
+      "keywords": [
+        "Hazel tree",
+        "Hazelnuts",
+        "Lightning immunity",
+        "Dowsing",
+        "Keimeris"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/lazdona"
+    },
+    {
+      "slug": "lietus-mate",
+      "name": "Lietus māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Lietaus motina — lietaus valdovė",
+        "en": "Lietus māte — Mother of Rain"
+      },
+      "summary": {
+        "lt": "Lietaus motina yra latvių lietaus motinos dvasia (K. Barono dainos, P. Šmits 1918).",
+        "en": "Lietus māte is the Latvian mother spirit of rain (Barons Dainas, Šmits 1918)."
+      },
+      "altNames": "Lietaus motina",
+      "keywords": [
+        "Rain",
+        "Moisture",
+        "Crops",
+        "Drought relief",
+        "Agricultural fertility"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/lietus-mate"
+    },
+    {
+      "slug": "lietuvonis",
+      "name": "Lietuvonis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Lietaus davėjas — atmosferinės drėgmės globėjas",
+        "en": "The Rainmaker — Atmospheric Dispenser of Showers"
+      },
+      "summary": {
+        "lt": "Lietuvonis (Lituwanis) yra baltų atmosferinė lietaus ir debesų drėgmės dievybė, aprašyta J. Lasickio (1582 m.) ir M. Strijkovskio (1582 m.).",
+        "en": "Lietuvonis (Lituwanis) is the Baltic atmospheric deity of rainfall and cloud moisture chronicled by Jan Łasicki (1582) and Maciej Stryjkowski (1582)."
+      },
+      "altNames": "Lituwanis, Pliuktis, Pliukštis, Plusczius, Lietuvonis",
+      "keywords": [
+        "Rainmaking",
+        "Atmosphere",
+        "Weather control",
+        "Agricultural moisture",
+        "Drought relief",
+        "Pliuktis",
+        "Rain",
+        "Precipitation"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/lietuvonis"
+    },
+    {
+      "slug": "lygyna",
+      "name": "Lygyna",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Laukų grynumo ir santarvės deivė — piktžolių šalintoja ir pasėlių globėja",
+        "en": "Guardian of Field Purity — Goddess of Weed Prevention and Agricultural Harmony"
+      },
+      "summary": {
+        "lt": "Lygyna (šaltiniuose Ligiczus / Lyginytė) — lietuvių žemdirbystės deivė, laukų grynumo, sėjomainos lygumo ir piktžolių šalinimo globėja. J. Lasickio 1582 m. paminėta kaip dievybė, šaukiama apsaugoti javus nuo raugių (pro lolio), ji personifikuoja lygų, tyrą pasėlį ir apsaugą nuo derlių nuodijančių piktžolių.",
+        "en": "Lygyna (Ligiczus / Lyginytė) is the Lithuanian agricultural deity of field purification, crop evenness, and weed prevention. Recorded by Jan Łasicki (1582) as the guardian invoked against cockle and darnel (pro lolio), she embodies the farmer's endeavor to keep grain fields smooth, pure, and free from noxious competing weeds that poison flour."
+      },
+      "altNames": "Lygyna, Ligyčius, Lyginytė, Lyginintojas",
+      "keywords": [
+        "Field purity",
+        "Weeds",
+        "Grain health",
+        "Agriculture",
+        "Samogitia",
+        "Harmony"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/lygyna"
+    },
+    {
+      "slug": "linksmine",
+      "name": "Linksmine",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Švenčių džiaugsmo deivė — bendrystės linksmybės ir vaišių ramybės globėja",
+        "en": "Lady of Festive Merriment — Guardian of Communal Joy and Peaceful Feasting"
+      },
+      "summary": {
+        "lt": "Linksminė (XVI a. Jono Lasickio užrašyta kaip Lymschnis, šaukiama pro gaudio — džiaugsmui) — lietuvių švenčių linksmybės, juoko, bendrystės ir dvasinio džiaugsmo dvasia. Šaukiama per vestuves, derliaus sambarius ir talkas, ji saugo bendruomenės susibūrimus nuo nesantaikos ir liūdesio, teikdama dainų ir vaišių santarvę.",
+        "en": "Linksminė (authentically recorded by Jan Łasicki in 1582 as Lymschnis, invoked pro gaudio) is the Lithuanian tutelary spirit of joy, festive merriment, laughter, and communal harmony. Invoked at weddings, harvest celebrations (sambariai), and communal work bees (talkos), she wards gatherings against malice and sorrow, ensuring that songs and shared cups foster genuine social goodwill."
+      },
+      "altNames": "Linksminė, Linksmine, Lymschnis",
+      "keywords": [
+        "Joy",
+        "Happiness",
+        "Merriment",
+        "Lymschnis",
+        "Sambariai",
+        "Talka",
+        "Feasts",
+        "Samogitia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/linksmine"
+    },
+    {
+      "slug": "lizdeika",
+      "name": "Lizdeika",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Vyriausiasis Vilniaus žynys ir Geležinio vilko aiškintojas",
+        "en": "High Priest of Vilnius and Interpreter of the Iron Wolf"
+      },
+      "summary": {
+        "lt": "Lizdeika yra legendinis XIV a. Lietuvos vyriausiasis žynys (Krivis), rastas kūdikis erelio lizde. Jis išaiškino kunigaikščio Gedimino sapną apie Geležinį vilką ant Tauro kalno, išpranašaudamas Vilniaus šlovę.",
+        "en": "Lizdeika is the legendary 14th-century Lithuanian High Priest (Krivis) who was found as an infant in an eagle's nest. He interpreted Grand Duke Gediminas's dream of the Iron Wolf on Tauro Hill, foretelling the eternal fame of Vilnius."
+      },
+      "altNames": "Lizdeika",
+      "keywords": [
+        "high priest",
+        "krivis",
+        "iron wolf",
+        "Gediminas",
+        "Vilnius"
+      ],
+      "accent": "#d6a74f",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/lizdeika"
+    },
+    {
+      "slug": "lopu-mate",
+      "name": "Lopu māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Naminių gyvulių globėja — tvarto ir bandos motina",
+        "en": "Guardian of Domestic Herds — Mother of Cattle and Barn Blessings"
+      },
+      "summary": {
+        "lt": "Lopu māte (Gyvulių motina) — latvių naminių gyvulių (galvijų, avių, arklių ir kiaulių) globėja, latvių tradicijoje veikianti kaip tvarto erdvės Māros apraiška. Paliudyta Paulio Einhorno 1649 m. veikale Historia Lettica ir gausiose dainose, ji naktimis vaikšto po tvartus, skaičiuoja ir gydo gyvulius bei yra pagerbiama per Jurģi ir Miķeļi pavasario ir rudens ganiavos virsmus pieno, duonos ir druskos aukomis.",
+        "en": "Lopu māte is the Latvian deity of domestic livestock (cattle, sheep, horses, and swine), functioning in Latvian tradition as the barn-specific manifestation of Māra. Attested in Paul Einhorn's 1649 Historia Lettica and throughout Latvian dainas, she moves through barns at night, counting and laying healing hands on animals, and is propitiated at seasonal pasture thresholds during Jurģi and Miķeļi with offerings of milk, bread, and salt."
+      },
+      "altNames": "Lopu māte, Lopu Māra, Gyvulių motina, Bandos motė",
+      "keywords": [
+        "Livestock",
+        "Cattle",
+        "Māra",
+        "Barn guardian",
+        "Jurģi",
+        "Miķeļi",
+        "Pasture"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/lopu-mate"
+    },
+    {
+      "slug": "majas-mate",
+      "name": "Mājas māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Namų motė — gyvenamosios pirkios, namų židinio ir šeimos skalsos sergėtoja",
+        "en": "Mother of the House — Guardian of the Domestic Interior, Hearth, and Family Prosperity"
+      },
+      "summary": {
+        "lt": "Mājas māte (Namų motė / šeimininkė) — baltų namų erdvės, židinio ir gyvenamosios pirkios dvasia bei globėja. Veikdama kaip personifikuota namų sergėtoja ir kaip pagarbus kasdienes apeigas atliekančios šeimininkės įvaizdis, ji globoja duonos kepimą, verpimą, vaikų sveikatą ir šeimos santarvę, priimdama pieno, alaus bei duonos su druska aukas prie slenksčio ir židinio.",
+        "en": "Mājas māte is the Baltic spirit and traditional patroness of the domestic household, hearth, and living quarters (istaba). Operating as both the personified domestic protector and the sacred honorific for the homestead mistress (saimniece), she presides over bread baking, spinning, children's health, and internal family harmony, receiving milk, beer, and salt-bread offerings at the threshold and hearth."
+      },
+      "altNames": "Mājas māte, Namų motė, Namų šeimininkė",
+      "keywords": [
+        "House",
+        "Hearth",
+        "Threshold",
+        "Harmony",
+        "Bread",
+        "Sālsmaize",
+        "Spinning",
+        "Children"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/majas-mate"
+    },
+    {
+      "slug": "mara",
+      "name": "Māra",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Didžioji Motina materialaus pasaulio",
+        "en": "Great Mother of the material world"
+      },
+      "summary": {
+        "lt": "Māra valdo visą fizinę egzistenciją — galvijus, žemę, audinį ir mirtį — priimdama sielas, kai jos palieka Dievs dangų ir grįžta į jos žemę.",
+        "en": "Māra governs all physical existence — cattle, earth, cloth, and death — receiving souls when they leave Dievs's sky to return to her earth."
+      },
+      "altNames": "Māra",
+      "keywords": [
+        "earth",
+        "cattle",
+        "weaving",
+        "death",
+        "rebirth"
+      ],
+      "accent": "#b07850",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/mara"
+    },
+    {
+      "slug": "markopoles",
+      "name": "Markopoles",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Senovės prūsų tauriosios požemio žemės dvasios",
+        "en": "Noble Subterranean Earth Spirits of Old Prussia"
+      },
+      "summary": {
+        "lt": "Markopoliai (Marcopoles) yra tauriosios požemio dvasios prūsų mitologijoje, aprašytos Matėjo Pretorijaus 1690 m. darbe *Deliciae Prussicae*. Jie gyvena po šventaisiais laukų akmenimis.",
+        "en": "Markopoles (Marcopoles) are noble subterranean earth-wights in Old Prussian mythology recorded in Matthäus Praetorius' 1690 *Deliciae Prussicae*. Unlike common gnomes, they are depicted as dignified earth protectors dwelling under sacred field stones."
+      },
+      "altNames": "Markopoliai",
+      "keywords": [
+        "earth spirit",
+        "subterranean",
+        "Old Prussia",
+        "Praetorius 1690",
+        "stones"
+      ],
+      "accent": "#9bb07a",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/markopoles"
+    },
+    {
+      "slug": "maro-deive",
+      "name": "Maro Deivė",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Maro deivė — maro deivė",
+        "en": "Maro Deivė — Goddess of Plague"
+      },
+      "summary": {
+        "lt": "Maro deivė yra baltų maro deivė (XVI a. prūsų šaltiniuose užfiksuota kaip Diedewaythe / Didė Dievaitė).",
+        "en": "Maro deivė is the Baltic plague goddess, waving a red cloth to spread epidemic disease (documented in 16th-century Prussian records as Diedewaythe)."
+      },
+      "altNames": "Maro deivė",
+      "keywords": [
+        "Plague",
+        "Collective death",
+        "Epidemic",
+        "Terror",
+        "Inevitable fate"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/maro-deive"
+    },
+    {
+      "slug": "martins",
+      "name": "Mārtiņš",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Mārtiņš — Arklių Globėjas ir Derliaus Pabaigos Dievas",
+        "en": "Mārtiņš — Guardian of Horses and the Harvest End"
+      },
+      "summary": {
+        "lt": "Latvių vėlyvojo rudens arklių globėjas ir derliaus užbaigimo dievas, atjojantis ant šerkšnoto žirgo ir žymintis ūkio darbų pabaigą bei gaidžio aukojimą arklidėje (K. Barons 1894, P. Šmits 1926, LNE 2023).",
+        "en": "Latvian late-autumn horse guardian and harvest-close deity arriving on a frost-covered stallion to mark the agricultural year's end and the stable rooster sacrifice (Barons 1894, Šmits 1926, LNE 2023)."
+      },
+      "altNames": "Mārtiņš",
+      "keywords": [
+        "Horses",
+        "November",
+        "Harvest end",
+        "Winter transition",
+        "Rooster sacrifice"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/martins"
+    },
+    {
+      "slug": "medine",
+      "name": "Medinė",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Žievės ir šešėlių valdovė",
+        "en": "Lady of bark and shadow"
+      },
+      "summary": {
+        "lt": "Ji yra tyla eglių kamienų viduje, vedanti miškakirčius, žingsniuojančius švelniai, ir perspėjanti skubančius.",
+        "en": "She is the hush inside spruce trunks, guiding woodcutters who step softly and warning those who rush."
+      },
+      "altNames": "Medinė, Medziojna, Medeina, Modeina, Miško Motina, Meža māte",
+      "keywords": [
+        "forest",
+        "bark",
+        "guardian",
+        "path",
+        "Medziojna",
+        "Meža māte",
+        "Hunting",
+        "Chase"
+      ],
+      "accent": "#7aa27a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/medine"
+    },
+    {
+      "slug": "meness-mate",
+      "name": "Mēness māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Mėnulio motina — mėnulio ciklų valdovė",
+        "en": "Mēness māte — Mother of Lunar Cycles"
+      },
+      "summary": {
+        "lt": "Mėnulio motina yra latvių mėnulio ciklų dvasia (K. Barono dainos, H. Biezais 1972).",
+        "en": "Mēness māte is the Latvian mother spirit of lunar cycles (Barons Dainas, Biezais 1972)."
+      },
+      "altNames": "Mėnulio motina",
+      "keywords": [
+        "Moon cycles",
+        "Lunar phases",
+        "Night guidance",
+        "Silver light",
+        "Nighttime guardian"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "moon",
+      "url": "https://baltic-gods.lt/pantheon/meness-mate"
+    },
+    {
+      "slug": "menulis",
+      "name": "Mėnulis",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Naktinių žygių karys ir mėnulio ciklų sargas",
+        "en": "Nocturnal Warrior & Guardian of Lunar Cycles"
+      },
+      "summary": {
+        "lt": "Vyriškasis baltų nakties dievas, sidabro šarvais skriejantis nakties dangumi, skaičiuojantis žvaigždes ir valdantis naktinius žygius bei sėjos ciklus.",
+        "en": "The masculine Baltic moon god who rides across the night sky in silver armor, counting stars and guiding travelers, warriors, and agricultural rhythms."
+      },
+      "altNames": "Mėnulis / Mėnuo / Dievaitis",
+      "keywords": [
+        "moon",
+        "night",
+        "lunar cycles",
+        "silver armor",
+        "star counter",
+        "jaunatis",
+        "dainas"
+      ],
+      "accent": "#c5d9e6",
+      "motif": "moon",
+      "url": "https://baltic-gods.lt/pantheon/menulis"
+    },
+    {
+      "slug": "milda",
+      "name": "Milda",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Meilės deivė (ginčytina romantinė rekonstrukcija)",
+        "en": "Goddess of Love (Disputed Romantic Reconstruction)"
+      },
+      "summary": {
+        "lt": "Milda yra tariama lietuvių meilės ir grožio deivė, T. Narbuto XIX a. romantinė rekonstrukcija; šiuolaikiniai mokslininkai laiko ją neautentišku išradimu.",
+        "en": "Milda is the purported Lithuanian goddess of love and beauty, a figure popularized by 19th-century Romantic historian Teodor Narbutt. Contemporary scholars classify her as a literary reconstruction without authentic pre-Christian sources."
+      },
+      "altNames": "Milda",
+      "keywords": [
+        "Love",
+        "Beauty",
+        "Courtship",
+        "Spring",
+        "Romantic reconstruction"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/milda"
+    },
+    {
+      "slug": "miline",
+      "name": "Milinė",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Malūno dvasia — malūno ir girnų globa",
+        "en": "Malūno dvasia — Spirit of the Mill"
+      },
+      "summary": {
+        "lt": "Baltų malūnų ir girnų tradicijos personifikacija: malūnai tautosakoje yra ribinė velnių erdvė, o malimą laimina namų globėjos (J. Balys 1956, P. Šmits 1940).",
+        "en": "Folkloric personification of Baltic water- and windmill traditions, where mills are liminal spaces of Velnias and grinding is blessed by domestic guardians (Balys 1956, Šmits 1940)."
+      },
+      "altNames": "Milinė",
+      "keywords": [
+        "Mill protection",
+        "Night grinding",
+        "Machinery guardian",
+        "Grain transformation",
+        "Professional spirit"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/miline"
+    },
+    {
+      "slug": "milzinai",
+      "name": "Milžinai",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Pirmapradžiai milžinai, supylę piliakalnius ir vagoję upes",
+        "en": "Ancient Primordial Giants who Molded Baltic Hillforts and Rivers"
+      },
+      "summary": {
+        "lt": "Milžinai (latviškai: Milži) yra pirmapradžiai baltų mitinės geografijos herojai. Legendoje pasakojama, kad milžinai išsipylė smėlį iš klumpinių ir supylė piliakalnius bei išarė upių slėnius.",
+        "en": "Milžinai (Latvian: Milži) are the primordial giants of Baltic mythic geography. According to legends collected across Lithuania and Latvia, giants emptied sand from their shoes to create hillforts (*piliakalniai*) and dug deep river valleys with their wooden plows."
+      },
+      "altNames": "Milžinai",
+      "keywords": [
+        "giants",
+        "hillforts",
+        "landscape creation",
+        "Milžinai",
+        "geography"
+      ],
+      "accent": "#d78d52",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/milzinai"
+    },
+    {
+      "slug": "nakts-mate",
+      "name": "Nakts māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Nakties motina — nakties valdovė",
+        "en": "Nakts māte — Mother of Night"
+      },
+      "summary": {
+        "lt": "Nakties motina yra latvių nakties ir sapnų dvasia (K. Barono dainos, H. Biezais 1972).",
+        "en": "Nakts māte is the Latvian mistress of night and dreams (Barons Dainas, Biezais 1972)."
+      },
+      "altNames": "Nakties motina",
+      "keywords": [
+        "Night",
+        "Dreams",
+        "Darkness",
+        "Sleep",
+        "Silence"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/nakts-mate"
+    },
+    {
+      "slug": "namejs",
+      "name": "Namejs",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Žiemgalos kunigaikštis ir laisvės kovotojų vadas",
+        "en": "Duke of Semigallia and Leader of Freedom Fighters"
+      },
+      "summary": {
+        "lt": "Namejs (Nameisis) buvo istorinis XIII a. Žiemgalos kunigaikštis, aprašytas Eiliuotojoje Livonijos kronikoje. Jis vadovavo žiemgalių sukilimui (1279–1281 m.) ir tapo legendinio pinto Namejo žiedo simboliu.",
+        "en": "Namejs (Nameisis) was the historical 13th-century Duke of Semigallia documented in the Livonian Rhymed Chronicle. He led the Semigallian uprising against the Livonian Knights (1279–1281), allied with Lithuanian Grand Duke Traidenis, and became the central figure of the legendary braided Namejs Ring (*Nameja gredzens*)."
+      },
+      "altNames": "Nameisis",
+      "keywords": [
+        "Namejs",
+        "Semigallia",
+        "Traidenis",
+        "Nameja gredzens",
+        "freedom"
+      ],
+      "accent": "#d78d52",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/namejs"
+    },
+    {
+      "slug": "negali",
+      "name": "Negali",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Kosminio negalėjimo ir lemties ribų personifikacija",
+        "en": "Personified Impossibility — The Cosmic Fate Boundary"
+      },
+      "summary": {
+        "lt": "Negali yra personifikuota baltų kosminių ribų ir nekeičiamos lemties draudimų (latv. Laimas noliktais) samprata.",
+        "en": "Negali ('Cannot') is the personified Baltic concept of cosmic limits and immutable fate constraints (corresponding to Latvian Laimas noliktais)."
+      },
+      "altNames": "Negali",
+      "keywords": [
+        "Impossibility",
+        "Cosmic limit",
+        "Fate boundary",
+        "Divine order",
+        "Acceptance"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/negali"
+    },
+    {
+      "slug": "neringa",
+      "name": "Neringa",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Milžinė, sukūrusi pajūrį iš jūros purslų",
+        "en": "The giantess who shaped the coast from sea-spray"
+      },
+      "summary": {
+        "lt": "Neringa — geranoriška lietuviška milžinė, sukūrusi Kuršių neriją, apklodama prijuostę smėlio ir nunešdama jį į jūrą, suformuodama didžiulę rėvą apsaugoti žvejus nuo drakono Naglio.",
+        "en": "Neringa is the benevolent giantess of Lithuanian folklore who created the Curonian Spit by filling her apron with sand and carrying it out to sea, forming a great sandbar to protect fishermen from the dragon Naglis."
+      },
+      "altNames": "Neringa",
+      "keywords": [
+        "giant",
+        "coast",
+        "creation",
+        "sea"
+      ],
+      "accent": "#4a90d0",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/neringa"
+    },
+    {
+      "slug": "pagirnis",
+      "name": "Pagirnis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Girnų ir namų duonos sargas",
+        "en": "Guardian of the Quern and Household Bread"
+      },
+      "summary": {
+        "lt": "Pagirnis yra lietuvių chtoniškoji namų dvasia, gyvenanti po rankinėmis girnomis (1605 m. jėzuitų ataskaitos), malimo sėkmės ir duonos skalsos globėjas.",
+        "en": "Pagirnis is the Lithuanian chthonic-domestic spirit dwelling beneath the handmill quern stone (1605 Jesuit reports), guardian of the household grinding process and flour prosperity."
+      },
+      "altNames": "Pagirnis, Pagirinis",
+      "keywords": [
+        "Quern stone",
+        "Handmill",
+        "Bread flour",
+        "Žaltys",
+        "Bridal offering",
+        "Pagirinis",
+        "Mājas Zalktis",
+        "Household protection"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/pagirnis"
+    },
+    {
+      "slug": "pajauta",
+      "name": "Pajauta",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Legendinė Kernavės kunigaikštienė",
+        "en": "Legendary Duchess of Kernavė"
+      },
+      "summary": {
+        "lt": "Pajauta yra legendinė Lietuvos kunigaikštienė, paminėta Bychovco kronikoje ir Strijkovskio darbuose. Po jos mirties Kernavėje jos sūnus Kukovaitis pastatė medinį stabą Pajautos slėnyje.",
+        "en": "Pajauta is a legendary Lithuanian duchess recorded in the Chronicle of Bychowiec and Stryjkowski. Beloved by her people, her death in Kernavė led her son Kukovaitis to erect a wooden idol in Pajauta Valley, where she was venerated."
+      },
+      "altNames": "Pajauta",
+      "keywords": [
+        "duchess",
+        "Kernavė",
+        "Pajauta valley",
+        "idol",
+        "legend"
+      ],
+      "accent": "#e3b45c",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/pajauta"
+    },
+    {
+      "slug": "patollo",
+      "name": "Patollo",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Mirtinai išblyškęs senis, baltu audeklu apsigobęs galvą",
+        "en": "Corpse-pale elder with white cloth about the head"
+      },
+      "summary": {
+        "lt": "Patulas (Patollo / Peckols) yra senprūsių požemio ir mirties dievas Grunau Romovės triadoje. Vaizduojamas kaip mirtinai išblyškęs senis su ilga žila barzda ir baltu audeklu ant galvos; jo atributai — žmogaus, arklio ir karvės kaukolės.",
+        "en": "Patollo (Patulas / Peckols) is the Old Prussian god of the underworld and death in Grunau’s Romuva triad. He appears as a corpse-pale elder with a long grey beard and white cloth about the head; his attributes are human, horse, and cow skulls."
+      },
+      "altNames": "Pikulis, Pikuolas, Peckols",
+      "keywords": [
+        "underworld",
+        "death",
+        "romuva",
+        "prussian",
+        "darkness",
+        "skulls",
+        "grey beard"
+      ],
+      "accent": "#505570",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/patollo"
+    },
+    {
+      "slug": "patrimpas",
+      "name": "Patrimpas",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Juokiasi jaunuolis su varpų vainiku pavasario slenkstyje",
+        "en": "Laughing youth crowned with grain at spring's threshold"
+      },
+      "summary": {
+        "lt": "Patrimpas (Potrimpas) yra senprūsių pavasario, jaunystės ir laukų derlingumo dievas. Linksmiausias Romovės trejybės narys, vaizduojamas kaip bebarzdis jaunuolis su varpų vainiku.",
+        "en": "Patrimpas (Potrimpas) is the Old Prussian god of spring, youth, and field fertility. The joyful member of the Romuva triad, he is depicted as a beardless youth crowned with grain and flowers."
+      },
+      "altNames": "Potrimpas, Patrimpo, Natrimpe",
+      "keywords": [
+        "youth",
+        "harvest",
+        "spring",
+        "fertility",
+        "prussian",
+        "romuva",
+        "rivers",
+        "grain crown"
+      ],
+      "accent": "#6ca846",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/patrimpas"
+    },
+    {
+      "slug": "pergrubrijus",
+      "name": "Pergrubrijus",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Pavasario ir želdimo dievas",
+        "en": "Lord of Spring and the Greening Earth"
+      },
+      "summary": {
+        "lt": "Pergrubrijus (Pergrubrius) yra prūsų ir lietuvių pavasario bei žalumos dievas (Sūduvių knygelė ~1520 m., J. Lasickis 1582 m.), žadinantis įšalusią žemę ir auginantis pirmuosius daigus.",
+        "en": "Pergrubrijus (Pergrubrius) is the Old Prussian and Lithuanian deity of spring and vegetation (Sudovian Book c. 1520s; Łasicki 1582) who awakens the frozen earth and stimulates the first green shoots."
+      },
+      "altNames": "Pergrubrijus",
+      "keywords": [
+        "Spring",
+        "Vegetation",
+        "Fertility",
+        "Earth awakening"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/pergrubrijus"
+    },
+    {
+      "slug": "perkunas",
+      "name": "Perkūnas",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Griaustinis, skeliantis dangaus skliautą / Dievaitis",
+        "en": "Thunder that cleaves the canopy"
+      },
+      "summary": {
+        "lt": "Žaibas diktuoja ritmą ąžuolams, o geležimi raižytos maldos aidi virš kalvų ir ežerų.",
+        "en": "Lightning keeps time with the oaks while iron-etched prayers echo over hills and lake skin."
+      },
+      "altNames": "Perkūnas, Percunos Tikros, Perkūnas Tikras, Diviriks",
+      "keywords": [
+        "thunder",
+        "storm",
+        "oak",
+        "justice",
+        "Perkūnas Tikras",
+        "Īstais Pērkons",
+        "Diviriks",
+        "Supreme thunder"
+      ],
+      "accent": "#d6a74f",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/perkunas"
+    },
+    {
+      "slug": "perkuno-kulka",
+      "name": "Perkūno Kulka",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Perkūno kulka — Perkūno akmuo ir kirvelis",
+        "en": "Perkūno Kulka — Thunderstone of Perkūnas"
+      },
+      "summary": {
+        "lt": "Perkūno kulka (taip pat Perkūno kirvelis, strėlė, pirštas) yra liaudiškas belemnitų fosilijų ir neolito akmeninių kirvelių pavadinimas (N. Laurinkienė 1996, J. Balys 1937).",
+        "en": "Perkūno kulka is the Baltic folk name for belemnite fossils and Neolithic stone axes believed to be projectiles hurled by Perkūnas (Laurinkienė 1996, Balys 1937)."
+      },
+      "altNames": "Perkūno kulka",
+      "keywords": [
+        "Thunderstone",
+        "Perkūnas weapon",
+        "Protective amulet",
+        "Healing object",
+        "Anti-Velnias"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/perkuno-kulka"
+    },
+    {
+      "slug": "perkuno-ozelis",
+      "name": "Perkūno Oželis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Perkūno oželis — Perkūno dievo oželis",
+        "en": "Perkūno Oželis — Thunder God's Sacred Snipe"
+      },
+      "summary": {
+        "lt": "Perkūno oželis yra perkūnžvirblinis paukštis (Gallinago gallinago), kurio pavasarinio skrydžio mekenimas laikytas Perkūno ožio balsu ir pavasario audrų pranašu (N. Laurinkienė 1996).",
+        "en": "Perkūno oželis is the Common Snipe (Gallinago gallinago) whose spring flight bleating heralds first thunder and the seasonal awakening of the earth (Laurinkienė 1996)."
+      },
+      "altNames": "Perkūno oželis",
+      "keywords": [
+        "Perkūnas companion",
+        "Spring herald",
+        "Storm messenger",
+        "Sacred bird",
+        "Earth-unlocking"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/perkuno-ozelis"
+    },
+    {
+      "slug": "perkuno-rykste",
+      "name": "Perkūno Rykštė",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Perkūno rykštė — žaibo ir teisingumo rykštė",
+        "en": "Perkūno Rykštė — Divine Lightning Whip and Scourge"
+      },
+      "summary": {
+        "lt": "Perkūno rykštė (taip pat Dievo rykštė, ugninė lazda) yra personifikuotas žaibas ir vaivorykštės metafora kaip Perkūno teisingumo įrankis (N. Laurinkienė 1996).",
+        "en": "Perkūno rykštė (Latvian: Dieva pātaga) is the personification and mythological metaphor for the lightning flash and rainbow as divine instruments of cosmic justice (Laurinkienė 1996, Šmits)."
+      },
+      "altNames": "Perkūno rykštė",
+      "keywords": [
+        "Lightning personification",
+        "Divine justice",
+        "Perkūnas weapon",
+        "Air purification",
+        "Anti-evil force"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/perkuno-rykste"
+    },
+    {
+      "slug": "piena-mate",
+      "name": "Piena māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Pieno motė — pienininkystės skalsos, grietinės tyrumo ir bandos melžimo globėja",
+        "en": "Mother of Milk — Guardian of Dairy Abundance, Cream Purity, and Herd Lactation"
+      },
+      "summary": {
+        "lt": "Piena māte (Pieno motė) — latvių pienininkystės, pieno gausos, sviesto mušimo ir melžiamų karvių globėja. Veikdama kaip tvarto ir ganyklos deivės Māros apraiška, ji prižiūri gyvulių sveikatą ir pieno švarumą, priimdama pirmojo priešpienio aukas ant slenksčio bei saugodama bandą nuo pieno vagysčių ir piktų nužiūrėjimų.",
+        "en": "Piena māte is the Latvian pastoral guardian of milk, cream, butter churning, and dairy lactation. Operating as a specialized barn-and-pasture hypostasis of the great fertility goddess Māra, she oversees cow health and dairy cleanliness, receiving offerings of first colostrum poured onto the threshold and defending herds against milk-stealing sorcery."
+      },
+      "altNames": "Piena māte, Pieno motė, Pieno motina",
+      "keywords": [
+        "Milk",
+        "Dairy",
+        "Māra",
+        "Cattle",
+        "Butter",
+        "Pasture",
+        "Jurģi",
+        "Latvia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/piena-mate"
+    },
+    {
+      "slug": "pilvytis",
+      "name": "Pilvytis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Prūsų turtų ir pilnų aruodų dievas",
+        "en": "Old Prussian God of Wealth and Overflowing Granaries"
+      },
+      "summary": {
+        "lt": "Pilvytis (istoriniuose šaltiniuose — Pilnitis, Pilwitus) yra prūsų ir baltų turtų, gausumo ir pilnų kluonų bei aruodų dievas (deus divitiarum). Kilęs iš baltų šaknies *piln- („pilnas“), jis laiduoja gausų derlių klojimuose ir saugo nuo bado.",
+        "en": "Pilvytis (historically Pilnitis / Pilwitus) is the Old Prussian and Baltic god of wealth, material abundance, and overflowing granaries (deus divitiarum). Derived from the Baltic root *piln- ('full/abundant'), he ensures that farmstead storage bins remain packed with grain through the winter."
+      },
+      "altNames": "Pilvytis, Pilnitis, Pilvytis",
+      "keywords": [
+        "Wealth",
+        "Abundance",
+        "Granaries",
+        "Prosperity",
+        "Material security",
+        "Old Prussia",
+        "Pilnitis"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/pilvytis"
+    },
+    {
+      "slug": "pirts-mate",
+      "name": "Pirts māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Pirties motė — šventojo garo, gimdymo šventovės ir apeiginio apsivalymo valdovė",
+        "en": "Mother of the Bathhouse — Sovereign of Sacred Steam, Childbirth, and Ritual Purification"
+      },
+      "summary": {
+        "lt": "Pirts māte (Pirties motė / dvasia) — baltų tradicinės medinės pirties, gydomojo garo, gimdymo apeigų (pirtynų / pirtīžas) ir gyvenimo virsmų globėja. Veikdama kartu su Laima ir Māra, ji priima alaus, lininių audeklų bei vantų aukas ant plautų ir įkaitintų akmenų, reikalaudama pagarbos, tylos bei draudimo maudytis po vidurnakčio.",
+        "en": "Pirts māte is the Baltic guardian spirit and personified mother of the traditional wooden bathhouse (pirts / pirtis), presiding over medicinal steam (gars / garas), childbirth (pirtīžas / pirtynos), folk healing, and lifecycle transitions. Operating alongside Laima and Māra, she receives offerings of beer, linen cloths, and whisks on the sauna benches and heated stones while enforcing strict reverence, silence, and midnight bathing taboos."
+      },
+      "altNames": "Pirts māte, Pirties motė, Pirties dvasia",
+      "keywords": [
+        "Bathhouse",
+        "Sauna",
+        "Steam",
+        "Gars",
+        "Childbirth",
+        "Pirtīžas",
+        "Pirtynos",
+        "Whisk"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/pirts-mate"
+    },
+    {
+      "slug": "pizius",
+      "name": "Pizius",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Santuokinės iniciacijos dvasia — kraitinės klėties sergėtojas",
+        "en": "Tutelary Nuptial Spirit — Guardian of the Bridal Chamber"
+      },
+      "summary": {
+        "lt": "Pizius yra baltų santuokinės iniciacijos, kraitinės klėties apsaugos ir jaunavedžių vaisingumo dvasia, aprašyta J. Lasickio (1582 m.).",
+        "en": "Pizius is the Baltic tutelary spirit of nuptial initiation, bridal chamber protection, and marital fertility recorded by Jan Łasicki (1582)."
+      },
+      "altNames": "Pizius",
+      "keywords": [
+        "Fertility",
+        "Marriage",
+        "Youth transition",
+        "Sexual rites",
+        "Archaic custom"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/pizius"
+    },
+    {
+      "slug": "pjutis-dievas",
+      "name": "Pjūties Dievas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Pjūties dievas — derliaus pjovimo personifikacija",
+        "en": "Pjūties Dievas — Folk Personification of Harvest Reaping"
+      },
+      "summary": {
+        "lt": "Pjūties dievas personifikuoja javapjūtės ir pabaigtuvių metą; istoriškai apeigos buvo skiriamos Žemynai ir javų dvasiai Jievarui (latvių tradicijoje — Jumiui).",
+        "en": "Pjūties dievas is the folkloric personification of grain harvest reaping (pjūtis), with historical rites centered on Žemyna and the grain spirit Jievaras (and Latvian Jumis)."
+      },
+      "altNames": "Pjūties dievas",
+      "keywords": [
+        "Harvest completion",
+        "Reaping",
+        "Agricultural cycle closure",
+        "Grain blessing",
+        "Jievaro barzda"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/pjutis-dievas"
+    },
+    {
+      "slug": "prigirstis",
+      "name": "Prigirstis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šnabždesių klausytojas — slaptų priesaikų liudininkas",
+        "en": "Divine Auditor of Whispers — Witness of Secret Oaths"
+      },
+      "summary": {
+        "lt": "Prigirstis yra baltų dieviškosios klausos, šnabždamų maldų ir slaptų priesaikų dievybė, J. Lasickio (1582 m.) aprašyta kaip slaptosios kalbos liudininkas.",
+        "en": "Prigirstis is the Baltic tutelary deity of hearing, whispered prayers, and confidential vows recorded by Jan Łasicki (1582), ensuring sacred speech transmission."
+      },
+      "altNames": "Prigirstis, Ausklauts",
+      "keywords": [
+        "Answered prayer",
+        "Divine communication",
+        "Petition",
+        "Ritual efficacy",
+        "Hearing",
+        "Ausklauts",
+        "Listening",
+        "Justice"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/prigirstis"
+    },
+    {
+      "slug": "prutenis",
+      "name": "Prutenis",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Pirmasis Romovės vyriausiasis žynys ir Videvučio brolis",
+        "en": "First High Priest of Romove and Brother of Videvutis"
+      },
+      "summary": {
+        "lt": "Prutenis (Brutenus) yra mitinis pirmasis Senovės Prūsijos vyriausiasis žynys (Krivis), aprašytas Simono Grunau (1526 m.). Karaliaus Videvučio brolis, jis įkūrė Romovės šventvietę.",
+        "en": "Prutenis (Brutenus) is the mythic first High Priest (Crywe) of Old Prussia recorded by Simon Grunau (1526). Brother of King Videvutis, he founded the sanctuary of Romove and established the worship of the triad Patolls, Patrimpas, and Perkūnas."
+      },
+      "altNames": "Prutenis",
+      "keywords": [
+        "high priest",
+        "Romove",
+        "Old Prussia",
+        "Prutenis",
+        "triad"
+      ],
+      "accent": "#d6a74f",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/prutenis"
+    },
+    {
+      "slug": "puskaitis",
+      "name": "Puškaitis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Žemės ir požemio kaukų valdovas",
+        "en": "Lord of the Earth and Subterranean Kaukai"
+      },
+      "summary": {
+        "lt": "Puškaitis yra senovės prūsų ir baltų požemio žemės dievas, valdantis po šeivamedžiais (sambucus) ir įsakinėjantis kaukams bei barstukams. Ūkininkai po šeivamedžių krūmais statė akmeninius altorius aukoti jam alų ir duoną.",
+        "en": "Puškaitis is the Old Prussian and Baltic subterranean earth god who rules under elderberry trees (sambucus) and commands the gnomes (Kaukai and Barstukai). Farmers erected stone altars beneath elder bushes to offer him beer and bread."
+      },
+      "altNames": "Puškaitis, Puschkaitis, Svirno dievas",
+      "keywords": [
+        "earth",
+        "subterranean",
+        "elderberry",
+        "kaukai",
+        "Prussia",
+        "Puschkaitis",
+        "Puškaitis",
+        "Old Prussia"
+      ],
+      "accent": "#9bb07a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/puskaitis"
+    },
+    {
+      "slug": "ragana",
+      "name": "Ragana",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Ateities regėtoja — pirmapradė likimo, atgimimo ir vaistažolių deivė",
+        "en": "The Clairvoyant Seeress — Primordial Goddess of Fate, Regeneration, and Botanical Wisdom"
+      },
+      "summary": {
+        "lt": "Ragana („Regėtoja“, kilusi iš baltų šaknies *regėti / redzēt) — senovės baltų likimo, mirties, atgimimo ir vaistažolių deivė. Nors vėlesnėje krikščioniškoje tautosakoje ji virto pieną atimančia naktine miško burtininke ir persikūnytoja, archajiškoji tradicija ją mena kaip galingą aiškiaregę, valdančią mėnulio fazes (delčią), žolininkystę, ekstatinį dvasios lėkimą ir ribą tarp žmonių ir dvasių sferų.",
+        "en": "Ragana ('The Seeress', from Baltic *regėti / redzēt 'to see, foresee') is the ancient Baltic goddess of fate, death, regeneration, and botanical wisdom. While later Christian folklore reinterpreted her as a milk-stealing nocturnal forest witch and shapeshifter, archaic tradition remembers her as a sovereign seeress governing lunar cycles (the waning moon / delčia), herbal remedies, trance journeys, and the boundary between human communities and the spirit world."
+      },
+      "altNames": "Ragana, Regėtoja",
+      "keywords": [
+        "Witch",
+        "Seer",
+        "Herbs",
+        "Shape-shifting",
+        "Šatrija",
+        "Zilaiskalns",
+        "Midsummer dew",
+        "Fate"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "moon",
+      "url": "https://baltic-gods.lt/pantheon/ragana"
+    },
+    {
+      "slug": "ragutis",
+      "name": "Ragutis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Namų rūgimo, alaus ir raugo dievas",
+        "en": "Household god of fermentation, beer, and sourdough"
+      },
+      "summary": {
+        "lt": "Ragutis (populiarioji Rūgučio / Raugupatio / Raugų Žemėpačio komplekso forma) globoja namų rūgimą: alų, midų ir kylančią tešlą.",
+        "en": "Ragutis (popular form of the Rūgutis / Raugupatis / Raugų Žemėpatis complex) governs household fermentation: beer, mead, and rising dough."
+      },
+      "altNames": "Ragutis, Rūgutis, Raugupatis, Raugų Žemėpatis, Ruguczis, Rugučys, Raugo Žemėpatis, Ruguczys",
+      "keywords": [
+        "beer",
+        "brewing",
+        "mead",
+        "fermentation",
+        "sourdough",
+        "household",
+        "Ruguczys",
+        "Rugučys"
+      ],
+      "accent": "#c49a3a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/ragutis"
+    },
+    {
+      "slug": "rasa",
+      "name": "Rasa",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Saulės duktė — ryto rasos, saulėgrįžos apsivalymo ir augmenijos gaivumo valdovė",
+        "en": "Daughter of the Sun — Sovereign of Dawn Dew, Solstice Purification, and Vegetative Vitality"
+      },
+      "summary": {
+        "lt": "Rasa (baltų dainų tradicijoje personifikuojama kaip šventoji rasa ir Saulės duktė / Saules meita) įkūnija aušros drėgmę, gydomąją galią ir vasaros augmenijos atsinaujinimą. Būdama vasaros saulėgrįžos (Rasų / Kupolinių / Joninių) apeigų ašis, jos rytinė rasa prieš saulėtekį renkama drobulėmis bei sidabro indais odai skaistinti, ligoms gydyti ir pasėliams laiminti.",
+        "en": "Rasa (personified throughout Baltic oral daina traditions as the sacred dew and daughter of the Sun / Saules meita) embodies the dawn moisture, regenerative vitality, and spiritual purification of summer vegetation. Central to the Summer Solstice festival (Rasos / Kupolinės / Jāņi), her morning dew is harvested in linen cloths and silver bowls before sunrise to heal ailments, bestow radiant beauty, and bless agricultural crops."
+      },
+      "altNames": "Rasa, Ryto rasa, Saulės duktė",
+      "keywords": [
+        "Dew",
+        "Dawn",
+        "Solstice",
+        "Rasos",
+        "Jāņi",
+        "Saules meita",
+        "Purification",
+        "Vegetation"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/rasa"
+    },
+    {
+      "slug": "ratainica",
+      "name": "Ratainyčia",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Arklių ir ratainyčių sargas",
+        "en": "Guardian of Horses and Cart Sheds"
+      },
+      "summary": {
+        "lt": "Ratainyčia yra Jano Lasickio (1582 m.) užfiksuota žemaičių arklių dievybė (equorum deus), kalbiškai siejama su ratų pašiūre (ratainyčia).",
+        "en": "Ratainyčia is a Samogitian deity recorded by Jan Łasicki (1582) as the guardian of horses (equorum deus), linguistically linked to the wagon shed (ratainyčia)."
+      },
+      "altNames": "Ratainyčia",
+      "keywords": [
+        "Horses",
+        "Cart shed",
+        "Wagons",
+        "Farmstead",
+        "Samogitia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/ratainica"
+    },
+    {
+      "slug": "rita-mate",
+      "name": "Rīta māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Ryto motina — ryto valdovė",
+        "en": "Rīta māte — Mother of Morning"
+      },
+      "summary": {
+        "lt": "Ryto motina yra latvių ryto šviesos ir rasos nešėja (K. Barono dainos, H. Biezais 1972).",
+        "en": "Rīta māte is the Latvian bringer of morning light and dew (Barons Dainas, Biezais 1972)."
+      },
+      "altNames": "Ryto motina",
+      "keywords": [
+        "Morning",
+        "Dawn",
+        "Dew",
+        "Awakening",
+        "Start of labor"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/rita-mate"
+    },
+    {
+      "slug": "rungis",
+      "name": "Rungis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Dirvos trąšumo dvasia — komposto brandos, mėšlavežio apeigų ir žemės atgimimo globėjas",
+        "en": "Spirit of Soil Fertility — Guardian of Compost, Manure Decomposition, and Agricultural Renewal"
+      },
+      "summary": {
+        "lt": "Rungis baltų tradicijoje įkūnija dirvos tręšimo, mėšlo kompostavimo ir laukų derlingumo didinimo dvasinę galią. Etnografinėse žemdirbystės apeigose ir XIX a. mitografijoje (kartu su latvių dainose LD 29089-0 paliudyta Mēslu māte) ši dvasia siejama su mėšlavežio pavasario darbais, kuomet organinė medžiaga paverčiama dirvos gyvybe.",
+        "en": "Rungis represents the archaic Baltic personification of soil fertilization, manure composting, and agricultural soil enrichment. Reflected in Baltic agrarian traditions and 19th-century mythography (alongside the authentically attested Latvian Mēslu māte of Latvju dainas LD 29089-0), this agrarian spirit presides over the transformation of animal manure into life-giving compost for ploughed fields."
+      },
+      "altNames": "Rungis, Dirvos tręšimo ir mėšlavežio dvasia",
+      "keywords": [
+        "Fertilization",
+        "Manure",
+        "Mēslu māte",
+        "Compost",
+        "Agriculture",
+        "Soil fertility",
+        "Mėšlavežis"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/rungis"
+    },
+    {
+      "slug": "salaus",
+      "name": "Salaus",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Saldumo dvasia — salyklo salinimo ir midaus globėjas",
+        "en": "Numen of Sweetness — Guardian of Malt and Sacred Mead"
+      },
+      "summary": {
+        "lt": "Salaus yra baltų saldumo, salyklo salinimo ir midaus rūgimo dievybė, aprašyta J. Lasickio (1582 m.).",
+        "en": "Salaus is the Baltic numen of sweetness, malt saccharification, and mead brewing fermentation recorded by Jan Łasicki (1582)."
+      },
+      "altNames": "Salavijas",
+      "keywords": [
+        "Sweetness",
+        "Honey-mead",
+        "Sacred drinks",
+        "Feasts",
+        "Ritual bonding"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/salaus"
+    },
+    {
+      "slug": "salna-mate",
+      "name": "Salna māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šalnų motina — šalčio valdovė",
+        "en": "Salna māte — Mother of Frost"
+      },
+      "summary": {
+        "lt": "Šalnų motina yra latvių šalčio dvasia (K. Barono dainos, P. Šmits 1918).",
+        "en": "Salna māte is the Latvian frost spirit testing crop resilience in spring and autumn (Barons Dainas, Šmits 1918)."
+      },
+      "altNames": "Šalnų motina",
+      "keywords": [
+        "Frost",
+        "Late autumn",
+        "Early spring",
+        "Crop testing",
+        "Seasonal transition"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/salna-mate"
+    },
+    {
+      "slug": "samanis",
+      "name": "Samanis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Miško samanų dvasia — girios paklotės, durpyno drėgmės ir rąstinių trobesių kamšymo kerpių valdovas",
+        "en": "Spirit of the Forest Moss — Sovereign of Woodland Carpets, Peat Moisture, and Log Caulking Lichens"
+      },
+      "summary": {
+        "lt": "Samanis (kilęs iš žodžio „samanos“) įkūnija gyvąjį girios paklotės kilimą, durpynų augmeniją ir drėgmę išsaugančias samanas. Istoriniuose šaltiniuose siejamas su Jano Lasickio užrašytais miško samanų ir kerpių dievais Kerpyčiumi (Kierpiczus) bei Šilinyčiumi (Siliniczus), kuriems aukota prieš renkant samanas mediniams namams kamšyti, o sakmėse – su ežerus vėsinančiais milžinais.",
+        "en": "Samanis (deriving from Lithuanian samanos, moss) personifies the soft living carpet of the Baltic forest floor, bog vegetation, and moisture-retaining mosses. Documented in historical sources alongside the 16th-century moss and lichen deities Kerpyčius (Kierpiczus) and Šilinyčius (Siliniczus) recorded by Jan Łasicki, and in folk legends as a landscape giant, Samanis guards the delicate micro-ecosystem that shelters seeds and cushions woodland life."
+      },
+      "altNames": "Samanis, Samanų dvasia, Miško paklotės ir kerpių globėjas, Kerpyčius",
+      "keywords": [
+        "Moss",
+        "Samanos",
+        "Kerpyčius",
+        "Forest floor",
+        "Moisture",
+        "Lichens",
+        "Meža māte",
+        "Łasicki"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/samanis"
+    },
+    {
+      "slug": "saule",
+      "name": "Saulė",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Gintarinis ryto ratas",
+        "en": "Amber wheel of morning"
+      },
+      "summary": {
+        "lt": "Saulė-motina joja degančiomis rogėmis virš pelkių rūko, liedama šilumą į linų laukus.",
+        "en": "The sun-mother rides a burning sledge over marsh mist, pouring warmth into flax fields."
+      },
+      "altNames": "Saulė",
+      "keywords": [
+        "sun",
+        "amber",
+        "weaving",
+        "dawn"
+      ],
+      "accent": "#e3b45c",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/saule"
+    },
+    {
+      "slug": "saules-mate",
+      "name": "Saules māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Saulės motina — kosminė motina",
+        "en": "Saules māte — Cosmic Mother of Sun"
+      },
+      "summary": {
+        "lt": "Saulės motina yra latvių kosminė Saulės motina (K. Barono dainos, H. Biezais 1972).",
+        "en": "Saules māte is the Latvian cosmic mother of the Sun (Barons Dainas, Biezais 1972)."
+      },
+      "altNames": "Saulės motina",
+      "keywords": [
+        "Sun parent",
+        "Daily journey",
+        "Elder guardian",
+        "Cosmic mother",
+        "Solar origin"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/saules-mate"
+    },
+    {
+      "slug": "saules-meitas",
+      "name": "Saules meitas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Saulės dukterys, dangiškosios mergelės",
+        "en": "Daughters of the Sun, Radiant Celestial Maidens"
+      },
+      "summary": {
+        "lt": "Saules meitas (liet. Saulės dukterys) — dangiškosios deivės Saulės dukterys baltų mitologijoje, personifikuojančios aušros rausvumą, vakaro žarą, rytmetinę rasą bei planetines šviesules. Būdamos pagrindinės dangiškųjų vestuvių (Debesu kāzas) nuotakos, jos yra Dievo sūnelių piršlybų objektas, skalbia Saulės auksines drobes dangiškojoje jūroje ir globoja moterų verpimą, audimą bei kraitį.",
+        "en": "Saules meitas are the golden-haired celestial daughters of the Sun in Baltic mythology, representing atmospheric dawn light, sunset glow, and morning dew. As the central brides of the celestial wedding cycle (Debesu kāzas), they are courted by the Dieva dēli, wash Saule's radiant garments in the cosmic sea, and serve as supreme patronesses of spinning, weaving, and bridal dowries."
+      },
+      "altNames": "Saules meitas, Saulės dukterys, Saulės dukros",
+      "keywords": [
+        "Sunlight",
+        "Weaving",
+        "Celestial maidens",
+        "Dawn/dusk",
+        "Dowry",
+        "Debesu kāzas",
+        "Dieva dēli"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/saules-meitas"
+    },
+    {
+      "slug": "sietynas",
+      "name": "Sietynas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Dangaus sietas — Plejadžių žvaigždyno, kosminio žemdirbių kalendoriaus ir lietų sijojantis valdovas",
+        "en": "The Celestial Sieve — Sovereign of the Pleiades, Astral Agricultural Clock, and Seasonal Rain Regulator"
+      },
+      "summary": {
+        "lt": "Sietynas (latv. Sietiņš) yra baltų Plejadžių žvaigždžių spiečiaus (M45 Tauro žvaigždyne) personifikacija, veikianti kaip vyriausiasis dangaus laikrodis ir žemdirbystės reguliatorius. Kilęs iš žodžio „sietas“, Sietynas tautosakoje vaizduojamas kaip kosminis sietas, sijojantis lietaus vandenis, o jo padėtis danguje žymi pavasario arimą („Sietynas žaroje – kumelė vagoje“) ir rudens rugiasėję.",
+        "en": "Sietynas (Latvian: Sietiņš) is the Baltic personification of the Pleiades open star cluster (M45 in Taurus), functioning as the supreme astral clock and agricultural regulator of Baltic folklore. Deriving from Baltic *sietas (sieve), Sietynas is conceived as a cosmic sieve that sifts heavenly waters into gentle raindrops and whose heliacal rising and setting govern spring plowing (Jorė) and autumn rye sowing."
+      },
+      "altNames": "Sietynas, Sietiņš, Plejadės, Septyni broliai miegantieji, Dangaus sietas",
+      "keywords": [
+        "Pleiades",
+        "Sietynas",
+        "Sietiņš",
+        "Ethnoastronomy",
+        "Astral clock",
+        "Rye sowing",
+        "Perkūnas"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/sietynas"
+    },
+    {
+      "slug": "skalsa",
+      "name": "Skalsa",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Namų gausos ir atsargų skalsumo dvasia",
+        "en": "Numen of Household Abundance & Food Longevity"
+      },
+      "summary": {
+        "lt": "Skalsa yra baltų namų gausos ir maisto ilgaamžiškumo dvasia, XVII a. etnografiniuose šaltiniuose (M. Pretorijaus) aprašyta kaip namų aruodų gausintoja.",
+        "en": "Skalsa is the Baltic numen of domestic abundance and food longevity recorded in 17th-century ethnographic sources (Matthaeus Praetorius) as a cornucopia-like domestic power."
+      },
+      "altNames": "Skalsa",
+      "keywords": [
+        "Household abundance",
+        "Larder",
+        "Domestic prosperity",
+        "Grain storage",
+        "Thrift"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/skalsa"
+    },
+    {
+      "slug": "slogute",
+      "name": "Slogutė",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Miego paralyžiaus ir košmarų dvasia",
+        "en": "Spirit of Sleep Paralysis and Nightmares"
+      },
+      "summary": {
+        "lt": "Slogutė yra lietuvių miego paralyžiaus personifikacija. Ji sėdi ant miegančio krūtinės, neleisdama kvėpuoti. Tradicinė apsauga — geležiniai daiktai prie lovos.",
+        "en": "Slogutė is the Lithuanian personification of sleep paralysis. She sits on the chest of sleepers, making it impossible to breathe or move. Iron objects near the bed are the traditional protection."
+      },
+      "altNames": "Slogutė, Lietuvēns",
+      "keywords": [
+        "Sleep paralysis",
+        "Nightmare",
+        "Night",
+        "Breath",
+        "Fear",
+        "Lietuvēns",
+        "Unnatural death"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/slogute"
+    },
+    {
+      "slug": "smok",
+      "name": "Smok",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Senovės prūsų ežerų ir pelkių smakas",
+        "en": "Old Prussian Lake and Swamp Serpent Dragon"
+      },
+      "summary": {
+        "lt": "Smakas (Smok) yra amfibinis ežerų ir pelkių slibinas prūsų tautosakoje (Praetorius 1690 m.). Gyvendamas giliose balose, Smakas saugo požeminius aukso lobius.",
+        "en": "Smok (Smakas) is a amphibious lake and swamp dragon in Old Prussian folklore recorded by Matthäus Praetorius (1690). Dwelling in deep bogs and marshy lakes, Smok guards underground gold hoards and demands tribute from lakeside villages."
+      },
+      "altNames": "Smakas",
+      "keywords": [
+        "serpent",
+        "dragon",
+        "lake monster",
+        "Smok",
+        "Old Prussia"
+      ],
+      "accent": "#8fa687",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/smok"
+    },
+    {
+      "slug": "sovijus",
+      "name": "Sovijus",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Pirmasis žmogus, nuėjęs ugnies keliu",
+        "en": "The first man to walk the road of fire"
+      },
+      "summary": {
+        "lt": "Sovijus — legendinis lietuvių herojus, po mirties pareikalavęs jį sudeginti, o ne palaidoti, devynis kartus nusileisdamas per požemio vartus, kol jo sūnūs pagaliau sudegino jo kūną, įkurdami baltų kremavimo papročius.",
+        "en": "Sovijus was a legendary Lithuanian hero who, after death, demanded to be cremated rather than buried, descending nine times through the gates of the underworld until his sons finally burned his body, founding the cremation rites of the Baltic peoples."
+      },
+      "altNames": "Sovijus",
+      "keywords": [
+        "cremation",
+        "afterlife",
+        "fire",
+        "ancestor"
+      ],
+      "accent": "#d06040",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/sovijus"
+    },
+    {
+      "slug": "spidola",
+      "name": "Spīdola",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Naktinė burtininkė ir Burtnieko duktė",
+        "en": "Enchantress of the Night and Daughter of Burtnieks"
+      },
+      "summary": {
+        "lt": "Spīdola yra sudėtinga burtininkė latvių epo tradicijoje (Pumpurs 1888 m., Rainis 1905 m.). Iš pradžių buvusi priešininkė, skraidanti ant slibino, ji tampa išlaisvinta tautine globėja.",
+        "en": "Spīdola is a complex witch and sorceress figure in Latvian epic tradition (Pumpurs 1888, Rainis 1905). Daughter of the sage Burtnieks, she transforms from an adversary who flies on a dragon into a redeemed national protector who aids Lāčplēsis."
+      },
+      "altNames": "Spīdola",
+      "keywords": [
+        "witch",
+        "enchantress",
+        "Spīdola",
+        "Burtnieks",
+        "Rainis"
+      ],
+      "accent": "#b3c0c9",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/spidola"
+    },
+    {
+      "slug": "spindulys",
+      "name": "Spindulys",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Spindulys — personifikuotas saulės spindulys",
+        "en": "Spindulys — Personified Ray of the Sun"
+      },
+      "summary": {
+        "lt": "Spindulys yra personifikuotas saulės šviesos spindulys baltų liaudies tikėjime, veikianti Saulės emanacija (mitologijoje tapatinama su Saulės dukterimis).",
+        "en": "Spindulys is the personified ray of sunlight in Baltic folk belief, an active emanation of Saulė (identified with the Daughters of the Sun) bringing healing and warmth."
+      },
+      "altNames": "Spindulys",
+      "keywords": [
+        "Solar blessing",
+        "Divine messenger",
+        "Warmth",
+        "Seed awakening",
+        "Heaven-earth connection"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/spindulys"
+    },
+    {
+      "slug": "srutis",
+      "name": "Srutis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Kinetinės tėkmės dvasia — gyvojo tekančio vandens apvalytojas",
+        "en": "Spirit of Kinetic Current — Living Purifier of Flowing Waters"
+      },
+      "summary": {
+        "lt": "Srutis yra baltų upės tėkmės, greitos srovės ir gyvojo tekančio vandens dvasia, aprašyta J. Lasickio (1582 m.).",
+        "en": "Srutis is the Baltic numen of river currents, rapid streams, and living purifying water flow recorded by Jan Łasicki (1582)."
+      },
+      "altNames": "Srutis",
+      "keywords": [
+        "River current",
+        "Water force",
+        "Mill blessing",
+        "Safe crossing"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/srutis"
+    },
+    {
+      "slug": "sumpurnis",
+      "name": "Sumpurnis",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Šuns snukį turintys miško žmogėdros",
+        "en": "Dog-Snouted Man-Eating Forest Beings"
+      },
+      "summary": {
+        "lt": "Sumpurņi (taip pat Suņpurni / tarm. Sumpuris, „šunsnukiai“) — pikti latvių miško padarai su žmogaus kūnu ir šuns galva (kartais paukščio galva, viena akimi ar koja), penintys belaisvius ir geriantys kraują. Priskiriami žemesniųjų dvasių grupei šalia vilkači ir vadātājs; herojus Kurbadas griebia Sumpurnį už šuns gerklės.",
+        "en": "Sumpurņi (also Suņpurni / dialect Sumpuris, \"dogsnouts\") are malevolent Latvian forest beings—human body, dog head (sometimes bird head, one eye, or one leg)—who fatten captives, drink blood, and stand as hunter-outsiders opposite farmers. Classed among lower spirits beside vilkači and vadātājs; hero Kurbads throttles one by the dog throat."
+      },
+      "altNames": "Sumpurnis / Suņpurnis / Šunburnis; mot. Sumpurniene",
+      "keywords": [
+        "sumpurņi",
+        "suņpurnis",
+        "dogsnout",
+        "dog-headed",
+        "man-eater",
+        "ATU 327A",
+        "Kurbads",
+        "vilkatis"
+      ],
+      "accent": "#8fa687",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/sumpurnis"
+    },
+    {
+      "slug": "sutartiniu-dievaiciai",
+      "name": "Sutartinių Dievaičiai",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Sutartinių Dievaičiai — polifonijos dievybės",
+        "en": "The Little Gods of Refrains — Polyphony Deities"
+      },
+      "summary": {
+        "lt": "Archajiškų polifoninių sutartinių ir dainų sakralių priedainių garsažodžiai, kuriantys bendruomenės ir kosminę darną (Z. Slaviūnas 1958, D. Vyčinienė 2000).",
+        "en": "The personified sacred refrain vocables of archaic polyphonic sutartinės and dainas invoking communal and cosmic darna (Slaviūnas 1958, Vyčinienė 2000)."
+      },
+      "altNames": "Sutartinių Dievaičiai",
+      "keywords": [
+        "Ritual song",
+        "Polyphony",
+        "Cosmic alignment",
+        "Refrain deity",
+        "Collective voice"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/sutartiniu-dievaiciai"
+    },
+    {
+      "slug": "sutvaras",
+      "name": "Sutvaras",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Dieviškasis kūrėjas — gamtos formų suteikėjas",
+        "en": "The Divine Shaper — Creator of Natural Forms"
+      },
+      "summary": {
+        "lt": "Sutvaras yra lietuvių dievybė (Lasickio Sutvaros / creatorem), suteikianti formą fiziniam pasauliui.",
+        "en": "Sutvaras is the Lithuanian deity who shapes physical form, recorded by Łasicki as the 'Creator' (creatorem) invoked by the Samogitians."
+      },
+      "altNames": "Sutvaras",
+      "keywords": [
+        "Creation",
+        "Shaping",
+        "Natural order",
+        "Cosmic structure",
+        "Form-giving"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/sutvaras"
+    },
+    {
+      "slug": "swayxtix",
+      "name": "Swayxtix",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šviesdarys — dangiškosios dienos šviesos, saulės spindulių ir spindesio dievas",
+        "en": "The Light-Giver — God of Celestial Daylight, Sunbeams, and Illumination"
+      },
+      "summary": {
+        "lt": "Svaikstikas („Šviesdarys“) — senovės prūsų dangiškosios dienos šviesos, saulės spindulių ir spindesio dievas. Užimdamas antrąją vietą XVI a. prūsų panteono šaltiniuose iškart po Okopirmo, jis valdo gyvybinę šviesą (swāigstan), skatinančią javų derėjimą, ganyklų vešėjimą ir galvijų augimą.",
+        "en": "Swayxtix ('The Light-Giver') is the Old Prussian deity of celestial daylight, solar rays, and illumination. Holding Position #2 in 16th-century Prussian pantheon catalogues directly below Okopirmus, he governs the vitalizing daytime light (swāigstan) that promotes the growth and ripening of agricultural crops, pastures, and livestock."
+      },
+      "altNames": "Svaikstikas, Švaistikas, Svaistiks",
+      "keywords": [
+        "Celestial light",
+        "Sunbeams",
+        "Daylight",
+        "Crop ripening",
+        "Old Prussia",
+        "Sambia",
+        "Sudovian Book",
+        "Swāigstan"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/swayxtix"
+    },
+    {
+      "slug": "saukstis",
+      "name": "Šaukstis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šaukstis — musių ir vabzdžių dvasia",
+        "en": "Šaukstis — Spirit of Flies and Insects"
+      },
+      "summary": {
+        "lt": "Žemaičių musių, geliančių vabzdžių ir gyvulių parazitų dvasia, Jono Lasickio (1582) paminėta kaip 'Szuksztim pro muscis' (J. Lasickis 1582, K. Būga 1959, N. Vėlius 1996).",
+        "en": "Samogitian spirit presiding over flies, biting insects, and livestock pests recorded by Jan Łasicki (1582) as 'Szuksztim pro muscis' (Łasicki 1582, Būga 1959, Vėlius 1996)."
+      },
+      "altNames": "Šaukstis",
+      "keywords": [
+        "Flies",
+        "Insects",
+        "Pest control",
+        "Crop protection",
+        "Minor deity"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/saukstis"
+    },
+    {
+      "slug": "silinytis",
+      "name": "Šilinytis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šilo sergėtojas — pušynų, viržynų ir miško paklotės dvasia",
+        "en": "Guardian of the Pine Heath — Numen of Scots Pine Groves and Forest Moss"
+      },
+      "summary": {
+        "lt": "Šilinytis (XVI a. Jono Lasickio užrašytas kaip Siliniczus, Kerpyčiaus pagalbininkas) — sausų pušynų, smėlingų šilų ir miško paklotės dvasia. Šaukiamas kaimo gyventojų ir statytojų prieš renkant miško samanas rąstinių trobesių tarpams kimšti ir šiltinti, jis globoja saulėtus pušynus, viržynus bei uogynus, atliepdamas latvių šilo motės (Sila māte) tradiciją.",
+        "en": "Šilinytis (authentically recorded by Jan Łasicki in 1582 as Siliniczus, assistant to Kerpyčius) is the Baltic tutelary spirit of dry Scots pine forests, sandy heathlands (šilai / sili), and forest undergrowth. Invoked by villagers and builders gathering forest moss (muscus) for weatherproofing log cabins, he watches over the sun-dappled pine groves, heather heaths, and lingonberry grounds, operating in harmony with the Latvian pine mother Sila māte."
+      },
+      "altNames": "Šilinytis, Šilinyčius, Šilinis, Siliniczus",
+      "keywords": [
+        "Pine forest",
+        "Šilas",
+        "Resin",
+        "Heather",
+        "Moss",
+        "Building",
+        "Samogitia",
+        "Scots pine"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/silinytis"
+    },
+    {
+      "slug": "slaitis",
+      "name": "Šlaitis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Šlaitis — šlaitų dvasia",
+        "en": "Šlaitis — Spirit of Hillsides"
+      },
+      "summary": {
+        "lt": "Žemaičių šlaitų, kalvų atšlaičių ir skardžių dvasia, Jono Lasickio (1582) paminėta kaip 'Szlaitym pro declivitate' (J. Lasickis 1582, R. Kregždys 2012, N. Vėlius 1996).",
+        "en": "Samogitian animistic spirit of hillsides, ravines, and terraced slopes recorded by Jan Łasicki (1582) as 'Szlaitym pro declivitate' (Łasicki 1582, Kregždys 2012, Vėlius 1996)."
+      },
+      "altNames": "Šlaitis",
+      "keywords": [
+        "Hillside",
+        "Slope guardian",
+        "Terrain spirit",
+        "Landscape deity",
+        "Animistic presence"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/slaitis"
+    },
+    {
+      "slug": "sventaragis",
+      "name": "Šventaragis",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Legendinis kunigaikštis, įkūręs Vilniaus deginimo slėnį",
+        "en": "Legendary Duke who Founded the Vilnius Cremation Valley"
+      },
+      "summary": {
+        "lt": "Šventaragis yra legendinis Lietuvos didysis kunigaikštis, paminėtas Bychovco kronikoje, kuris įkūrė šventąjį deginimo slėnį Neries ir Vilnios santakoje ir įsakė ten deginti visus valdovus.",
+        "en": "Šventaragis is the legendary Lithuanian Grand Duke recorded in the Chronicle of Bychowiec who established the sacred cremation valley at the Neris and Vilnia confluence, decreeing that all Lithuanian rulers be cremated there."
+      },
+      "altNames": "Šventaragis",
+      "keywords": [
+        "cremation valley",
+        "Vilnius",
+        "Šventaragis valley",
+        "pyre",
+        "ruler"
+      ],
+      "accent": "#d78d52",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/sventaragis"
+    },
+    {
+      "slug": "tavalas",
+      "name": "Tavalas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Jėgos dievas — ribų gynėjas",
+        "en": "God of Strength — Protector of Boundaries"
+      },
+      "summary": {
+        "lt": "Tavalas yra lietuvių jėgos ir tvirtybės dievas (Lasickio Tawals).",
+        "en": "Tavalas is the Lithuanian god of physical strength and fortitude, recorded by Łasicki as Tawals."
+      },
+      "altNames": "Tavalas, Tavalis",
+      "keywords": [
+        "Strength",
+        "Fortitude",
+        "Boundaries",
+        "Defense",
+        "Craft power",
+        "Tavalis",
+        "Tavalijs",
+        "Property"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/tavalas"
+    },
+    {
+      "slug": "teliavelis",
+      "name": "Teliavelis",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Mitinis kalvis, nukalęs Saulę ir įmetęs ją į dangų",
+        "en": "Mythical smith who forged the Sun and cast it into the sky"
+      },
+      "summary": {
+        "lt": "Teliavelis yra ankstyvosios lietuvių religijos mitinis kalvis, pirmą kartą paminėtas XIII a. Ipatijaus metraštyje ir 1261 m. Malalos intarpe. Jis nukalė Saulę ir įmetė ją į dangų.",
+        "en": "Teliavelis is the mythical smith of early Lithuanian religion, first recorded in the 13th-century Hypatian Codex and the 1261 Malalas insertion. He forged the Sun and hurled it into the sky."
+      },
+      "altNames": "Teliavelis, Kalevelis, Kalvelis",
+      "keywords": [
+        "blacksmith",
+        "sun",
+        "forge",
+        "creation myth",
+        "cultural hero",
+        "chthonic smith",
+        "Kalvelis",
+        "Debesu kalējs"
+      ],
+      "accent": "#c87832",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/teliavelis"
+    },
+    {
+      "slug": "tiklis",
+      "name": "Tiklis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Tiklis — sėkmingos baigties ir derliaus dievybė",
+        "en": "Tiklis — Deity of Fortunate Success & Propitious Outcomes"
+      },
+      "summary": {
+        "lt": "Žemaičių sėkmės, tinkamumo ir sėkmingo javų augimo dievybė, Jono Lasickio (1582) paminėta kaip 'Tiklium pro fortunato successu' (J. Lasickis 1582, M. Pretorijus XVII a., R. Balsys 2010).",
+        "en": "Samogitian deity of fortunate success and propitious growth recorded by Jan Łasicki (1582) as 'Tiklium pro fortunato successu' (Łasicki 1582, Pretorijus c. 1690, Balsys 2010)."
+      },
+      "altNames": "Tiklis",
+      "keywords": [
+        "Good fortune",
+        "Favorable outcomes",
+        "Luck",
+        "Success",
+        "Blessing"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fate",
+      "url": "https://baltic-gods.lt/pantheon/tiklis"
+    },
+    {
+      "slug": "tiruma-mate",
+      "name": "Tīruma māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Ariamos žemės motė — vagos derlingumo, pasėtų javų ir dirvos globėja",
+        "en": "Mother of the Plowed Field — Sovereign of Furrow Fertility, Sown Grain, and Tilth"
+      },
+      "summary": {
+        "lt": "Tīruma māte (XVII a. Paulio Einhorno šaltinyje minima kaip Lauku māte) — latvių ariamos žemės, sėklų dygimo ir vagos derlingumo deivė. Skirtingai nuo laukinės kosminės Žemės (Zemes māte), ji įkūnija žmogaus įdirbtą lauką, priima pavasario pirmosios vagos duonos ir grūdų aukas bei kartu su Jumžiu nokina javų derlių.",
+        "en": "Tīruma māte (recorded historically by Paul Einhorn in 1649 as Lauku māte) is the Latvian deity of cultivated arable land, furrow germination, and agricultural soil. Distinct from primeval cosmic Earth (Zemes māte), she embodies humanized, worked agricultural land, receiving first-furrow bread and grain offerings in spring and working in tandem with Jumis to nurture ripening cereal crops."
+      },
+      "altNames": "Tīruma māte, Lauko motė, Dirvonų motina",
+      "keywords": [
+        "Plowed field",
+        "Soil fertility",
+        "Furrow",
+        "Lauku māte",
+        "Jumis",
+        "Harvest",
+        "Zemgale"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/tiruma-mate"
+    },
+    {
+      "slug": "udens-mate",
+      "name": "Ūdens māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Gėlo vandens motina, šaltinių ir upių globėja",
+        "en": "Mother of Fresh Water, Guardian of Springs and Rivers"
+      },
+      "summary": {
+        "lt": "Ūdens māte (liet. Vandens motina) — aukščiausioji vidaus gėlųjų vandenų deivė baltų mitologijoje, valdanti upes, ežerus, šventuosius šaltinius bei sodybų šulinius. Būdama gyvybę teikiančio bei gydomojo aušros vandens globėja, ji priima sidabro monetų bei austų juostų aukas ir sergi sakralią ribą tarp šio pasaulio ir vėlių karalystės.",
+        "en": "Ūdens māte is the supreme goddess of inland freshwater in Baltic mythology, presiding over rivers, lakes, sacred springs, and domestic wells. As the guardian of life-giving water and healing dawn springs, she receives silver coin and woven ribbon offerings and oversees the sacred boundary between the living world and the ancestral realm."
+      },
+      "altNames": "Ūdens māte, Vandens motina, Vandens motė",
+      "keywords": [
+        "Fresh water",
+        "Lakes",
+        "Springs",
+        "Wells",
+        "Purity",
+        "Life transitions",
+        "Mātes",
+        "Healing"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/udens-mate"
+    },
+    {
+      "slug": "ugniazaltis",
+      "name": "Ugniažaltis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Ugninis žaltys — šventosios žarijų sargybinis",
+        "en": "The Fiery Snake — Guardian of the Sacred Embers"
+      },
+      "summary": {
+        "lt": "Ugniažaltis yra mitinis ugninis baltų tradicijos žaltys, jungiantis gyvatės sferą su dangiškąja ugnies galia.",
+        "en": "Ugniažaltis is the mythic fire-snake of Baltic tradition, a serpent bridging the chthonic realm with the celestial fire of Perkūnas."
+      },
+      "altNames": "Ugniažaltis",
+      "keywords": [
+        "Fire",
+        "Sacred snake",
+        "Hearth guardian",
+        "Lightning herald",
+        "Liminal power"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/ugniazaltis"
+    },
+    {
+      "slug": "upes-mate",
+      "name": "Upes māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Upių motina — upių valdovė",
+        "en": "Upes māte — Mother of Rivers"
+      },
+      "summary": {
+        "lt": "Upių motina yra latvių upių motinos dvasia (K. Barono dainos, P. Šmits 1918).",
+        "en": "Upes māte is the Latvian mother spirit of rivers (Barons Dainas, Šmits 1918)."
+      },
+      "altNames": "Upių motina",
+      "keywords": [
+        "Rivers",
+        "Flowing water",
+        "Life transitions",
+        "Soul journeys",
+        "Time passage"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/upes-mate"
+    },
+    {
+      "slug": "upinis",
+      "name": "Upinis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Tekančių vandenų ir upių dvasia",
+        "en": "Guardian Spirit of Flowing Waters and Rivers"
+      },
+      "summary": {
+        "lt": "Upinis yra baltų tekančių upių dievybė, Jano Lasickio (1582 m.) paminėta kaip Upinis fluuiorum, šaukta vandens skaidrumui ir saugiam persikėlimui.",
+        "en": "Upinis is the Baltic deity of flowing rivers recorded by Jan Łasicki (1582) as Upinis fluuiorum, invoked for water purity and safe river crossings."
+      },
+      "altNames": "Upinis",
+      "keywords": [
+        "Rivers",
+        "Currents",
+        "Water purity",
+        "Fishermen",
+        "Fords",
+        "Samogitia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/upinis"
+    },
+    {
+      "slug": "usins",
+      "name": "Ūsiņš",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Pavasario šviesos nešėjas ir pirmosios naktigonės ganovas",
+        "en": "Spring light-bringer and herdsman of the first night pasture"
+      },
+      "summary": {
+        "lt": "Latvių pavasario ir žirgų dievybė, atnešanti žalumą, išjojanti į pirmąją naktigonę ir priimanti gaidžio kraują, avižas bei pantāgą ganyklų metų pradžioje.",
+        "en": "The Latvian spring and horse deity who brings green growth, rides to the first pieguļa, and receives rooster blood, oats, and pantāgs at the opening of the pasture year."
+      },
+      "altNames": "Ūsinis, Uschinge",
+      "keywords": [
+        "light",
+        "horses",
+        "spring",
+        "pasture",
+        "pieguļa"
+      ],
+      "accent": "#c9a060",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/usins"
+    },
+    {
+      "slug": "vadatajs",
+      "name": "Vadātājs",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Klaidinanti miško ir pelkių dvasia",
+        "en": "Disorienting Forest and Marsh Spirit"
+      },
+      "summary": {
+        "lt": "Vadātājas yra latvių klaidinanti dvasia arba vaiduoklis, vedantis keliautojus iš kelio tamsiuose miškuose, pelkėse ar kryžkelėse, versdamas juos suktis ratu, kol jie neatsuka drabužių išvirkščiai.",
+        "en": "Vadātājs is a Latvian disorienting spirit or ghost who leads travelers astray in dark forests, peat bogs, or crossroads, causing them to walk in circles until they turn their clothing inside out."
+      },
+      "altNames": "Vadātājas",
+      "keywords": [
+        "disorientation",
+        "marsh spirit",
+        "bog",
+        "forest ghost",
+        "wandering"
+      ],
+      "accent": "#8fa687",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/vadatajs"
+    },
+    {
+      "slug": "vaiva",
+      "name": "Vaiva",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Vaivorykštė — Laumės juosta / Laimos juosta",
+        "en": "The Rainbow — Sash of the Laumės / Belt of Laima"
+      },
+      "summary": {
+        "lt": "Vaiva (Vaivorykštė; latv. Varavīksne / Dieva josta) yra personifikuota vaivorykštė baltų tautosakoje, tradiciškai vadinama Laumės juosta ir vandens siurbliu (straubliu); jos kaip atskiros mergelės literatūrinį įvaizdį įtvirtino V. Krėvė (1912/1921 m.).",
+        "en": "Vaiva (Vaivorykštė; Latvian Varavīksne / Dieva josta) is the personified rainbow in Baltic folklore. Known traditionally as Laumės juosta (Sash of the Laumės) and mythological water-pump (straublys), her literary personification as a maiden was popularized by Vincas Krėvė (1912/1921)."
+      },
+      "altNames": "Vaiva, Vaivorykštė, Vaivora",
+      "keywords": [
+        "Rainbow",
+        "Celestial bridge",
+        "After-storm",
+        "Water cycle",
+        "Laumės juosta",
+        "Vaivora",
+        "Varavīksne",
+        "Laimos juosta"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "water",
+      "url": "https://baltic-gods.lt/pantheon/vaiva"
+    },
+    {
+      "slug": "vaizgantas",
+      "name": "Vaižgantas",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Linų ir kanapių globėjas",
+        "en": "Guardian of flax and hemp"
+      },
+      "summary": {
+        "lt": "Vaižgantas – lietuvių linų ir kanapių dievas, garbintas žemaičių merginų trečią dieną po Ilgių alumi, paplotėliais ir stovėjimu ant vienos kojos.",
+        "en": "Vaižgantas is the Lithuanian god of flax and hemp, honoured by Samogitian maidens on the third day after Ilgės with ale, cakes, and a one-legged standing rite."
+      },
+      "altNames": "Waizganthos, Vaisgamta, Vaisgamtis",
+      "keywords": [
+        "flax",
+        "hemp",
+        "Ilgės",
+        "fibres"
+      ],
+      "accent": "#b8c87a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/vaizgantas"
+    },
+    {
+      "slug": "vakara-mate",
+      "name": "Vakara māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Vakaro motina — vakaro valdovė",
+        "en": "Vakara māte — Mother of Evening"
+      },
+      "summary": {
+        "lt": "Vakaro motina yra latvių vakaro ir saulėlydžio dvasia (K. Barono dainos, H. Biezais 1972).",
+        "en": "Vakara māte is the Latvian spirit of evening and sunset (Barons Dainas, Biezais 1972)."
+      },
+      "altNames": "Vakaro motina",
+      "keywords": [
+        "Evening",
+        "Sunset",
+        "Cattle return",
+        "Hearth-fire",
+        "Rest"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "moon",
+      "url": "https://baltic-gods.lt/pantheon/vakara-mate"
+    },
+    {
+      "slug": "vakarine",
+      "name": "Vakarinė",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Sidabrinis žibintas, guldantis saulę miegoti",
+        "en": "Silver lamp that tucks the sun to rest"
+      },
+      "summary": {
+        "lt": "Vakarinė yra vakaro žvaigždės deivė, Venera sutemų metu. Aušrinės sesuo, ji pakloja Saulei lovą, kai ši leidžiasi į vakarų jūrą.",
+        "en": "Vakarinė is the goddess of the Evening Star, Venus at dusk. Sister of Aušrinė, she prepares Saulė's bed as the sun descends into the western sea."
+      },
+      "altNames": "Vakarinė, Vakaro žvaigždė",
+      "keywords": [
+        "evening star",
+        "venus",
+        "sunset",
+        "twilight",
+        "celestial handmaiden",
+        "sun's bed"
+      ],
+      "accent": "#9370db",
+      "motif": "moon",
+      "url": "https://baltic-gods.lt/pantheon/vakarine"
+    },
+    {
+      "slug": "veja-mate",
+      "name": "Vēja māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Vėjo motina, keturių pasaulio vėjų valdovė",
+        "en": "Mother of the Wind, Sovereign of the Four Cardinal Winds"
+      },
+      "summary": {
+        "lt": "Vēja māte (liet. Vėjo motina) — aukščiausioji oro ir vėjų deivė baltų mitologijoje, valdanti dangiškąsias sroves, audras, pūgas bei keturis pasaulio šalių vėjus (Vėjo sūnus). Veikdama kartu su Jūros motina laivų burėms kelti ir padėdama žemdirbiams vėtyti javus kluone, ji įkūnija ir švelnią oro gyvybę, ir griaunančią vėtrą.",
+        "en": "Vēja māte is the supreme goddess of atmospheric air and winds in Baltic mythology, commanding breezes, gales, storms, and the Four Wind Sons. Partnered with Jūras māte to lift sailing vessels and invoked by farmers to winnow harvest grain, she embodies both gentle aerial nourishment and the furious force of oceanic squalls."
+      },
+      "altNames": "Vēja māte, Vėjo motina, Vėjo motė",
+      "keywords": [
+        "Wind",
+        "Air",
+        "Four cardinal winds",
+        "Sailing",
+        "Winnowing",
+        "Mātes",
+        "Storms",
+        "Kolkasrags"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/veja-mate"
+    },
+    {
+      "slug": "vejopatis",
+      "name": "Vėjopatis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Vakarų lietuvių vėjo viešpats",
+        "en": "Western Lithuanian lord of the wind"
+      },
+      "summary": {
+        "lt": "Vėjopatis — vakarų lietuvių vėjo dievas, pirmą kartą Matas Pretorijus (~1690) aprašė iš dviveidės sparnuotos stovylos Karklėje prie Kuršių marių.",
+        "en": "Vėjopatis is the western Lithuanian wind god first recorded by Matthäus Praetorius (~1690) from a two-faced winged cult figure at Karklė on the Curonian Lagoon."
+      },
+      "altNames": "Wejopatis, Wejpons, Wejdiews, Vėjo dievas",
+      "keywords": [
+        "wind",
+        "fishermen",
+        "Curonian Lagoon",
+        "Praetorius"
+      ],
+      "accent": "#7ab0d4",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/vejopatis"
+    },
+    {
+      "slug": "veles",
+      "name": "Vėlės",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Protėvių vėlės ir išėjusiųjų sielos",
+        "en": "Ancestral Shades and Departed Souls of the Baltic World"
+      },
+      "summary": {
+        "lt": "Vėlės (latviškai: Veļi) yra išėjusiųjų protėvių dvasios ir sielos baltų mitologijoje. Rudenį per Vėlinių (Veļu laiks) šventes gyvieji kvietė vėles į namų pirtį ir už stalo valgyti ceremoninių valgių.",
+        "en": "Vėlės (Latvian: Veļi) are the ancestral spirits and shade souls of deceased human beings in Baltic mythology. During autumn soul-feasts (Vėlinės / Veļu laiks), living descendants welcomed Vėlės into the homestead sauna and dining tables to share ritual meals."
+      },
+      "altNames": "Vėlės",
+      "keywords": [
+        "ancestors",
+        "Vėlinės",
+        "Veļu laiks",
+        "shades",
+        "souls"
+      ],
+      "accent": "#b3c0c9",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/veles"
+    },
+    {
+      "slug": "veliuona",
+      "name": "Veliuona",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Vėlių valdovė",
+        "en": "Mistress of the Dead"
+      },
+      "summary": {
+        "lt": "Veliuona yra lietuvių mirties ir protėvių vėlių karalystės deivė (Lasickio Vielona), iškilmingoji sargė, priimanti mirusius ir sauganti mirties ribą.",
+        "en": "Veliuona is the Lithuanian goddess of death and the realm of ancestral spirits (Łasicki's Vielona), the solemn guardian who receives the departed."
+      },
+      "altNames": "Veliuona, Mirusiųjų Motina, Vėlių Motina, Kapų Motina, Veļu māte",
+      "keywords": [
+        "Death",
+        "Ancestral spirits",
+        "Underworld",
+        "Funerary rites",
+        "Vėlinės",
+        "Veļu māte",
+        "ancestors",
+        "souls"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/veliuona"
+    },
+    {
+      "slug": "velnias",
+      "name": "Velnias",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Daubų ir sandėrių sargas",
+        "en": "Keeper of hollows and bargains"
+      },
+      "summary": {
+        "lt": "Raguotas šešėlis pelkių rūke, vedantis pagarbius keliautojus ir klaidinantis pašaipūnus.",
+        "en": "A horned shadow in marsh fog, guiding wanderers who pay respect and misguiding those who mock."
+      },
+      "altNames": "Velnias, Pinčukas, Jods",
+      "keywords": [
+        "trickster",
+        "forest",
+        "crossroads",
+        "night",
+        "Pinčukas",
+        "Pinčuks",
+        "Jods",
+        "Trickster devil"
+      ],
+      "accent": "#8fa687",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/velnias"
+    },
+    {
+      "slug": "velnio-motina",
+      "name": "Velnio Motina",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Velnio motina — požemio matriarchė",
+        "en": "Mother of Velnias — Underworld Matriarch"
+      },
+      "summary": {
+        "lt": "Velnio motina yra chtoniškoji velnio namų matriarchė ir patarėja baltų stebuklinėse pasakose (ATU 461) bei etiologinėse sakmėse (G. Beresnevičius, 2004 m.).",
+        "en": "Velnio motina is the chthonic matriarch of the devil's household in Baltic folktales (ATU 461, 1121) and etiological legends analyzed by Beresnevičius (2004)."
+      },
+      "altNames": "Velnio motina",
+      "keywords": [
+        "Underworld rulership",
+        "Dark magic",
+        "Source of chthonic forces",
+        "Folktale matriarch",
+        "Iron cauldron"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "fire",
+      "url": "https://baltic-gods.lt/pantheon/velnio-motina"
+    },
+    {
+      "slug": "vetustis",
+      "name": "Vetušis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Vetušis — audros demonas",
+        "en": "Vetušis — Storm Demon"
+      },
+      "summary": {
+        "lt": "Žemaičių audrų, viesulų ir griaunančių vėtrų dvasia, Jono Lasickio (1582) paminėta kaip 'Vetuszim pro tempestate' (J. Lasickis 1582, K. Būga 1958, N. Vėlius 1996).",
+        "en": "Samogitian spirit and demon of violent storms, gales, and destructive squalls recorded by Jan Łasicki (1582) as 'Vetuszim pro tempestate' (Łasicki 1582, Būga 1958, Vėlius 1996)."
+      },
+      "altNames": "Vetušis",
+      "keywords": [
+        "Storm",
+        "Violent wind",
+        "Destruction",
+        "Tempest",
+        "Chaos"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/vetustis"
+    },
+    {
+      "slug": "videvutis",
+      "name": "Videvutis",
+      "role": "Person",
+      "major": false,
+      "epithet": {
+        "lt": "Mitinis karalius ir dvylikos prūsų genčių vienytojas",
+        "en": "Mythic King and Unifier of the Twelve Prussian Tribes"
+      },
+      "summary": {
+        "lt": "Videvutis (Widowuto) yra mitinis VI a. Senovės Prūsijos karalius, aprašytas Simono Grunau (1526 m.). Jis suvienijo dvylika prūsų genčių, nustatė įstatymus ir kartu su broliu Pruteniu aukojosi ant Romovės aukuro.",
+        "en": "Videvutis (Widowuto) is the mythic 6th-century King of Old Prussia recorded by Simon Grunau (1526). He unified the twelve Prussian tribes, established social laws, and ritually immolated himself at Romove alongside his brother Prutenis."
+      },
+      "altNames": "Videvutis",
+      "keywords": [
+        "Old Prussia",
+        "Widowuto",
+        "Romove",
+        "king",
+        "twelve tribes"
+      ],
+      "accent": "#b3c0c9",
+      "motif": "person",
+      "url": "https://baltic-gods.lt/pantheon/videvutis"
+    },
+    {
+      "slug": "vilkacis",
+      "name": "Vilkacis",
+      "role": "Creature",
+      "major": false,
+      "epithet": {
+        "lt": "Lietuvių vilkacis — žmogus, virtęs vilku",
+        "en": "Lithuanian Werewolf — Human Transformed into Wolf"
+      },
+      "summary": {
+        "lt": "Vilkacis — tai žmogus, prakeikimo ar ritualo metu pavirtęs vilku. Priešingai kino siaubo filmams, baltų vilkaciai išsaugo žmogišką intelektą.",
+        "en": "The Vilkacis is a human who has transformed into a wolf through a curse or ritual. Unlike horror-movie werewolves, Baltic vilkaciai retain human intelligence and can fight for good or ill."
+      },
+      "altNames": "Vilkacis",
+      "keywords": [
+        "Werewolf",
+        "Transformation",
+        "Wolf",
+        "Curse",
+        "Strength"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/vilkacis"
+    },
+    {
+      "slug": "vilku-mate",
+      "name": "Vilku māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Vilkų motina — laukinės gamtos ribos ir plėšrūnų pusiausvyros sergėtoja",
+        "en": "Mother of Wolves — Warden of the Wilderness Boundary and Predator Balance"
+      },
+      "summary": {
+        "lt": "Vilku māte (Vilkų motina) — latvių miško dvasia, valdanti vilkų gaujas („Dievo šunelius“) ir tarpininkaujanti tarp laukinės girios bei sodybos bandų. Pavasario ganiavos pradžioje ir rudenį raminama žandų užrakinimo formulėmis (vilka vārdi) bei apeiginiu maistu, ji saugo miško tvarką ir tausoja budrius piemenis.",
+        "en": "Vilku māte is the Latvian ambivalent forest mother presiding over wolf packs ('the hounds of Dievs') and mediating the territorial boundary between untamed wilderness and domestic livestock. Propitiated at the start of grazing seasons and at autumn transitions with jaw-binding formulas (vilka vārdi) and dedicated food, she maintains the ecological balance of the forest while sparing attentive herders."
+      },
+      "altNames": "Vilku māte, Vilkų motina, Vilkamotė",
+      "keywords": [
+        "Wolves",
+        "Livestock protection",
+        "Wild boundary",
+        "Mediation",
+        "Vilka vārdi",
+        "Latvia"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/vilku-mate"
+    },
+    {
+      "slug": "zvaigznes-mate",
+      "name": "Zvaigznes māte",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Žvaigždžių motina — žvaigždžių valdovė",
+        "en": "Zvaigznes māte — Mother of Stars"
+      },
+      "summary": {
+        "lt": "Žvaigždžių motina yra latvių žvaigždžių motinos dvasia (K. Barono dainos, H. Biezais 1972).",
+        "en": "Zvaigznes māte is the Latvian mother spirit of the stars (Barons Dainas, Biezais 1972)."
+      },
+      "altNames": "Žvaigždžių motina",
+      "keywords": [
+        "Stars",
+        "Destiny",
+        "Weaving",
+        "Night sky",
+        "Souls of the dead"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "thunder",
+      "url": "https://baltic-gods.lt/pantheon/zvaigznes-mate"
+    },
+    {
+      "slug": "zaltys",
+      "name": "Žaltys",
+      "role": "Creature",
+      "major": true,
+      "epithet": {
+        "lt": "Šventasis žaltys po akmeniu prie židinio",
+        "en": "Holy grass snake beneath the hearthstone"
+      },
+      "summary": {
+        "lt": "Žaltys — šventoji žalčio gyvatė, laikoma baltų namuose kaip namų sargybinis, maitinama pienu ir saugoma po židiniu — jos nužudymas buvo didžiausia įsivaizduojama šventvagystė.",
+        "en": "The Žaltys is the sacred grass snake kept in Baltic homes as a household guardian, fed milk and given sanctuary beneath the hearth, whose killing was the gravest imaginable sacrilege."
+      },
+      "altNames": "Žaltys",
+      "keywords": [
+        "snake",
+        "household",
+        "sacred",
+        "protection"
+      ],
+      "accent": "#4a9e65",
+      "motif": "creature",
+      "url": "https://baltic-gods.lt/pantheon/zaltys"
+    },
+    {
+      "slug": "zaltvyksles",
+      "name": "Žaltvykslės",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Žaltvykslės — pelkių ugnelės ir chtoninis žalčio kultas",
+        "en": "Žaltvykslės — Marsh Lights & Chthonic Serpent Cult"
+      },
+      "summary": {
+        "lt": "Atmosferinis ir chtoninis pelkių ugnelių (žaltvykslių) bei šventojo namų žalčio kulto reiškinys, aprašytas 1612 m. jėzuitų ataskaitoje ir sakmėse (N. Vėlius 1983, J. Balys 1979).",
+        "en": "Atmospheric and chthonic phenomenon of flickering marsh lights (ignis fatuus) and the sacred grass snake cult documented in 1612 Jesuit reports (Vėlius 1983, Balys 1979)."
+      },
+      "altNames": "Žaltvykslės",
+      "keywords": [
+        "Sacred snake",
+        "Marsh lights",
+        "Household luck",
+        "Chthonic realm",
+        "Fertility"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/zaltvyksles"
+    },
+    {
+      "slug": "zemepatis",
+      "name": "Žemėpatis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Sodybos ir dirbamos žemės šeimininkas",
+        "en": "Lord of the Homestead and Cultivated Earth"
+      },
+      "summary": {
+        "lt": "Žemėpatis (Žemininkas) — senosios lietuvių religijos sodybos, dirbamos žemės ir ūkio gerovės dievas. Kaip Žemynos vyriškasis atitikmuo, jis saugo laukus, ežias, svirnus ir šventąjį naminį žaltį.",
+        "en": "Žemėpatis (also Žemininkas) is the ancient Baltic god of the farmstead, cultivated soil, and domestic prosperity. As the masculine counterpart to Žemyna, he guards the household's fields, boundaries, granaries, and the sacred Žaltys grass snake."
+      },
+      "altNames": "Žemėpatis, Žemėpatys, Žemininkas",
+      "keywords": [
+        "Farmstead",
+        "Cultivated Land",
+        "Boundaries",
+        "Domestic Prosperity",
+        "Žaltys",
+        "Sambariai",
+        "Žemininkas",
+        "Zemes sargs"
+      ],
+      "accent": "#7a8a4a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/zemepatis"
+    },
+    {
+      "slug": "zemyna",
+      "name": "Žemyna",
+      "role": "God",
+      "major": true,
+      "epithet": {
+        "lt": "Derlingos žemės alsavimas",
+        "en": "Breath of fertile soil"
+      },
+      "summary": {
+        "lt": "Ji saugo pulsą po rugių laukais ir samanomis, žadindama sėklas sunkia kantrybe.",
+        "en": "She keeps the pulse under rye fields and moss, waking seeds with heavy patience."
+      },
+      "altNames": "Žemyna",
+      "keywords": [
+        "soil",
+        "harvest",
+        "mounds",
+        "grains"
+      ],
+      "accent": "#9bb07a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/zemyna"
+    },
+    {
+      "slug": "ziburinis",
+      "name": "Žiburinis",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Žiburinis — klaidžiojanti ugnis",
+        "en": "Žiburinis — Will-o'-the-Wisp"
+      },
+      "summary": {
+        "lt": "Žiburinis yra baltų pelkių klaidžiojanti ugnis ir neteisėtų matininkų vėlė Žemaitijoje (G. Beresnevičius 2001, J. Šlekonytė 2012).",
+        "en": "Žiburinis is the Baltic will-o'-the-wisp and spectral revenant of boundary-stone sins in Žemaitija (Beresnevičius 2001, Šlekonytė 2012)."
+      },
+      "altNames": "Žiburinis",
+      "keywords": [
+        "Moral punishment",
+        "Boundary guardian",
+        "Marsh spirit",
+        "Misleading light",
+        "Land sin"
+      ],
+      "accent": "#8a8a6a",
+      "motif": "sun",
+      "url": "https://baltic-gods.lt/pantheon/ziburinis"
+    },
+    {
+      "slug": "zvoruna",
+      "name": "Žvorūna",
+      "role": "God",
+      "major": false,
+      "epithet": {
+        "lt": "Laukinių žvėrių valdovė ir medžioklės globėja",
+        "en": "Sovereign Mistress of wild beasts and the hunt"
+      },
+      "summary": {
+        "lt": "Žvorūna (Žvorūnė) — senoji baltų laukinių žvėrių, plėšrūnų ir medžioklės deivė, minima XIII a. metraščiuose tarp karaliaus Mindaugo dievų. Kartu su Medeina ji valdo miško gyvūniją ir saugo medžioklės moralinę pusiausvyrą.",
+        "en": "Žvorūna (also Žvorūnė) is the ancient Baltic goddess of wild animals, predators, and the hunt, first recorded in 13th-century chronicles among King Mindaugas's deities. Complementing Medeina, she governs forest fauna and enforces the sacred balance of hunting."
+      },
+      "altNames": "Žvorūna, Žvorūnė, Žvėrinė",
+      "keywords": [
+        "Hunt",
+        "Wild Animals",
+        "Forest",
+        "Wolves",
+        "Game",
+        "Medeina"
+      ],
+      "accent": "#4a7a5a",
+      "motif": "earth",
+      "url": "https://baltic-gods.lt/pantheon/zvoruna"
+    }
+  ]
+}

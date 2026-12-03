@@ -1,0 +1,201 @@
+import type { Ability, ChoiceEffect, Race, Trait } from '../types';
+import { CAMPAIGN, RACE_LORE_KEYS } from '../zemaiciai-1398';
+
+const t = (lt: string, en: string, summary: string): Trait => ({ name: { lt, en }, summary });
+const bonus = (ability: Ability, value: number): ChoiceEffect => ({ type: 'statBonus', ability, value });
+const lang = (...ids: string[]): ChoiceEffect => ({ type: 'proficiencyGrant', kind: 'language', ids });
+const prof = (kind: 'skill' | 'tool' | 'armor' | 'weapon', ...ids: string[]): ChoiceEffect => ({ type: 'proficiencyGrant', kind, ids });
+const dv = (range = 60): ChoiceEffect => ({ type: 'darkvision', range });
+
+export const RACES: Race[] = [
+  {
+    id: 'human',
+    name: { lt: 'Žmogus', en: 'Human' },
+    source: 'PHB',
+    size: 'Medium',
+    speed: 30,
+    isDefault: true,
+    effects: [{ type: 'languageSlots', count: 1 }],
+    traits: [t('Universalumas', 'Ability Score Increase', 'Visos savybės +1.'), t('Kalbos', 'Languages', 'Gimtoji kalba ir viena papildoma.')],
+    subraces: [
+      {
+        id: 'standard', name: { lt: 'Įprastas', en: 'Standard' }, source: 'PHB',
+        effects: [bonus('str', 1), bonus('dex', 1), bonus('con', 1), bonus('int', 1), bonus('wis', 1), bonus('cha', 1)],
+        traits: [],
+      },
+      {
+        id: 'variant',
+        name: { lt: 'Variantas', en: 'Variant Human' },
+        source: 'PHB',
+        effects: [
+          { type: 'statChoice', id: 'variantHuman', count: 2, value: 1 },
+          { type: 'proficiencyChoice', id: 'variantHumanSkill', kind: 'skill', count: 1 },
+          { type: 'featSlot', id: 'race' },
+        ],
+        traits: [t('Variantas', 'Variant Human', 'Dvi savybės +1, vienas įgūdis ir vienas talentas (feat) 1 lygyje.')],
+      },
+    ],
+  },
+  {
+    id: 'customLineage',
+    name: { lt: 'Sava giminė', en: 'Custom Lineage' },
+    source: 'TCoE',
+    size: 'Small/Medium',
+    speed: 30,
+    effects: [
+      { type: 'statChoice', id: 'customLineage', count: 1, value: 2 },
+      { type: 'featSlot', id: 'race' },
+      { type: 'languageSlots', count: 1 },
+      { type: 'featureChoice', id: 'customLineageTrait', label: { lt: 'Tamsoregė ar įgūdis', en: 'Darkvision or Skill' }, count: 1, options: [
+        { id: 'darkvision', name: { lt: 'Tamsoregė', en: 'Darkvision' }, summary: '60 pėdų tamsoregė.', effects: [dv()] },
+        { id: 'skill', name: { lt: 'Įgūdis', en: 'Skill proficiency' }, summary: 'Vienas pasirinktas įgūdis.', effects: [{ type: 'proficiencyChoice', id: 'customLineageSkill', kind: 'skill', count: 1 }] },
+      ] },
+    ],
+    traits: [t('Kintama giminė', 'Variable Trait', '+2 vienai savybei, talentas, tamsoregė arba įgūdis.')],
+  },
+  {
+    id: 'dwarf',
+    name: { lt: 'Nykštukas', en: 'Dwarf' },
+    source: 'PHB',
+    size: 'Medium',
+    speed: 25,
+    effects: [bonus('con', 2), dv(), lang('dwarvish'), prof('weapon', 'battleaxe', 'handaxe', 'lightHammer', 'warhammer'),
+      { type: 'proficiencyChoice', id: 'dwarfTool', kind: 'tool', count: 1, from: ['smithsTools', 'brewersSupplies', 'masonsTools'] }],
+    traits: [
+      t('Tamsoregė', 'Darkvision', '60 pėdų.'),
+      t('Nykštukų atsparumas', 'Dwarven Resilience', 'Pranašumas prieš nuodus, atsparumas nuodų žalai.'),
+      t('Akmens pažinimas', 'Stonecunning', 'Dviguba įgudimo premija Istorijai apie akmens darbus.'),
+      t('Nesulėtinamas', 'Speed', 'Sunkūs šarvai nemažina greičio.'),
+    ],
+    swappable: ['battleaxe', 'handaxe', 'lightHammer', 'warhammer'],
+    subraces: [
+      { id: 'hill', name: { lt: 'Kalvų nykštukas', en: 'Hill Dwarf' }, source: 'PHB', effects: [bonus('wis', 1), { type: 'hpPerLevelBonus', value: 1 }], traits: [t('Nykštukų tvirtumas', 'Dwarven Toughness', '+1 gyvybė kiekvienam lygiui.')] },
+      { id: 'mountain', name: { lt: 'Kalnų nykštukas', en: 'Mountain Dwarf' }, source: 'PHB', effects: [bonus('str', 2), prof('armor', 'light', 'medium')], traits: [t('Šarvų mokymas', 'Dwarven Armor Training', 'Lengvieji ir vidutiniai šarvai.')] },
+    ],
+  },
+  {
+    id: 'elf',
+    name: { lt: 'Elfas', en: 'Elf' },
+    source: 'PHB',
+    size: 'Medium',
+    speed: 30,
+    effects: [bonus('dex', 2), dv(), prof('skill', 'perception'), lang('elvish')],
+    traits: [
+      t('Tamsoregė', 'Darkvision', '60 pėdų.'),
+      t('Laumių protėviai', 'Fey Ancestry', 'Pranašumas prieš apžavus, magija neužmigdo.'),
+      t('Transas', 'Trance', '4 valandų meditacija vietoje miego.'),
+    ],
+    subraces: [
+      { id: 'high', name: { lt: 'Aukštasis elfas', en: 'High Elf' }, source: 'PHB', effects: [bonus('int', 1), prof('weapon', 'longsword', 'shortsword', 'shortbow', 'longbow'), { type: 'spellChoice', id: 'highElfCantrip', count: 1, level: 0, fromClass: 'wizard', ability: 'int' }, { type: 'languageSlots', count: 1 }], traits: [t('Triukas', 'Cantrip', 'Vienas burtininko triukas (INT).')] },
+      { id: 'wood', name: { lt: 'Girių elfas', en: 'Wood Elf' }, source: 'PHB', effects: [bonus('wis', 1), prof('weapon', 'longsword', 'shortsword', 'shortbow', 'longbow'), { type: 'speedBase', value: 35 }], traits: [t('Greitakojis', 'Fleet of Foot', 'Greitis 35 pėdos.'), t('Girių kaukė', 'Mask of the Wild', 'Gali slėptis net lengvai pridengtas gamtos.')] },
+      { id: 'drow', name: { lt: 'Tamsos elfas', en: 'Dark Elf (Drow)' }, source: 'PHB', effects: [bonus('cha', 1), dv(120), prof('weapon', 'rapier', 'shortsword', 'crossbowHand'), { type: 'spellGrant', spells: ['dancingLights'], ability: 'cha', mode: 'innate' }, { type: 'spellGrant', spells: ['faerieFire'], ability: 'cha', mode: 'innate', minLevel: 3 }, { type: 'spellGrant', spells: ['darkness'], ability: 'cha', mode: 'innate', minLevel: 5 }], traits: [t('Saulės jautrumas', 'Sunlight Sensitivity', 'Nepalankumas saulės šviesoje.')] },
+    ],
+  },
+  {
+    id: 'halfling',
+    name: { lt: 'Pusžmogis', en: 'Halfling' },
+    source: 'PHB',
+    size: 'Small',
+    speed: 25,
+    effects: [bonus('dex', 2), lang('halfling')],
+    traits: [t('Sėkmingas', 'Lucky', 'Permetamas 1 ant d20.'), t('Drąsus', 'Brave', 'Pranašumas prieš išgąstį.'), t('Miklus', 'Halfling Nimbleness', 'Prasprūsta pro didesnius.')],
+    subraces: [
+      { id: 'lightfoot', name: { lt: 'Lengvakojis', en: 'Lightfoot' }, source: 'PHB', effects: [bonus('cha', 1)], traits: [t('Natūralus slapukas', 'Naturally Stealthy', 'Slepiasi už didesnio padaro.')] },
+      { id: 'stout', name: { lt: 'Tvirtasis', en: 'Stout' }, source: 'PHB', effects: [bonus('con', 1)], traits: [t('Tvirtumas', 'Stout Resilience', 'Pranašumas prieš nuodus, atsparumas nuodams.')] },
+    ],
+  },
+  {
+    id: 'dragonborn',
+    name: { lt: 'Slibinagimis', en: 'Dragonborn' },
+    source: 'PHB',
+    size: 'Medium',
+    speed: 30,
+    effects: [bonus('str', 2), bonus('cha', 1), lang('draconic'),
+      { type: 'featureChoice', id: 'draconicAncestry', label: { lt: 'Slibino protėvis', en: 'Draconic Ancestry' }, count: 1, options: [
+        ['black', 'Juodasis (rūgštis)', 'Black (acid)'], ['blue', 'Mėlynasis (žaibas)', 'Blue (lightning)'], ['brass', 'Žalvarinis (ugnis)', 'Brass (fire)'],
+        ['bronze', 'Bronzinis (žaibas)', 'Bronze (lightning)'], ['copper', 'Varinis (rūgštis)', 'Copper (acid)'], ['gold', 'Auksinis (ugnis)', 'Gold (fire)'],
+        ['green', 'Žaliasis (nuodai)', 'Green (poison)'], ['red', 'Raudonasis (ugnis)', 'Red (fire)'], ['silver', 'Sidabrinis (šaltis)', 'Silver (cold)'], ['white', 'Baltasis (šaltis)', 'White (cold)'],
+      ].map(([id, lt, en]) => ({ id, name: { lt, en }, summary: 'Kvėpavimo ginklas ir atsparumas šiai žalai.' })) }],
+    traits: [t('Kvėpavimo ginklas', 'Breath Weapon', '2d6 žala (didėja su lygiu), kartą per trumpą poilsį.'), t('Atsparumas', 'Damage Resistance', 'Protėvio žalos tipui.')],
+  },
+  {
+    id: 'gnome',
+    name: { lt: 'Gnomas', en: 'Gnome' },
+    source: 'PHB',
+    size: 'Small',
+    speed: 25,
+    effects: [bonus('int', 2), dv(), lang('gnomish')],
+    traits: [t('Gnomų gudrumas', 'Gnome Cunning', 'Pranašumas INT, WIS, CHA gelbėjimuisi prieš magiją.')],
+    subraces: [
+      { id: 'forest', name: { lt: 'Girių gnomas', en: 'Forest Gnome' }, source: 'PHB', effects: [bonus('dex', 1), { type: 'spellGrant', spells: ['minorIllusion'], ability: 'int', mode: 'innate' }], traits: [t('Kalba su gyvūnėliais', 'Speak with Small Beasts', 'Paprastas bendravimas su mažais gyvūnais.')] },
+      { id: 'rock', name: { lt: 'Uolų gnomas', en: 'Rock Gnome' }, source: 'PHB', effects: [bonus('con', 1), prof('tool', 'tinkersTools')], traits: [t('Meistro žinios', "Artificer's Lore", 'Dviguba premija Istorijai apie prietaisus.'), t('Meistras', 'Tinker', 'Gamina mažus mechanizmus.')] },
+    ],
+  },
+  {
+    id: 'halfElf',
+    name: { lt: 'Puselfis', en: 'Half-Elf' },
+    source: 'PHB',
+    size: 'Medium',
+    speed: 30,
+    effects: [bonus('cha', 2), { type: 'statChoice', id: 'halfElf', count: 2, value: 1, from: ['str', 'dex', 'con', 'int', 'wis'] }, dv(), lang('elvish'), { type: 'languageSlots', count: 1 }, { type: 'proficiencyChoice', id: 'halfElfSkills', kind: 'skill', count: 2 }],
+    traits: [t('Laumių protėviai', 'Fey Ancestry', 'Pranašumas prieš apžavus.'), t('Įgūdžių universalumas', 'Skill Versatility', 'Du pasirinkti įgūdžiai.')],
+  },
+  {
+    id: 'halfOrc',
+    name: { lt: 'Pusorkis', en: 'Half-Orc' },
+    source: 'PHB',
+    size: 'Medium',
+    speed: 30,
+    effects: [bonus('str', 2), bonus('con', 1), dv(), prof('skill', 'intimidation'), lang('orc')],
+    traits: [t('Nepalaužiama ištvermė', 'Relentless Endurance', 'Kartą per ilgą poilsį nukrenta iki 1 gyvybės vietoje 0.'), t('Žiaurūs smūgiai', 'Savage Attacks', 'Kritinis smūgis — papildomas ginklo kauliukas.')],
+  },
+  {
+    id: 'tiefling',
+    name: { lt: 'Velniūkštis', en: 'Tiefling' },
+    source: 'PHB',
+    size: 'Medium',
+    speed: 30,
+    effects: [bonus('cha', 2), bonus('int', 1), dv(), lang('infernal'),
+      { type: 'spellGrant', spells: ['thaumaturgy'], ability: 'cha', mode: 'innate' },
+      { type: 'spellGrant', spells: ['hellishRebuke'], ability: 'cha', mode: 'innate', minLevel: 3 },
+      { type: 'spellGrant', spells: ['darkness'], ability: 'cha', mode: 'innate', minLevel: 5 }],
+    traits: [t('Pragariškas atsparumas', 'Hellish Resistance', 'Atsparumas ugniai.'), t('Pragariškas palikimas', 'Infernal Legacy', 'Thaumaturgy; 3 lyg. Hellish Rebuke; 5 lyg. Darkness.')],
+  },
+  {
+    id: 'goliath',
+    name: { lt: 'Goliatas', en: 'Goliath' },
+    source: 'VGM',
+    size: 'Medium',
+    speed: 30,
+    effects: [bonus('str', 2), bonus('con', 1), prof('skill', 'athletics'), lang('giant')],
+    traits: [t('Akmens ištvermė', "Stone's Endurance", 'Reakcija: sumažina žalą d12 + CON.'), t('Galingas sudėjimas', 'Powerful Build', 'Kelia kaip didesnis.'), t('Kalnų gimtis', 'Mountain Born', 'Pripratęs prie šalčio ir aukščio.')],
+    mpmm: {
+      effects: [prof('skill', 'athletics')],
+      traits: [t('Akmens ištvermė', "Stone's Endurance", 'Reakcija: sumažina žalą d12 + CON, PB kartų per ilgą poilsį.'), t('Galingas sudėjimas', 'Powerful Build', 'Kelia kaip didesnis.'), t('Kalnų gimtis', 'Mountain Born', 'Atsparumas šalčiui.')],
+    },
+  },
+  {
+    id: 'firbolg',
+    name: { lt: 'Firbolgas', en: 'Firbolg' },
+    source: 'VGM',
+    size: 'Medium',
+    speed: 30,
+    effects: [bonus('wis', 2), bonus('str', 1), lang('elvish', 'giant'),
+      { type: 'spellGrant', spells: ['detectMagic', 'disguiseSelf'], ability: 'wis', mode: 'innate' }],
+    traits: [t('Firbolgų magija', 'Firbolg Magic', 'Detect Magic ir Disguise Self kartą per trumpą poilsį.'), t('Paslėptas žingsnis', 'Hidden Step', 'Premijos veiksmu tampa nematomas.'), t('Kalba su žvėrimis ir augalais', 'Speech of Beast and Leaf', 'Riboti pokalbiai su gyvūnais ir augalais.')],
+    mpmm: {
+      effects: [{ type: 'spellGrant', spells: ['detectMagic', 'disguiseSelf'], mode: 'innate' }, { type: 'languageSlots', count: 1 }],
+      traits: [t('Firbolgų magija', 'Firbolg Magic', 'Detect Magic ir Disguise Self kartą per ilgą poilsį.'), t('Paslėptas žingsnis', 'Hidden Step', 'Premijos veiksmu nematomas, PB kartų per ilgą poilsį.')],
+    },
+  },
+];
+
+// Attach Žemaitija 1398 lore from the synced campaign table.
+for (const row of CAMPAIGN.races as { race5e: string; inCampaign: string; note: string }[]) {
+  for (const id of RACE_LORE_KEYS[row.race5e] ?? []) {
+    const race = RACES.find((r) => r.id === id);
+    if (race) race.lore = { archetype: row.inCampaign, note: row.note };
+  }
+}
+
+export const RACE_BY_ID: Record<string, Race> = Object.fromEntries(RACES.map((r) => [r.id, r]));

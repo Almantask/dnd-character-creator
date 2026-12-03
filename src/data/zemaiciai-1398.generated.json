@@ -1,0 +1,3242 @@
+{
+  "rules": {
+    "highlights": [
+      "D&D 5e (2014)",
+      "Pradedame nuo 1 lygio",
+      "PHB ir visi oficialūs priedai",
+      "Be 2024 m. revizijos"
+    ],
+    "paragraphs": [
+      "Žaidžiame D&D 5e (2014) ir pradedame nuo 1 lygio. Galima naudoti PHB ir visus oficialius priedus (Xanathar’s, Tasha’s, Volo’s, Mordenkainen’s ir kt.), įskaitant jų pasirinktines taisykles. Leidžiamos visos oficialios rasės, klasės ir subklasės. 2024 m. revizijos (naujojo PHB) nenaudojame.",
+      "Lentelės žemiau – ne apribojimai, o idėjos, kaip veikėją įvilkti į baltų pasaulį. Rasei ar klasei be atitikmens lentelėje vietą sugalvosime kartu."
+    ]
+  },
+  "requirements": [
+    {
+      "number": 1,
+      "title": "Ryšys su Žemaitija",
+      "description": "Gimęs čia, motina žemaitė, tarnauja bajorui, pabėgo iš Aukštaitijos po 1387-ųjų krikšto…"
+    },
+    {
+      "number": 2,
+      "title": "Kas prarasta",
+      "description": "Sudegintas kaimas, iškirsta giraitė, brolis kryžiuočių nelaisvėje, tėvas žuvo Vilniaus apgultyje."
+    },
+    {
+      "number": 3,
+      "title": "Klausimas apie dievus",
+      "description": "„Kodėl Perkūnas neapgynė Šventaragio?“, „Ar krikščionių Dievas tikras?“"
+    },
+    {
+      "number": 4,
+      "title": "Ryšys su kitu žaidėjo veikėju",
+      "description": "Giminė, skola, bendra praeitis, sena nesantaika."
+    },
+    {
+      "number": 5,
+      "title": "Asmeninis žmogus",
+      "description": "Giminaitis, mokytojas, mylimasis ar priešas, kuris šiame pasaulyje gyvena ir be jūsų."
+    },
+    {
+      "number": 6,
+      "title": "Dvi keistenybės (quirks)",
+      "description": "Įpročiai, iš kurių veikėją atpažįsta: kalbasi su žalčiu po slenksčiu, niekada nevalgo prieš saulėlydį, visur nešiojasi senelio kirvuką, bijo varnų."
+    },
+    {
+      "number": 7,
+      "title": "Dvi stiprybės",
+      "description": "Kuo veikėjas tikrai stiprus, ne tik kovoje: moka susitarti su bet kuo, niekada nepaklysta girioje, prisimena kiekvieną girdėtą dainą, nebijo mirusiųjų."
+    }
+  ],
+  "races": [
+    {
+      "race5e": "Žmogus",
+      "inCampaign": "Žemaitis, aukštaitis, prūsas, rusėnas, totorius, vokietis",
+      "note": "Numatytasis pasirinkimas",
+      "isDefault": true
+    },
+    {
+      "race5e": "Goliath / Firbolg",
+      "inCampaign": "Milžinų palikuonis",
+      "note": "Reta; legendos apie pajūrio milžinus"
+    },
+    {
+      "race5e": "Elf / Half-elf",
+      "inCampaign": "Laumės vaikas",
+      "note": "Žmonės šnabžda, kad motina buvo laumė"
+    },
+    {
+      "race5e": "Halfling / Gnome",
+      "inCampaign": "Barzdukas, kaukų giminė",
+      "note": "Mažas, gyvena po žeme ar medžių šaknyse"
+    },
+    {
+      "race5e": "Dwarf",
+      "inCampaign": "Kalvių giminė, Teliavelio palaiminta",
+      "note": "Arba kaukas-kalvis"
+    },
+    {
+      "race5e": "Tiefling",
+      "inCampaign": "Velnio ženklas",
+      "note": "Ragiukai, ožio kanopa — Pinčiuko „dovana“ giminei"
+    },
+    {
+      "race5e": "Half-orc",
+      "inCampaign": "Vilkatis (vilkolakio kraujas)",
+      "note": "Senoje kampanijoje buvo pusorkis — tinka kaip svetimšalis"
+    }
+  ],
+  "classes": [
+    {
+      "class5e": "Barbarian",
+      "balticEquivalent": "Girių karys, žvėries dvasios vedamas"
+    },
+    {
+      "class5e": "Bard",
+      "balticEquivalent": "Dainius, raudotojas, kanklininkas, vaidila"
+    },
+    {
+      "class5e": "Cleric",
+      "balticEquivalent": "Vaidila / kunigas (Perkūno — Tempest, Žemynos — Life/Nature, Giltinės — Grave); arba krikščionis kunigas!"
+    },
+    {
+      "class5e": "Druid",
+      "balticEquivalent": "Žynys, žolininkė, girių sargas"
+    },
+    {
+      "class5e": "Fighter",
+      "balticEquivalent": "Bajoras raitelis, samdinys, Ordino perbėgėlis"
+    },
+    {
+      "class5e": "Monk",
+      "balticEquivalent": "Retas — totorių ar Bizantijos kovotojas; arba „kūlgrindų bėgikas“"
+    },
+    {
+      "class5e": "Paladin",
+      "balticEquivalent": "Priesaika dievui ar žemei (Oath of the Ancients, Vengeance); arba Ordino perbėgėlis riteris"
+    },
+    {
+      "class5e": "Ranger",
+      "balticEquivalent": "Medžiotojas, pėdsekys, kūlgrindų vedlys"
+    },
+    {
+      "class5e": "Rogue",
+      "balticEquivalent": "Šnipas, kontrabandininkas, pervedėjas (ar dvigubas agentas)"
+    },
+    {
+      "class5e": "Sorcerer",
+      "balticEquivalent": "Žaibo trenktas, milžinų kraujas, laumės palikuonis"
+    },
+    {
+      "class5e": "Warlock",
+      "balticEquivalent": "Sandėris su Velniu, Pinčiuku, Giltine ar laume"
+    },
+    {
+      "class5e": "Wizard",
+      "balticEquivalent": "Retas raštingas žmogus — vienuolyne mokęsis, burtų knygų vagis"
+    },
+    {
+      "class5e": "Artificer",
+      "balticEquivalent": "Iš kryžiuočių išradimus pasisavinęs meistras (Broliai Bombardieriai!)"
+    }
+  ],
+  "backgrounds": [
+    {
+      "background5e": "Acolyte",
+      "inSamogitia": "Vaidila ar vaidilutė prie amžinosios ugnies; arba krikščionių kunigo mokinys",
+      "storyHook": "Kas bus, jei tavo saugomą ugnį kas nors užgesins?"
+    },
+    {
+      "background5e": "Charlatan",
+      "inSamogitia": "Klajojantis „žynys“, netikrų amuletų ir relikvijų pardavėjas",
+      "storyHook": "Prekiauji ir Perkūno kirvukais, ir kryžiukais – kas tavo tikrieji pirkėjai?"
+    },
+    {
+      "background5e": "Criminal",
+      "inSamogitia": "Kontrabandininkas pelkių takais (gintaras, druska, geležis), arklių vagis, kelių plėšikas",
+      "storyHook": "Kas tau skolingas – ir kam skolingas tu?"
+    },
+    {
+      "background5e": "Entertainer",
+      "inSamogitia": "Dainius, raudotoja, kanklininkas",
+      "storyHook": "Žinai dainą apie Durbę, kurios niekas kitas nebedainuoja"
+    },
+    {
+      "background5e": "Folk Hero",
+      "inSamogitia": "Kaimo didvyris: atrėmė reidą, išvedė žmones per kūlgrindą, nudobė vilkatį",
+      "storyHook": "Ką kaimas iš tavęs laukia dabar?"
+    },
+    {
+      "background5e": "Guild Artisan",
+      "inSamogitia": "Kalvis, gintaro meistras, laivadirbys; gildijos – tik Hanzos miestuose",
+      "storyHook": "Ką tavo rankos pagamino tokio, ko negalima parduoti?"
+    },
+    {
+      "background5e": "Hermit",
+      "inSamogitia": "Atsiskyrėlis žynys giraitėje, pasitraukęs po Vilniaus krikšto",
+      "storyHook": "Ką sužinojai vienatvėje, ko negali pasakyti kitiems?"
+    },
+    {
+      "background5e": "Noble",
+      "inSamogitia": "Žemaičių bajoras ar bajoraitė, kurio giminė sėdi krašto taryboje",
+      "storyHook": "Kokią priesaiką tavo giminė yra davusi – ir kam?"
+    },
+    {
+      "background5e": "Knight (Noble variantas)",
+      "inSamogitia": "Bajoras raitelis su savo kariauna; arba Ordino riteris perbėgėlis",
+      "storyHook": "Kas tave seka nuo tada, kai pakeitei pusę?"
+    },
+    {
+      "background5e": "Outlander",
+      "inSamogitia": "Girių žmogus: medžiotojas, drevių bitininkas, pelkių gyventojas",
+      "storyHook": "Kuri giraitė tau šventa ir kodėl?"
+    },
+    {
+      "background5e": "Sage",
+      "inSamogitia": "Raštingas žmogus: vienuolyne mokęsis, LDK kanceliarijos raštininkas, senųjų istorijų rinkėjas",
+      "storyHook": "Kokio rašto ar žinios tu ieškai?"
+    },
+    {
+      "background5e": "Sailor",
+      "inSamogitia": "Nemuno sielininkas, Kuršių marių žvejys, pajūrio jūreivis",
+      "storyHook": "Ką matei upėje, ko niekas nepatikėjo?"
+    },
+    {
+      "background5e": "Pirate (Sailor variantas)",
+      "inSamogitia": "Buvęs Viktualijų brolis – Baltijos piratas, kurį Ordinas šį pavasarį išvijo iš Gotlando",
+      "storyHook": "Kodėl atsidūrei Žemaitijoje – ir kas tavęs ieško?"
+    },
+    {
+      "background5e": "Soldier",
+      "inSamogitia": "Kęstučio ar Vytauto žygių dalyvis; pilies įgulos karys",
+      "storyHook": "Kurio mūšio niekada nepamirši?"
+    },
+    {
+      "background5e": "Mercenary Veteran (SCAG)",
+      "inSamogitia": "Samdinys, kovojęs ir už Ordiną, ir prieš jį",
+      "storyHook": "Kieno pinigus paėmei paskutinį kartą?"
+    },
+    {
+      "background5e": "Faction Agent (SCAG)",
+      "inSamogitia": "Šnipas ar pasiuntinys – Vytauto, Jogailos, Ordino ar bajorų tarybos",
+      "storyHook": "Kam iš tikrųjų tarnauji?"
+    },
+    {
+      "background5e": "Far Traveler (SCAG)",
+      "inSamogitia": "Atvykėlis iš toli: Didžiojo Naugardo pirklys, Bizantijos piligrimas, Hanzos prekeivis",
+      "storyHook": "Kas tave atvedė į paskutinę pagonišką žemę?"
+    },
+    {
+      "background5e": "Inheritor (SCAG)",
+      "inSamogitia": "Paveldėtojas: senelio kirvis, laumės dovana, užkeiktas žiedas",
+      "storyHook": "Kas dar nori to, ką paveldėjai?"
+    },
+    {
+      "background5e": "Haunted One (Curse of Strahd)",
+      "inSamogitia": "Žmogus, kurį persekioja vėlė, Giltinė ar vilkatis",
+      "storyHook": "Ką tau šnabžda naktį?"
+    },
+    {
+      "background5e": "Urchin",
+      "inSamogitia": "Našlaitis iš sudeginto kaimo arba Kauno ar Karaliaučiaus gatvių vaikas",
+      "storyHook": "Kas tave išgelbėjo – ir kodėl?"
+    }
+  ],
+  "customBackgroundNote": "Galite sukurti ir savo kilmę. Pagal PHB taisykles ji duoda du įgūdžius, iš viso dvi įrankių ar kalbų žinias ir vieną savybę (feature) iš bet kurios esamos kilmės. Papasakokite idėją – suderinsime kartu.",
+  "languagesNative": "žemaičių / lietuvių",
+  "languages": [
+    {
+      "name": "Vokiečių",
+      "note": "Ordino kalba"
+    },
+    {
+      "name": "Lotynų",
+      "note": "Bažnyčios ir rašto kalba"
+    },
+    {
+      "name": "Rusėnų",
+      "note": "LDK kanceliarijos kalba"
+    },
+    {
+      "name": "Lenkų"
+    },
+    {
+      "name": "Prūsų",
+      "note": "Nykstanti kalba"
+    }
+  ],
+  "questionnaire": {
+    "lead": "Nukopijuokite šią anketą, užpildykite ir atsiųskite man asmeniškai. Veikėjo paslapčių čia nerašykite – jas papasakokite man atskirai.",
+    "basicFields": [
+      {
+        "label": "Vardas",
+        "defaultValue": ""
+      },
+      {
+        "label": "Rasė",
+        "defaultValue": ""
+      },
+      {
+        "label": "Klasė (subklasė)",
+        "defaultValue": ""
+      },
+      {
+        "label": "Lygis",
+        "defaultValue": "1"
+      },
+      {
+        "label": "Kilmė (background)",
+        "defaultValue": ""
+      },
+      {
+        "label": "Iš kur (žemė, kaimas)",
+        "defaultValue": ""
+      },
+      {
+        "label": "Amžius (1398 m.)",
+        "defaultValue": ""
+      },
+      {
+        "label": "Tikėjimas",
+        "defaultValue": ""
+      }
+    ],
+    "essentialsFields": [
+      "1. Ryšys su Žemaitija:",
+      "2. Ką prarado:",
+      "3. Klausimas apie dievus:",
+      "4. Ryšys su kitu žaidėju:",
+      "5. Asmeninis žmogus (giminaitis, mokytojas, mylimasis, priešas):",
+      "6. Dvi keistenybės (quirks):",
+      "7. Dvi stiprybės:"
+    ],
+    "appearanceFields": [
+      "Išvaizda:",
+      "Būdas, įpročiai:",
+      "Ko nori:",
+      "Ko bijo:"
+    ]
+  },
+  "questionnairePlainText": "VEIKĖJO ANKETA · Žemaitija 1398\n\nVEIKĖJAS\n- Vardas: \n- Rasė: \n- Klasė (subklasė): \n- Lygis: 1\n- Kilmė (background): \n- Iš kur (žemė, kaimas): \n- Amžius (1398 m.): \n- Tikėjimas: \n\nBŪTINA PRIEŠ PIRMĄ SESIJĄ\n1. Ryšys su Žemaitija: \n2. Ką prarado: \n3. Klausimas apie dievus: \n4. Ryšys su kitu žaidėju: \n5. Asmeninis žmogus (giminaitis, mokytojas, mylimasis, priešas): \n6. Dvi keistenybės (quirks): \n7. Dvi stiprybės: \n\nIŠVAIZDA IR BŪDAS\n- Išvaizda: \n- Būdas, įpročiai: \n- Ko nori: \n- Ko bijo: \n",
+  "timeline": [
+    {
+      "id": "1236-saules-musis",
+      "date": "1236",
+      "text": "**Saulės mūšis.** Žemaičiai, vadovaujami kunigaikščio Vykinto, prie Šiaulių sutriuškino Kalavijuočių ordiną. Apie tai dainuojama prie laužų.",
+      "key": true
+    },
+    {
+      "id": "1253-1259-mindaugas",
+      "date": "1253, 1259",
+      "text": "karalius Mindaugas užrašė Žemaitiją Livonijos riteriams. Pirmoji „išdavystė“ — žemaičiai jos nepriėmė.",
+      "key": false
+    },
+    {
+      "id": "1260-durbes-musis",
+      "date": "1260 07 13",
+      "text": "**Durbės mūšis.** Didžiausia žemaičių pergalė prieš kryžiuočius; po jo sukilo prūsai, kuršiai, žiemgaliai.",
+      "key": true
+    },
+    {
+      "id": "prusijos-uzkariavimas",
+      "date": "Prieš ~150 metų",
+      "text": "kryžiuočiai užkariavo **Prūsiją**. Prūsų šventvietės sugriautos, jų dievai nutilo. Žemaičiai žino, kas laukia pakrikštytųjų jėga.",
+      "key": false
+    },
+    {
+      "id": "1316-1341-gediminas",
+      "date": "1316–1341",
+      "text": "didysis kunigaikštis **Gediminas** valdė iš Vilniaus. Jo sūnūs Algirdas ir Kęstutis pasidalijo valdžią: **Kęstutis** — Trakai ir Žemaitija.",
+      "key": false
+    },
+    {
+      "id": "1362-kauno-pilis",
+      "date": "1362",
+      "text": "kryžiuočiai sugriovė Kauno pilį.",
+      "key": false
+    },
+    {
+      "id": "1377-jogaila",
+      "date": "1377",
+      "text": "miršta Algirdas. Didysis kunigaikštis — jo sūnus **Jogaila**.",
+      "key": false
+    },
+    {
+      "id": "1380-slaptas-susitarimas",
+      "date": "1380",
+      "text": "Jogaila slapta susitarė su kryžiuočiais prieš savo dėdę Kęstutį (tai paaiškėjo vėliau).",
+      "key": false
+    },
+    {
+      "id": "1381-kestutis",
+      "date": "1381",
+      "text": "Kęstutis nuvertė Jogailą.",
+      "key": false
+    },
+    {
+      "id": "1382-kreva",
+      "date": "1382",
+      "text": "Jogaila suėmė Kęstutį ir Vytautą per derybas. **Kęstutis rastas pasmaugtas Krėvos pilyje.** Vytauto motina **Birutė**, Palangos vaidilutė, — paskandinta. Vytautas pabėgo iš Krėvos persirengęs tarnaite. Jogaila pažadėjo Ordinui Žemaitiją iki Dubysos.",
+      "key": true
+    },
+    {
+      "id": "1383-1384-vygandas",
+      "date": "1383–1384",
+      "text": "Vytautas pas kryžiuočius. Pakrikštytas vardu **Vygandas**. Užrašė Ordinui Žemaitiją. Žemaičiai su juo kartu puolė Trakus ir Vilnių. Paskui Vytautas susitaikė su Jogaila ir **sudegino kryžiuočių pilis Panemunėje**.",
+      "key": false
+    },
+    {
+      "id": "1385-1386-krevos-sutartis",
+      "date": "1385–1386",
+      "text": "Krėvos sutartis. Jogaila pakrikštytas, vedė Lenkijos karalienę **Jadvygą** ir tapo **Lenkijos karaliumi**.",
+      "key": false
+    },
+    {
+      "id": "1387-krikstas",
+      "date": "1387",
+      "text": "**Aukštaitijos ir Vilniaus krikštas.** Šventaragio slėnyje užgesinta amžinoji ugnis, iškirsti šventieji ąžuolai, užmušti žalčiai; ant Perkūno šventyklos pamatų — katedra. Sakoma, kad visos šventos baltų dvasios perbėgo į Žemaitiją.",
+      "key": true
+    },
+    {
+      "id": "1389-medininkai",
+      "date": "1389",
+      "text": "kryžiuočiai užpuolė Medininkų žemę. Žemaičiai (sako, vadovaujami didiko **Rakučio**) juos sumušė, o paimtą **Klaipėdos komtūrą paaukojo dievams**.",
+      "key": true
+    },
+    {
+      "id": "1389-1392-vytautas",
+      "date": "1389–1392",
+      "text": "Vytautas vėl kariavo su Jogaila, vėl buvo pas kryžiuočius, vėl užrašė jiems Žemaitiją. Žemaičiai tada jį vadino savo **karaliumi**. 1390 m. Vilnių apgulė kryžiuočiai su svečiais iš Anglijos.",
+      "key": false
+    },
+    {
+      "id": "1392-astrava",
+      "date": "1392",
+      "text": "Astravos sutartis. Vytautas susitaikė su Jogaila ir tapo **Lietuvos valdovu**. Žemaičiai liko be savo vado.",
+      "key": false
+    },
+    {
+      "id": "1393-jungingenas",
+      "date": "1393",
+      "text": "Vokiečių ordino didysis magistras — **Konradas fon Jungingenas**.",
+      "key": false
+    },
+    {
+      "id": "1394-vilnius",
+      "date": "1394",
+      "text": "didelis kryžiuočių žygis į Vilnių — nesėkmingas.",
+      "key": false
+    },
+    {
+      "id": "1395-smolenskas",
+      "date": "1395",
+      "text": "Vytautas užėmė Smolenską.",
+      "key": false
+    },
+    {
+      "id": "1397-totoriai",
+      "date": "1397",
+      "text": "mirė Jogailos brolis Skirgaila. Vytautas kariavo su totoriais; Trakuose apgyvendino totorius ir karaimus.",
+      "key": false
+    },
+    {
+      "id": "tochtamysas",
+      "date": "Prieš kelerius metus",
+      "text": "į Lietuvą atbėgo Aukso Ordos nuverstas chanas **Tochtamyšas** su tūkstančiais raitelių. Jis žada Vytautui visą Rusią ir Maskvą, jei šis padės jam atgauti sostą.",
+      "key": false
+    },
+    {
+      "id": "1398-salynas",
+      "date": "1398 10 12",
+      "text": "**Salyno sutartis.** Vytautas ir magistras Konradas fon Jungingenas pasirašė „amžinąją taiką“. **Žemaitija iki Nevėžio atiduota Ordinui.** Vytautas pažadėjo padėti kryžiuočiams tramdyti žemaičius. Žemaičiams niekas nepranešė.",
+      "key": true
+    },
+    {
+      "id": "1398-ruduo",
+      "date": "1398 ruduo",
+      "text": "Nemunu atplaukia Ordino laivai su kalkėmis, akmenimis ir kirtėjais. Prie Dubysos ir Nemuno pradedamos statyti pilys **Dubysenburgas** ir **Friedeburgas**. Bajorai verčiami atiduoti savo vaikus **įkaitais** į Prūsijos pilis. Ordino kapelionai ir vienuoliai pradeda kirsti šventąsias giraites.",
+      "key": true
+    }
+  ],
+  "currency": [
+    {
+      "id": "denaras",
+      "ltName": "1 Denaras (arba Penigas)",
+      "altName": "Penigas",
+      "dndCode": "1 CP",
+      "dndFull": "Copper Piece",
+      "conversion": "Bazinis smulkus vienetas",
+      "description": "Smulkiausia moneta (Vytauto laikų mažas denaras su Gediminaičių stulpais arba ietigaliu). Naudojama kasdieniam duonos kepalui, bokalui alaus ar paprastai vakarienei įsigyti.",
+      "badgeColor": "from-amber-800 to-orange-900 border-amber-600/60 text-amber-200"
+    },
+    {
+      "id": "grasis",
+      "ltName": "1 Grašis (Prahos grašis)",
+      "altName": "Prahos grašis",
+      "dndCode": "1 SP",
+      "dndFull": "Silver Piece",
+      "conversion": "1 Grašis = 10 Denarų",
+      "description": "Pagrindinė kasdienės prekybos sidabrinė moneta (1 Grašis = 10 Denarų). Už kelis grašius gausite sočią užeigos vakarienę, kelionės davinį ar tvarkingą nakvynę.",
+      "badgeColor": "from-slate-600 to-slate-800 border-slate-300/60 text-slate-100"
+    },
+    {
+      "id": "auksinas",
+      "ltName": "1 Auksinas (Dukatas)",
+      "altName": "Vengriškas dukatas / Puskapė grašių",
+      "dndCode": "1 GP",
+      "dndFull": "Gold Piece",
+      "conversion": "1 Auksinas = 10 Grašių = 100 Denarų",
+      "description": "Didelės vertės vengriškas auksinis dukatas arba puskapė grašių (1 Auksinas = 10 Grašių = 100 Denarų). Tokiais pinigais atsiskaito pirkliai, bajorai ir patyrę nuotykių ieškotojai.",
+      "badgeColor": "from-yellow-600 to-amber-700 border-yellow-300/80 text-yellow-100"
+    },
+    {
+      "id": "kapa",
+      "ltName": "1 Sidabro lydinys (Kapa / Rublis)",
+      "altName": "Kapa / Lietuviškas rublis",
+      "dndCode": "10 GP (1 PP)",
+      "dndFull": "Platinum Piece",
+      "conversion": "1 Kapa = 10 Auksinų = 100 Grašių = 1000 Denarų",
+      "description": "Sunkus sidabro lydinys (kapa arba rublis), atitinkantis 10 GP (1 PP – Platinum Piece). Naudojamas stambiems sandoriams, žirgams, brangiems ginklams ar kunigaikščių dovanoms.",
+      "badgeColor": "from-indigo-800 to-slate-900 border-indigo-300/70 text-indigo-100"
+    }
+  ],
+  "shopAliases": [
+    {
+      "id": "backpack",
+      "name": "Tošinis krepšys / Kašikas",
+      "dndTerm": "Backpack",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "ball-bearings",
+      "name": "Geležiniai šratai (1000 vnt.)",
+      "dndTerm": "Ball bearings",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "bedroll",
+      "name": "Kailinis guolis",
+      "dndTerm": "Bedroll",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "bell",
+      "name": "Žalvarinis skambutis",
+      "dndTerm": "Bell",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "blanket",
+      "name": "Stora vilnonė gūnia",
+      "dndTerm": "Blanket",
+      "price": "5 grašiai (5 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "block-and-tackle",
+      "name": "Skriemulys su virve",
+      "dndTerm": "Block and tackle",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "book",
+      "name": "Rankraštinė knyga / Kronika",
+      "dndTerm": "Book",
+      "price": "25 auksinai (25 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "caltrops",
+      "name": "Geležiniai „ežiai“ (20 vnt. maišelis)",
+      "dndTerm": "Caltrops (bag of 20)",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "candle",
+      "name": "Vaško arba lajaus žvakė",
+      "dndTerm": "Candle",
+      "price": "1 denaras (1 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "chain-10ft",
+      "name": "Geležinė grandinė (3 m)",
+      "dndTerm": "Chain (10 feet)",
+      "price": "5 auksinai (5 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "chalk",
+      "name": "Kreidos gabalėlis",
+      "dndTerm": "Chalk (1 piece)",
+      "price": "1 denaras (1 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "chest",
+      "name": "Kaustyta skrynia",
+      "dndTerm": "Chest",
+      "price": "5 auksinai (5 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "climbers-kit",
+      "name": "Drevininko (kopimo) įrankiai – Geinys",
+      "dndTerm": "Climber's kit",
+      "price": "25 auksinai (25 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "crowbar",
+      "name": "Geležinis laužtuvas (Dalba)",
+      "dndTerm": "Crowbar",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "fishing-tackle",
+      "name": "Žvejybos reikmenys",
+      "dndTerm": "Fishing tackle",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "flask-or-tankard",
+      "name": "Bokalas / Plokščia gertuvė",
+      "dndTerm": "Flask or tankard",
+      "price": "2 denarai (2 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "glass-bottle",
+      "name": "Hanzos stiklo butelis",
+      "dndTerm": "Bottle, glass",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "grappling-hook",
+      "name": "Geležinis kablys („Katė“)",
+      "dndTerm": "Grappling hook",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "hammer",
+      "name": "Plaktukas",
+      "dndTerm": "Hammer",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "hourglass",
+      "name": "Smėlio laikrodis",
+      "dndTerm": "Hourglass",
+      "price": "25 auksinai (25 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "hunting-trap",
+      "name": "Geležiniai spąstai žvėrims",
+      "dndTerm": "Hunting trap",
+      "price": "5 auksinai (5 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "ink-bottle",
+      "name": "Ąžuolo gumbų rašalas",
+      "dndTerm": "Ink (1 ounce bottle)",
+      "price": "10 auksinų / 1 kapa (10 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "ink-pen",
+      "name": "Žąsies plunksna",
+      "dndTerm": "Ink pen",
+      "price": "2 denarai (2 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "iron-pot",
+      "name": "Geležinis katilas",
+      "dndTerm": "Pot, iron",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "iron-spikes",
+      "name": "Didelės kaltinės vinys (10 vnt.)",
+      "dndTerm": "Spikes, iron (10)",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "jug-or-pitcher",
+      "name": "Molinis ąsotis",
+      "dndTerm": "Jug or pitcher",
+      "price": "2 denarai (2 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "ladder-10ft",
+      "name": "Medinės kopėčios (3 m)",
+      "dndTerm": "Ladder (10-foot)",
+      "price": "1 grašis (1 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "lamp",
+      "name": "Molinė lajaus lempa",
+      "dndTerm": "Lamp",
+      "price": "5 grašiai (5 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "lock",
+      "name": "Kalvio spyna",
+      "dndTerm": "Lock",
+      "price": "10 auksinų / 1 kapa (10 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "magnifying-glass",
+      "name": "Kalnų krištolo lęšis",
+      "dndTerm": "Magnifying glass",
+      "price": "100 auksinų / 10 kapų (100 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "manacles",
+      "name": "Geležiniai pančiai",
+      "dndTerm": "Manacles",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "merchants-scale",
+      "name": "Pirklio svarstyklės",
+      "dndTerm": "Scale, merchant's",
+      "price": "5 auksinai (5 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "mess-kit",
+      "name": "Kelioninis dubuo ir šaukštas",
+      "dndTerm": "Mess kit",
+      "price": "2 grašiai (2 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "miners-pick",
+      "name": "Kirtiklis",
+      "dndTerm": "Pick, miner's",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "oil-flask",
+      "name": "Sėmenų aliejus / Degutas (indelis)",
+      "dndTerm": "Oil (flask)",
+      "price": "1 grašis (1 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "parchment",
+      "name": "Pergamento lapas",
+      "dndTerm": "Parchment (1 sheet)",
+      "price": "1 grašis (1 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "piton",
+      "name": "Geležiniai pleištai / kabliai (1 vnt.)",
+      "dndTerm": "Piton",
+      "price": "5 denarai (5 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "pole-10ft",
+      "name": "Uosinė kartis (3 m)",
+      "dndTerm": "Pole (10-foot)",
+      "price": "5 denarai (5 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "portable-ram",
+      "name": "Nešiojamas ąžuolinis taranas",
+      "dndTerm": "Ram, portable",
+      "price": "4 auksinai (4 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "rope-hempen",
+      "name": "Kanapinė arba karnos virvė (15 m)",
+      "dndTerm": "Rope, hempen (50 ft)",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "sealing-wax",
+      "name": "Antspaudų vaškas",
+      "dndTerm": "Sealing wax",
+      "price": "5 grašiai (5 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "shovel",
+      "name": "Kaustytas kastuvas",
+      "dndTerm": "Shovel",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "signal-whistle",
+      "name": "Kaulinis švilpukas",
+      "dndTerm": "Signal whistle",
+      "price": "5 denarai (5 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "sledge-hammer",
+      "name": "Sunkus kūjis",
+      "dndTerm": "Hammer, sledge",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "spyglass",
+      "name": "Jūrininkų žiūronas",
+      "dndTerm": "Spyglass",
+      "price": "1000 auksinų / 100 kapų (1000 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "tent-two-person",
+      "name": "Lininė palapinė (dviem)",
+      "dndTerm": "Tent, two-person",
+      "price": "2 auksinai (2 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "tinderbox",
+      "name": "Skiltuvė",
+      "dndTerm": "Tinderbox",
+      "price": "5 grašiai (5 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "torch",
+      "name": "Dervuotas deglas / Balana",
+      "dndTerm": "Torch",
+      "price": "1 denaras (1 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "vial",
+      "name": "Molinis ar raginis buteliukas",
+      "dndTerm": "Vial",
+      "price": "1 auksinas (1 GP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "waterskin",
+      "name": "Odinė gertuvė (Pūslė)",
+      "dndTerm": "Waterskin",
+      "price": "2 grašiai (2 SP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "whetstone",
+      "name": "Galąstuvas (Pustyklė)",
+      "dndTerm": "Whetstone",
+      "price": "1 denaras (1 CP)",
+      "shop": "generalShop"
+    },
+    {
+      "id": "acid",
+      "name": "Alchemiko vitriolis / Rūgštis",
+      "dndTerm": "Acid (vial)",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "alchemists-fire",
+      "name": "Dervos ir sieros ugnies puodynė",
+      "dndTerm": "Alchemist's fire (flask)",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "alchemists-supplies",
+      "name": "Alchemiko indai ir įrankiai",
+      "dndTerm": "Alchemist's supplies",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "amber-beaded-bracelet",
+      "name": "Gintaro karoliukų riešo apyrankė",
+      "dndTerm": "Amber beaded bracelet",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "amber-drop-earrings",
+      "name": "Gintaro lašo auskarai",
+      "dndTerm": "Amber drop earrings",
+      "price": "15 auksinų (15 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "amulet-of-the-drunkard",
+      "name": "Gero midaus pakabukas",
+      "dndTerm": "Amulet of the Drunkard",
+      "price": "250 auksinų (250 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "antitoxin",
+      "name": "Žalčio tulžies ir debesylo priešnuodis",
+      "dndTerm": "Antitoxin (vial)",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "apothecary-scale",
+      "name": "Vaistininko svarstyklėlės",
+      "dndTerm": "Scale, merchant's",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "arcane-focus-amber",
+      "name": "Burtininko gintaro ženklas",
+      "dndTerm": "Arcane focus",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "arcane-focus-crystal",
+      "name": "Baltijos gintaro arba kalnų krištolo akmuo",
+      "dndTerm": "Arcane focus: Crystal",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "arcane-focus-orb",
+      "name": "Perkūnkulkė / Žalvarinė dangaus sfera",
+      "dndTerm": "Arcane focus: Orb",
+      "price": "20 auksinų (20 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "arcane-focus-rod",
+      "name": "Krivio skeptrinis krivūlės kotas",
+      "dndTerm": "Arcane focus: Rod",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "arcane-focus-staff",
+      "name": "Žynio ąžuolinė lazda",
+      "dndTerm": "Arcane focus: Staff",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "arcane-focus-wand",
+      "name": "Šermukšnio arba obels burtų lazdelė",
+      "dndTerm": "Arcane focus: Wand",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "assassins-blood",
+      "name": "Nuodingoji nuokana / Mauda",
+      "dndTerm": "Assassin's Blood",
+      "price": "150 auksinų (150 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "baltic-torc",
+      "name": "Vijinė sidabrinė arba žalvarinė antkaklė",
+      "dndTerm": "Torc / Necklace",
+      "price": "5 GP (žalvarinė) / 25 GP (sidabrinė)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "bone-feather-earrings",
+      "name": "Kaulo ir kranklio plunksnos auskarai",
+      "dndTerm": "Bone & feather earrings",
+      "price": "5 grašiai (5 SP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "book-treatise",
+      "name": "Mokslinė kronika / Traktatas",
+      "dndTerm": "Book",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "bracers-of-archery",
+      "name": "Žalvarinės medžiotojo apyrankės",
+      "dndTerm": "Bracers of Archery",
+      "price": "450 auksinų (450 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "brass-baltic-bracelet",
+      "name": "Juostinė žalvarinė apyrankė su baltiškais raštais",
+      "dndTerm": "Brass bracelet",
+      "price": "2 auksinai (2 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "brass-chime-earrings",
+      "name": "Žalvariniai auskarai su skambučiais",
+      "dndTerm": "Brass chime earrings",
+      "price": "2 auksinai (2 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "brass-serpent-ring",
+      "name": "Įvijinis žalvarinis žalčio žiedas",
+      "dndTerm": "Brass ring / Trinket",
+      "price": "5 grašiai (5 SP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "brooch-of-shielding",
+      "name": "Laimos globos segė / pakabukas",
+      "dndTerm": "Brooch of Shielding",
+      "price": "400 auksinų (400 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "calligraphers-supplies",
+      "name": "Raštininko (Kaligrafo) įrankiai",
+      "dndTerm": "Calligrapher's supplies",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "cartographers-tools",
+      "name": "Žemėlapių braižytojo įrankiai",
+      "dndTerm": "Cartographer's tools",
+      "price": "15 auksinų (15 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "cloak-of-billowing",
+      "name": "Savaime džiūstantis ir nesušlampantis apsiaustas",
+      "dndTerm": "Cloak of Billowing / Waterproof cloak",
+      "price": "80 auksinų (80 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "clockwork-amulet",
+      "name": "Žiniuonio tikslumo pakabukas",
+      "dndTerm": "Clockwork Amulet",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-arcane-lock",
+      "name": "Švino plokštelė ir kalvio kūjelis",
+      "dndTerm": "Arcane Lock (2 lygis)",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-augury",
+      "name": "Kauliniame dėkle drožtos burtų lazdelės",
+      "dndTerm": "Augury / Divination (2/4 lygis)",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-awaken",
+      "name": "Poliruotas agatas arba žemės brangakmenis",
+      "dndTerm": "Awaken (5 lygis)",
+      "price": "1 000 auksinų (1000 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-continual-flame",
+      "name": "Amžinosios ugnies rubino dulkės",
+      "dndTerm": "Continual Flame (2 lygis)",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-find-familiar",
+      "name": "Šventieji smilkalai, sakai ir žolelės",
+      "dndTerm": "Find Familiar (1 lygis)",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-identify",
+      "name": "Didelis upinis perlas ir pelėdos plunksna",
+      "dndTerm": "Identify (1 lygis)",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-magic-circle",
+      "name": "Sidabro ir geležies milteliai",
+      "dndTerm": "Magic Circle (3 lygis)",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-raise-dead",
+      "name": "Karališkas deimantas prikėlimui",
+      "dndTerm": "Raise Dead (5 lygis)",
+      "price": "500 auksinų (500 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "comp-revivify",
+      "name": "Švarus deimantas / Gintaro širdis",
+      "dndTerm": "Revivify (3 lygis)",
+      "price": "300 auksinų (300 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "component-pouch",
+      "name": "Burtų (raganavimo) kapšas",
+      "dndTerm": "Component pouch",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "copper-coil-bracelet",
+      "name": "Vijinė vario vielos apyrankė",
+      "dndTerm": "Copper coil bracelet",
+      "price": "5 grašiai (5 SP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "druidic-focus-general",
+      "name": "Vaidilos / Krivio ženklas",
+      "dndTerm": "Druidic focus",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "druidic-focus-yew",
+      "name": "Kukmedžio lazdelė / lazda",
+      "dndTerm": "Druidic focus: Wooden staff / Yew wand",
+      "price": "5 GP (lazda) / 10 GP (lazdelė)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "druidic-focus-mistletoe",
+      "name": "Šventojo amalo šakelė",
+      "dndTerm": "Druidic focus: Sprig of mistletoe",
+      "price": "1 auksinas (1 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "druidic-focus-totem",
+      "name": "Žvėries kaukolės ir nagų totemas",
+      "dndTerm": "Druidic focus: Totem",
+      "price": "1 auksinas (1 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "earrings-of-message",
+      "name": "Vėjo šnabždesio auskarai",
+      "dndTerm": "Earrings of Message",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "everbright-lantern",
+      "name": "Negęstantis Gabijos žarijos indelis",
+      "dndTerm": "Everbright Lantern / Candle of the Deep",
+      "price": "75 auksinai (75 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "fine-amber-necklace",
+      "name": "Didysis gintaro karolių vėrinys",
+      "dndTerm": "Fine amber necklace",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "forest-glass-bottle",
+      "name": "Žalsvo „miško stiklo“ butelis",
+      "dndTerm": "Bottle, glass",
+      "price": "2 auksinai (2 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "gold-hanseatic-ring",
+      "name": "Auksinis Hanzos pirklių žiedas su granatu",
+      "dndTerm": "Gold ring with gemstone",
+      "price": "75 auksinai (75 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "gunpowder-horn",
+      "name": "Bombardų juodasis parakas (Ragelis)",
+      "dndTerm": "Gunpowder, horn",
+      "price": "35 auksinai (35 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "gunpowder-keg",
+      "name": "Juodojo parako statinaitė",
+      "dndTerm": "Gunpowder, keg",
+      "price": "250 auksinų (250 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "hanseatic-paper",
+      "name": "Hanzos popieriaus lapas",
+      "dndTerm": "Paper (one sheet)",
+      "price": "2 grašiai (2 SP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "healers-kit",
+      "name": "Žolininko tvarstliavos krepšys",
+      "dndTerm": "Healer's kit",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "herbalism-kit",
+      "name": "Žolininko įrankių rinkinys",
+      "dndTerm": "Herbalism kit",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "holy-symbol-amulet",
+      "name": "Šventasis Perkūno arba Saulės medalionas",
+      "dndTerm": "Holy symbol: Amulet",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "holy-water",
+      "name": "Alkos šaltinio / Šventintas vanduo",
+      "dndTerm": "Holy water (flask)",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "horn-of-silent-alarm",
+      "name": "Vėlių balso ragas",
+      "dndTerm": "Horn of Silent Alarm",
+      "price": "90 auksinų (90 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "ink-pen",
+      "name": "Žąsies arba kranklio plunksna",
+      "dndTerm": "Ink pen",
+      "price": "2 denarai (2 CP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "leather-tooth-bracelet",
+      "name": "Pinta odinė apyrankė su žvėries dantimis",
+      "dndTerm": "Leather bracelet / Totem",
+      "price": "1 auksinas (1 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "malice",
+      "name": "Pelkių gailio ir pūkuotės dulkės",
+      "dndTerm": "Malice",
+      "price": "250 auksinų (250 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "oak-gall-ink",
+      "name": "Juodasis ąžuolo gumbų rašalas",
+      "dndTerm": "Ink (1 ounce bottle)",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "oil-alchemy",
+      "name": "Beržo degutas / Sėmenų aliejus",
+      "dndTerm": "Oil (flask)",
+      "price": "1 grašis (1 SP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "oil-of-taggit",
+      "name": "Aguonų ir vilkauogės tepalas",
+      "dndTerm": "Oil of Taggit",
+      "price": "400 auksinų (400 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "orb-of-direction",
+      "name": "Taisymo kaltelis / Šukė",
+      "dndTerm": "Orb of Direction / Time",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "pale-tincture",
+      "name": "Baltosios musmirės lašai",
+      "dndTerm": "Pale Tincture",
+      "price": "250 auksinų (250 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "parchment",
+      "name": "Pergamento lapas (Veršio oda)",
+      "dndTerm": "Parchment (one sheet)",
+      "price": "1 grašis (1 SP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "perfume",
+      "name": "Gintaro ir sakų aliejus",
+      "dndTerm": "Perfume (vial)",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "periapt-of-health",
+      "name": "Žalčio apsaugos nuo ligų talismanas",
+      "dndTerm": "Periapt of Health",
+      "price": "350 auksinų (350 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "periapt-of-wound-closure",
+      "name": "Gyvybės lašo pakabukas",
+      "dndTerm": "Periapt of Wound Closure",
+      "price": "400 auksinų (400 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "poison-basic",
+      "name": "Angies ir kurpelės tepalas",
+      "dndTerm": "Poison, basic (vial)",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "poison-ring",
+      "name": "Nuodytojo žiedas su slėptuve",
+      "dndTerm": "Poison ring",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "poisoners-kit",
+      "name": "Nuodytojo rinkinys",
+      "dndTerm": "Poisoner's kit",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "pot-of-awakening",
+      "name": "Kaukų (arba Aitvaro) puodynė",
+      "dndTerm": "Pot of Awakening",
+      "price": "75 auksinai (75 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "potion-of-greater-healing",
+      "name": "Didysis kunigaikščių teriakas",
+      "dndTerm": "Potion of greater healing",
+      "price": "200 auksinų (200 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "potion-of-healing",
+      "name": "Gyvybės midus / Vaidilos antpilas",
+      "dndTerm": "Potion of healing",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "rare-magic-inks",
+      "name": "Magiškas (aukso ir cinoberio) rašalas",
+      "dndTerm": "Rare inks (for copying spells)",
+      "price": "50 auksinų (50 GP / už 1 burto lygį)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "raw-amber-pendant",
+      "name": "Neapdirbto gintaro pakabukas ant virvelės",
+      "dndTerm": "Arcane focus: Amber pendant",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "ring-of-jumping",
+      "name": "Miško žvėries šuolio žiedas",
+      "dndTerm": "Ring of Jumping",
+      "price": "250 auksinų (250 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "ring-of-mind-shielding",
+      "name": "Tylos ir paslapčių žiedas",
+      "dndTerm": "Ring of Mind Shielding",
+      "price": "450 auksinų (450 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "ring-of-swimming",
+      "name": "Undinės / Vandenio žiedas",
+      "dndTerm": "Ring of Swimming",
+      "price": "300 auksinų (300 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "ring-of-warmth",
+      "name": "Gabijos židinio šilumos žiedas",
+      "dndTerm": "Ring of Warmth",
+      "price": "400 auksinų (400 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "river-pearl-earrings",
+      "name": "Upinių perlų auskarai",
+      "dndTerm": "River pearl earrings",
+      "price": "35 auksinai (35 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "scroll-1st-level",
+      "name": "1 lygio burto ritinys",
+      "dndTerm": "1st Level spell scroll",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "scroll-2nd-level",
+      "name": "2 lygio burto ritinys",
+      "dndTerm": "2nd Level spell scroll",
+      "price": "200 auksinų (200 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "scroll-3rd-level",
+      "name": "3 lygio burto ritinys",
+      "dndTerm": "3rd Level spell scroll",
+      "price": "350 auksinų (350 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "scroll-cantrip",
+      "name": "Paprasto kerėjimo ritinys",
+      "dndTerm": "Cantrip spell scroll",
+      "price": "30 auksinų (30 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "scroll-case",
+      "name": "Tošinis ritinių dėklas",
+      "dndTerm": "Case, map or scroll",
+      "price": "1 auksinas (1 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "sealing-wax",
+      "name": "Antspaudų vaškas",
+      "dndTerm": "Sealing wax",
+      "price": "5 grašiai (5 SP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "signet-ring",
+      "name": "Bajoro arba gildijos antspaudinis žiedas",
+      "dndTerm": "Signet ring",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "silver-amber-ring",
+      "name": "Sidabrinis žiedas su Baltijos gintaru",
+      "dndTerm": "Silver ring / Arcane focus",
+      "price": "15 auksinų (15 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "silver-crescent-earrings",
+      "name": "Sidabriniai mėnulio formos auskarai (Lunulės)",
+      "dndTerm": "Silver crescent earrings",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "silver-locket",
+      "name": "Sidabrinis atverčiamas medalionas",
+      "dndTerm": "Silver locket",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "silver-warrior-armlet",
+      "name": "Storagalė sidabrinė kario apyrankė",
+      "dndTerm": "Silver armlet",
+      "price": "15 auksinų (15 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "soap",
+      "name": "Beržo šarmo ir vaistažolių muilas",
+      "dndTerm": "Soap",
+      "price": "2 denarai (2 CP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "spellbook",
+      "name": "Kaustyta burtų knyga / Tošies sąvadas",
+      "dndTerm": "Spellbook",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "torpor",
+      "name": "Kaukų šaknies / Mandragoros syvai",
+      "dndTerm": "Torpor",
+      "price": "600 auksinų (600 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "truth-serum",
+      "name": "Drignės ir durnaropės nuoviras",
+      "dndTerm": "Truth Serum",
+      "price": "150 auksinų (150 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "unbreakable-arrow",
+      "name": "Nesulūžtančios strėlės",
+      "dndTerm": "Unbreakable Arrow",
+      "price": "10 auksinų / vnt. (50 GP už 5 vnt.)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "vial-magic",
+      "name": "Mažas raginis ar molinis indelis",
+      "dndTerm": "Vial",
+      "price": "1 auksinas (1 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "wyvern-poison",
+      "name": "Tulžinio Aitvaro / Bazilisko nuodai",
+      "dndTerm": "Wyvern Poison",
+      "price": "1 200 auksinų (1200 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "wolf-fang-talisman",
+      "name": "Vilko ilties arba meškos nago talismanas",
+      "dndTerm": "Druidic focus: Totem amulet",
+      "price": "1 auksinas (1 GP)",
+      "shop": "magicShop"
+    },
+    {
+      "id": "cloak-of-billowing",
+      "name": "Savaime džiūstantis ir nesušlampantis apsiaustas",
+      "dndTerm": "Cloak of Billowing / Waterproof cloak",
+      "price": "80 auksinų (80 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-arcane-lock",
+      "name": "Švino plokštelė ir kalvio kūjelis",
+      "dndTerm": "Arcane Lock (2 lygis)",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-augury",
+      "name": "Kauliniame dėkle drožtos burtų lazdelės",
+      "dndTerm": "Augury / Divination (2/4 lygis)",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-awaken",
+      "name": "Poliruotas agatas arba žemės brangakmenis",
+      "dndTerm": "Awaken (5 lygis)",
+      "price": "1 000 auksinų (1000 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-continual-flame",
+      "name": "Amžinosios ugnies rubino dulkės",
+      "dndTerm": "Continual Flame (2 lygis)",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-find-familiar",
+      "name": "Šventieji smilkalai, sakai ir žolelės",
+      "dndTerm": "Find Familiar (1 lygis)",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-identify",
+      "name": "Didelis upinis perlas ir pelėdos plunksna",
+      "dndTerm": "Identify (1 lygis)",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-magic-circle",
+      "name": "Sidabro ir geležies milteliai",
+      "dndTerm": "Magic Circle (3 lygis)",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-raise-dead",
+      "name": "Karališkas deimantas prikėlimui",
+      "dndTerm": "Raise Dead (5 lygis)",
+      "price": "500 auksinų (500 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "comp-revivify",
+      "name": "Švarus deimantas / Gintaro širdis",
+      "dndTerm": "Revivify (3 lygis)",
+      "price": "300 auksinų (300 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "everbright-lantern",
+      "name": "Negęstantis Gabijos žarijos indelis",
+      "dndTerm": "Everbright Lantern / Candle of the Deep",
+      "price": "75 auksinai (75 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "horn-of-silent-alarm",
+      "name": "Vėlių balso ragas",
+      "dndTerm": "Horn of Silent Alarm",
+      "price": "90 auksinų (90 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "orb-of-direction",
+      "name": "Taisymo kaltelis / Šukė",
+      "dndTerm": "Orb of Direction / Time",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "pot-of-awakening",
+      "name": "Kaukų (arba Aitvaro) puodynė",
+      "dndTerm": "Pot of Awakening",
+      "price": "75 auksinai (75 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "scroll-1st-level",
+      "name": "1 lygio burto ritinys",
+      "dndTerm": "1st Level spell scroll",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "scroll-2nd-level",
+      "name": "2 lygio burto ritinys",
+      "dndTerm": "2nd Level spell scroll",
+      "price": "200 auksinų (200 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "scroll-3rd-level",
+      "name": "3 lygio burto ritinys",
+      "dndTerm": "3rd Level spell scroll",
+      "price": "350 auksinų (350 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "scroll-cantrip",
+      "name": "Paprasto kerėjimo ritinys",
+      "dndTerm": "Cantrip spell scroll",
+      "price": "30 auksinų (30 GP)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "unbreakable-arrow",
+      "name": "Nesulūžtančios strėlės",
+      "dndTerm": "Unbreakable Arrow",
+      "price": "10 auksinų / vnt. (50 GP už 5 vnt.)",
+      "shop": "magicShopArcana"
+    },
+    {
+      "id": "amber-beaded-bracelet",
+      "name": "Gintaro karoliukų riešo apyrankė",
+      "dndTerm": "Amber beaded bracelet",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "amber-drop-earrings",
+      "name": "Gintaro lašo auskarai",
+      "dndTerm": "Amber drop earrings",
+      "price": "15 auksinų (15 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "amulet-of-the-drunkard",
+      "name": "Gero midaus pakabukas",
+      "dndTerm": "Amulet of the Drunkard",
+      "price": "250 auksinų (250 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "baltic-torc",
+      "name": "Vijinė sidabrinė arba žalvarinė antkaklė",
+      "dndTerm": "Torc / Necklace",
+      "price": "5 GP (žalvarinė) / 25 GP (sidabrinė)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "bone-feather-earrings",
+      "name": "Kaulo ir kranklio plunksnos auskarai",
+      "dndTerm": "Bone & feather earrings",
+      "price": "5 grašiai (5 SP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "bracers-of-archery",
+      "name": "Žalvarinės medžiotojo apyrankės",
+      "dndTerm": "Bracers of Archery",
+      "price": "450 auksinų (450 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "brass-baltic-bracelet",
+      "name": "Juostinė žalvarinė apyrankė su baltiškais raštais",
+      "dndTerm": "Brass bracelet",
+      "price": "2 auksinai (2 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "brass-chime-earrings",
+      "name": "Žalvariniai auskarai su skambučiais",
+      "dndTerm": "Brass chime earrings",
+      "price": "2 auksinai (2 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "brass-serpent-ring",
+      "name": "Įvijinis žalvarinis žalčio žiedas",
+      "dndTerm": "Brass ring / Trinket",
+      "price": "5 grašiai (5 SP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "brooch-of-shielding",
+      "name": "Laimos globos segė / pakabukas",
+      "dndTerm": "Brooch of Shielding",
+      "price": "400 auksinų (400 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "clockwork-amulet",
+      "name": "Žiniuonio tikslumo pakabukas",
+      "dndTerm": "Clockwork Amulet",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "copper-coil-bracelet",
+      "name": "Vijinė vario vielos apyrankė",
+      "dndTerm": "Copper coil bracelet",
+      "price": "5 grašiai (5 SP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "earrings-of-message",
+      "name": "Vėjo šnabždesio auskarai",
+      "dndTerm": "Earrings of Message",
+      "price": "100 auksinų (100 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "fine-amber-necklace",
+      "name": "Didysis gintaro karolių vėrinys",
+      "dndTerm": "Fine amber necklace",
+      "price": "50 auksinų (50 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "gold-hanseatic-ring",
+      "name": "Auksinis Hanzos pirklių žiedas su granatu",
+      "dndTerm": "Gold ring with gemstone",
+      "price": "75 auksinai (75 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "holy-symbol-amulet",
+      "name": "Šventasis Perkūno arba Saulės medalionas",
+      "dndTerm": "Holy symbol: Amulet",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "leather-tooth-bracelet",
+      "name": "Pinta odinė apyrankė su žvėries dantimis",
+      "dndTerm": "Leather bracelet / Totem",
+      "price": "1 auksinas (1 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "periapt-of-health",
+      "name": "Žalčio apsaugos nuo ligų talismanas",
+      "dndTerm": "Periapt of Health",
+      "price": "350 auksinų (350 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "periapt-of-wound-closure",
+      "name": "Gyvybės lašo pakabukas",
+      "dndTerm": "Periapt of Wound Closure",
+      "price": "400 auksinų (400 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "poison-ring",
+      "name": "Nuodytojo žiedas su slėptuve",
+      "dndTerm": "Poison ring",
+      "price": "25 auksinai (25 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "raw-amber-pendant",
+      "name": "Neapdirbto gintaro pakabukas ant virvelės",
+      "dndTerm": "Arcane focus: Amber pendant",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "ring-of-jumping",
+      "name": "Miško žvėries šuolio žiedas",
+      "dndTerm": "Ring of Jumping",
+      "price": "250 auksinų (250 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "ring-of-mind-shielding",
+      "name": "Tylos ir paslapčių žiedas",
+      "dndTerm": "Ring of Mind Shielding",
+      "price": "450 auksinų (450 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "ring-of-swimming",
+      "name": "Undinės / Vandenio žiedas",
+      "dndTerm": "Ring of Swimming",
+      "price": "300 auksinų (300 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "ring-of-warmth",
+      "name": "Gabijos židinio šilumos žiedas",
+      "dndTerm": "Ring of Warmth",
+      "price": "400 auksinų (400 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "river-pearl-earrings",
+      "name": "Upinių perlų auskarai",
+      "dndTerm": "River pearl earrings",
+      "price": "35 auksinai (35 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "signet-ring",
+      "name": "Bajoro arba gildijos antspaudinis žiedas",
+      "dndTerm": "Signet ring",
+      "price": "5 auksinai (5 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "silver-amber-ring",
+      "name": "Sidabrinis žiedas su Baltijos gintaru",
+      "dndTerm": "Silver ring / Arcane focus",
+      "price": "15 auksinų (15 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "silver-crescent-earrings",
+      "name": "Sidabriniai mėnulio formos auskarai (Lunulės)",
+      "dndTerm": "Silver crescent earrings",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "silver-locket",
+      "name": "Sidabrinis atverčiamas medalionas",
+      "dndTerm": "Silver locket",
+      "price": "10 auksinų (10 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "silver-warrior-armlet",
+      "name": "Storagalė sidabrinė kario apyrankė",
+      "dndTerm": "Silver armlet",
+      "price": "15 auksinų (15 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "wolf-fang-talisman",
+      "name": "Vilko ilties arba meškos nago talismanas",
+      "dndTerm": "Druidic focus: Totem amulet",
+      "price": "1 auksinas (1 GP)",
+      "shop": "magicShopJewelry"
+    },
+    {
+      "id": "battleaxe",
+      "name": "Baltiškas karo kirvis",
+      "dndTerm": "Battleaxe",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "blowgun",
+      "name": "Pučiamasis vamzdelis",
+      "dndTerm": "Blowgun",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "breastplate",
+      "name": "Kaltinis antkrūtinis (Kirasa)",
+      "dndTerm": "Breastplate",
+      "price": "400 auksinų (400 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "chain-mail",
+      "name": "Pilnas grandininis šarvas",
+      "dndTerm": "Chain Mail",
+      "price": "75 auksinai (75 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "chain-shirt",
+      "name": "Grandininiai marškiniai (Kolčuga)",
+      "dndTerm": "Chain Shirt",
+      "price": "50 auksinų (50 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "club",
+      "name": "Medinė buožė / Vėzdas",
+      "dndTerm": "Club",
+      "price": "1 grašis (1 SP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "crossbow-hand",
+      "name": "Vienarankis arbaletas",
+      "dndTerm": "Crossbow, hand",
+      "price": "75 auksinai (75 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "crossbow-heavy",
+      "name": "Sunkusis pilies arbaletas",
+      "dndTerm": "Crossbow, heavy",
+      "price": "50 auksinų (50 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "crossbow-light",
+      "name": "Lengvasis arbaletas (kusza)",
+      "dndTerm": "Crossbow, light",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "dagger",
+      "name": "Peilis / Durklas (Mizerekordija)",
+      "dndTerm": "Dagger",
+      "price": "2 auksinai (2 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "dart",
+      "name": "Svaidomasis smiginys (Pliumbata)",
+      "dndTerm": "Dart",
+      "price": "5 denarai (5 CP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "flail",
+      "name": "Kovos spragilas",
+      "dndTerm": "Flail",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "glaive",
+      "name": "Sovnia / Gleivija",
+      "dndTerm": "Glaive",
+      "price": "20 auksinų (20 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "greataxe",
+      "name": "Dvirankis bardišius",
+      "dndTerm": "Greataxe",
+      "price": "30 auksinų (30 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "greatclub",
+      "name": "Kaustyta kuoka (Kuga)",
+      "dndTerm": "Greatclub",
+      "price": "2 grašiai (2 SP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "greatsword",
+      "name": "Dvirankis kalavijas",
+      "dndTerm": "Greatsword",
+      "price": "50 auksinų (50 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "halberd",
+      "name": "Alebarda",
+      "dndTerm": "Halberd",
+      "price": "20 auksinų (20 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "half-plate",
+      "name": "Bajoro pusiniai plokštiniai šarvai",
+      "dndTerm": "Half Plate",
+      "price": "750 auksinų (750 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "handaxe",
+      "name": "Baltiškas diržo kirvelis",
+      "dndTerm": "Handaxe",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "hide-armor",
+      "name": "Stumbro / Briedžio kailio šarvai",
+      "dndTerm": "Hide",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "javelin",
+      "name": "Sulica (Svaidomoji akstis)",
+      "dndTerm": "Javelin",
+      "price": "5 grašiai (5 SP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "lance",
+      "name": "Raitelio ietis (Kopija)",
+      "dndTerm": "Lance",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "leather-armor",
+      "name": "Virintos odos šarvai",
+      "dndTerm": "Leather",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "light-hammer",
+      "name": "Kalvio plaktukas / Čekanėlis",
+      "dndTerm": "Light hammer",
+      "price": "2 auksinai (2 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "longbow",
+      "name": "Kukmedžio didysis lankas",
+      "dndTerm": "Longbow",
+      "price": "50 auksinų (50 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "longsword",
+      "name": "Pusantrinis kalavijas",
+      "dndTerm": "Longsword",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "mace",
+      "name": "Plunksninė buožė (Šestoperas)",
+      "dndTerm": "Mace",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-adamantine-armor",
+      "name": "Adamantino (dangaus geležies) šarvai",
+      "dndTerm": "Adamantine Armor (DMG p. 150)",
+      "price": "+500 auksinų (+500 GP prie vidutinių ar sunkiųjų šarvų)",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-bangosis-scimitar",
+      "name": "Bangošio mėnesienos kardas",
+      "dndTerm": "Scimitar +1 (Moonlit Wave)",
+      "price": "600 auksinų (600 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-flame-tongue",
+      "name": "Gabijos liepsnos kalavijas",
+      "dndTerm": "Flame Tongue (DMG p. 170)",
+      "price": "4 000 auksinų (4 000 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-moon-touched",
+      "name": "Mėnulio paliestas ginklas (bet koks kalavijas ar kirvis)",
+      "dndTerm": "Moon-Touched Weapon (XGtE p. 138)",
+      "price": "100 auksinų (100 GP) + bazinio ginklo kaina",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-pelkiu-geluonis",
+      "name": "Pelkių geluonis",
+      "dndTerm": "Venom-Runed Dagger +1",
+      "price": "450 auksinų (450 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-perkuno-kujis",
+      "name": "Perkūno kūjis „Griaustinis“",
+      "dndTerm": "Flame-Forged Thunder Warhammer +2",
+      "price": "4 500 auksinų (4 500 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-shield-armor-plus-1",
+      "name": "Užkerėtas skydas +1 arba šarvai +1",
+      "dndTerm": "Shield +1 (Uncommon) / Armor +1 (Rare)",
+      "price": "Skydas +1: 600 GP · Šarvai +1: 1 500 GP + šarvų kaina",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-silvered-weapon",
+      "name": "Pasidabruotas ginklas (arba 10 strėlių)",
+      "dndTerm": "Silvered Weapon (PHB p. 148)",
+      "price": "+100 auksinų (+100 GP prie ginklo)",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-weapon-of-warning",
+      "name": "Sargo / Įspėjantis ginklas",
+      "dndTerm": "Weapon of Warning (DMG p. 213)",
+      "price": "650 auksinų (650 GP) + bazinio ginklo kaina",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-weapon-plus-1",
+      "name": "Meistro užkerėtas ginklas +1 (pasirinktinis)",
+      "dndTerm": "Weapon, +1 (DMG p. 213)",
+      "price": "500 auksinų (500 GP) + bazinio ginklo kaina",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-weapon-plus-2",
+      "name": "Kunigaikščio kalimo ginklas +2 (pasirinktinis)",
+      "dndTerm": "Weapon, +2 (DMG p. 213)",
+      "price": "2 500 auksinų (2 500 GP) + bazinio ginklo kaina",
+      "shop": "smithy"
+    },
+    {
+      "id": "magic-ziemgalio-frost-sword",
+      "name": "Žiemgalio šerkšno kalavijas",
+      "dndTerm": "Frost-Runed Longsword +1",
+      "price": "2 000 auksinų (2 000 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "maul",
+      "name": "Sunkusis karo kūjis",
+      "dndTerm": "Maul",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "morningstar",
+      "name": "Morgenšternas (Dygliuota buožė)",
+      "dndTerm": "Morningstar",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "net",
+      "name": "Kovinis / Medžioklinis tinklas",
+      "dndTerm": "Net",
+      "price": "1 auksinas (1 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "padded-armor",
+      "name": "Siūtinė / Pakulinis pošarvis",
+      "dndTerm": "Padded",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-chest-brigandine",
+      "name": "Kniedyta bajoro brigantina (Liemenė)",
+      "dndTerm": "Brigandine / Studded Vest (Chest Only)",
+      "price": "30 auksinų (30 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-chest-chain-vest",
+      "name": "Grandininė liemenė (Trumpa kolčuga)",
+      "dndTerm": "Chainmail Vest / Haubergeon (Chest Only)",
+      "price": "35 auksinai (35 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-chest-gambeson",
+      "name": "Dygsniuota pošarvio liemenė (Gambesonas)",
+      "dndTerm": "Padded Jerkin (Chest Only)",
+      "price": "3 auksinai (3 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-chest-leather",
+      "name": "Virintos odos antkrūtinis (Liemenė)",
+      "dndTerm": "Boiled Leather Cuirass (Chest Only)",
+      "price": "7 auksinai (7 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-chest-scale",
+      "name": "Žvyninis antkrūtinis (Liemenė)",
+      "dndTerm": "Scale Cuirass (Chest Only)",
+      "price": "35 auksinai (35 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-chest-steel-cuirass",
+      "name": "Plieninė kaltinė kirasa (Atskiras antkrūtinis)",
+      "dndTerm": "Steel Breastplate / Cuirass (Chest Only)",
+      "price": "350 auksinų (350 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-gloves-chain",
+      "name": "Grandininės kario pirštinės",
+      "dndTerm": "Chainmail Gauntlets",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-gloves-leather",
+      "name": "Sutvirtintos odinės kovos pirštinės",
+      "dndTerm": "Reinforced Leather Gloves",
+      "price": "2 auksinai (2 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-gloves-plate",
+      "name": "Plieninės riterio pirštinės (Smėlio laikrodžio tipo)",
+      "dndTerm": "Plate Hourglass Gauntlets",
+      "price": "75 auksinai (75 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-gloves-splint",
+      "name": "Juostinės / Plokštelinės pirštinės",
+      "dndTerm": "Splint / Segmented Gauntlets",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-helmet-aventail",
+      "name": "Šolomas su grandinine barmica",
+      "dndTerm": "Helm with Mail Aventail",
+      "price": "35 auksinai (35 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-helmet-bascinet",
+      "name": "Riterio uždaras bacinetas su antveidžiu",
+      "dndTerm": "Visored Bascinet / Great Helm",
+      "price": "150 auksinų (150 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-helmet-kettle",
+      "name": "Geležinis šlapas (Kapelinas)",
+      "dndTerm": "Kettle Hat / Open Helm",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-helmet-nasal",
+      "name": "Smailus baltiškas šalmas su antveidžiu",
+      "dndTerm": "Pointed Nasal Helm / Spangenhelm",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-helmet-padded-coif",
+      "name": "Dygsniuotas pošalmis / Odinė kepurė",
+      "dndTerm": "Padded Coif / Leather Cap",
+      "price": "1 auksinas (1 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-pants-chain-knee",
+      "name": "Grandininės kelnės su plieniniais antkeliais",
+      "dndTerm": "Mail Chausses with Steel Poleyns & Greaves",
+      "price": "45 auksinai (45 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-pants-padded",
+      "name": "Dygsniuotos pakulinės kelnės (Pošarvio kelnės)",
+      "dndTerm": "Quilted Padded Chausses",
+      "price": "2 auksinai (2 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-pants-plate",
+      "name": "Plieniniai riterio antšlauniai ir antblauzdžiai",
+      "dndTerm": "Plate Cuisses, Poleyns & Greaves",
+      "price": "300 auksinų (300 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-pants-studded",
+      "name": "Kniedytos odinės šarvuotos kelnės",
+      "dndTerm": "Studded Leather Chausses & Greaves",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "pike",
+      "name": "Ilgoji pėstininko ietis (Pika)",
+      "dndTerm": "Pike",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "plate-armor",
+      "name": "Pilni riterio plokštiniai šarvai",
+      "dndTerm": "Plate",
+      "price": "1 500 auksinų (1 500 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "quarterstaff",
+      "name": "Kaustyta kelioninė lazda",
+      "dndTerm": "Quarterstaff",
+      "price": "2 grašiai (2 SP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "rapier",
+      "name": "Končiaras (Estokas)",
+      "dndTerm": "Rapier",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "ring-mail",
+      "name": "Žiediniai šarvai",
+      "dndTerm": "Ring Mail",
+      "price": "30 auksinų (30 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "scale-mail",
+      "name": "Žvyniniai šarvai",
+      "dndTerm": "Scale Mail",
+      "price": "50 auksinų (50 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "scimitar",
+      "name": "Totoriškas kardas / Kordas",
+      "dndTerm": "Scimitar",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "shield",
+      "name": "Baltiška pavėza / Skydas",
+      "dndTerm": "Shield",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "shortbow",
+      "name": "Medžioklinis / Sudėtinis lankas",
+      "dndTerm": "Shortbow",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "shortsword",
+      "name": "Trumpasis kalavijas / Kordas",
+      "dndTerm": "Shortsword",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "sickle",
+      "name": "Pjautuvas",
+      "dndTerm": "Sickle",
+      "price": "1 auksinas (1 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "sling",
+      "name": "Odinė svaidyklė",
+      "dndTerm": "Sling",
+      "price": "1 grašis (1 SP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "spear",
+      "name": "Ietis / Ragotinė",
+      "dndTerm": "Spear",
+      "price": "1 auksinas (1 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "splint-armor",
+      "name": "Plokšteliniai / Juostiniai šarvai",
+      "dndTerm": "Splint",
+      "price": "200 auksinų (200 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "studded-leather-armor",
+      "name": "Kniedyta odinė brigantina",
+      "dndTerm": "Studded Leather",
+      "price": "45 auksinai (45 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "trident",
+      "name": "Žeberklas (Trišakis)",
+      "dndTerm": "Trident",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "war-pick",
+      "name": "Klevcas / Čekanas (Karo kirtiklis)",
+      "dndTerm": "War pick",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "warhammer",
+      "name": "Riteriškas karo plaktukas",
+      "dndTerm": "Warhammer",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "whip",
+      "name": "Odinis rimbas (Bizūnas)",
+      "dndTerm": "Whip",
+      "price": "2 auksinai (2 GP)",
+      "shop": "smithy"
+    },
+    {
+      "id": "part-chest-brigandine",
+      "name": "Kniedyta bajoro brigantina (Liemenė)",
+      "dndTerm": "Brigandine / Studded Vest (Chest Only)",
+      "price": "30 auksinų (30 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-chest-chain-vest",
+      "name": "Grandininė liemenė (Trumpa kolčuga)",
+      "dndTerm": "Chainmail Vest / Haubergeon (Chest Only)",
+      "price": "35 auksinai (35 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-chest-gambeson",
+      "name": "Dygsniuota pošarvio liemenė (Gambesonas)",
+      "dndTerm": "Padded Jerkin (Chest Only)",
+      "price": "3 auksinai (3 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-chest-leather",
+      "name": "Virintos odos antkrūtinis (Liemenė)",
+      "dndTerm": "Boiled Leather Cuirass (Chest Only)",
+      "price": "7 auksinai (7 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-chest-scale",
+      "name": "Žvyninis antkrūtinis (Liemenė)",
+      "dndTerm": "Scale Cuirass (Chest Only)",
+      "price": "35 auksinai (35 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-chest-steel-cuirass",
+      "name": "Plieninė kaltinė kirasa (Atskiras antkrūtinis)",
+      "dndTerm": "Steel Breastplate / Cuirass (Chest Only)",
+      "price": "350 auksinų (350 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-gloves-chain",
+      "name": "Grandininės kario pirštinės",
+      "dndTerm": "Chainmail Gauntlets",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-gloves-leather",
+      "name": "Sutvirtintos odinės kovos pirštinės",
+      "dndTerm": "Reinforced Leather Gloves",
+      "price": "2 auksinai (2 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-gloves-plate",
+      "name": "Plieninės riterio pirštinės (Smėlio laikrodžio tipo)",
+      "dndTerm": "Plate Hourglass Gauntlets",
+      "price": "75 auksinai (75 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-gloves-splint",
+      "name": "Juostinės / Plokštelinės pirštinės",
+      "dndTerm": "Splint / Segmented Gauntlets",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-helmet-aventail",
+      "name": "Šolomas su grandinine barmica",
+      "dndTerm": "Helm with Mail Aventail",
+      "price": "35 auksinai (35 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-helmet-bascinet",
+      "name": "Riterio uždaras bacinetas su antveidžiu",
+      "dndTerm": "Visored Bascinet / Great Helm",
+      "price": "150 auksinų (150 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-helmet-kettle",
+      "name": "Geležinis šlapas (Kapelinas)",
+      "dndTerm": "Kettle Hat / Open Helm",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-helmet-nasal",
+      "name": "Smailus baltiškas šalmas su antveidžiu",
+      "dndTerm": "Pointed Nasal Helm / Spangenhelm",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-helmet-padded-coif",
+      "name": "Dygsniuotas pošalmis / Odinė kepurė",
+      "dndTerm": "Padded Coif / Leather Cap",
+      "price": "1 auksinas (1 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-pants-chain-knee",
+      "name": "Grandininės kelnės su plieniniais antkeliais",
+      "dndTerm": "Mail Chausses with Steel Poleyns & Greaves",
+      "price": "45 auksinai (45 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-pants-padded",
+      "name": "Dygsniuotos pakulinės kelnės (Pošarvio kelnės)",
+      "dndTerm": "Quilted Padded Chausses",
+      "price": "2 auksinai (2 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-pants-plate",
+      "name": "Plieniniai riterio antšlauniai ir antblauzdžiai",
+      "dndTerm": "Plate Cuisses, Poleyns & Greaves",
+      "price": "300 auksinų (300 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "part-pants-studded",
+      "name": "Kniedytos odinės šarvuotos kelnės",
+      "dndTerm": "Studded Leather Chausses & Greaves",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithyArmorParts"
+    },
+    {
+      "id": "battleaxe",
+      "name": "Baltiškas karo kirvis",
+      "dndTerm": "Battleaxe",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "blowgun",
+      "name": "Pučiamasis vamzdelis",
+      "dndTerm": "Blowgun",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "crossbow-hand",
+      "name": "Vienarankis arbaletas",
+      "dndTerm": "Crossbow, hand",
+      "price": "75 auksinai (75 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "crossbow-heavy",
+      "name": "Sunkusis pilies arbaletas",
+      "dndTerm": "Crossbow, heavy",
+      "price": "50 auksinų (50 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "crossbow-light",
+      "name": "Lengvasis arbaletas (kusza)",
+      "dndTerm": "Crossbow, light",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "dart",
+      "name": "Svaidomasis smiginys (Pliumbata)",
+      "dndTerm": "Dart",
+      "price": "5 denarai (5 CP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "flail",
+      "name": "Kovos spragilas",
+      "dndTerm": "Flail",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "glaive",
+      "name": "Sovnia / Gleivija",
+      "dndTerm": "Glaive",
+      "price": "20 auksinų (20 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "greataxe",
+      "name": "Dvirankis bardišius",
+      "dndTerm": "Greataxe",
+      "price": "30 auksinų (30 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "greatsword",
+      "name": "Dvirankis kalavijas",
+      "dndTerm": "Greatsword",
+      "price": "50 auksinų (50 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "halberd",
+      "name": "Alebarda",
+      "dndTerm": "Halberd",
+      "price": "20 auksinų (20 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "lance",
+      "name": "Raitelio ietis (Kopija)",
+      "dndTerm": "Lance",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "longbow",
+      "name": "Kukmedžio didysis lankas",
+      "dndTerm": "Longbow",
+      "price": "50 auksinų (50 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "longsword",
+      "name": "Pusantrinis kalavijas",
+      "dndTerm": "Longsword",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-adamantine-armor",
+      "name": "Adamantino (dangaus geležies) šarvai",
+      "dndTerm": "Adamantine Armor (DMG p. 150)",
+      "price": "+500 auksinų (+500 GP prie vidutinių ar sunkiųjų šarvų)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-bangosis-scimitar",
+      "name": "Bangošio mėnesienos kardas",
+      "dndTerm": "Scimitar +1 (Moonlit Wave)",
+      "price": "600 auksinų (600 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-flame-tongue",
+      "name": "Gabijos liepsnos kalavijas",
+      "dndTerm": "Flame Tongue (DMG p. 170)",
+      "price": "4 000 auksinų (4 000 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-moon-touched",
+      "name": "Mėnulio paliestas ginklas (bet koks kalavijas ar kirvis)",
+      "dndTerm": "Moon-Touched Weapon (XGtE p. 138)",
+      "price": "100 auksinų (100 GP) + bazinio ginklo kaina",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-pelkiu-geluonis",
+      "name": "Pelkių geluonis",
+      "dndTerm": "Venom-Runed Dagger +1",
+      "price": "450 auksinų (450 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-perkuno-kujis",
+      "name": "Perkūno kūjis „Griaustinis“",
+      "dndTerm": "Flame-Forged Thunder Warhammer +2",
+      "price": "4 500 auksinų (4 500 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-shield-armor-plus-1",
+      "name": "Užkerėtas skydas +1 arba šarvai +1",
+      "dndTerm": "Shield +1 (Uncommon) / Armor +1 (Rare)",
+      "price": "Skydas +1: 600 GP · Šarvai +1: 1 500 GP + šarvų kaina",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-silvered-weapon",
+      "name": "Pasidabruotas ginklas (arba 10 strėlių)",
+      "dndTerm": "Silvered Weapon (PHB p. 148)",
+      "price": "+100 auksinų (+100 GP prie ginklo)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-weapon-of-warning",
+      "name": "Sargo / Įspėjantis ginklas",
+      "dndTerm": "Weapon of Warning (DMG p. 213)",
+      "price": "650 auksinų (650 GP) + bazinio ginklo kaina",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-weapon-plus-1",
+      "name": "Meistro užkerėtas ginklas +1 (pasirinktinis)",
+      "dndTerm": "Weapon, +1 (DMG p. 213)",
+      "price": "500 auksinų (500 GP) + bazinio ginklo kaina",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-weapon-plus-2",
+      "name": "Kunigaikščio kalimo ginklas +2 (pasirinktinis)",
+      "dndTerm": "Weapon, +2 (DMG p. 213)",
+      "price": "2 500 auksinų (2 500 GP) + bazinio ginklo kaina",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "magic-ziemgalio-frost-sword",
+      "name": "Žiemgalio šerkšno kalavijas",
+      "dndTerm": "Frost-Runed Longsword +1",
+      "price": "2 000 auksinų (2 000 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "maul",
+      "name": "Sunkusis karo kūjis",
+      "dndTerm": "Maul",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "morningstar",
+      "name": "Morgenšternas (Dygliuota buožė)",
+      "dndTerm": "Morningstar",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "net",
+      "name": "Kovinis / Medžioklinis tinklas",
+      "dndTerm": "Net",
+      "price": "1 auksinas (1 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "pike",
+      "name": "Ilgoji pėstininko ietis (Pika)",
+      "dndTerm": "Pike",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "rapier",
+      "name": "Končiaras (Estokas)",
+      "dndTerm": "Rapier",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "scimitar",
+      "name": "Totoriškas kardas / Kordas",
+      "dndTerm": "Scimitar",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "shortbow",
+      "name": "Medžioklinis / Sudėtinis lankas",
+      "dndTerm": "Shortbow",
+      "price": "25 auksinai (25 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "shortsword",
+      "name": "Trumpasis kalavijas / Kordas",
+      "dndTerm": "Shortsword",
+      "price": "10 auksinų (10 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "sling",
+      "name": "Odinė svaidyklė",
+      "dndTerm": "Sling",
+      "price": "1 grašis (1 SP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "trident",
+      "name": "Žeberklas (Trišakis)",
+      "dndTerm": "Trident",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "war-pick",
+      "name": "Klevcas / Čekanas (Karo kirtiklis)",
+      "dndTerm": "War pick",
+      "price": "5 auksinai (5 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "warhammer",
+      "name": "Riteriškas karo plaktukas",
+      "dndTerm": "Warhammer",
+      "price": "15 auksinų (15 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "whip",
+      "name": "Odinis rimbas (Bizūnas)",
+      "dndTerm": "Whip",
+      "price": "2 auksinai (2 GP)",
+      "shop": "smithyWeapons"
+    },
+    {
+      "id": "horse-draft",
+      "name": "Darbinis ir nešulinis arklys",
+      "dndTerm": "Draft Horse",
+      "price": "",
+      "shop": "stable"
+    },
+    {
+      "id": "horse-warhorse",
+      "name": "Sunkusis bajoro karo žirgas",
+      "dndTerm": "Warhorse",
+      "price": "",
+      "shop": "stable"
+    },
+    {
+      "id": "horse-zemaitukas",
+      "name": "Ištvermingasis žemaitukas",
+      "dndTerm": "Riding Horse",
+      "price": "",
+      "shop": "stable"
+    },
+    {
+      "id": "item-barding-hide",
+      "name": "Žirgo stumbro odos šarvai",
+      "dndTerm": "Barding: Hide",
+      "price": "40 auksinų (40 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "item-barding-leather",
+      "name": "Žirgo virintos odos šarvai",
+      "dndTerm": "Barding: Leather",
+      "price": "40 auksinų (40 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "item-barding-padded",
+      "name": "Žirgo pakulinis pošarvis",
+      "dndTerm": "Barding: Padded",
+      "price": "20 auksinų (20 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "item-barding-studded",
+      "name": "Žirgo kniedytos odos brigantina",
+      "dndTerm": "Barding: Studded Leather",
+      "price": "180 auksinų (180 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "item-bit-and-bridle",
+      "name": "Kamanos ir žąslai",
+      "dndTerm": "Bit and bridle",
+      "price": "2 auksinai (2 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "item-saddle-military",
+      "name": "Bajoro karo balnas",
+      "dndTerm": "Saddle, Military",
+      "price": "20 auksinų (20 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "item-saddle-pack",
+      "name": "Nešulinis balnas",
+      "dndTerm": "Saddle, Pack",
+      "price": "5 auksinai (5 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "item-saddle-riding",
+      "name": "Jojamasis balnas",
+      "dndTerm": "Saddle, Riding",
+      "price": "10 auksinų (10 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "item-saddlebags",
+      "name": "Odiniai balnakrepšiai",
+      "dndTerm": "Saddlebags",
+      "price": "4 auksinai (4 GP)",
+      "shop": "stable"
+    },
+    {
+      "id": "baltic-shield",
+      "name": "Baltiška pavėza (Skydas)",
+      "dndTerm": "Shield",
+      "price": "10 auksinų (10 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "cobblers-tools",
+      "name": "Kurpiaus įrankių rinkinys",
+      "dndTerm": "Cobbler's tools",
+      "price": "5 auksinai (5 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "common-linen-clothes",
+      "name": "Prasti lininiai marškiniai ir sermėga",
+      "dndTerm": "Clothes, common",
+      "price": "5 grašiai (5 SP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "fur-bedroll",
+      "name": "Kailinis guolis (Avikailiai)",
+      "dndTerm": "Bedroll",
+      "price": "1 auksinas (1 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "hide-armor",
+      "name": "Stumbro arba briedžio kailio šarvai",
+      "dndTerm": "Hide",
+      "price": "10 auksinų (10 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "hooded-traveler-tunic",
+      "name": "Vilnonė keliautojo sermėga su gobtuvu",
+      "dndTerm": "Clothes, traveler's",
+      "price": "2 auksinai (2 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "hunting-net",
+      "name": "Medžioklinis tinklas",
+      "dndTerm": "Net",
+      "price": "1 auksinas (1 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "leather-armor",
+      "name": "Virintos odos šarvai",
+      "dndTerm": "Leather",
+      "price": "10 auksinų (10 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "leather-backpack",
+      "name": "Odinis žygio krepšys",
+      "dndTerm": "Backpack",
+      "price": "2 auksinai (2 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "leather-boots",
+      "name": "Odinės naginės / Auliniai batai",
+      "dndTerm": "Clothes, traveler's",
+      "price": "2 auksinai (2 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "leather-whip",
+      "name": "Odinis rimbas (Bizūnas / Botagas)",
+      "dndTerm": "Whip",
+      "price": "2 auksinai (2 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "leatherworkers-tools",
+      "name": "Odadirbio įrankių rinkinys",
+      "dndTerm": "Leatherworker's tools",
+      "price": "5 auksinai (5 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "noble-broadcloth-coat",
+      "name": "Gelumbinis bajoriškas žiponas su austa juosta",
+      "dndTerm": "Clothes, fine",
+      "price": "15 auksinų (15 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "padded-armor",
+      "name": "Siūtinis pakulinis pošarvis",
+      "dndTerm": "Padded",
+      "price": "5 auksinai (5 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "sable-marten-fur-coat",
+      "name": "Sabalo ir kiaunės kailiniai",
+      "dndTerm": "Clothes, fine",
+      "price": "15 auksinų (15 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "studded-leather-armor",
+      "name": "Kniedyta odinė brigantina",
+      "dndTerm": "Studded Leather",
+      "price": "45 auksinai (45 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "vaidila-ceremonial-costume",
+      "name": "Vaidilos ar apeigų kostiumas",
+      "dndTerm": "Clothes, costume",
+      "price": "5 auksinai (5 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "weavers-tools",
+      "name": "Audėjo ir siuvėjo įrankių rinkinys",
+      "dndTerm": "Weaver's tools",
+      "price": "1 auksinas (1 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "white-ceremonial-tunic",
+      "name": "Balta lininė apeiginė tunika (Marška)",
+      "dndTerm": "Clothes, ceremonial (Robes)",
+      "price": "1 auksinas (1 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "woodcarvers-tools",
+      "name": "Lankininko / Medžio drožėjo įrankiai",
+      "dndTerm": "Woodcarver's tools",
+      "price": "1 auksinas (1 GP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "woolen-blanket",
+      "name": "Velta vilnonė gūnia (Apklotas)",
+      "dndTerm": "Blanket",
+      "price": "5 grašiai (5 SP)",
+      "shop": "tailor"
+    },
+    {
+      "id": "drink-ale-gallon",
+      "name": "Medaus gira arba silpnas midus (ąsotis)",
+      "dndTerm": "Ale (gallon)",
+      "price": "2 grašiai",
+      "shop": "tavern"
+    },
+    {
+      "id": "drink-ale-pint",
+      "name": "Miežinis / Dūminis alus (1 bokalas)",
+      "dndTerm": "Ale (pint)",
+      "price": "4 denarai",
+      "shop": "tavern"
+    },
+    {
+      "id": "drink-wine-common",
+      "name": "Smuklės midus / Vynas (taurė)",
+      "dndTerm": "Wine (common)",
+      "price": "2 grašiai",
+      "shop": "tavern"
+    },
+    {
+      "id": "drink-wine-fine",
+      "name": "Kunigaikščių brandintas midus (butelis)",
+      "dndTerm": "Wine (fine)",
+      "price": "10 auksinų",
+      "shop": "tavern"
+    },
+    {
+      "id": "lodging-bath",
+      "name": "Pirtis / Prakaito kubilas",
+      "dndTerm": "Bath",
+      "price": "1 grašis",
+      "shop": "tavern"
+    },
+    {
+      "id": "lodging-comfortable",
+      "name": "Atskiras kambarys (su lova ir langu)",
+      "dndTerm": "Inn (Comfortable)",
+      "price": "8 grašiai",
+      "shop": "tavern"
+    },
+    {
+      "id": "lodging-modest",
+      "name": "Bendras kambarys (Lova su čiužiniu)",
+      "dndTerm": "Inn (Modest)",
+      "price": "5 grašiai",
+      "shop": "tavern"
+    },
+    {
+      "id": "lodging-poor",
+      "name": "Bendras suolas / Aslos grindys",
+      "dndTerm": "Inn (Poor)",
+      "price": "2 grašiai",
+      "shop": "tavern"
+    },
+    {
+      "id": "lodging-squalid",
+      "name": "Šiaudinis gultas tvartelyje",
+      "dndTerm": "Inn (Squalid)",
+      "price": "7 denarai",
+      "shop": "tavern"
+    },
+    {
+      "id": "lodging-wealthy",
+      "name": "Bajorų ložė / Saugi skrynios menė",
+      "dndTerm": "Inn (Wealthy / Aristocratic)",
+      "price": "2 auksinai",
+      "shop": "tavern"
+    },
+    {
+      "id": "meal-comfortable",
+      "name": "Svečių ir pirklių puota (dienai)",
+      "dndTerm": "Meals (Comfortable)",
+      "price": "8 grašiai",
+      "shop": "tavern"
+    },
+    {
+      "id": "meal-modest",
+      "name": "Sotus užeigos maistas (dienai)",
+      "dndTerm": "Meals (Modest)",
+      "price": "5 grašiai",
+      "shop": "tavern"
+    },
+    {
+      "id": "meal-poor",
+      "name": "Paprasta valstiečių vakarienė (dienai)",
+      "dndTerm": "Meals (Poor)",
+      "price": "6 denarai",
+      "shop": "tavern"
+    },
+    {
+      "id": "meal-squalid",
+      "name": "Prasta skurdžio žinia (dienai)",
+      "dndTerm": "Meals (Squalid)",
+      "price": "3 denarai",
+      "shop": "tavern"
+    },
+    {
+      "id": "meal-wealthy",
+      "name": "Bajoriška puota (dienai)",
+      "dndTerm": "Meals (Wealthy / Aristocratic)",
+      "price": "2 auksinai",
+      "shop": "tavern"
+    },
+    {
+      "id": "travel-bread",
+      "name": "Duonos kepalas (kelionei)",
+      "dndTerm": "Loaf of bread",
+      "price": "2 denarai",
+      "shop": "tavern"
+    },
+    {
+      "id": "travel-feed",
+      "name": "Žirgo pašaras (1 dienai)",
+      "dndTerm": "Feed (per day)",
+      "price": "5 denarai",
+      "shop": "tavern"
+    },
+    {
+      "id": "travel-rations",
+      "name": "Rūkyta mėsa / Sūris (kelionei)",
+      "dndTerm": "Rations (1 day)",
+      "price": "5 grašiai",
+      "shop": "tavern"
+    }
+  ]
+}
