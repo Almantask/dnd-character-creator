@@ -12,6 +12,7 @@ import { ITEM_BY_ID } from '../../data/equipment';
 import { LANGUAGE_POOL, NATIVE_LANGUAGE } from '../../data/zemaiciai-1398';
 import { Panel, StepHeading, abilityLabel, skillLabel } from '../ui';
 import { PdfExportButton } from './PdfExportButton';
+import { SheetAbilities } from './SheetAbilities';
 
 const REST: Record<string, string> = { short: 'trumpas poilsis', long: 'ilgas poilsis', dawn: 'aušra' };
 
@@ -76,6 +77,8 @@ export function SheetView() {
           <p className="text-sm mt-1">Monetos: {c.coins.gp} aux., {c.coins.sp} gr., {c.coins.cp} den.</p>
         </Panel>
       </div>
+
+      <SheetAbilities c={c} d={d} />
 
       <details className="ink-card p-3">
         <summary className="cursor-pointer label">Anketa</summary>

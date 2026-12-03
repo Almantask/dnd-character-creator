@@ -6,6 +6,8 @@ import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
 import { abilityLabel, InfoPopover, Panel, SourcePill, StepHeading, toolLabel, useLabel } from '../ui';
 import { ChoiceList, LoreBox } from './shared';
+import { featureCard } from '../../data/abilities';
+import { AbilityRow } from '../abilities/AbilityCard';
 
 export function Step2Class() {
   const draft = useStore((s) => s.draft);
@@ -91,10 +93,25 @@ export function Step2Class() {
           </Panel>
 
           <Panel title={`Savybės iki ${draft.level} lygio`}>
-            <ol className="space-y-1 text-sm">
-              {cls.features.filter((f) => f.level <= draft.level).map((f, i) => (
-                <li key={i}><span className="pill pill-indigo mr-2">{f.level}</span><b>{L(f.name)}</b>{f.summary ? ` — ${f.summary}` : ''}</li>
-              ))}
+            <p className="text-xs text-bark mb-2 ui">Spustelėkite savybę: taikinys, nuotolis, poveikis ir jūsų metimai pagal dabartines savybes.</p>
+            <ol className="text-sm">
+              {[
+                ...cls.features.map((f) => ({ f, sub: undefined as string | undefined })),
+                ...(cls.subclasses.find((s) => s.id === subclassId)?.features ?? []).map((f) => ({ f, sub: subclassId })),
+              ]
+                .filter(({ f }) => f.level <= draft.level)
+                .sort((a, b) => a.f.level - b.f.level)
+                .map(({ f, sub }, i) => (
+                  <li key={i}>
+                    <AbilityRow
+                      title={L(f.name)}
+                      lead={<><span className="pill pill-indigo">{f.level}</span>{sub && <span className="pill pill-lantern">{L(cls.subclasses.find((s) => s.id === sub)!.name)}</span>}</>}
+                      source={featureCard(cls.id, sub, f)}
+                    >
+                      {f.summary && <p>{f.summary}</p>}
+                    </AbilityRow>
+                  </li>
+                ))}
             </ol>
           </Panel>
         </>

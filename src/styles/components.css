@@ -195,3 +195,37 @@
   .seal[data-state='done'].is-fresh { @media (prefers-reduced-motion: no-preference) { animation: seal-stamp 420ms var(--ease-out-back); } }
   @keyframes seal-stamp { 0% { scale: 1.8; opacity: 0; rotate: -20deg; } 100% { scale: 1; opacity: 1; rotate: 0deg; } }
 }
+
+/* ---------- Ability cards: target · range · area, effect, rolls, visual ---------- */
+@layer components {
+  .ability-card { display: grid; gap: .35rem; padding: .6rem .75rem; border: 1.5px solid var(--color-ink-line); border-radius: 4px; background: var(--color-parchment); color: var(--color-ink); color-scheme: light; }
+  .ability-details { color: var(--color-ink); }
+  .ability-facts { display: grid; gap: .4rem; font-size: .9rem; line-height: 1.35; }
+  .af-where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem .6rem; margin: 0; }
+  .af-where dt, .af-label { font-family: var(--font-ui); font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-bark); }
+  .af-where dd { margin: 0; font-weight: 600; }
+  .af-effect { display: flex; flex-wrap: wrap; gap: .3rem .4rem; align-items: baseline; }
+  .af-kinds { display: inline-flex; flex-wrap: wrap; gap: .25rem; }
+  .af-roll-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .35rem .8rem; }
+  .af-rolls { padding: .3rem .5rem; border-left: 3px solid var(--color-gold); background: rgb(201 161 74 / 0.12); border-radius: 0 3px 3px 0; }
+  .af-rolls + .af-rolls { border-left-color: var(--color-lantern); background: rgb(110 38 83 / 0.08); }
+  .af-rolls ul { margin: .1rem 0 0; padding: 0; list-style: none; display: grid; gap: .1rem; }
+  .af-roll-label { color: var(--color-bark); }
+  .af-roll-value { font-family: var(--font-ui); font-size: .85rem; white-space: nowrap; }
+  .af-roll-note { color: var(--color-bark); font-size: .82rem; }
+  .af-upcast { font-family: var(--font-ui); font-size: .75rem; color: var(--color-bark); }
+  .af-visual { margin: 0; font-style: italic; color: var(--color-bark); border-top: 1px dashed rgb(84 61 43 / 0.4); padding-top: .3rem; }
+  .ability-facts.is-compact { font-size: .82rem; gap: .25rem; }
+  .ability-facts.is-compact .af-rolls { padding: .15rem .4rem; }
+  .ability-line { display: inline-flex; flex-wrap: wrap; gap: .25rem .35rem; align-items: baseline; font-family: var(--font-ui); font-size: .72rem; color: var(--color-bark); }
+  @media (max-width: 30rem) { .af-where { grid-template-columns: 1fr 1fr; } }
+}
+@layer components {
+  .ability-row { border-bottom: 1px dashed rgb(84 61 43 / 0.35); padding: .25rem 0; }
+  .ability-row > summary { cursor: pointer; list-style: none; display: flex; gap: .4rem; align-items: baseline; }
+  .ability-row > summary::-webkit-details-marker { display: none; }
+  .ability-row > summary::before { content: '▸'; color: var(--color-bark); transition: rotate var(--dur-fast); flex-shrink: 0; }
+  .ability-row[open] > summary::before { rotate: 90deg; }
+  .ability-row > summary:focus-visible { outline: 2px solid var(--color-amber); outline-offset: 2px; }
+  .ability-row-body { padding: .4rem 0 .3rem 1.1rem; }
+}

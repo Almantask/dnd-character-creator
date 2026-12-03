@@ -7,6 +7,8 @@ import { useStore } from '../../store/characterStore';
 import { Counter, InfoPopover, Panel, StepHeading, useLabel } from '../ui';
 import { Spellbook } from '../spells/Spellbook';
 import { useDerived } from './shared';
+import { spellCard } from '../../data/abilities';
+import { AbilityLine, AbilityPopover } from '../abilities/AbilityCard';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const EMPTY: SpellSelection = { cantrips: [], known: [], spellbook: [], prepared: [] };
@@ -142,10 +144,19 @@ function BonusDrawer({ bonus }: { bonus: ReturnType<typeof bonusSpells> }) {
     <Panel title="+ Bonusiniai burtai" aside={<InfoPopover title="Bonusiniai burtai"><p>Visada paruošti ar žinomi srities, priesaikos, rato, globėjo, rasės ir talentų burtai. Jie neįskaičiuojami į paruoštų ar žinomų burtų limitus.</p></InfoPopover>}>
       <ul className="grid gap-1 text-sm" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}>
         {bonus.map((b, i) => (
-          <li key={`${b.id}-${i}`}>
-            <b>{b.spell ? L(b.spell.name) : b.id}</b>{' '}
-            <span className="pill pill-moss">{b.mode === 'alwaysPrepared' ? 'Visada paruoštas' : b.mode === 'innate' ? 'Įgimtas' : 'Žinomas'}</span>{' '}
-            <span className="text-bark italic">{b.source}</span>
+          <li key={`${b.id}-${i}`} className="flex gap-2 items-start">
+            <div className="min-w-0 flex-1">
+              <b>{b.spell ? L(b.spell.name) : b.id}</b>{' '}
+              <span className="pill pill-moss">{b.mode === 'alwaysPrepared' ? 'Visada paruoštas' : b.mode === 'innate' ? 'Įgimtas' : 'Žinomas'}</span>{' '}
+              <span className="text-bark italic">{b.source}</span>
+              {b.spell && <div><AbilityLine source={spellCard(b.spell)} opts={{ spellAbility: b.ability }} /></div>}
+            </div>
+            {b.spell && (
+              <AbilityPopover title={L(b.spell.name)} source={spellCard(b.spell)} opts={{ spellAbility: b.ability }}>
+                <p className="ui text-xs text-bark">{b.spell.range} · {b.spell.components} · {b.spell.duration}</p>
+                <p>{b.spell.summary}</p>
+              </AbilityPopover>
+            )}
           </li>
         ))}
       </ul>

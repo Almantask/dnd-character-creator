@@ -10,6 +10,8 @@ import { useStore } from '../../store/characterStore';
 import { ChipSelect, InfoPopover, skillLabel, toolLabel, useLabel } from '../ui';
 import { ARTISAN_TOOLS, GAMING_TOOLS, INSTRUMENT_TOOLS } from '../../data/backgrounds';
 import { MARTIAL_WEAPONS, SIMPLE_WEAPONS, ITEM_BY_ID } from '../../data/equipment';
+import { optionCard, spellCard } from '../../data/abilities';
+import { AbilityCard, AbilityLine, AbilityRow } from '../abilities/AbilityCard';
 
 export function useDerived() {
   const draft = useStore((s) => s.draft);
@@ -114,11 +116,20 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
                       className={`inset-scroll text-left p-2 ${on ? 'ring-3 ring-amber' : ''} ${blocked ? 'opacity-50' : ''}`}
                     >
                       <div className="font-bold">{on ? '✓ ' : ''}{L(o.name)}</div>
+                      <AbilityLine source={optionCard(e.id, o)} />
                       {o.summary && <div className="text-sm text-bark">{o.summary}</div>}
                     </button>
                   );
                 })}
               </div>
+              {e.options.filter((o) => p.selected.includes(o.id) && optionCard(e.id, o)).length > 0 && (
+                <div className="grid gap-2 mt-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(20rem, 1fr))' }}>
+                  {e.options.filter((o) => p.selected.includes(o.id)).map((o) => {
+                    const card = optionCard(e.id, o);
+                    return card ? <AbilityCard key={o.id} title={`✓ ${L(o.name)}`} source={card} /> : null;
+                  })}
+                </div>
+              )}
             </div>
           );
         }
@@ -132,6 +143,12 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
               ) : (
                 <ChipSelect options={list.map((s) => s.id)} selected={p.selected} max={e.count} onChange={(v) => setChoice(p.key, v)} render={(id) => L(SPELLS.find((s) => s.id === id)!.name)} />
               )}
+              {p.selected.map((id) => SPELLS.find((s) => s.id === id)).filter((s) => !!s).map((s) => (
+                <AbilityRow key={s.id} title={L(s.name)} source={spellCard(s)} opts={{ spellAbility: e.ability }}>
+                  <p className="ui text-xs text-bark">{s.range} · {s.components} · {s.duration}</p>
+                  <p>{s.summary}</p>
+                </AbilityRow>
+              ))}
             </div>
           );
         }

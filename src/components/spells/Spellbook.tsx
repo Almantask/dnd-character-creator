@@ -3,6 +3,8 @@ import glossary from '../../data/glossary-lt.json';
 import type { Spell, SpellSchool } from '../../data/types';
 import { useStore } from '../../store/characterStore';
 import { Icon, SCHOOL_ICON, SourcePill } from '../ui';
+import { spellCard } from '../../data/abilities';
+import { AbilityFacts, useAbility } from '../abilities/AbilityCard';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const SCHOOL_ORDER: SpellSchool[] = ['abj', 'con', 'div', 'enc', 'evo', 'ill', 'nec', 'trs'];
@@ -195,6 +197,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                 {detail.ritual && <span className="pill pill-moss">[R] Ritualas</span>}
                 <SourcePill source={detail.source} />
               </div>
+              <SpellFacts spell={detail} />
               <div className="ui text-xs text-bark mt-1">{TIME_LABEL[detail.castingTime]} · {detail.range} · {detail.components} · {detail.duration}</div>
               <p className="text-sm mt-1">{detail.summary}</p>
             </>
@@ -205,4 +208,10 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
       </div>
     </div>
   );
+}
+
+/** Target · range · area, effect, your roll and the target's roll for the hovered spell. */
+function SpellFacts({ spell }: { spell: Spell }) {
+  const r = useAbility(spellCard(spell));
+  return r ? <div className="mt-1"><AbilityFacts r={r} compact /></div> : null;
 }

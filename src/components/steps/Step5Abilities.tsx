@@ -8,6 +8,8 @@ import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { abilityLabel, InfoPopover, Panel, SourcePill, StepHeading, useLabel } from '../ui';
 import { ChoiceList, useDerived } from './shared';
+import { featCard } from '../../data/abilities';
+import { AbilityCard, AbilityLine } from '../abilities/AbilityCard';
 
 const METHODS: [AbilityMethod, string][] = [
   ['pointBuy', 'Taškų pirkimas (27 tšk.)'],
@@ -211,6 +213,7 @@ export function Step5Abilities() {
                             className={`ink-card text-left p-2 ${on ? 'is-selected' : ''} ${(blocked || taken) && !on ? 'opacity-50' : ''}`}>
                             <div className="flex justify-between gap-1"><b>{on ? '✓ ' : ''}{L(f.name)}</b><SourcePill source={f.source} /></div>
                             {f.halfFeat && <span className="pill pill-moss">Pusinis +1</span>}
+                            <div><AbilityLine source={featCard(f)} /></div>
                             <div className="text-sm mt-1">{f.summary}</div>
                             {blocked && <div className="text-xs text-crimson mt-1">Reikalavimas: {blocked}</div>}
                           </button>
@@ -218,6 +221,10 @@ export function Step5Abilities() {
                       })}
                     </div>
                   )}
+                  {mode === 'feat' && featPick?.featId && (() => {
+                    const f = FEATS.find((x) => x.id === featPick.featId);
+                    return f ? <div className="mt-2"><AbilityCard title={`✓ ${L(f.name)}`} subtitle={f.name.en} source={featCard(f)}><p>{f.summary}</p></AbilityCard></div> : null;
+                  })()}
                 </div>
               );
             })}

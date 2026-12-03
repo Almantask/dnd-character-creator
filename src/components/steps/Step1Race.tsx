@@ -7,6 +7,8 @@ import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
 import { InfoPopover, Panel, SourcePill, StepHeading, useLabel } from '../ui';
 import { ChoiceList, LoreBox, NoMapping } from './shared';
+import { traitCard } from '../../data/abilities';
+import { AbilityRow } from '../abilities/AbilityCard';
 
 const ABBR: Record<string, string> = { str: 'JĖG', dex: 'VIK', con: 'IŠT', int: 'INT', wis: 'IŠM', cha: 'CHA' };
 
@@ -98,11 +100,22 @@ export function Step1Race() {
                   <button key={s.id} type="button" className="chip" aria-pressed={draft.subraceId === s.id} onClick={() => update({ subraceId: s.id })}>{L(s.name)}</button>
                 ))}
               </div>
-              {race.subraces.find((s) => s.id === draft.subraceId)?.traits.map((t) => (
-                <p key={t.name.en} className="text-sm mt-2"><b>{L(t.name)}</b>: {t.summary}</p>
-              ))}
             </div>
           )}
+
+          <div className="mb-4">
+            <div className="label mb-1">Rasės savybės</div>
+            <ul className="text-sm">
+              {[
+                ...(race.mpmm && draft.raceRuleset === 'mpmm' ? race.mpmm.traits : race.traits),
+                ...(race.subraces?.find((s) => s.id === draft.subraceId)?.traits ?? []),
+              ].map((t) => (
+                <li key={t.name.en}>
+                  <AbilityRow title={L(t.name)} source={traitCard(race.id, t)}><p>{t.summary}</p></AbilityRow>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           {race.mpmm && (
             <div className="mb-4">

@@ -143,7 +143,7 @@ export function validateSpells(c: Character, info: CastingInfo): SpellValidation
 
 /** Spells from race, feats and subclasses (always prepared / innate) — excluded from caps. */
 export function bonusSpells(agg: Aggregate) {
-  return agg.spellGrants.flatMap((g) => g.spells.map((id) => ({ id, spell: SPELL_BY_ID[id], mode: g.mode, source: g.source })));
+  return agg.spellGrants.flatMap((g) => g.spells.map((id) => ({ id, spell: SPELL_BY_ID[id], mode: g.mode, source: g.source, ability: g.ability })));
 }
 
 /** Does this character cast spells at all (class, subclass, race or feat)? */

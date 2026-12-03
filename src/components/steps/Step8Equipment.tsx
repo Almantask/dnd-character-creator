@@ -11,6 +11,8 @@ import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { InfoPopover, Panel, StepHeading } from '../ui';
 import { useDerived } from './shared';
+import { weaponCard } from '../../data/abilities';
+import { AbilityRow } from '../abilities/AbilityCard';
 
 const ANY: Record<string, string[]> = {
   'any:simple': SIMPLE_WEAPONS, 'any:martial': MARTIAL_WEAPONS, 'any:simpleMelee': SIMPLE_MELEE, 'any:martialMelee': MARTIAL_MELEE,
@@ -185,6 +187,18 @@ export function Step8Equipment() {
             <tbody>{d.attacks.map((a, i) => <tr key={i} className="border-t border-ink-line/20"><td className="p-1">{a.name}{!a.proficient && <span className="pill pill-crimson ml-1">neįgudęs</span>}</td><td>{fmt(a.bonus)}</td><td>{a.damage} {a.type}</td><td>{a.range ?? '5 pėd.'}</td></tr>)}</tbody>
           </table>
         )}
+        <div className="label mt-3 mb-1">Atakos — spustelėkite, kad matytumėte metimus</div>
+        <ul className="text-sm">
+          {d.attacks.map((a, i) => {
+            const item = ITEM_BY_ID[a.itemId];
+            return item ? (
+              <li key={`${a.itemId}-${i}`}>
+                <AbilityRow title={a.name} source={weaponCard(item)} opts={{ weapon: item }} />
+              </li>
+            ) : null;
+          })}
+          <li><AbilityRow title="Smūgis be ginklo" source={weaponCard('unarmed')} /></li>
+        </ul>
         {d.warnings.map((w) => <p key={w} className="text-crimson text-sm mt-1">⚠ {w}</p>)}
       </Panel>
     </div>

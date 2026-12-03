@@ -8,6 +8,8 @@ import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
 import { ChipSelect, InfoPopover, Panel, SourcePill, StepHeading, useLabel } from '../ui';
 import { ChoiceList, LoreBox, profLabel, useDerived } from './shared';
+import { backgroundCard } from '../../data/abilities';
+import { AbilityCard } from '../abilities/AbilityCard';
 
 const CUSTOM: Background = {
   id: CUSTOM_BACKGROUND_ID, name: { lt: 'Sava kilmė', en: 'Custom Background' }, source: 'PHB', skills: [], tools: [], languages: 0,
@@ -96,6 +98,17 @@ export function Step3Background() {
           </label>
         </Panel>
       )}
+
+      {(() => {
+        const featBg = BACKGROUNDS.find((b) => b.id === (draft.backgroundId === CUSTOM_BACKGROUND_ID ? cb.featureFrom : draft.backgroundId));
+        return featBg ? (
+          <Panel title="Kilmės savybė">
+            <AbilityCard title={L(featBg.feature)} subtitle={featBg.feature.en} source={backgroundCard(featBg)}>
+              <p>{featBg.feature.summary}</p>
+            </AbilityCard>
+          </Panel>
+        ) : null;
+      })()}
 
       <Panel title="Kilmės pasirinkimai">
         <ChoiceList origins={['background']} />

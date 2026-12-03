@@ -93,6 +93,39 @@ function hasArmorProf(agg: Aggregate, item: Item): boolean {
   return agg.proficiencies.armor.has(item.armor!.category);
 }
 
+/**
+ * One weapon's attack line: ability (STR, DEX for ranged, better of the two for finesse),
+ * proficiency, Archery (+2 ranged) and Dueling (+2 damage, one-handed melee, no other weapon).
+ */
+export function weaponAttack(
+  item: Item,
+  d: { agg: Aggregate; mods: Record<Ability, number>; pb: number },
+  opts: { twoHanded?: boolean; onlyWeapon?: boolean } = {},
+): Attack {
+  const w = item.weapon!;
+  const { agg, mods, pb } = d;
+  const finesse = w.properties.includes('finesse');
+  const ability: Ability = w.ranged ? 'dex' : finesse && mods.dex > mods.str ? 'dex' : 'str';
+  const proficient = hasWeaponProf(agg, item);
+  let bonus = mods[ability] + (proficient ? pb : 0);
+  const archery = agg.attackBonuses.find((b) => b.style === 'archery');
+  const dueling = agg.attackBonuses.find((b) => b.style === 'dueling');
+  if (w.ranged && archery) bonus += archery.value;
+  let dmgBonus = mods[ability];
+  const twoHanded = w.properties.includes('two-handed') || (!!opts.twoHanded && !!w.versatile);
+  if (dueling && !w.ranged && !twoHanded && opts.onlyWeapon !== false) dmgBonus += dueling.value;
+  const die = opts.twoHanded && w.versatile ? w.versatile : w.damage;
+  return {
+    itemId: item.id,
+    name: item.alias1398 ?? item.name.lt,
+    bonus,
+    damage: `${die}${dmgBonus ? fmt(dmgBonus) : ''}`,
+    type: w.damageType,
+    range: w.range,
+    proficient,
+  };
+}
+
 export function derive(c: Character): Derived {
   const agg = reduceEffects(c);
   const race = RACE_BY_ID[c.raceId];
@@ -185,29 +218,8 @@ export function derive(c: Character): Derived {
 
   // Attacks
   const weapons = equipped.filter((x) => x.item.weapon);
-  const archery = agg.attackBonuses.find((b) => b.style === 'archery');
-  const dueling = agg.attackBonuses.find((b) => b.style === 'dueling');
-  const attacks: Attack[] = weapons.map(({ item, entry }) => {
-    const w = item.weapon!;
-    const finesse = w.properties.includes('finesse');
-    const ability: Ability = w.ranged ? 'dex' : finesse && mods.dex > mods.str ? 'dex' : 'str';
-    const proficient = hasWeaponProf(agg, item);
-    let bonus = mods[ability] + (proficient ? pb : 0);
-    if (w.ranged && archery) bonus += archery.value;
-    let dmgBonus = mods[ability];
-    const twoHanded = w.properties.includes('two-handed') || (entry.twoHanded && !!w.versatile);
-    if (dueling && !w.ranged && !twoHanded && weapons.length === 1) dmgBonus += dueling.value;
-    const die = entry.twoHanded && w.versatile ? w.versatile : w.damage;
-    return {
-      itemId: item.id,
-      name: item.alias1398 ?? item.name.lt,
-      bonus,
-      damage: `${die}${dmgBonus ? fmt(dmgBonus) : ''}`,
-      type: w.damageType,
-      range: w.range,
-      proficient,
-    };
-  });
+  const attacks: Attack[] = weapons.map(({ item, entry }) =>
+    weaponAttack(item, { agg, mods, pb }, { twoHanded: entry.twoHanded, onlyWeapon: weapons.length === 1 }));
 
   // Spellcasting
   const casting = getCasting(c, scores, pb);
