@@ -3,7 +3,13 @@
 D&D 5e (2014) character creator for the *Žemaitija 1398* campaign. No login, no backend:
 everything is stored in the browser's IndexedDB. Lithuanian first, with English rule terms in brackets.
 
+**Live app:** https://almantask.github.io/dnd-character-creator/
+
 See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the full design.
+
+## CI/CD
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs typecheck, tests and the production build on every push to `main` and on pull requests. Pushes to `main` also deploy `dist/` to GitHub Pages.
 
 ## Scripts
 
