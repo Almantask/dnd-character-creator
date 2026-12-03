@@ -1,4 +1,4 @@
-/** Versioned, Zod-validated JSON backup (`character-data.v1.json` — same envelope the PDF export will embed). */
+/** Versioned, Zod-validated character envelope (`character-data.v1.json`), embedded in every exported PDF. */
 import { z } from 'zod';
 import type { Character } from '../data/types';
 import { newCharacter } from './character';
@@ -58,8 +58,8 @@ export function parseImport(text: string): { ok: true; character: Character } | 
   return { ok: true, character: parsed.data as unknown as Character };
 }
 
-export function downloadText(filename: string, text: string, type = 'application/json') {
-  const url = URL.createObjectURL(new Blob([text], { type }));
+export function downloadBlob(filename: string, blob: Blob) {
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
   a.download = filename;

@@ -4,7 +4,7 @@ import type { Alignment } from '../../data/types';
 import { NAME_CULTURES } from '../../data/zemaiciai-1398';
 import { formatAnketa } from '../../engine/anketaFormatter';
 import { backgroundLabel, classLabel, deityLabel, raceLabel } from '../../engine/character';
-import { downloadText, exportEnvelope } from '../../engine/importExport';
+import { PdfExportButton } from '../sheet/PdfExportButton';
 import { useStore } from '../../store/characterStore';
 import { Modal, Panel, StepHeading } from '../ui';
 import { STEPS } from './registry';
@@ -81,11 +81,10 @@ export function Step10Name() {
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" onClick={() => { const id = saveDraft(); flash('Išsaugota naršyklėje.'); setView('sheet', id); }}>💾 Išsaugoti ir atidaryti lapą</button>
         <button type="button" className="btn btn-dark" onClick={async () => { await navigator.clipboard.writeText(formatAnketa(draft)); flash('Anketa nukopijuota (be paslapčių).'); }}>📋 Kopijuoti anketą</button>
-        <button type="button" className="btn btn-dark" onClick={() => downloadText(`${draft.name || 'veikejas'}.character-data.v1.json`, JSON.stringify(exportEnvelope(draft), null, 2))}>⬇ Eksportuoti JSON</button>
-        <button type="button" className="btn btn-dark" disabled title="PDF eksportas — 6 etapas">PDF (netrukus)</button>
+        <PdfExportButton c={draft} secretsToggle />
         <button type="button" className="btn btn-ghost text-crimson ml-auto" onClick={() => setConfirmReset(true)}>Pradėti iš naujo</button>
       </div>
-      <p className="text-linen/70 text-sm italic">Išsaugota tik šioje naršyklėje — atsarginei kopijai eksportuokite JSON.</p>
+      <p className="text-linen/70 text-sm italic">Išsaugota tik šioje naršyklėje — atsarginei kopijai eksportuokite PDF (jį galima vėl importuoti).</p>
       <p role="status" aria-live="polite" className="ui text-flame">{toast}</p>
 
       <details className="ink-card p-3">

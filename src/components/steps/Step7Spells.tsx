@@ -4,11 +4,11 @@ import type { Spell, SpellSchool, SpellSelection } from '../../data/types';
 import { bonusSpells, selectableSpells, validateSpells } from '../../engine/spellcasting';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { Counter, InfoPopover, Panel, SourcePill, StepHeading, useLabel } from '../ui';
+import { Counter, InfoPopover, Panel, StepHeading, useLabel } from '../ui';
+import { Spellbook } from '../spells/Spellbook';
 import { useDerived } from './shared';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
-const TIME_LABEL: Record<string, string> = { A: 'Veiksmas', BA: 'Premijos v.', R: 'Reakcija', min: '1+ min', hr: '1+ val' };
 const EMPTY: SpellSelection = { cantrips: [], known: [], spellbook: [], prepared: [] };
 
 type Tab = 'cantrips' | 'known' | 'spellbook' | 'prepared';
@@ -16,7 +16,6 @@ type Tab = 'cantrips' | 'known' | 'spellbook' | 'prepared';
 export function Step7Spells() {
   const draft = useStore((s) => s.draft);
   const update = useStore((s) => s.update);
-  const L = useLabel();
   const d = useDerived();
   const info = d.casting;
   const sel = info ? draft.spellsByClass[info.classId] ?? EMPTY : EMPTY;
@@ -50,7 +49,6 @@ export function Step7Spells() {
 
   const filtered = searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary])
     .filter((s) => level === 'all' || s.level === level)
-    .filter((s) => school === 'all' || s.school === school)
     .filter((s) => flag === 'all' || (flag === 'conc' ? s.concentration : s.ritual))
     .filter((s) => time === 'all' || s.castingTime === time)
     .sort((a, b) => a.level - b.level || a.name.lt.localeCompare(b.name.lt, 'lt'));
@@ -102,10 +100,6 @@ export function Step7Spells() {
         <p className="text-linen/85 italic text-sm">1 skirtukas — Burtų knyga (6 burtai 1 lygyje, +2 kiekvienam lygiui). 2 skirtukas — paruošti iš knygos. [Ritualas] burtus iš knygos galima burti ir neparuoštus.</p>
       )}
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Burtų skirtukai">
-        {tabs.map(([t, label]) => <button key={t} role="tab" aria-selected={activeTab === t} type="button" className={`btn ${activeTab === t ? 'btn-primary' : 'btn-dark'}`} onClick={() => setTab(t)}>{label}</button>)}
-      </div>
-
       <div className="flex flex-wrap gap-2 items-center ink-card p-3">
         <input type="search" className="field !w-56" placeholder="Paieška LT / EN…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Ieškoti burto" />
         {activeTab !== 'cantrips' && (
@@ -114,10 +108,6 @@ export function Step7Spells() {
             {Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((l) => <option key={l} value={l}>{l} lygis</option>)}
           </select>
         )}
-        <select className="field !w-40" value={school} onChange={(e) => setSchool(e.target.value as SpellSchool | 'all')} aria-label="Mokykla">
-          <option value="all">Visos mokyklos</option>
-          {Object.entries(SCHOOLS).map(([k, s]) => <option key={k} value={k}>{s.lt} ({s.en})</option>)}
-        </select>
         <select className="field !w-40" value={flag} onChange={(e) => setFlag(e.target.value as typeof flag)} aria-label="Ypatybės">
           <option value="all">Visi</option><option value="conc">Susikaupimas</option><option value="ritual">Ritualai</option>
         </select>
@@ -126,30 +116,19 @@ export function Step7Spells() {
         </select>
       </div>
 
-      <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}>
-        {filtered.map((s) => {
-          const on = current.includes(s.id);
-          const blocked = !on && current.length >= cap;
-          return (
-            <button key={s.id} type="button" aria-pressed={on} onClick={() => toggle(s.id)} disabled={blocked}
-              className={`ink-card text-left p-3 ${on ? 'is-selected' : ''} ${blocked ? 'opacity-55' : ''}`}>
-              <div className="flex justify-between gap-2">
-                <b>{on ? '✓ ' : ''}{L(s.name)}</b>
-                <span className="pill pill-lantern">{s.level === 0 ? 'Triukas' : `${s.level} lyg.`}</span>
-              </div>
-              <div className="flex flex-wrap gap-1 mt-1">
-                <span className="pill pill-indigo">{SCHOOLS[s.school].lt}</span>
-                {s.concentration && <span className="pill pill-amber">[S] Susikaupimas</span>}
-                {s.ritual && <span className="pill pill-moss">[R] Ritualas</span>}
-                <SourcePill source={s.source} />
-              </div>
-              <div className="ui text-xs text-bark mt-1">{TIME_LABEL[s.castingTime]} · {s.range} · {s.components} · {s.duration}</div>
-              <div className="text-sm mt-1">{s.summary}</div>
-            </button>
-          );
-        })}
-        {filtered.length === 0 && <p className="italic text-linen/80">{activeTab === 'prepared' && info.spellbookSize ? 'Pirmiausia įrašykite burtų į knygą.' : 'Nieko nerasta.'}</p>}
-      </div>
+      <Spellbook
+        spells={filtered}
+        selected={current}
+        full={current.length >= cap}
+        onToggle={toggle}
+        school={school}
+        onSchool={setSchool}
+        tabs={tabs.map(([id, label]) => ({ id, label }))}
+        activeTab={activeTab!}
+        onTab={(t) => setTab(t as Tab)}
+        heading={<>{tabs.find(([t]) => t === activeTab)?.[1].replace(/ \(.*\)$/, '')} <span className="num">{current.length}/{cap}</span></>}
+        emptyText={activeTab === 'prepared' && info.spellbookSize ? 'Pirmiausia įrašykite burtų į knygą.' : 'Nieko nerasta.'}
+      />
 
       <BonusDrawer bonus={bonus} />
     </div>

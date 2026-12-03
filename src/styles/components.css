@@ -1,0 +1,197 @@
+/*
+ * Component classes. Layered so Tailwind utilities on the same element win (no more `!` overrides needed).
+ */
+@layer components {
+  /* ---------- Parchment content surfaces ---------- */
+  .ink-card {
+    background: var(--color-parchment);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink-line);
+    border-radius: 6px;
+    box-shadow: var(--shadow-woodblock);
+    color-scheme: light;
+  }
+  .ink-card[aria-pressed='true'], .ink-card.is-selected {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgb(217 130 43 / 0.25), var(--shadow-woodblock);
+  }
+  .inset-scroll { background: var(--color-scroll); border: 1.5px solid var(--color-ink-line); border-radius: 4px; color: var(--color-ink); color-scheme: light; }
+  .ink-card :focus-visible, .inset-scroll :focus-visible { outline-color: var(--color-indigo); }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: .4rem; min-height: 2.25rem; padding: .35rem .9rem;
+    font-family: var(--font-ui); font-weight: 500; font-size: .875rem; border-radius: 4px;
+    border: 2px solid var(--color-ink-line); cursor: pointer; touch-action: manipulation;
+    transition: filter var(--dur-fast), background-color var(--dur-fast), border-color var(--dur-fast);
+  }
+  .btn-primary { background: var(--color-amber); color: var(--color-timber); box-shadow: 2px 3px 0 #1a120c; }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-dark { background: var(--color-umber); color: var(--color-parchment); border-color: #5a4a3a; }
+  .btn-dark:hover { background: #4a3d30; }
+  .btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
+  /* HUD button: dark glass with a gold hairline, for chrome on the world backdrop. */
+  .btn-hud { background: rgb(43 34 26 / 0.85); color: var(--color-linen); border: 1px solid var(--hud-border); }
+  .btn-hud:hover { border-color: var(--color-gold-bright); color: var(--color-parchment); }
+  .btn-hud[aria-pressed='true'], .btn-hud[aria-current='page'] { background: var(--color-amber); color: var(--color-timber); border-color: var(--color-gold-bright); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .icon-btn { justify-content: center; padding: 0; width: 2.5rem; min-height: 2.5rem; }
+
+  /* ---------- Chips & pills ---------- */
+  .chip {
+    display: inline-flex; align-items: center; min-height: 1.9rem; padding: .15rem .65rem; border-radius: 999px;
+    font-family: var(--font-ui); font-size: .8rem; border: 1.5px solid var(--color-ink-line); background: var(--color-linen); color: var(--color-ink); cursor: pointer;
+  }
+  .chip[aria-pressed='true'] { background: var(--color-moss); color: var(--color-parchment); }
+  .pill { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-family: var(--font-ui); font-size: .7rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; align-self: flex-start; }
+  .pill-moss { background: var(--color-moss); color: var(--color-parchment); }
+  .pill-indigo { background: var(--color-indigo); color: var(--color-parchment); }
+  .pill-lantern { background: var(--color-lantern); color: var(--color-parchment); }
+  .pill-crimson { background: var(--color-crimson); color: var(--color-parchment); }
+  .pill-amber { background: var(--color-amber); color: var(--color-timber); }
+  .pill-src { border: 1px solid var(--color-bark); color: var(--color-bark); }
+
+  /* ---------- Form fields ---------- */
+  .field { width: 100%; padding: .45rem .6rem; border: 1.5px solid var(--color-ink-line); border-radius: 4px; background: #fffaf0; color: var(--color-ink); font-family: var(--font-body); font-size: 1rem; color-scheme: light; }
+  textarea.field { min-height: 4.5rem; resize: vertical; }
+  .label { font-family: var(--font-ui); font-size: .78rem; font-weight: 600; color: var(--color-bark); }
+
+  /* ---------- Carousel (modern-web-guidance: carousel) ---------- */
+  .carousel-track {
+    display: flex; gap: 1rem; overflow-x: auto; padding: .75rem .5rem 1.25rem;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: manipulation;
+  }
+  .carousel-track > * { flex: 0 0 min(19rem, 82vw); scroll-snap-align: center; }
+  @media (prefers-reduced-motion: no-preference) { .carousel-track { scroll-behavior: smooth; } }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---------- Modal dialog entry/exit (modern-web-guidance: animate-to-from-top-layer) ---------- */
+  dialog.modal {
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: var(--dur-med);
+    transition-timing-function: var(--ease-snappy);
+    transition-behavior: allow-discrete;
+    @media (prefers-reduced-motion: no-preference) { transform: translateY(12px) scale(.97); }
+    @media (prefers-reduced-motion: reduce) { transition-duration: 100ms; }
+  }
+  dialog.modal[open] {
+    opacity: 1;
+    @starting-style { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      transform: none;
+      @starting-style { transform: translateY(12px) scale(.97); }
+    }
+  }
+  dialog.modal::backdrop {
+    background-color: rgb(12 8 5 / 0);
+    transition-property: background-color, display, overlay;
+    transition-duration: var(--dur-med);
+    transition-behavior: allow-discrete;
+  }
+  dialog.modal[open]::backdrop {
+    background-color: rgb(12 8 5 / 0.72);
+    @starting-style { background-color: rgb(12 8 5 / 0); }
+  }
+
+  /* Info popovers */
+  [popover].info-pop { margin: auto; max-width: min(26rem, 90vw); border: 2px solid var(--color-ink-line); border-radius: 6px; padding: 1rem; background: var(--color-scroll); color: var(--color-ink); box-shadow: var(--shadow-woodblock); color-scheme: light; }
+
+  .display { font-family: var(--font-display); letter-spacing: .03em; }
+  .ui { font-family: var(--font-ui); }
+
+  /* ================================================================
+   * HUD primitives (P0)
+   * ================================================================ */
+
+  /* Dark glass panel with gold hairline and carved corners. */
+  .hud-panel {
+    position: relative;
+    background: var(--hud-bg);
+    border: 1px solid var(--hud-border);
+    border-radius: 10px;
+    box-shadow: var(--shadow-hud);
+    color: var(--color-linen);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .hud-panel::before, .hud-panel::after {
+    content: ''; position: absolute; width: 14px; height: 14px; pointer-events: none;
+    border-color: var(--color-gold); border-style: solid; opacity: .9;
+  }
+  .hud-panel::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 10px; }
+  .hud-panel::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 10px; }
+  .hud-title {
+    font-family: var(--font-display); font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    font-size: .78rem; color: var(--color-gold-bright);
+  }
+  .gold-rule { height: 1px; border: 0; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); }
+
+  /* Collectible card frame. Tier sets the frame colour (plus a gem label elsewhere, never colour alone). */
+  .game-card {
+    --tier: var(--color-ink-line);
+    position: relative;
+    transition: translate var(--dur-fast) var(--ease-snappy), box-shadow var(--dur-med);
+  }
+  .game-card[data-tier='gold'] { --tier: var(--color-gold); }
+  .game-card[data-tier='bronze'] { --tier: #8a5a2b; }
+  .game-card[data-tier='silver'] { --tier: #8d8a84; }
+  .game-card[data-tier='indigo'] { --tier: var(--color-indigo); }
+  .game-card { border-color: var(--tier); }
+  .game-card:hover { translate: 0 -2px; }
+  .game-card.is-selected, .game-card[aria-pressed='true'] {
+    outline-color: var(--color-gold);
+    box-shadow: 0 0 0 6px rgb(217 130 43 / 0.28), 0 0 26px rgb(255 138 61 / 0.35), var(--shadow-woodblock);
+    @media (prefers-reduced-motion: no-preference) { animation: card-slam var(--dur-med) var(--ease-out-back); }
+  }
+  @keyframes card-slam { from { scale: 1.04; } to { scale: 1; } }
+
+  /* Stat badge: icon + label + value, with a floating delta on change. */
+  .stat-badge {
+    position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .45rem;
+    padding: .35rem .55rem; border-radius: 8px;
+    background: rgb(60 49 38 / 0.65); border: 1px solid rgb(201 161 74 / 0.3);
+  }
+  .stat-badge-icon { grid-row: span 2; color: var(--color-gold-bright); }
+  .stat-badge-label { font-family: var(--font-ui); font-size: .66rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-scroll); line-height: 1.1; }
+  .stat-badge-value { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.1; color: var(--color-parchment); }
+  .stat-badge.is-changed .stat-badge-value { color: var(--color-flame); transition: color 1.2s; }
+  .stat-delta {
+    position: absolute; right: .35rem; top: -.35rem; pointer-events: none;
+    font-family: var(--font-ui); font-weight: 700; font-size: .75rem;
+    padding: 0 .35rem; border-radius: 999px; opacity: 0;
+  }
+  .stat-delta[data-sign='up'] { background: var(--color-moss); color: var(--color-parchment); }
+  .stat-delta[data-sign='down'] { background: var(--color-crimson); color: var(--color-parchment); }
+  .stat-delta { animation: delta-fade 1.4s ease-out both; }
+  @media (prefers-reduced-motion: no-preference) { .stat-delta { animation-name: delta-float; } }
+  @keyframes delta-fade { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes delta-float { 0% { opacity: 0; translate: 0 6px; } 15% { opacity: 1; translate: 0 0; } 70% { opacity: 1; } 100% { opacity: 0; translate: 0 -14px; } }
+
+  /* Progress meter: gold-foil fill + milestone ticks. Value in --value (0..1). */
+  .meter {
+    --value: 0;
+    position: relative; height: .6rem; border-radius: 999px; overflow: hidden;
+    background: rgb(0 0 0 / 0.45); border: 1px solid rgb(201 161 74 / 0.45);
+  }
+  .meter-fill {
+    position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--value));
+    background: var(--gold-foil);
+    transition: transform var(--dur-slow) var(--ease-snappy);
+  }
+  .meter-tick { position: absolute; top: 0; bottom: 0; width: 1px; background: rgb(17 12 7 / 0.7); }
+
+  /* Step seal: done / current / open / locked. Shape + glyph carry the state, not colour alone. */
+  .seal {
+    display: inline-grid; place-items: center; flex-shrink: 0;
+    width: 1.9rem; height: 1.9rem; border-radius: 999px;
+    font-family: var(--font-ui); font-size: .78rem; font-weight: 700;
+    border: 1.5px solid rgb(201 161 74 / 0.55); color: var(--color-linen); background: rgb(43 34 26 / 0.9);
+  }
+  .seal[data-state='done'] { background: var(--color-moss); border-color: var(--color-moss-light); color: var(--color-parchment); }
+  .seal[data-state='current'] { background: var(--color-amber); border-color: var(--color-gold-bright); color: var(--color-timber); box-shadow: 0 0 12px rgb(255 138 61 / 0.6); }
+  .seal[data-state='locked'] { border-style: dashed; color: var(--color-scroll); background: transparent; }
+  .seal[data-state='done'].is-fresh { @media (prefers-reduced-motion: no-preference) { animation: seal-stamp 420ms var(--ease-out-back); } }
+  @keyframes seal-stamp { 0% { scale: 1.8; opacity: 0; rotate: -20deg; } 100% { scale: 1; opacity: 1; rotate: 0deg; } }
+}

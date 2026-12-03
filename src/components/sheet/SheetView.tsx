@@ -11,6 +11,7 @@ import { itemName } from '../steps/Step8Equipment';
 import { ITEM_BY_ID } from '../../data/equipment';
 import { LANGUAGE_POOL, NATIVE_LANGUAGE } from '../../data/zemaiciai-1398';
 import { Panel, StepHeading, abilityLabel, skillLabel } from '../ui';
+import { PdfExportButton } from './PdfExportButton';
 
 const REST: Record<string, string> = { short: 'trumpas poilsis', long: 'ilgas poilsis', dawn: 'aušra' };
 
@@ -29,9 +30,10 @@ export function SheetView() {
         <div className="flex gap-2">
           <button type="button" className="btn btn-dark" onClick={() => setView('gallery')}>← Mano veikėjai</button>
           <button type="button" className="btn btn-primary" onClick={() => editSaved(c.id)}>Redaguoti vedlyje</button>
+          <PdfExportButton c={c} secretsToggle />
         </div>
       </StepHeading>
-      <p className="text-linen/80 text-sm italic">Interaktyvus lapas, lygio kėlimas ir PDF — 5–6 etapai. Dabar rodoma santrauka.</p>
+      <p className="text-linen/80 text-sm italic">Interaktyvus lapas ir lygio kėlimas — 5 etapas. Dabar rodoma santrauka; pilną lapą atsisiųskite PDF.</p>
 
       <div className="grid gap-4 lg:grid-cols-[14rem_1fr_1fr]">
         <Panel title="Savybės">

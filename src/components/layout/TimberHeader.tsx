@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { PRESETS, SOURCEBOOKS, type RulesOptions } from '../../data/sourcebooks';
-import { parseImport } from '../../engine/importExport';
+import { readCharacterFile } from '../../engine/pdfActions';
 import type { Character } from '../../data/types';
 import { useStore } from '../../store/characterStore';
 import { Modal, Ornament } from '../ui';
@@ -12,23 +12,37 @@ const TOGGLES: [keyof Omit<RulesOptions, 'sources'>, string, string][] = [
   ['fantasyLanguages', 'Fantastinės kalbos', 'Elfų, nykštukų ir kt. kalbos kalbų sąraše.'],
 ];
 
-/** Shared import flow: parse, then ask update/copy on UUID collision. */
+/** Shared import flow: read the PDF, then ask update/copy on UUID collision. */
 export function useImport() {
   const saved = useStore((s) => s.saved);
   const importCharacter = useStore((s) => s.importCharacter);
+  const setView = useStore((s) => s.setView);
   const [pending, setPending] = useState<Character | null>(null);
   const [error, setError] = useState('');
+  const [fromFields, setFromFields] = useState<{ name: string; notes: string[] } | null>(null);
+  const [busy, setBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const onFile = async (file: File) => {
-    const r = parseImport(await file.text());
+    setBusy(true);
+    const r = await readCharacterFile(file).catch((e: unknown) => ({ ok: false as const, error: e instanceof Error ? e.message : String(e) }));
+    setBusy(false);
     if (!r.ok) return setError(r.error);
     setError('');
+    if (r.source === 'fields') setFromFields({ name: r.character.name, notes: r.notes });
     if (saved.some((c) => c.id === r.character.id)) setPending(r.character);
-    else importCharacter(r.character, 'update');
+    else {
+      importCharacter(r.character, 'update');
+      setView('gallery');
+    }
   };
   const ui = (
     <>
-      <input ref={inputRef} type="file" accept="application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void onFile(f); e.target.value = ''; }} />
+      <input ref={inputRef} type="file" accept="application/pdf,.pdf,application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void onFile(f); e.target.value = ''; }} />
+      <Modal open={!!fromFields && !pending} onClose={() => setFromFields(null)} title="Importuota iš lapo laukų"
+        footer={<button type="button" className="btn btn-primary" onClick={() => setFromFields(null)}>Gerai</button>}>
+        <p className="text-sm">„{fromFields?.name || 'Bevardis'}“ perskaitytas iš užpildyto lapo. Rasė, klasė, savybės, įgūdžiai, įranga ir burtai atpažinti pagal pavadinimus — patikrinkite vedlyje (ypač pasirinkimus, kurių lapas nerodo).</p>
+        {!!fromFields?.notes.length && <ul className="text-sm list-disc pl-5 mt-2">{fromFields.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
+      </Modal>
       <Modal open={!!pending} onClose={() => setPending(null)} title="Toks veikėjas jau yra"
         footer={<>
           <button type="button" className="btn btn-dark" onClick={() => { importCharacter(pending!, 'copy'); setPending(null); }}>Importuoti kaip kopiją</button>
@@ -39,7 +53,7 @@ export function useImport() {
       <Modal open={!!error} onClose={() => setError('')} title="Importuoti nepavyko"><p className="text-sm">{error}</p></Modal>
     </>
   );
-  return { open: () => inputRef.current?.click(), ui };
+  return { open: () => inputRef.current?.click(), ui, busy };
 }
 
 export function TimberHeader() {
@@ -66,7 +80,7 @@ export function TimberHeader() {
         <nav className="ml-auto flex flex-wrap items-center gap-2" aria-label="Pagrindinis meniu">
           <button type="button" className={`btn ${view === 'creator' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setView('creator')}>Vedlys</button>
           <button type="button" className={`btn ${view !== 'creator' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setView('gallery')}>Mano veikėjai</button>
-          <button type="button" className="btn btn-ghost" onClick={imp.open}>Importuoti JSON</button>
+          <button type="button" className="btn btn-ghost" onClick={imp.open} disabled={imp.busy}>{imp.busy ? 'Skaitoma…' : 'Importuoti PDF'}</button>
           <button type="button" className="btn btn-ghost" onClick={() => setOpenRules(true)}>⚙ Šaltiniai</button>
           <button type="button" className="btn btn-ghost" aria-label={`Kalba: ${lang === 'lt' ? 'lietuvių' : 'anglų'}`} onClick={() => setLang(lang === 'lt' ? 'en' : 'lt')}>{lang === 'lt' ? 'LT' : 'EN'}</button>
         </nav>

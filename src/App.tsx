@@ -1,7 +1,10 @@
-import { useEffect, useRef } from 'react';
-import { BottomStepper } from './components/layout/BottomStepper';
-import { LiveStatsBar } from './components/layout/LiveStatsBar';
-import { TimberHeader } from './components/layout/TimberHeader';
+import { useEffect, useRef, useState } from 'react';
+import { ActionBar } from './components/shell/ActionBar';
+import { Drawer } from './components/shell/Drawer';
+import { HeroPanel, HudStrip } from './components/shell/HeroPanel';
+import { QuestLog } from './components/shell/QuestLog';
+import { TopBar } from './components/shell/TopBar';
+import { WorldBackdrop } from './components/shell/WorldBackdrop';
 import { Gallery } from './components/sheet/Gallery';
 import { SheetView } from './components/sheet/SheetView';
 import { STEPS } from './components/steps/registry';
@@ -15,6 +18,7 @@ import { Step7Spells } from './components/steps/Step7Spells';
 import { Step8Equipment } from './components/steps/Step8Equipment';
 import { Step9Story } from './components/steps/Step9Story';
 import { Step10Name } from './components/steps/Step10Name';
+import { HudPanel } from './components/ui';
 import { useStore } from './store/characterStore';
 
 const COMPONENTS: Record<string, () => React.JSX.Element> = {
@@ -27,7 +31,11 @@ export default function App() {
   const view = useStore((s) => s.view);
   const step = useStore((s) => s.step);
   const mainRef = useRef<HTMLElement>(null);
-  const Current = COMPONENTS[STEPS[step]?.id ?? 'race'] ?? Step1Race;
+  const [questOpen, setQuestOpen] = useState(false);
+  const [heroOpen, setHeroOpen] = useState(false);
+  const stepId = STEPS[step]?.id ?? 'race';
+  const Current = COMPONENTS[stepId] ?? Step1Race;
+  const creator = view === 'creator';
 
   useEffect(() => { mainRef.current?.focus({ preventScroll: true }); }, [step, view]);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [view]);
@@ -35,13 +43,42 @@ export default function App() {
   if (!hydrated) return <div className="min-h-dvh grid place-items-center text-linen display text-2xl">Kraunama…</div>;
 
   return (
-    <div className="min-h-dvh flex flex-col">
-      <TimberHeader />
-      {view === 'creator' && <div className="max-w-7xl w-full mx-auto px-4 pt-3"><LiveStatsBar /></div>}
-      <main ref={mainRef} tabIndex={-1} className="flex-1 max-w-7xl w-full mx-auto px-4 py-5 outline-none">
-        {view === 'creator' ? <Current /> : view === 'gallery' ? <Gallery /> : <SheetView />}
-      </main>
-      {view === 'creator' && <BottomStepper />}
+    <div className="app-shell">
+      <WorldBackdrop world={creator ? stepId : view} />
+      <TopBar />
+
+      <div className={`shell-body ${creator ? 'has-rails' : 'is-narrow'}`}>
+        {creator && (
+          <aside className="quest-rail rail">
+            <HudPanel as="div" className="p-3"><QuestLog /></HudPanel>
+          </aside>
+        )}
+
+        <div className="min-w-0">
+          {creator && <HudStrip className="xl:hidden mb-4" />}
+          <main ref={mainRef} tabIndex={-1} className="stage outline-none">
+            {creator ? <Current /> : view === 'gallery' ? <Gallery /> : <SheetView />}
+          </main>
+        </div>
+
+        {creator && (
+          <aside className="hero-rail rail" aria-label="Herojaus suvestinė">
+            <HudPanel as="div" className="p-4"><HeroPanel /></HudPanel>
+          </aside>
+        )}
+      </div>
+
+      {creator && (
+        <>
+          <ActionBar onOpenQuest={() => setQuestOpen(true)} onOpenHero={() => setHeroOpen(true)} questOpen={questOpen} heroOpen={heroOpen} />
+          <Drawer open={questOpen} onOpenChange={setQuestOpen} side="left" label="Užduočių knyga">
+            <QuestLog onNavigate={() => setQuestOpen(false)} />
+          </Drawer>
+          <Drawer open={heroOpen} onOpenChange={setHeroOpen} side="right" label="Herojaus suvestinė">
+            <HeroPanel />
+          </Drawer>
+        </>
+      )}
     </div>
   );
 }

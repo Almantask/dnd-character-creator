@@ -1,0 +1,26 @@
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: radial-gradient(ellipse at top, var(--color-oak) 0%, var(--color-timber) 55%, var(--color-night) 100%) fixed;
+    color: var(--color-parchment);
+    font-family: var(--font-body);
+    min-height: 100vh;
+  }
+
+  :focus-visible { outline: 3px solid var(--color-flame); outline-offset: 2px; }
+
+  /* Native dialogs: parchment modal. Drawers override this in shell.css. */
+  dialog {
+    border: 2px solid var(--color-ink-line); border-radius: 8px; padding: 0; margin: auto;
+    background: var(--color-parchment); color: var(--color-ink); box-shadow: var(--shadow-woodblock);
+    max-width: min(46rem, 94vw); max-height: 88vh; color-scheme: light;
+  }
+  dialog:modal { overscroll-behavior: contain; }
+  dialog::backdrop { background: rgb(12 8 5 / 0.72); overflow: hidden; overscroll-behavior: contain; }
+
+  input[type='radio'], input[type='checkbox'] { accent-color: var(--color-umber); }
+
+  /* Tabular numbers keep stat values from jittering while they animate. */
+  .num { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
+}

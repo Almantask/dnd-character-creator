@@ -24,6 +24,8 @@ interface State {
   rules: RulesOptions;
   lang: 'lt' | 'en';
   layout: 'carousel' | 'grid';
+  /** Animated world backdrop (embers). UI preference only; a visible pause control for WCAG 2.2.2. */
+  effects: boolean;
   view: View;
   sheetId: string;
   hydrated: boolean;
@@ -33,6 +35,7 @@ interface State {
   setRules: (patch: Partial<RulesOptions>) => void;
   setLang: (lang: 'lt' | 'en') => void;
   setLayout: (layout: 'carousel' | 'grid') => void;
+  setEffects: (effects: boolean) => void;
   setView: (view: View, sheetId?: string) => void;
   saveDraft: () => string;
   editSaved: (id: string) => void;
@@ -51,6 +54,7 @@ export const useStore = create<State>()(
       rules: DEFAULT_RULES,
       lang: 'lt',
       layout: 'carousel',
+      effects: true,
       view: 'creator',
       sheetId: '',
       hydrated: false,
@@ -64,6 +68,7 @@ export const useStore = create<State>()(
       setRules: (patch) => setState((s) => ({ rules: { ...s.rules, ...patch } })),
       setLang: (lang) => setState({ lang }),
       setLayout: (layout) => setState({ layout }),
+      setEffects: (effects) => setState({ effects }),
       setView: (view, sheetId = '') => setState({ view, sheetId }),
       saveDraft: () => {
         const { draft, saved } = getState();
@@ -93,7 +98,7 @@ export const useStore = create<State>()(
     {
       name: 'zemaiciai-1398-creator',
       storage: createJSONStorage(() => idbStorage),
-      partialize: (s) => ({ draft: s.draft, step: s.step, saved: s.saved, rules: s.rules, lang: s.lang, layout: s.layout }),
+      partialize: (s) => ({ draft: s.draft, step: s.step, saved: s.saved, rules: s.rules, lang: s.lang, layout: s.layout, effects: s.effects }),
       onRehydrateStorage: () => () => useStore.setState({ hydrated: true }),
     },
   ),

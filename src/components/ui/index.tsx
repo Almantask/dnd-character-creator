@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import glossary from '../data/glossary-lt.json';
-import type { Ability, Label, SkillId } from '../data/types';
-import { useStore } from '../store/characterStore';
+import glossary from '../../data/glossary-lt.json';
+import type { Ability, Label, SkillId } from '../../data/types';
+import { useStore } from '../../store/characterStore';
+export { Icon, HudPanel, StatBadge, Meter, Seal, GameCard, type SealState, type CardTier } from './hud';
+export { ICONS, CLASS_ICON, SCHOOL_ICON, type IconName } from './icons';
 
 /** Bracketed bilingual label honouring the LT/EN toggle: "Ugnies kamuolys (Fireball)". */
 export function useLabel() {
@@ -80,7 +82,7 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <dialog ref={ref} aria-labelledby={headingId} onClose={onClose} {...{ closedby: 'any' }}>
+    <dialog ref={ref} className="modal" aria-labelledby={headingId} onClose={onClose} {...{ closedby: 'any' }}>
       <div className="p-5 border-b-2 border-ink-line flex items-center justify-between gap-4 bg-scroll">
         <h1 id={headingId} className="display text-xl">{title}</h1>
         <button type="button" className="btn btn-ghost" onClick={onClose} aria-label="Uždaryti">✕</button>

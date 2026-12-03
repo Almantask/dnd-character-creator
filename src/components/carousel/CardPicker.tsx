@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
+import { GameCard } from '../ui';
 
 interface Props<T> {
   items: T[];
@@ -91,18 +92,19 @@ export function CardPicker<T>({ items, getId, selectedId, onSelect, renderCard, 
     const selected = id === selectedId;
     return (
       <div key={id} role="group" aria-roledescription="kortelė" aria-label={`${i + 1} iš ${filtered.length}`} className="h-full">
-        <div
+        <GameCard
           role="button"
           tabIndex={0}
           aria-pressed={selected}
+          selected={selected}
           onClick={() => onSelect(id)}
           onKeyDown={(e) => {
             if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); onSelect(id); }
           }}
-          className={`ink-card h-full cursor-pointer transition-transform hover:-translate-y-0.5 ${selected ? 'is-selected' : ''}`}
+          className="h-full cursor-pointer"
         >
           {renderCard(item, selected)}
-        </div>
+        </GameCard>
       </div>
     );
   };

@@ -50,6 +50,7 @@ export function evalFormula(formula: string, level: number, mods: Record<Ability
 }
 
 export interface Attack {
+  itemId: string;
   name: string;
   bonus: number;
   damage: string;
@@ -198,6 +199,7 @@ export function derive(c: Character): Derived {
     if (dueling && !w.ranged && !twoHanded && weapons.length === 1) dmgBonus += dueling.value;
     const die = entry.twoHanded && w.versatile ? w.versatile : w.damage;
     return {
+      itemId: item.id,
       name: item.alias1398 ?? item.name.lt,
       bonus,
       damage: `${die}${dmgBonus ? fmt(dmgBonus) : ''}`,
