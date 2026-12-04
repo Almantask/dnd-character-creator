@@ -26,8 +26,6 @@ function LegendMeter() {
 function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const rules = useStore((s) => s.rules);
   const setRules = useStore((s) => s.setRules);
-  const effects = useStore((s) => s.effects);
-  const setEffects = useStore((s) => s.setEffects);
   const toggleSource = (code: (typeof SOURCEBOOKS)[number]['code']) =>
     setRules({ sources: rules.sources.includes(code) ? rules.sources.filter((s) => s !== code) : [...rules.sources, code] });
 
@@ -47,7 +45,7 @@ function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
           </label>
         ))}
       </fieldset>
-      <fieldset className="space-y-2 mb-4">
+      <fieldset className="space-y-2">
         <legend className="label mb-1">Taisyklės</legend>
         {TOGGLES.map(([k, label, hint]) => (
           <label key={k} className="flex items-start gap-2 text-sm">
@@ -55,13 +53,6 @@ function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
             <span><b>{label}</b><br /><span className="text-bark">{hint}</span></span>
           </label>
         ))}
-      </fieldset>
-      <fieldset className="space-y-2">
-        <legend className="label mb-1">Vaizdas</legend>
-        <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" className="mt-1" checked={effects} onChange={(e) => setEffects(e.target.checked)} />
-          <span><b>Animuotas fonas (žarijos)</b><br /><span className="text-bark">Išjunkite, jei judėjimas trukdo. Sistemos „mažiau judesio“ nustatymas taip pat jį sustabdo.</span></span>
-        </label>
       </fieldset>
       <p className="text-xs text-bark mt-3">Šioje versijoje pilnai aprašyti PHB + pasirinkti XGtE/TCoE/VGM/MPMM/DMG elementai; kitų knygų turinys bus papildytas.</p>
     </Modal>

@@ -27,23 +27,6 @@
       radial-gradient(ellipse 80% 55% at 50% 0%, var(--world-tint), transparent 70%),
       linear-gradient(180deg, rgb(17 12 7 / 0.25) 0%, rgb(17 12 7 / 0.75) 55%, rgb(17 12 7 / 0.92) 100%);
   }
-  .world-embers { position: absolute; inset: 0; }
-  .ember {
-    position: absolute; bottom: -12px; left: var(--x);
-    width: var(--s, 3px); height: var(--s, 3px); border-radius: 50%;
-    background: var(--color-ember); box-shadow: 0 0 6px 1px rgb(255 138 61 / 0.7);
-    opacity: 0;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .world[data-effects='on'] .ember { animation: ember-rise var(--d, 16s) linear var(--delay, 0s) infinite; }
-  }
-  @keyframes ember-rise {
-    0% { opacity: 0; translate: 0 0; }
-    10% { opacity: .8; }
-    60% { opacity: .5; translate: var(--drift, 20px) -55vh; }
-    100% { opacity: 0; translate: calc(var(--drift, 20px) * -1) -100vh; }
-  }
-
   /* Per-step tints: dawn, forge, grove, indigo night… */
   [data-world='race'] { --world-tint: rgb(255 176 92 / 0.22); }
   [data-world='class'] { --world-tint: rgb(196 64 36 / 0.24); }
