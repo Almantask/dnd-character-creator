@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  backgroundCard, featCard, featureCard, optionCard, skillCard, traitCard, weaponCard,
+  backgroundCard, featCard, featureCard, optionCard, traitCard, weaponCard,
 } from '../../data/abilities';
 import { BACKGROUND_BY_ID, CUSTOM_BACKGROUND_ID } from '../../data/backgrounds';
 import { CLASS_BY_ID } from '../../data/classes';
@@ -98,8 +98,6 @@ function SkillRow({ skillId, bonus, proficient, expertise, pb }: {
 }) {
   const tip = useStatTip();
   const dice = useDiceRoll();
-  const source = skillCard(skillId);
-  const resolved = useAbility(source);
   const ability = SKILL_ABILITY[skillId];
   const abilityShort = abilityLabel(ability).short;
   const labelLt = skillLabel(skillId).lt;
@@ -113,25 +111,20 @@ function SkillRow({ skillId, bonus, proficient, expertise, pb }: {
       : `Neįgudęs · Metimas: d20 ${fmt(bonus)}`;
 
   return (
-    <li {...tip({ ...SKILL_HELP[skillId], detail: profDetail })}>
-      <details className="sheet-skill-details">
-        <summary
-          className="sheet-rollable"
-          onClick={() => dice?.rollD20(`${labelLt} (${abilityShort})`, bonus, 'Įgūdis')}
-        >
-          <span className="sheet-prof-dot" data-state={state} aria-label={dotTitle}>{dot}</span>
-          <span className="sheet-bonus-line">{fmt(bonus)}</span>
-          <span className="min-w-0 truncate">
-            {labelLt}
-            <span className="sheet-skill-tag">({abilityShort})</span>
-          </span>
-        </summary>
-        {resolved && (
-          <div className="sheet-skill-details-body">
-            <AbilityFacts r={resolved} compact />
-          </div>
-        )}
-      </details>
+    <li>
+      <button
+        type="button"
+        className="sheet-check-row sheet-rollable w-full text-left"
+        onClick={() => dice?.rollD20(`${labelLt} (${abilityShort})`, bonus, 'Įgūdis')}
+        {...tip({ ...SKILL_HELP[skillId], detail: profDetail })}
+      >
+        <span className="sheet-prof-dot" data-state={state} aria-label={dotTitle}>{dot}</span>
+        <span className="sheet-bonus-line">{fmt(bonus)}</span>
+        <span className="min-w-0 truncate">
+          {labelLt}
+          <span className="sheet-skill-tag">({abilityShort})</span>
+        </span>
+      </button>
     </li>
   );
 }

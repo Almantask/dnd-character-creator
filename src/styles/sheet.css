@@ -554,44 +554,6 @@
     margin-left: 0.22rem;
   }
 
-  .sheet-skill-details {
-    border-bottom: 0;
-    padding: 0;
-  }
-
-  .sheet-skill-details > summary {
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    align-items: baseline;
-    gap: 0.35rem;
-    padding: 0.1rem 0.18rem;
-    border-radius: 3px;
-    font-size: 0.84rem;
-    line-height: 1.32;
-  }
-
-  .sheet-skill-details > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .sheet-skill-details > summary:hover {
-    background: var(--sh-hover);
-  }
-
-  .sheet-skill-details[open] > summary {
-    background: var(--sh-hover);
-    font-weight: 600;
-  }
-
-  .sheet-skill-details-body {
-    margin: 0.28rem 0 0.42rem 0.85rem;
-    padding: 0.45rem 0.55rem;
-    background: var(--sh-page-bg);
-    border: 1px solid var(--sh-border-soft);
-    border-radius: 4px;
-  }
-
   /* Passive Perception ornate pill */
   .sheet-passive-bar {
     display: grid;
