@@ -19,6 +19,7 @@ import { itemName } from '../steps/Step8Equipment';
 import { CLASS_ICON, Icon, InfoPopover, Ornament, abilityLabel, skillLabel, toolLabel, useLabel } from '../ui';
 import { AcShieldFrame, D20Icon, HitDieIcon, PageCornerOrnaments, TaperedRule, WaxSealIcon } from './SheetOrnaments';
 import { ABILITY_HELP, CORE_HELP, SAVE_HELP, SKILL_HELP } from './statHelp';
+import { usePortraitUpload } from './SheetPortrait';
 import { useStatTip } from './StatTip';
 
 const REST: Record<string, string> = { short: 'trumpas poilsis', long: 'ilgas poilsis', dawn: 'aušra' };
@@ -109,6 +110,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
   onOpenSpells?: () => void;
 }) {
   const L = useLabel();
+  const portrait = usePortraitUpload(c);
   const tip = useStatTip();
   const cls = CLASS_BY_ID[c.classId];
   const sub = activeSubclass(c, cls);
@@ -165,13 +167,18 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
       {/* ---------- Standard 5e Header Banner ---------- */}
       <header className="sheet-header">
         <div className="sheet-name-banner" {...tip(CORE_HELP.characterName)}>
-          {c.portrait ? (
-            <img src={c.portrait} alt="" className="sheet-name-portrait" />
-          ) : (
-            <div className="sheet-name-portrait grid place-items-center" aria-hidden="true">
-              {classIcon ? <Icon name={classIcon} size={30} /> : <Ornament name="perkunas" size={30} />}
-            </div>
-          )}
+          {portrait.input}
+          <button
+            type="button"
+            className="sheet-name-portrait sheet-name-portrait-btn grid place-items-center"
+            onClick={(e) => { e.stopPropagation(); portrait.pick(); }}
+            {...portrait.dropProps}
+            disabled={portrait.busy}
+            aria-label={c.portrait ? 'Keisti portretą' : 'Įkelti portretą'}
+            title={c.portrait ? 'Keisti portretą' : 'Įkelti portretą'}
+          >
+            {c.portrait ? <img src={c.portrait} alt="" /> : classIcon ? <Icon name={classIcon} size={30} /> : <Ornament name="perkunas" size={30} />}
+          </button>
           <div className="min-w-0 flex-1">
             <h1 className="sheet-name-value">{c.name || 'Bevardis'}</h1>
             <div className="sheet-meta-lbl">Veikėjo vardas</div>

@@ -5,8 +5,9 @@ import type { Character } from '../../data/types';
 import { CAMPAIGN, SECRET_WARNING } from '../../data/zemaiciai-1398';
 import { formatAnketa } from '../../engine/anketaFormatter';
 import { backgroundLabel, deityLabel, raceLabel } from '../../engine/character';
-import { Ornament, useLabel } from '../ui';
+import { useLabel } from '../ui';
 import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
+import { SheetPortraitFrame } from './SheetPortrait';
 import { CORE_HELP } from './statHelp';
 import { useStatTip } from './StatTip';
 
@@ -83,16 +84,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
         {/* Left: Portrait, Faith / Allies, Local Secrets */}
         <div className="sheet-col">
           <section className="sheet-box" aria-label="Veikėjo portretas">
-            <div className="sheet-portrait-frame">
-              {c.portrait ? (
-                <img src={c.portrait} alt={`${c.name || 'Veikėjo'} portretas`} />
-              ) : (
-                <div className="text-center sheet-muted p-6">
-                  <Ornament name="saulute" size={48} className="mx-auto mb-2 opacity-60" />
-                  <p className="ui text-xs">Portretas neįkeltas</p>
-                </div>
-              )}
-            </div>
+            <SheetPortraitFrame c={c} />
             <div className="sheet-caption">Veikėjo portretas</div>
           </section>
 

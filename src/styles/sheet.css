@@ -1024,6 +1024,70 @@
     object-fit: cover;
   }
 
+  /* With a picture: full column width at the picture's own proportions (no fixed 4:5 crop). */
+  .sheet-portrait-frame.has-image {
+    position: relative;
+    aspect-ratio: auto;
+    max-height: none;
+    display: block;
+  }
+  .sheet-portrait-frame.has-image img {
+    display: block;
+    height: auto;
+    max-height: 48rem;
+  }
+  .sheet-portrait-empty {
+    position: relative;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+    transition: border-color 0.15s, background-color 0.15s;
+  }
+  .sheet-portrait-empty:hover:not(:disabled),
+  .sheet-portrait-empty:focus-visible,
+  .sheet-portrait-frame.is-dragging {
+    border-color: var(--sh-accent);
+    border-style: dashed;
+    background: var(--sh-card-bg);
+  }
+  .sheet-portrait-actions {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    display: flex;
+    gap: 0.4rem;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .sheet-portrait-frame.has-image:hover .sheet-portrait-actions,
+  .sheet-portrait-frame.has-image:focus-within .sheet-portrait-actions { opacity: 1; }
+  @media (hover: none) {
+    .sheet-portrait-actions { opacity: 1; }
+  }
+  .sheet-portrait-status {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.35rem;
+    text-align: center;
+    font-size: 0.75rem;
+    background: rgb(42 26 16 / 0.7);
+    color: #f5ecd8;
+  }
+
+  .sheet-name-portrait-btn {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .sheet-name-portrait-btn img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .sheet-name-portrait-btn:hover:not(:disabled),
+  .sheet-name-portrait-btn:focus-visible {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 2px var(--sh-page-bg), 0 0 0 4px var(--sh-accent);
+  }
+
   /* ========================================================================
    * Page 3: Standard 5e Spellcasting Sheet
    * ======================================================================== */

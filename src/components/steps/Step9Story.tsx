@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { compressPortrait } from '../../engine/portrait';
 import { AGE_MILESTONES, CAMPAIGN, SECRET_WARNING } from '../../data/zemaiciai-1398';
 import { useStore } from '../../store/characterStore';
 import { Icon, Panel, StepHeading } from '../ui';
@@ -17,18 +18,6 @@ function chipsFrom(text: string): string[] {
 }
 
 /** Client-side square crop + resize to ≤512px WebP (JPEG fallback) to keep IndexedDB and PDFs small. */
-export async function compressPortrait(file: File): Promise<string> {
-  const bitmap = await createImageBitmap(file);
-  const side = Math.min(bitmap.width, bitmap.height);
-  const size = Math.min(512, side);
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = size;
-  const ctx = canvas.getContext('2d')!;
-  ctx.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, size, size);
-  const webp = canvas.toDataURL('image/webp', 0.8);
-  return webp.startsWith('data:image/webp') ? webp : canvas.toDataURL('image/jpeg', 0.82);
-}
-
 export function Step9Story() {
   const draft = useStore((s) => s.draft);
   const update = useStore((s) => s.update);
@@ -129,7 +118,7 @@ export function Step9Story() {
                     <button type="button" className="btn btn-ghost text-crimson" onClick={() => update({ portrait: '' })}>Pašalinti</button>
                   )}
                 </div>
-                <span className="text-xs text-bark">Automatiškai sumažinama iki 512×512 (≈50–80 KB).</span>
+                <span className="text-xs text-bark">Automatiškai sumažinama iki 1024 px, proporcijos išlaikomos.</span>
               </div>
             </div>
           </div>
