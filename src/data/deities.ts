@@ -40,7 +40,7 @@ export const DEITY_BY_SLUG: Record<string, Deity> = Object.fromEntries(DEITIES.m
 
 export const ROLE_LABELS: Record<Deity['role'], { lt: string; en: string; hint: string }> = {
   God: { lt: 'Dievas', en: 'Deity', hint: 'Garbinamas dievas — vaidiloms, paladinams, žyniams ir kasdieniam tikėjimui.' },
-  Creature: { lt: 'Būtybė', en: 'Spirit / Creature', hint: 'Mitinė būtybė — raganių sandėriams, kerėtojų kilmei ar namų pagarbai.' },
+  Creature: { lt: 'Būtybė', en: 'Spirit / Creature', hint: 'Mitinė būtybė — raganių sandėriams, kerėtojų kilmei ar namų dvasių pagarbai.' },
   Person: { lt: 'Asmuo', en: 'Legendary figure', hint: 'Legendinis ar istorinis asmuo — įkvėpimui, priesaikoms ar protėvių pagarbai.' },
   Christian: { lt: 'Krikščionybė', en: 'Christianity', hint: 'Katalikų ar stačiatikių tikėjimas.' },
   None: { lt: 'Netikintis', en: 'Unbeliever', hint: 'Abejonė ar netikėjimas.' },

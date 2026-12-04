@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { createPortal } from 'react-dom';
 import type { StatHelpEntry } from './statHelp';
 
-const HOVER_DELAY_MS = 2000;
+const HOVER_DELAY_MS = 1000;
 
 interface ActiveTip {
   entry: StatHelpEntry;
@@ -111,7 +111,7 @@ export function StatTipProvider({ children }: { children: ReactNode }) {
 }
 
 /**
- * Returns hover handlers that explain the stat after 2 seconds of resting the pointer on it.
+ * Returns hover handlers that explain the stat after 1 second of resting the pointer on it.
  * Spread directly onto any HTML element without adding wrapper DOM nodes.
  */
 export function useStatTip() {

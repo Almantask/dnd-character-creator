@@ -6,10 +6,10 @@ import { useStore } from '../../store/characterStore';
 import { Modal, Ornament } from '../ui';
 
 const TOGGLES: [keyof Omit<RulesOptions, 'sources'>, string, string][] = [
-  ['customizingOrigin', 'Kilmės pritaikymas (Customizing Your Origin)', 'TCoE: rasės savybių premijas galima perkelti.'],
-  ['optionalClassFeatures', 'Pasirenkamos klasių savybės (Optional Class Features)', 'TCoE papildomos savybės.'],
-  ['earlyFirearms', 'Ankstyvieji šaunamieji ginklai', 'DMG pistoletas ir muškieta — 1398 m. parakas jau žinomas.'],
-  ['fantasyLanguages', 'Fantastinės kalbos', 'Elfų, nykštukų ir kt. kalbos kalbų sąraše.'],
+  ['customizingOrigin', 'Kilmės pritaikymas (Customizing Your Origin)', 'TCoE: rasės suteikiamus savybių padidinimus galima perskirstyti.'],
+  ['optionalClassFeatures', 'Pasirenkamos klasių savybės (Optional Class Features)', 'Papildomos klasių savybės iš TCoE.'],
+  ['earlyFirearms', 'Ankstyvieji šaunamieji ginklai', 'Pistoletas ir muškieta iš DMG — 1398 m. parakas jau žinomas.'],
+  ['fantasyLanguages', 'Fantastinės kalbos', 'Į kalbų sąrašą įtraukiamos elfų, nykštukų ir kitos kalbos.'],
 ];
 
 /** Shared import flow: read the PDF, then ask update/copy on UUID collision. */
@@ -40,7 +40,7 @@ export function useImport() {
       <input ref={inputRef} type="file" accept="application/pdf,.pdf,application/json,.json" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void onFile(f); e.target.value = ''; }} />
       <Modal open={!!fromFields && !pending} onClose={() => setFromFields(null)} title="Importuota iš lapo laukų"
         footer={<button type="button" className="btn btn-primary" onClick={() => setFromFields(null)}>Gerai</button>}>
-        <p className="text-sm">„{fromFields?.name || 'Bevardis'}“ perskaitytas iš užpildyto lapo. Rasė, klasė, savybės, įgūdžiai, įranga ir burtai atpažinti pagal pavadinimus — patikrinkite vedlyje (ypač pasirinkimus, kurių lapas nerodo).</p>
+        <p className="text-sm">„{fromFields?.name || 'Bevardis'}“ nuskaitytas iš užpildyto lapo. Rasė, klasė, savybės, įgūdžiai, įranga ir burtai atpažinti pagal pavadinimus — peržiūrėkite juos vedlyje (ypač tuos pasirinkimus, kurių lape nematyti).</p>
         {!!fromFields?.notes.length && <ul className="text-sm list-disc pl-5 mt-2">{fromFields.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
       </Modal>
       <Modal open={!!pending} onClose={() => setPending(null)} title="Toks veikėjas jau yra"
@@ -110,7 +110,7 @@ export function TimberHeader() {
             </label>
           ))}
         </fieldset>
-        <p className="text-xs text-bark mt-3">Šioje versijoje pilnai aprašyti PHB + pasirinkti XGtE/TCoE/VGM/MPMM/DMG elementai; kitų knygų turinys bus papildytas.</p>
+        <p className="text-xs text-bark mt-3">Šioje versijoje išsamiai aprašyta PHB ir dalis XGtE, TCoE, VGM, MPMM bei DMG turinio; kitos knygos bus papildytos vėliau.</p>
       </Modal>
     </header>
   );

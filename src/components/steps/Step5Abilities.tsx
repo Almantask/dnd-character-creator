@@ -14,8 +14,8 @@ import { AbilityCard, AbilityLine } from '../abilities/AbilityCard';
 const METHODS: [AbilityMethod, string, string][] = [
   ['pointBuy', 'Taškų pirkimas', '27 tšk. biudžetas'],
   ['standardArray', 'Standartinis rinkinys', '15, 14, 13, 12, 10, 8'],
-  ['roll', '4d6 metimas', 'Atmesti mažiausią'],
-  ['manual', 'Rankinis įvedimas', 'Bet kokios 1–20'],
+  ['roll', '4d6 metimas', 'Mažiausias kauliukas atmetamas'],
+  ['manual', 'Rankinis įvedimas', 'Bet kokios reikšmės nuo 1 iki 20'],
 ];
 
 /** Priority order of abilities for one-click class recommendation. */
@@ -116,7 +116,7 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
 
       {unassignedCount > 0 && (
         <p className="ui text-xs text-bark bg-scroll/80 border border-amber/60 rounded-lg px-3 py-1.5" role="status">
-          Dar nepriskirta reikšmių: <b className="num">{unassignedCount} iš 6</b>. Nepriskirtoms savybėms laikinai taikoma bazė 8.
+          Dar nepriskirta reikšmių: <b className="num">{unassignedCount} iš 6</b>. Kol reikšmė nepriskirta, savybė laikoma lygia 8.
         </p>
       )}
 
@@ -140,7 +140,7 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
                 value={map[a] ?? ''}
                 onClick={(e) => e.stopPropagation()}
                 onChange={(e) => set(a, e.target.value)}
-                aria-label={`Bazinis įvertis: ${abilityLabel(a).lt}`}
+                aria-label={`Pradinė reikšmė: ${abilityLabel(a).lt}`}
               >
                 <option value="">—</option>
                 {pool.map((v, i) => {
@@ -190,7 +190,7 @@ export function Step5Abilities() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="5. Savybės ir talentai" subtitle="Ability Scores, gyvybės ir talentai (Feats)" />
+      <StepHeading title="5. Savybės ir talentai" subtitle="Savybių reikšmės, gyvybės ir talentai" />
 
       <Panel title="Savybių generavimo būdas">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4" role="group" aria-label="Generavimo būdas">
@@ -296,7 +296,7 @@ export function Step5Abilities() {
                   min={1}
                   max={20}
                   className="field text-center num font-semibold"
-                  aria-label={`Bazinis įvertis: ${abilityLabel(a).lt}`}
+                  aria-label={`Pradinė reikšmė: ${abilityLabel(a).lt}`}
                   value={draft.baseScores[a]}
                   onChange={(e) => update({ baseScores: { ...draft.baseScores, [a]: Math.max(1, Math.min(20, Number(e.target.value) || 1)) } })}
                 />
@@ -321,7 +321,7 @@ export function Step5Abilities() {
                     {isPrimary && <span className="pill pill-amber">★ pagr.</span>}
                   </div>
                   <div className="ui text-xs text-bark mt-0.5 num">
-                    Bazė: {unassigned ? '— (8)' : draft.baseScores[a]}
+                    Pradinė: {unassigned ? '— (8)' : draft.baseScores[a]}
                     {parts.length > 0 && <span className="text-moss"> · {parts.map((p) => `${fmt(p.value)} ${p.source}`).join(', ')}</span>}
                   </div>
                   <div className="ui text-xs text-bark mt-0.5 num">
@@ -343,7 +343,7 @@ export function Step5Abilities() {
             <thead>
               <tr className="text-left text-bark border-b border-ink-line/25">
                 <th className="py-2 pr-3">Savybė</th>
-                <th className="py-2 px-2 text-right">Bazė</th>
+                <th className="py-2 px-2 text-right">Pradinė</th>
                 <th className="py-2 px-3">Premijos</th>
                 <th className="py-2 px-2 text-right">Galutinė</th>
                 <th className="py-2 px-2 text-right">Mod.</th>
@@ -381,7 +381,7 @@ export function Step5Abilities() {
         </div>
         <p className="ui text-xs text-bark mt-3 flex flex-wrap gap-x-4 gap-y-1">
           <span><b className="text-amber">★</b> Pagrindinė klasės savybė</span>
-          <span><b className="text-moss">●</b> Įgudęs gelbėjimosi metimas (+{d.pb} MP)</span>
+          <span><b className="text-moss">●</b> Įgudęs gelbėjimosi metimas (+{d.pb} ĮP)</span>
         </p>
       </Panel>
 
@@ -410,7 +410,7 @@ export function Step5Abilities() {
       </Panel>
 
       {d.agg.featSlots.length > 0 && (
-        <Panel title="Talentai ir savybių pagerinimai" aside={<InfoPopover title="Talentai (Feats)"><p>Kiekviename savybių pagerinimo lygyje (4, 8, 12, 16, 19; Kariui dar 6 ir 14; Plėšikui 10) galite pasirinkti +2 vienai / +1 dviem savybėms arba talentą. Variantinis žmogus ir Sava giminė gauna talentą 1 lygyje.</p></InfoPopover>}>
+        <Panel title="Talentai ir savybių pagerinimai" aside={<InfoPopover title="Talentai (Feats)"><p>Pasiekę savybių pagerinimo lygį (4, 8, 12, 16, 19; kariui dar 6 ir 14, plėšikui — 10), galite vieną savybę padidinti +2, dvi savybes — po +1 arba pasirinkti talentą. Žmogaus variantas ir Sava giminė talentą gauna jau 1 lygyje.</p></InfoPopover>}>
           <div className="search-wrap max-w-xs mb-3">
             <Icon name="search" size={16} className="search-icon" />
             <input type="search" className="field" placeholder="Ieškoti talento (LT / EN)…" value={featQuery} onChange={(e) => setFeatQuery(e.target.value)} aria-label="Ieškoti talento" />
@@ -446,7 +446,7 @@ export function Step5Abilities() {
                           {ABILITIES.map((a) => <option key={a} value={a} disabled={d.scores[a] >= 20 && asi?.[i] !== a}>{abilityLabel(a).lt} ({d.scores[a]})</option>)}
                         </select>
                       ))}
-                      <span className="text-xs text-bark">Abu ta pati savybė = +2</span>
+                      <span className="text-xs text-bark">Dukart ta pati savybė = +2</span>
                     </div>
                   )}
                   {mode === 'feat' && (

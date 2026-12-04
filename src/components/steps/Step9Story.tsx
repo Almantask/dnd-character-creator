@@ -62,7 +62,7 @@ export function Step9Story() {
             />
             {ideas.length > 0 && (
               <div className="mt-2.5">
-                <span className="ui text-xs text-bark block mb-1.5">Greitos idėjos (pridėti į tekstą):</span>
+                <span className="ui text-xs text-bark block mb-1.5">Idėjos (spustelėkite, kad įterptumėte į tekstą):</span>
                 <div className="flex flex-wrap gap-1.5">
                   {ideas.map((c) => (
                     <button key={c} type="button" className="chip !text-xs !min-h-[2rem]" onClick={() => setHook(i, story.hooks[i] ? `${story.hooks[i]}; ${c}` : c)}>+ {c}</button>
@@ -118,7 +118,7 @@ export function Step9Story() {
                     <button type="button" className="btn btn-ghost text-crimson" onClick={() => update({ portrait: '' })}>Pašalinti</button>
                   )}
                 </div>
-                <span className="text-xs text-bark">Automatiškai sumažinama iki 1024 px, proporcijos išlaikomos.</span>
+                <span className="text-xs text-bark">Paveikslėlis automatiškai sumažinamas iki 1024 px, proporcijos išlieka.</span>
               </div>
             </div>
           </div>

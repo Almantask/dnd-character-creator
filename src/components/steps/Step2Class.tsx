@@ -65,7 +65,7 @@ export function Step2Class() {
             <dl className="ui text-sm mt-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
               <dt className="text-bark">Gyvybės k.</dt><dd className="num font-medium">d{c.hitDie}</dd>
               <dt className="text-bark">Pagrindinė</dt><dd className="font-medium">{c.primary.map((a) => abilityLabel(a).short).join(' / ')}</dd>
-              <dt className="text-bark">Įgūdžiai</dt><dd className="num font-medium">{c.skillChoices.count} pasirinkti</dd>
+              <dt className="text-bark">Įgūdžiai</dt><dd className="num font-medium">renkatės {c.skillChoices.count}</dd>
             </dl>
             {c.lore && <div className="mt-auto pt-2"><LoreBox archetype={c.lore.archetype} /></div>}
           </div>
@@ -105,7 +105,7 @@ export function Step2Class() {
           </Panel>
 
           <Panel title={`Savybės iki ${draft.level} lygio`}>
-            <p className="text-xs text-bark mb-2 ui">Spustelėkite savybę: taikinys, nuotolis, poveikis ir jūsų metimai pagal dabartines savybes.</p>
+            <p className="text-xs text-bark mb-2 ui">Spustelėkite savybę ir pamatysite taikinį, nuotolį, poveikį bei savo metimus pagal dabartines reikšmes.</p>
             <ol className="text-sm">
               {[
                 ...cls.features.map((f) => ({ f, sub: undefined as string | undefined })),

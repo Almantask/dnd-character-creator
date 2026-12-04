@@ -4,7 +4,7 @@ import { useStepNav } from '../../hooks/useStepNav';
 import { Seal } from '../ui';
 
 const LOCK_HINT: Record<string, string> = {
-  spells: 'Reikia buriančios klasės',
+  spells: 'Reikia klasės, kuri moka burti',
 };
 
 /** Steps as a quest list: seal, title, current choice, remaining items. Locked steps stay visible with a hint. */
@@ -39,7 +39,7 @@ export function QuestLog({ onNavigate, hideHeading = false }: { onNavigate?: () 
       <ol className="quest-list">
         {rows.map((r) => {
           const state = r.locked ? 'locked' : r.done ? 'done' : r.current ? 'current' : 'open';
-          const sub = r.locked ? LOCK_HINT[r.step.id] ?? 'Dar neprieinama' : r.summary || (r.done ? 'Atlikta' : 'Nepradėta');
+          const sub = r.locked ? LOCK_HINT[r.step.id] ?? 'Dar neatrakinta' : r.summary || (r.done ? 'Atlikta' : 'Nepradėta');
           return (
             <li key={r.step.id}>
               <button

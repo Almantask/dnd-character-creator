@@ -18,8 +18,8 @@ export function HeroStats() {
       <StatBadge icon="ac" label="ŠK" title="Šarvų klasė (AC)" value={d.ac} numeric={d.ac} />
       <StatBadge icon="initiative" label="Inic." title="Iniciatyva (Initiative)" value={fmt(d.initiative)} numeric={d.initiative} />
       <StatBadge icon="speed" label="Greitis" title="Greitis (Speed), pėdomis" value={<>{d.speed}<span className="text-xs text-scroll"> pėd.</span></>} numeric={d.speed} />
-      <StatBadge icon="pb" label="MP" title="Meistriškumo premija (Proficiency Bonus)" value={fmt(d.pb)} numeric={d.pb} />
-      <StatBadge icon="perception" label="Pas. suv." title="Pasyvus suvokimas (Passive Perception)" value={d.passive.perception} numeric={d.passive.perception} />
+      <StatBadge icon="pb" label="ĮP" title="Įgudimo premija (Proficiency Bonus)" value={fmt(d.pb)} numeric={d.pb} />
+      <StatBadge icon="perception" label="Pas. past." title="Pasyvus pastabumas (Passive Perception)" value={d.passive.perception} numeric={d.passive.perception} />
     </>
   );
 }

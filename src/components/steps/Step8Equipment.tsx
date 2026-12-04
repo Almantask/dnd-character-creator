@@ -57,7 +57,7 @@ export function Step8Equipment() {
     const gold = bg?.gold ?? 0;
     const inv = buildStartingInventory(draft);
     update({ inventory: inv, coins: splitCp(Math.round(gold * 100)) });
-    flash(`Sudėta į inventorių: ${inv.length} pozicijų ir ${gold} auks.`);
+    flash(`Į inventorių įdėta daiktų: ${inv.length}, auksinų: ${gold}.`);
   };
   const rollWealth = (average: boolean) => {
     if (!cls) return;
@@ -184,7 +184,7 @@ export function Step8Equipment() {
             </label>
           ))}
         </div>
-        {draft.inventory.length === 0 ? <p className="italic text-bark text-sm">Inventorius tuščias — paspauskite „Sudėti į inventorių“ aukščiau arba pirkite turguje.</p> : (
+        {draft.inventory.length === 0 ? <p className="italic text-bark text-sm">Inventorius tuščias — paspauskite „Sudėti į inventorių“ aukščiau arba apsipirkite turguje.</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead><tr className="text-left text-bark ui border-b border-ink-line/25"><th className="py-1.5 pr-2">Daiktas</th><th className="py-1.5 px-2">Kiekis</th><th className="py-1.5 px-2">Užsidėta</th><th className="py-1.5" /></tr></thead>

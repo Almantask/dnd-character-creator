@@ -18,7 +18,7 @@ export function Gallery() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="Mano veikėjai" subtitle="Išsaugota tik šioje naršyklėje — atsarginei kopijai eksportuokite PDF (jį galima vėl importuoti).">
+      <StepHeading title="Mano veikėjai" subtitle="Veikėjai saugomi tik šioje naršyklėje. Atsarginę kopiją pasidarykite eksportuodami PDF — jį vėliau galima vėl importuoti.">
         <div className="flex gap-2">
           <button type="button" className="btn btn-primary" onClick={() => { reset(); setView('creator'); }}>+ Naujas veikėjas</button>
           <button type="button" className="btn btn-dark" onClick={imp.open} disabled={imp.busy}>{imp.busy ? 'Skaitoma…' : 'Importuoti PDF'}</button>
@@ -72,7 +72,7 @@ export function Gallery() {
           <button type="button" className="btn btn-dark" autoFocus onClick={() => setToDelete(null)}>Atšaukti</button>
           <button type="button" className="btn btn-primary !bg-crimson !text-parchment" onClick={() => { remove(toDelete!.id); setToDelete(null); }}>Ištrinti negrįžtamai</button>
         </>}>
-        <p>„{toDelete?.name || 'Bevardis'}“ bus pašalintas iš šios naršyklės. To atšaukti negalima — jei norite, pirmiau eksportuokite PDF.</p>
+        <p>„{toDelete?.name || 'Bevardis'}“ bus pašalintas iš šios naršyklės. Šio veiksmo atšaukti negalėsite — jei norite veikėją išsaugoti, pirma eksportuokite PDF.</p>
       </Modal>
     </div>
   );

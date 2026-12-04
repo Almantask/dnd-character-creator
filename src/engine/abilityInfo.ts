@@ -156,8 +156,8 @@ export function resolveAbility(
         if (arg === 'weapon') {
           const a = pickAttack(ctx);
           yours.push(a
-            ? { label: `Ginklo ataka — ${a.name}`, value: `d20 ${fmt(a.bonus)}`, note: a.proficient ? 'prieš taikinio ŠK' : 'prieš taikinio ŠK; neįgudęs — be MP' }
-            : { label: 'Ginklo ataka', value: 'd20 + ginklo premija', note: 'užsidėkite ginklą, kad matytumėte tikslų skaičių' });
+            ? { label: `Ginklo ataka — ${a.name}`, value: `d20 ${fmt(a.bonus)}`, note: a.proficient ? 'prieš taikinio ŠK' : 'prieš taikinio ŠK; neįgudęs — be ĮP' }
+            : { label: 'Ginklo ataka', value: 'd20 + ginklo premija', note: 'paimkite ginklą į rankas, kad matytumėte tikslų skaičių' });
         } else if (arg === 'unarmed') {
           yours.push({ label: 'Smūgis be ginklo', value: `d20 ${fmt(ctx.d.pb + ctx.d.mods.str)}`, note: 'prieš taikinio ŠK' });
         } else if (arg === 'martial') {
@@ -175,7 +175,7 @@ export function resolveAbility(
           const a = pickAttack(ctx);
           const p = a ? evalOr(a.damage) : undefined;
           const t = a ? DAMAGE_LT[a.type] ?? a.type : 'ginklo tipo';
-          yours.push(p ? { label, value: `${formatDice(p)} ${t}`, note: poolText(p).note } : { label, value: 'ginklo žala', note: 'užsidėkite ginklą' });
+          yours.push(p ? { label, value: `${formatDice(p)} ${t}`, note: poolText(p).note } : { label, value: 'ginklo žala', note: 'paimkite ginklą į rankas' });
           break;
         }
         const p = evalOr(arg);
@@ -212,7 +212,7 @@ export function resolveAbility(
       case 'contest': {
         const [mine, other = ''] = arg.split('/');
         const c = checkFor(mine, ctx);
-        yours.push({ label: `${c.label} patikrinimas`, value: `d20 ${fmt(c.bonus)}`, note: 'priešinamasi' });
+        yours.push({ label: `${c.label} patikrinimas`, value: `d20 ${fmt(c.bonus)}`, note: 'priešpriešinis patikrinimas' });
         theirs.push({ label: 'Taikinys priešinasi', value: other.split(',').map(checkName).join(' arba '), note: 'laimi didesnis rezultatas; lygiosios — nieko nepasikeičia' });
         break;
       }
@@ -225,7 +225,7 @@ export function resolveAbility(
         const outcome = tail.join(':');
         theirs.push({
           label: `${ABILITY_SHORT(arg as Ability)} gelbėjimasis`,
-          value: dc !== undefined ? `SK ${dc}` : 'SK 8 + MP + savybė',
+          value: dc !== undefined ? `SK ${dc}` : 'SK 8 + ĮP + savybė',
           note: OUTCOME[outcome] ?? outcome,
         });
         break;
@@ -234,7 +234,7 @@ export function resolveAbility(
         theirs.push({ label: `${checkName(arg)} patikrinimas`, value: dc !== undefined ? `SK ${dc}` : 'SK', note: tail.join(':') || 'pavykus perpranta ar pastebi' });
         break;
       case 'passive':
-        theirs.push({ label: 'Taikinio pasyvus', value: checkName(arg), note: tail.join(':') || 'jūsų rezultatas turi jį viršyti' });
+        theirs.push({ label: 'Taikinio pasyvusis rodiklis', value: checkName(arg), note: tail.join(':') || 'jūsų rezultatas turi jį viršyti' });
         break;
       case 'their':
         theirs.push({ label: 'Taikinys', value: [arg, ...tail].join(':') });

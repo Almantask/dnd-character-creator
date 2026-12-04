@@ -67,7 +67,7 @@ export function Step10Name() {
         <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
           <div><span className="label">Pasaulėžiūra:</span> {draft.alignment ? glossary.alignments[draft.alignment as Alignment].lt : '—'}</div>
           <div><span className="label">Iš kur:</span> {[draft.homeland, draft.village].filter(Boolean).join(', ') || '—'}</div>
-          <div><span className="label">HP / AC / Greitis:</span> {d.hpMax} / {d.ac} / {d.speed} pėd.</div>
+          <div><span className="label">GT / ŠK / Greitis:</span> {d.hpMax} / {d.ac} / {d.speed} pėd.</div>
           <div><span className="label">Iniciatyva / PB:</span> {d.initiative >= 0 ? '+' : ''}{d.initiative} / +{d.pb}</div>
         </div>
         {missing.length > 0 ? (
@@ -84,11 +84,11 @@ export function Step10Name() {
 
       <div className="flex flex-wrap gap-2">
         <button type="button" className="btn btn-primary" onClick={() => { const id = saveDraft(); flash('Išsaugota naršyklėje.'); setView('sheet', id); }}>💾 Išsaugoti ir atidaryti lapą</button>
-        <button type="button" className="btn btn-dark" onClick={async () => { await navigator.clipboard.writeText(formatAnketa(draft)); flash('Anketa nukopijuota (be paslapčių).'); }}>📋 Kopijuoti anketą</button>
+        <button type="button" className="btn btn-dark" onClick={async () => { await navigator.clipboard.writeText(formatAnketa(draft)); flash('Anketa nukopijuota (paslaptys neįtrauktos).'); }}>📋 Kopijuoti anketą</button>
         <PdfExportButton c={draft} secretsToggle />
         <button type="button" className="btn btn-ghost text-crimson ml-auto" onClick={() => setConfirmReset(true)}>Pradėti iš naujo</button>
       </div>
-      <p className="text-linen/70 text-sm italic">Išsaugota tik šioje naršyklėje — atsarginei kopijai eksportuokite PDF (jį galima vėl importuoti).</p>
+      <p className="text-linen/70 text-sm italic">Veikėjai saugomi tik šioje naršyklėje. Atsarginę kopiją pasidarykite eksportuodami PDF — jį vėliau galima vėl importuoti.</p>
       <p role="status" aria-live="polite" className="ui text-flame">{toast}</p>
 
       <details className="ink-card p-3">

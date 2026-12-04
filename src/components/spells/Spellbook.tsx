@@ -8,7 +8,7 @@ import { AbilityFacts, useAbility } from '../abilities/AbilityCard';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const SCHOOL_ORDER: SpellSchool[] = ['abj', 'con', 'div', 'enc', 'evo', 'ill', 'nec', 'trs'];
-const TIME_LABEL: Record<string, string> = { A: 'Veiksmas', BA: 'Premijos v.', R: 'Reakcija', min: '1+ min', hr: '1+ val' };
+const TIME_LABEL: Record<string, string> = { A: 'Veiksmas', BA: 'Papild. veiksmas', R: 'Reakcija', min: '1+ min', hr: '1+ val' };
 /** Spells per page: a 2 × 3 grid, so an open book shows 12. */
 const PER_PAGE = 6;
 /** Below this book width only one page is shown. */

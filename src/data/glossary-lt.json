@@ -97,7 +97,7 @@
   "tools": {
     "thievesTools": { "lt": "Vagies įrankiai", "en": "Thieves' Tools" },
     "smithsTools": { "lt": "Kalvio įrankiai", "en": "Smith's Tools" },
-    "tinkersTools": { "lt": "Meistro įrankiai", "en": "Tinker's Tools" },
+    "tinkersTools": { "lt": "Mechaniko įrankiai", "en": "Tinker's Tools" },
     "herbalismKit": { "lt": "Žolininko rinkinys", "en": "Herbalism Kit" },
     "disguiseKit": { "lt": "Persirengimo rinkinys", "en": "Disguise Kit" },
     "forgeryKit": { "lt": "Klastotojo rinkinys", "en": "Forgery Kit" },

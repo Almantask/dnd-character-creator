@@ -16,7 +16,7 @@ export const RACES: Race[] = [
     speed: 30,
     isDefault: true,
     effects: [{ type: 'languageSlots', count: 1 }],
-    traits: [t('Universalumas', 'Ability Score Increase', 'Visos savybės +1.'), t('Kalbos', 'Languages', 'Gimtoji kalba ir viena papildoma.')],
+    traits: [t('Savybių padidinimas', 'Ability Score Increase', 'Visos savybės +1.'), t('Kalbos', 'Languages', 'Gimtoji kalba ir viena papildoma.')],
     subraces: [
       {
         id: 'standard', name: { lt: 'Įprastas', en: 'Standard' }, source: 'PHB',
@@ -82,7 +82,7 @@ export const RACES: Race[] = [
     effects: [bonus('dex', 2), dv(), prof('skill', 'perception'), lang('elvish')],
     traits: [
       t('Tamsoregė', 'Darkvision', '60 pėdų.'),
-      t('Laumių protėviai', 'Fey Ancestry', 'Pranašumas prieš apžavus, magija neužmigdo.'),
+      t('Laumių protėviai', 'Fey Ancestry', 'Pranašumas gelbėjantis nuo apžavų; magija negali užmigdyti.'),
       t('Transas', 'Trance', '4 valandų meditacija vietoje miego.'),
     ],
     subraces: [
@@ -98,9 +98,9 @@ export const RACES: Race[] = [
     size: 'Small',
     speed: 25,
     effects: [bonus('dex', 2), lang('halfling')],
-    traits: [t('Sėkmingas', 'Lucky', 'Permetamas 1 ant d20.'), t('Drąsus', 'Brave', 'Pranašumas prieš išgąstį.'), t('Miklus', 'Halfling Nimbleness', 'Prasprūsta pro didesnius.')],
+    traits: [t('Sėkmingas', 'Lucky', 'Išmetęs 1 ant d20, gali permesti.'), t('Drąsus', 'Brave', 'Pranašumas prieš išgąstį.'), t('Miklus', 'Halfling Nimbleness', 'Gali praeiti per didesnio padaro užimamą vietą.')],
     subraces: [
-      { id: 'lightfoot', name: { lt: 'Lengvakojis', en: 'Lightfoot' }, source: 'PHB', effects: [bonus('cha', 1)], traits: [t('Natūralus slapukas', 'Naturally Stealthy', 'Slepiasi už didesnio padaro.')] },
+      { id: 'lightfoot', name: { lt: 'Lengvakojis', en: 'Lightfoot' }, source: 'PHB', effects: [bonus('cha', 1)], traits: [t('Natūralus slapukas', 'Naturally Stealthy', 'Gali slėptis už didesnio padaro.')] },
       { id: 'stout', name: { lt: 'Tvirtasis', en: 'Stout' }, source: 'PHB', effects: [bonus('con', 1)], traits: [t('Tvirtumas', 'Stout Resilience', 'Pranašumas prieš nuodus, atsparumas nuodams.')] },
     ],
   },
@@ -125,10 +125,10 @@ export const RACES: Race[] = [
     size: 'Small',
     speed: 25,
     effects: [bonus('int', 2), dv(), lang('gnomish')],
-    traits: [t('Gnomų gudrumas', 'Gnome Cunning', 'Pranašumas INT, WIS, CHA gelbėjimuisi prieš magiją.')],
+    traits: [t('Gnomų gudrumas', 'Gnome Cunning', 'Pranašumas INT, IŠM ir CHA gelbėjimuisi nuo magijos.')],
     subraces: [
       { id: 'forest', name: { lt: 'Girių gnomas', en: 'Forest Gnome' }, source: 'PHB', effects: [bonus('dex', 1), { type: 'spellGrant', spells: ['minorIllusion'], ability: 'int', mode: 'innate' }], traits: [t('Kalba su gyvūnėliais', 'Speak with Small Beasts', 'Paprastas bendravimas su mažais gyvūnais.')] },
-      { id: 'rock', name: { lt: 'Uolų gnomas', en: 'Rock Gnome' }, source: 'PHB', effects: [bonus('con', 1), prof('tool', 'tinkersTools')], traits: [t('Meistro žinios', "Artificer's Lore", 'Dviguba premija Istorijai apie prietaisus.'), t('Meistras', 'Tinker', 'Gamina mažus mechanizmus.')] },
+      { id: 'rock', name: { lt: 'Uolų gnomas', en: 'Rock Gnome' }, source: 'PHB', effects: [bonus('con', 1), prof('tool', 'tinkersTools')], traits: [t('Meistro žinios', "Artificer's Lore", 'Dviguba įgudimo premija Istorijos patikrinimams apie prietaisus.'), t('Meistras', 'Tinker', 'Gamina mažus mechanizmus.')] },
     ],
   },
   {
@@ -147,7 +147,7 @@ export const RACES: Race[] = [
     size: 'Medium',
     speed: 30,
     effects: [bonus('str', 2), bonus('con', 1), dv(), prof('skill', 'intimidation'), lang('orc')],
-    traits: [t('Nepalaužiama ištvermė', 'Relentless Endurance', 'Kartą per ilgą poilsį nukrenta iki 1 gyvybės vietoje 0.'), t('Žiaurūs smūgiai', 'Savage Attacks', 'Kritinis smūgis — papildomas ginklo kauliukas.')],
+    traits: [t('Nepalaužiama ištvermė', 'Relentless Endurance', 'Kartą per ilgą poilsį, užuot nukritęs iki 0 gyvybių, lieki su 1.'), t('Žiaurūs smūgiai', 'Savage Attacks', 'Kritinis smūgis — papildomas ginklo kauliukas.')],
   },
   {
     id: 'tiefling',
@@ -168,10 +168,10 @@ export const RACES: Race[] = [
     size: 'Medium',
     speed: 30,
     effects: [bonus('str', 2), bonus('con', 1), prof('skill', 'athletics'), lang('giant')],
-    traits: [t('Akmens ištvermė', "Stone's Endurance", 'Reakcija: sumažina žalą d12 + CON.'), t('Galingas sudėjimas', 'Powerful Build', 'Kelia kaip didesnis.'), t('Kalnų gimtis', 'Mountain Born', 'Pripratęs prie šalčio ir aukščio.')],
+    traits: [t('Akmens ištvermė', "Stone's Endurance", 'Reakcija: sumažina žalą d12 + IŠT.'), t('Galingas sudėjimas', 'Powerful Build', 'Kelia ir neša kaip vienu dydžiu didesnis padaras.'), t('Kalnų gimtis', 'Mountain Born', 'Pripratęs prie šalčio ir aukščio.')],
     mpmm: {
       effects: [prof('skill', 'athletics')],
-      traits: [t('Akmens ištvermė', "Stone's Endurance", 'Reakcija: sumažina žalą d12 + CON, PB kartų per ilgą poilsį.'), t('Galingas sudėjimas', 'Powerful Build', 'Kelia kaip didesnis.'), t('Kalnų gimtis', 'Mountain Born', 'Atsparumas šalčiui.')],
+      traits: [t('Akmens ištvermė', "Stone's Endurance", 'Reakcija: sumažina žalą d12 + IŠT, ĮP kartų per ilgą poilsį.'), t('Galingas sudėjimas', 'Powerful Build', 'Kelia ir neša kaip vienu dydžiu didesnis padaras.'), t('Kalnų gimtis', 'Mountain Born', 'Atsparumas šalčiui.')],
     },
   },
   {
@@ -182,10 +182,10 @@ export const RACES: Race[] = [
     speed: 30,
     effects: [bonus('wis', 2), bonus('str', 1), lang('elvish', 'giant'),
       { type: 'spellGrant', spells: ['detectMagic', 'disguiseSelf'], ability: 'wis', mode: 'innate' }],
-    traits: [t('Firbolgų magija', 'Firbolg Magic', 'Detect Magic ir Disguise Self kartą per trumpą poilsį.'), t('Paslėptas žingsnis', 'Hidden Step', 'Premijos veiksmu tampa nematomas.'), t('Kalba su žvėrimis ir augalais', 'Speech of Beast and Leaf', 'Riboti pokalbiai su gyvūnais ir augalais.')],
+    traits: [t('Firbolgų magija', 'Firbolg Magic', 'Detect Magic ir Disguise Self kartą per trumpą poilsį.'), t('Paslėptas žingsnis', 'Hidden Step', 'Papildomu veiksmu tampa nematomas.'), t('Kalba su žvėrimis ir augalais', 'Speech of Beast and Leaf', 'Riboti pokalbiai su gyvūnais ir augalais.')],
     mpmm: {
       effects: [{ type: 'spellGrant', spells: ['detectMagic', 'disguiseSelf'], mode: 'innate' }, { type: 'languageSlots', count: 1 }],
-      traits: [t('Firbolgų magija', 'Firbolg Magic', 'Detect Magic ir Disguise Self kartą per ilgą poilsį.'), t('Paslėptas žingsnis', 'Hidden Step', 'Premijos veiksmu nematomas, PB kartų per ilgą poilsį.')],
+      traits: [t('Firbolgų magija', 'Firbolg Magic', 'Detect Magic ir Disguise Self kartą per ilgą poilsį.'), t('Paslėptas žingsnis', 'Hidden Step', 'Papildomu veiksmu tampa nematomas, ĮP kartų per ilgą poilsį.')],
     },
   },
 ];

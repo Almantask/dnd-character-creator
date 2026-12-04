@@ -165,7 +165,7 @@ export function derive(c: Character): Derived {
     const dex = a.dexCap === undefined ? mods.dex : Math.min(a.dexCap, mods.dex);
     ac = a.base + dex;
     acSource = armor.name.lt;
-    if (!hasArmorProf(agg, armor)) warnings.push(`Neįgudęs vilkėti „${armor.name.lt}“ — nepalankumas JĖG/VIK metimams, negalima burti.`);
+    if (!hasArmorProf(agg, armor)) warnings.push(`Neįgudęs vilkėti „${armor.name.lt}“ — JĖG ir VIK metimai su nepalankumu, burti negalima.`);
   } else {
     for (const f of agg.acFormulas) {
       const value = f.base + f.abilities.reduce((s, ab) => s + mods[ab], 0);
@@ -179,7 +179,7 @@ export function derive(c: Character): Derived {
   if (shield) {
     ac += shield.armor!.base;
     acSource += ' + skydas';
-    if (!agg.proficiencies.armor.has('shield')) warnings.push('Neįgudęs naudoti skydo.');
+    if (!agg.proficiencies.armor.has('shield')) warnings.push('Neįgudęs naudotis skydu.');
   }
   for (const b of agg.acBonuses) if (!b.whenArmored || armor) ac += b.value;
 
@@ -224,7 +224,7 @@ export function derive(c: Character): Derived {
   // Spellcasting
   const casting = getCasting(c, scores, pb);
   const castsSpells = (!!casting && (casting.cantrips > 0 || casting.maxSpellLevel > 0)) || agg.spellGrants.length > 0 || agg.pending.some((p) => p.effect.type === 'spellChoice');
-  if (castingBlock(c) && armor && !hasArmorProf(agg, armor)) warnings.push('Negalima burti vilkint šarvus be įgudimo.');
+  if (castingBlock(c) && armor && !hasArmorProf(agg, armor)) warnings.push('Vilkint šarvus, kuriems neturite įgudimo, burti negalima.');
 
   // Resources
   const resources = agg.resources
@@ -237,7 +237,7 @@ export function derive(c: Character): Derived {
   // Encumbrance
   const weight = c.inventory.reduce((w, e) => w + (e.itemId ? (ITEM_BY_ID[e.itemId]?.weight ?? 0) * e.qty : 0), 0);
   const capacity = scores.str * 15;
-  if (weight > capacity) warnings.push('Viršytas nešimo pajėgumas.');
+  if (weight > capacity) warnings.push('Nešate daugiau, nei pajėgiate.');
 
   return {
     agg,

@@ -4,6 +4,7 @@ import { canLevelUp, MAX_LEVEL } from '../../engine/levelUp';
 import { useStore } from '../../store/characterStore';
 import { AbilityCharacterProvider } from '../abilities/AbilityCard';
 import { HudPanel } from '../ui';
+import { DiceRollProvider } from './DiceRollLog';
 import { LevelUpDialog } from './LevelUpDialog';
 import { PdfExportButton } from './PdfExportButton';
 import { SheetDetailsPage } from './SheetDetailsPage';
@@ -54,7 +55,8 @@ export function SheetView() {
   return (
     <AbilityCharacterProvider d={d} level={c.level}>
       <StatTipProvider>
-        <div className="space-y-4">
+        <DiceRollProvider>
+          <div className="space-y-4">
         {/* ---------- HUD Toolbar (hidden when printing) ---------- */}
         <HudPanel as="div" className="sheet-toolbar">
           <div className="sheet-toolbar-row">
@@ -128,6 +130,7 @@ export function SheetView() {
           )}
         </div>
       </div>
+        </DiceRollProvider>
       </StatTipProvider>
     </AbilityCharacterProvider>
   );

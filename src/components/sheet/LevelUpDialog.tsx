@@ -65,7 +65,7 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
         title={`Pasiektas ${c.level} lygis!`}
         footer={
           <>
-            <button type="button" className="btn btn-ghost" onClick={undo}>Grąžinti {prev.level} lygį</button>
+            <button type="button" className="btn btn-ghost" onClick={undo}>Grįžti į {prev.level} lygį</button>
             <button type="button" className="btn btn-primary" onClick={close}>Gerai</button>
           </>
         }
@@ -91,7 +91,7 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
                 </button>
               </div>
             ))}
-            <p className="text-xs text-bark">Vedlyje atlikę pakeitimus, išsaugokite veikėją, kad lapas atsinaujintų.</p>
+            <p className="text-xs text-bark">Pakeitę ką nors vedlyje, išsaugokite veikėją — tada lapas atsinaujins.</p>
           </div>
         )}
       </Modal>
@@ -116,7 +116,7 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
     >
       <div className="space-y-4">
         <section>
-          <div className="label mb-1.5">Gyvybės taškai (HP)</div>
+          <div className="label mb-1.5">Gyvybės taškai (GT)</div>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="chip" aria-pressed={hpChoice === 'average'} onClick={() => setHpChoice('average')}>
               Vidurkis ({preview.average})
@@ -146,12 +146,12 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
             )}
           </div>
           <p className="text-sm mt-1.5">
-            {hpChoice === 'roll' && !roll ? 'Meskite kauliuką arba įrašykite rezultatą.' : <>Gausite <b>{fmt(hpGain)} HP</b> (kauliukas + IŠT modifikatorius).</>}
+            {hpChoice === 'roll' && !roll ? 'Meskite kauliuką arba įrašykite rezultatą.' : <>Gausite <b>{fmt(hpGain)} GT</b> (kauliukas + IŠT modifikatorius).</>}
           </p>
         </section>
 
         {preview.pbTo !== preview.pbFrom && (
-          <p className="ink-card p-2.5">Įgudimo premija (PB): {fmt(preview.pbFrom)} → <b>{fmt(preview.pbTo)}</b></p>
+          <p className="ink-card p-2.5">Įgudimo premija (ĮP): {fmt(preview.pbFrom)} → <b>{fmt(preview.pbTo)}</b></p>
         )}
 
         {preview.subclassUnlock && (

@@ -72,7 +72,7 @@ export function Step3Background() {
             {b.id !== CUSTOM_BACKGROUND_ID && (
               <div className="ui text-sm mt-2.5 space-y-0.5">
                 <div><span className="text-bark">Įgūdžiai:</span> {b.skills.map((s) => glossary.skills[s].lt).join(', ') || 'pasirinktiniai'}</div>
-                {(b.tools.length > 0 || b.toolChoices) && <div><span className="text-bark">Įrankiai:</span> {[...b.tools.map((t) => profLabel('tool', t)), ...(b.toolChoices ? [`+${b.toolChoices.count} pasirinkti`] : [])].join(', ')}</div>}
+                {(b.tools.length > 0 || b.toolChoices) && <div><span className="text-bark">Įrankiai:</span> {[...b.tools.map((t) => profLabel('tool', t)), ...(b.toolChoices ? [`+${b.toolChoices.count} pasirinktinai`] : [])].join(', ')}</div>}
                 {b.languages > 0 && <div><span className="text-bark">Kalbos:</span> +{b.languages}</div>}
               </div>
             )}
@@ -88,7 +88,7 @@ export function Step3Background() {
           </label>
           <div className="label mb-1">Du įgūdžiai</div>
           <ChipSelect options={ALL_SKILLS} selected={cb.skills} max={2} onChange={(v) => update({ customBackground: { ...cb, skills: v as SkillId[] } })} render={(s) => profLabel('skill', s)} />
-          <div className="label mt-3 mb-1">Iš viso dvi įrankių ar kalbų žinios — įrankiai ({cb.tools.length}), kalbos ({cb.languages})</div>
+          <div className="label mt-3 mb-1">Iš viso du įrankiai ar kalbos — įrankių: {cb.tools.length}, kalbų: {cb.languages}</div>
           <ChipSelect options={ALL_TOOLS} selected={cb.tools} max={2 - cb.languages} onChange={(v) => update({ customBackground: { ...cb, tools: v } })} render={(t) => profLabel('tool', t)} />
           <div className="flex gap-2 mt-2">
             {[0, 1, 2].map((n) => (
@@ -96,7 +96,7 @@ export function Step3Background() {
                 onClick={() => update({ customBackground: { ...cb, languages: n } })}>{n} kalb.</button>
             ))}
           </div>
-          <label className="block mt-3"><span className="label">Savybė (feature) iš bet kurios kilmės</span>
+          <label className="block mt-3"><span className="label">Kilmės savybė (feature), paimta iš bet kurios kilmės</span>
             <select className="field mt-1" value={cb.featureFrom} onChange={(e) => update({ customBackground: { ...cb, featureFrom: e.target.value } })}>
               <option value="">— pasirinkite —</option>
               {BACKGROUNDS.map((b) => <option key={b.id} value={b.id}>{L(b.feature)} — {b.name.lt}</option>)}
@@ -123,7 +123,7 @@ export function Step3Background() {
 
       {dups.length > 0 && (
         <Panel title="Pasikartojantys įgudimai (PHB p. 125)" className="!border-crimson">
-          <p className="text-sm mb-3">Keli šaltiniai suteikia tą patį įgudimą. Pagal PHB galite pasirinkti kitą — nemokamai.</p>
+          <p className="text-sm mb-3">Tą patį įgudimą suteikia keli šaltiniai. Pagal PHB vietoj jo galite nemokamai pasirinkti kitą.</p>
           {dups.map((dup) => {
             const options = (dup.kind === 'skill' ? ALL_SKILLS : ALL_TOOLS).filter((id) => id === dup.replacement || !(d.agg.proficiencies[dup.kind].has(id)));
             return (
@@ -140,7 +140,7 @@ export function Step3Background() {
         </Panel>
       )}
 
-      <Panel title="Kalbos" aside={<span className={`pill ${draft.languages.length === d.agg.languageSlots ? 'pill-moss' : 'pill-amber'}`}>{draft.languages.length}/{d.agg.languageSlots} laisvų</span>}>
+      <Panel title="Kalbos" aside={<span className={`pill ${draft.languages.length === d.agg.languageSlots ? 'pill-moss' : 'pill-amber'}`}>{draft.languages.length}/{d.agg.languageSlots} pasirinkta</span>}>
         <div className="flex flex-wrap gap-2 mb-3">
           <span className="pill pill-moss">{NATIVE_LANGUAGE} — gimtoji</span>
           {fixedLangs.map((id) => (
@@ -154,7 +154,7 @@ export function Step3Background() {
           onChange={(v) => update({ languages: v })}
           render={(id) => { const l = pool.find((x) => x.id === id)!; return l.note ? `${l.name} — ${l.note}` : l.name; }}
         />
-        {!rules.fantasyLanguages && <p className="text-xs italic mt-2 text-bark">Klasikinės 5e fantastinės kalbos rodomos tik rasėms, kurios jas turi (įjunkite „Šaltiniuose“).</p>}
+        {!rules.fantasyLanguages && <p className="text-xs italic mt-2 text-bark">Klasikinės 5e fantastinės kalbos rodomos tik toms rasėms, kurios jas moka (visas galite įjungti „Šaltiniuose“).</p>}
       </Panel>
     </div>
   );

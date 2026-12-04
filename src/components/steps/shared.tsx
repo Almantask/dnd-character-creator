@@ -66,7 +66,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
           const from = e.from ?? ABILITIES;
           return (
             <div key={p.key}>
-              {head(`Savybių premija +${e.value}${e.count > 1 ? ` (${e.count} skirtingoms)` : ''}`)}
+              {head(`Savybių padidinimas +${e.value}${e.count > 1 ? ` (${e.count} skirtingoms savybėms)` : ''}`)}
               <ChipSelect
                 options={from}
                 selected={p.selected}

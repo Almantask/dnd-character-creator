@@ -53,7 +53,7 @@ export const STEPS: StepDef[] = [
       ...d.agg.featSlots.filter((s) => !c.feats.some((f) => f.slotId === s.id) && (c.asiPicks[s.id]?.length ?? 0) < 2).map((s) => `${s.source}: pasirinkite`),
       ...pendingMissing(d, ['feat']),
     ],
-    summary: (_c, d) => `HP ${d.hpMax}`,
+    summary: (_c, d) => `${d.hpMax} GT`,
   },
   {
     id: 'alignment', title: 'Pasaulėžiūra', short: 'Pasaulėžiūra', visible: () => true,
@@ -71,7 +71,7 @@ export const STEPS: StepDef[] = [
   },
   {
     id: 'equipment', title: 'Įranga ir monetos', short: 'Įranga', visible: () => true,
-    missing: (c) => (c.inventory.length === 0 && c.coins.gp + c.coins.sp + c.coins.cp === 0 ? ['Gaukite įrangą ar auksinų'] : []),
+    missing: (c) => (c.inventory.length === 0 && c.coins.gp + c.coins.sp + c.coins.cp === 0 ? ['Pasirinkite įrangą arba auksinų'] : []),
     summary: (c) => `${c.inventory.length} daikt.`,
   },
   {

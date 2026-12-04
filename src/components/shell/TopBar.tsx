@@ -6,10 +6,10 @@ import { useStore } from '../../store/characterStore';
 import { Icon, Meter, Modal, Ornament } from '../ui';
 
 const TOGGLES: [keyof Omit<RulesOptions, 'sources'>, string, string][] = [
-  ['customizingOrigin', 'Kilmės pritaikymas (Customizing Your Origin)', 'TCoE: rasės savybių premijas galima perkelti.'],
-  ['optionalClassFeatures', 'Pasirenkamos klasių savybės (Optional Class Features)', 'TCoE papildomos savybės.'],
-  ['earlyFirearms', 'Ankstyvieji šaunamieji ginklai', 'DMG pistoletas ir muškieta — 1398 m. parakas jau žinomas.'],
-  ['fantasyLanguages', 'Fantastinės kalbos', 'Elfų, nykštukų ir kt. kalbos kalbų sąraše.'],
+  ['customizingOrigin', 'Kilmės pritaikymas (Customizing Your Origin)', 'TCoE: rasės suteikiamus savybių padidinimus galima perskirstyti.'],
+  ['optionalClassFeatures', 'Pasirenkamos klasių savybės (Optional Class Features)', 'Papildomos klasių savybės iš TCoE.'],
+  ['earlyFirearms', 'Ankstyvieji šaunamieji ginklai', 'Pistoletas ir muškieta iš DMG — 1398 m. parakas jau žinomas.'],
+  ['fantasyLanguages', 'Fantastinės kalbos', 'Į kalbų sąrašą įtraukiamos elfų, nykštukų ir kitos kalbos.'],
 ];
 
 function LegendMeter() {
@@ -75,7 +75,7 @@ function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
           ))}
         </div>
       </fieldset>
-      <p className="text-xs text-bark mt-4">Šioje versijoje pilnai aprašyti PHB + pasirinkti XGtE/TCoE/VGM/MPMM/DMG elementai; kitų knygų turinys bus papildytas.</p>
+      <p className="text-xs text-bark mt-4">Šioje versijoje išsamiai aprašyta PHB ir dalis XGtE, TCoE, VGM, MPMM bei DMG turinio; kitos knygos bus papildytos vėliau.</p>
     </Modal>
   );
 }

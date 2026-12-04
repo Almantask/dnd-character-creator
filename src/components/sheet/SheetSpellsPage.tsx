@@ -7,13 +7,14 @@ import { AbilityRow } from '../abilities/AbilityCard';
 import { Icon, SCHOOL_ICON, abilityLabel, useLabel } from '../ui';
 import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
 import { CORE_HELP } from './statHelp';
+import { useDiceRoll } from './DiceRollLog';
 import { useStatTip } from './StatTip';
 
 const MODEL_LT: Record<string, string> = {
   known: 'Žinomi burtai',
   prepared: 'Paruošiami burtai',
   spellbook: 'Burtų knyga',
-  pact: 'Pakto magija (trumpas poilsis)',
+  pact: 'Sandėrio magija (trumpas poilsis)',
 };
 
 interface DisplaySpell {
@@ -26,6 +27,7 @@ interface DisplaySpell {
 export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
   const L = useLabel();
   const tip = useStatTip();
+  const dice = useDiceRoll();
   const [spentSlots, setSpentSlots] = useState<Record<number, number>>({});
   const [spentPact, setSpentPact] = useState(0);
 
@@ -85,8 +87,11 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
         </div>
 
         <div className="sheet-spell-stats">
-          <div
-            className="sheet-spell-stat"
+          <button
+            type="button"
+            className="sheet-spell-stat sheet-rollable"
+            disabled={!casting}
+            onClick={() => casting && dice?.rollD20(`Burtų savybė (${abilityLabel(casting.sc.ability).short})`, d.mods[casting.sc.ability], 'Burtų patikrinimas')}
             {...tip({
               ...CORE_HELP.spellAbility,
               detail: casting ? `${abilityLabel(casting.sc.ability).lt}: modifikatorius ${fmt(d.mods[casting.sc.ability])}` : undefined,
@@ -97,7 +102,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
             </div>
             {casting && <div className="ui text-[0.66rem] sheet-muted">{abilityLabel(casting.sc.ability).lt}</div>}
             <div className="sheet-caption">Burtų savybė</div>
-          </div>
+          </button>
           <div
             className="sheet-spell-stat"
             {...tip({
@@ -108,8 +113,11 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
             <div className="display text-2xl font-bold num">{casting ? casting.dc : '—'}</div>
             <div className="sheet-caption">Gelbėjimosi SK</div>
           </div>
-          <div
-            className="sheet-spell-stat"
+          <button
+            type="button"
+            className="sheet-spell-stat sheet-rollable"
+            disabled={!casting}
+            onClick={() => casting && dice?.rollD20(casting.label, casting.attack, 'Burtų ataka')}
             {...tip({
               ...CORE_HELP.spellAttack,
               detail: casting ? `Metimas: d20 ${fmt(casting.attack)} (${d.pb} ĮP + ${d.mods[casting.sc.ability]} ${abilityLabel(casting.sc.ability).short})` : undefined,
@@ -117,7 +125,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
           >
             <div className="display text-2xl font-bold num">{casting ? fmt(casting.attack) : '—'}</div>
             <div className="sheet-caption">Burtų ataka</div>
-          </div>
+          </button>
         </div>
       </header>
 
@@ -127,11 +135,11 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
       {pact && (
         <div className="sheet-pact-bar" {...tip({ ...CORE_HELP.pactSlots, detail: `Liko ${pact.count - spentPact} iš ${pact.count} (${pact.level} lygio)` })}>
           <div className="ui text-xs font-bold uppercase tracking-wider">
-            Pakto lizdai ({pact.level} lygio) · Atsistato per trumpą poilsį
+            Sandėrio lizdai ({pact.level} lygio) · atsinaujina po trumpo poilsio
           </div>
           <div className="flex items-center gap-2">
             <span className="ui text-xs sheet-muted num">Išnaudota {spentPact}/{pact.count}</span>
-            <div className="sheet-pip-group" role="group" aria-label="Pakto burtų lizdai">
+            <div className="sheet-pip-group" role="group" aria-label="Sandėrio burtų lizdai">
               {Array.from({ length: pact.count }, (_, i) => (
                 <button
                   key={i}

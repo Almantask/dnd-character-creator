@@ -181,7 +181,7 @@ function featureLines(c: Character, d: Derived): { page1: string[]; page2: strin
   }
   const feats = c.feats.map((f) => FEAT_BY_ID[f.featId]).filter(Boolean);
   if (feats.length) {
-    page2.push('', 'ŽYGDARBIAI (FEATS)');
+    page2.push('', 'TALENTAI (FEATS)');
     page2.push(...feats.map((f) => `• ${bracket(f.name)}: ${f.summary}`));
   }
   if (bg) page2.push('', `KILMĖ: ${bracket(bg.feature)}`, bg.feature.summary);
@@ -494,7 +494,7 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
     c.raceId = race.id;
     const sub = race.subraces ? bestMatch(raceText, race.subraces, (s) => [s.name.lt, s.name.en]) : undefined;
     c.subraceId = sub?.id ?? race.subraces?.[0]?.id ?? 'standard';
-  } else if (raceText) notes.push(`Rasė „${raceText}“ neatpažinta — palikta žmogus.`);
+  } else if (raceText) notes.push(`Rasė „${raceText}“ neatpažinta — nustatytas žmogus.`);
 
   // Background
   const bgText = t('Background');
@@ -569,7 +569,7 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
     else if (block.sc.model === 'prepared') sel.prepared = leveled;
     else sel.known = leveled;
     c.spellsByClass = { [block.cls.id]: sel };
-  } else if (found.length) notes.push('Burtai rasti, bet klasė jų nenaudoja — praleisti.');
+  } else if (found.length) notes.push('Burtai rasti, bet ši klasė burtų nenaudoja — jie praleisti.');
 
   // Story
   c.story.age = t('Age');
@@ -616,7 +616,7 @@ export async function readCharacterSheet(bytes: ArrayBuffer | Uint8Array): Promi
     if (r.ok) return { ok: true, character: r.character, source: 'embedded', notes: [] };
   }
   const form = doc.getForm();
-  if (form.getFields().length === 0) return { ok: false, error: 'PDF neturi užpildomų laukų — tai ne veikėjo lapo forma.' };
+  if (form.getFields().length === 0) return { ok: false, error: 'PDF neturi pildomų laukų — tai ne veikėjo lapo forma.' };
   if (!form.getFieldMaybe('CharacterName') || !form.getFieldMaybe('ClassLevel')) {
     return { ok: false, error: 'Tai ne D&D 5e veikėjo lapas (nerasti laukai „CharacterName“, „ClassLevel“).' };
   }

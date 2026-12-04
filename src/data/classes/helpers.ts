@@ -28,13 +28,13 @@ export const asi = (level: number, id = `asi${level}`): ClassFeature =>
 
 export const FIGHTING_STYLES = {
   archery: opt('archery', 'Šaudymas', 'Archery', '+2 atakai nuotoliniais ginklais.', [{ type: 'attackBonus', style: 'archery', value: 2 }]),
-  defense: opt('defense', 'Gynyba', 'Defense', '+1 AC, kai vilki šarvus.', [{ type: 'acBonus', value: 1, whenArmored: true }]),
+  defense: opt('defense', 'Gynyba', 'Defense', '+1 ŠK, kai vilki šarvus.', [{ type: 'acBonus', value: 1, whenArmored: true }]),
   dueling: opt('dueling', 'Dvikova', 'Dueling', '+2 žalai su vienarankiu ginklu, kai kita ranka laisva.', [{ type: 'attackBonus', style: 'dueling', value: 2 }]),
   greatWeapon: opt('greatWeapon', 'Dvirankis ginklas', 'Great Weapon Fighting', 'Permeta 1 ir 2 žalos kauliukus su dvirankiais ginklais.'),
   protection: opt('protection', 'Apsauga', 'Protection', 'Reakcija su skydu: nepalankumas atakai prieš sąjungininką.'),
   twoWeapon: opt('twoWeapon', 'Kova dviem ginklais', 'Two-Weapon Fighting', 'Prideda savybės modifikatorių antrojo ginklo žalai.'),
   blindFighting: opt('blindFighting', 'Kova aklai', 'Blind Fighting (TCoE)', '10 pėdų aklasis regėjimas.'),
-  interception: opt('interception', 'Perėmimas', 'Interception (TCoE)', 'Reakcija: sumažina sąjungininkui žalą 1d10 + PB.'),
+  interception: opt('interception', 'Perėmimas', 'Interception (TCoE)', 'Reakcija: sumažina sąjungininkui daromą žalą 1d10 + ĮP.'),
   thrownWeapon: opt('thrownWeapon', 'Svaidomieji ginklai', 'Thrown Weapon Fighting (TCoE)', '+2 žalai svaidomaisiais ginklais.'),
   unarmed: opt('unarmed', 'Kova be ginklo', 'Unarmed Fighting (TCoE)', 'Smūgiai 1d6/1d8 + gniaužtų žala.'),
 };

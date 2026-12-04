@@ -83,7 +83,7 @@ export function Step7Spells() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="7. Burtai" subtitle={`${info.label}: ${info.sc.model === 'prepared' ? 'ruošiantis burtininkas' : info.sc.model === 'spellbook' ? 'burtų knyga' : info.sc.model === 'pact' ? 'sandėrio magija' : 'žinomi burtai'}`}>
+      <StepHeading title="7. Burtai" subtitle={`${info.label}: ${info.sc.model === 'prepared' ? 'burtus ruošia kasdien' : info.sc.model === 'spellbook' ? 'burtų knyga' : info.sc.model === 'pact' ? 'sandėrio magija' : 'žinomi burtai'}`}>
         <div className="ink-card px-3.5 py-2 ui text-sm flex flex-wrap gap-3 num">
           <span>SK <b>{info.dc}</b></span>
           <span>Ataka <b>{info.attack >= 0 ? '+' : ''}{info.attack}</b></span>
@@ -100,10 +100,10 @@ export function Step7Spells() {
       </div>
 
       {info.sc.model === 'prepared' && (
-        <p className="text-linen/90 italic text-sm">Visas klasės sąrašas prieinamas. Paruoštus burtus (lygis{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {glossary.abilities[info.sc.ability].short}, min. 1) galėsite keisti po kiekvieno ilgo poilsio.</p>
+        <p className="text-linen/90 italic text-sm">Galite rinktis iš viso klasės burtų sąrašo. Paruoštus burtus (lygis{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {glossary.abilities[info.sc.ability].short}, min. 1) galėsite keisti po kiekvieno ilgo poilsio.</p>
       )}
       {info.sc.model === 'spellbook' && (
-        <p className="text-linen/90 italic text-sm">Skirtuke „Burtų knyga“ įrašykite burtus (6 burtai 1 lygyje, +2 kiekvienam lygiui), tada skirtuke „Paruošti“ paruoškite iš knygos. [R] Ritualus iš knygos galima burti ir neparuoštus.</p>
+        <p className="text-linen/90 italic text-sm">Skirtuke „Burtų knyga“ įrašykite burtus (6 burtai 1 lygyje, +2 kiekvienam lygiui), tada skirtuke „Paruošti“ paruoškite iš knygos. [R] Ritualus iš knygos galima burti ir jų neparuošus.</p>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2 items-center ink-card p-3">
@@ -126,7 +126,7 @@ export function Step7Spells() {
           <option value="all">Visos ypatybės</option><option value="conc">Susikaupimas</option><option value="ritual">Ritualai</option>
         </select>
         <select className="field lg:!w-40" value={time} onChange={(e) => setTime(e.target.value as typeof time)} aria-label="Burimo laikas">
-          <option value="all">Bet koks laikas</option><option value="A">Veiksmas</option><option value="BA">Premijos v.</option><option value="R">Reakcija</option>
+          <option value="all">Bet koks laikas</option><option value="A">Veiksmas</option><option value="BA">Papildomas veiksmas</option><option value="R">Reakcija</option>
         </select>
         {hasFilters && (
           <button type="button" className="btn btn-ghost sm:col-span-2 lg:col-span-1" onClick={clearFilters}>Išvalyti filtrus</button>
@@ -154,9 +154,9 @@ export function Step7Spells() {
 
 function BonusDrawer({ bonus }: { bonus: ReturnType<typeof bonusSpells> }) {
   const L = useLabel();
-  if (bonus.length === 0) return <Panel title="+ Bonusiniai burtai"><p className="text-sm italic text-bark">Jokių papildomų burtų iš rasės, subklasės ar talentų.</p></Panel>;
+  if (bonus.length === 0) return <Panel title="+ Papildomi burtai"><p className="text-sm italic text-bark">Rasė, subklasė ar talentai papildomų burtų nesuteikia.</p></Panel>;
   return (
-    <Panel title="+ Bonusiniai burtai" aside={<InfoPopover title="Bonusiniai burtai"><p>Visada paruošti ar žinomi srities, priesaikos, rato, globėjo, rasės ir talentų burtai. Jie neįskaičiuojami į paruoštų ar žinomų burtų limitus.</p></InfoPopover>}>
+    <Panel title="+ Papildomi burtai" aside={<InfoPopover title="Papildomi burtai"><p>Srities, priesaikos, rato, globėjo, rasės ir talentų burtai, kurie visada paruošti arba žinomi. Jie neįskaičiuojami į paruoštų ar žinomų burtų skaičių.</p></InfoPopover>}>
       <ul className="grid gap-1 text-sm" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}>
         {bonus.map((b, i) => (
           <li key={`${b.id}-${i}`} className="flex gap-2 items-start">

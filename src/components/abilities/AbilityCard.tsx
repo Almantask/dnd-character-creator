@@ -5,6 +5,7 @@ import { resolveAbility, type ResolvedAbility, type RollLine } from '../../engin
 import type { Derived } from '../../engine/calculator';
 import { useStore } from '../../store/characterStore';
 import { InfoPopover } from '../ui';
+import { parseDiceString, useDiceRoll } from '../sheet/DiceRollLog';
 import { useDerived } from '../steps/shared';
 
 export interface CardOptions {
@@ -41,17 +42,37 @@ const KIND_PILL: Record<string, string> = {
 };
 
 function Rolls({ title, lines }: { title: string; lines: RollLine[] }) {
+  const dice = useDiceRoll();
   return (
     <div className="af-rolls">
       <div className="af-label">{title}</div>
       <ul>
-        {lines.map((l, i) => (
-          <li key={i}>
-            <span className="af-roll-label">{l.label}</span>
-            {l.value !== '—' && <>{' '}<b className="af-roll-value">{l.value}</b></>}
-            {l.note && <span className="af-roll-note"> — {l.note}</span>}
-          </li>
-        ))}
+        {lines.map((l, i) => {
+          const canRoll = dice && l.value !== '—' && parseDiceString(l.value) !== null;
+          return (
+            <li key={i}>
+              <span className="af-roll-label">{l.label}</span>
+              {l.value !== '—' && (
+                <>
+                  {' '}
+                  {canRoll ? (
+                    <button
+                      type="button"
+                      className="af-roll-value sheet-roll-inline font-bold"
+                      title={`Ridenti ${l.value}`}
+                      onClick={() => dice.rollExpr(l.label, l.value, undefined, l.note)}
+                    >
+                      {l.value}
+                    </button>
+                  ) : (
+                    <b className="af-roll-value">{l.value}</b>
+                  )}
+                </>
+              )}
+              {l.note && <span className="af-roll-note"> — {l.note}</span>}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -79,7 +100,7 @@ export function AbilityFacts({ r, compact = false }: { r: ResolvedAbility; compa
         <Rolls title="Jūsų metimas" lines={r.yours} />
         <Rolls title="Taikinys meta" lines={r.theirs} />
       </div>
-      {r.upcast && <div className="af-upcast">Aukštesniu lizdu: {r.upcast}</div>}
+      {r.upcast && <div className="af-upcast">Naudojant aukštesnio lygio lizdą: {r.upcast}</div>}
       {r.visual && <p className="af-visual">{r.visual}</p>}
     </div>
   );

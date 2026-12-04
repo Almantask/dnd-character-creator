@@ -29,21 +29,21 @@ export const bard: Class = {
   features: [
     f(1, 'Instrumentai', 'Musical Instruments', 'Trys muzikos instrumentai (kanklės, birbynė, skudučiai…).', [{ type: 'proficiencyChoice', id: 'bardInstruments', kind: 'tool', count: 3, from: ['kankles', 'birbyne', 'skuduciai', 'drum', 'horn', 'musicalInstrument'] }]),
     f(1, 'Burtai', 'Spellcasting'),
-    f(1, 'Dainiaus įkvėpimas', 'Bardic Inspiration', 'CHA kartų; d6 (didėja). Nuo 5 lyg. atsistato per trumpą poilsį.', [
+    f(1, 'Dainiaus įkvėpimas', 'Bardic Inspiration', 'CHA kartų; d6 (didėja). Nuo 5 lyg. atsinaujina po trumpo poilsio.', [
       { type: 'resourcePool', id: 'bardicInspiration', label: { lt: 'Dainiaus įkvėpimas', en: 'Bardic Inspiration' }, max: 'mod:cha|1', die: 'd6', resetsOn: 'long' },
     ]),
-    f(2, 'Visų amatų meistras', 'Jack of All Trades', 'Pusė įgudimo premijos neįgudusiems patikrinimams (ir iniciatyvai).', [{ type: 'jackOfAllTrades' }]),
+    f(2, 'Devynių amatų meistras', 'Jack of All Trades', 'Pusė įgudimo premijos neįgudusiems patikrinimams (ir iniciatyvai).', [{ type: 'jackOfAllTrades' }]),
     f(2, 'Atokvėpio daina', 'Song of Rest'),
     f(3, 'Meistriškumas', 'Expertise', undefined, [{ type: 'expertiseChoice', id: 'bardExpertise3', count: 2 }]),
-    asi(4), f(5, 'Įkvėpimo šaltinis', 'Font of Inspiration', 'Įkvėpimas atsistato per trumpą poilsį.'),
-    f(6, 'Kontražavėjimas', 'Countercharm'), asi(8),
+    asi(4), f(5, 'Įkvėpimo šaltinis', 'Font of Inspiration', 'Įkvėpimas atsinaujina po trumpo poilsio.'),
+    f(6, 'Kerų atrėmimas', 'Countercharm'), asi(8),
     f(10, 'Meistriškumas', 'Expertise', undefined, [{ type: 'expertiseChoice', id: 'bardExpertise10', count: 2 }]),
     f(10, 'Magiškos paslaptys', 'Magical Secrets', 'Du burtai iš bet kurios klasės sąrašo.'), asi(12), f(14, 'Magiškos paslaptys', 'Magical Secrets'),
     asi(16), f(18, 'Magiškos paslaptys', 'Magical Secrets'), asi(19), f(20, 'Neprilygstamas įkvėpimas', 'Superior Inspiration'),
   ],
   subclasses: [
-    { id: 'lore', name: { lt: 'Žinių kolegija', en: 'College of Lore' }, source: 'PHB', summary: 'Žinios, kandžios replikos ir papildomos magiškos paslaptys.', lore: 'Raudotojas, žinantis dainą apie Durbę.', features: [f(3, 'Bonusinės žinios', 'Bonus Proficiencies', 'Trys įgūdžiai.', [{ type: 'proficiencyChoice', id: 'loreSkills', kind: 'skill', count: 3 }]), f(3, 'Kandžios replikos', 'Cutting Words'), f(6, 'Papildomos magiškos paslaptys', 'Additional Magical Secrets'), f(14, 'Neprilygstamas įgūdis', 'Peerless Skill')] },
-    { id: 'valor', name: { lt: 'Narsos kolegija', en: 'College of Valor' }, source: 'PHB', summary: 'Kariaujantis dainius: šarvai, skydas, kariškieji ginklai.', lore: 'Vaidila, dainuojantis kariaunos priekyje.', features: [f(3, 'Bonusinės žinios', 'Bonus Proficiencies', 'Vidutiniai šarvai, skydai, kariškieji ginklai.', [{ type: 'proficiencyGrant', kind: 'armor', ids: ['medium', 'shield'] }, martial]), f(3, 'Kovinis įkvėpimas', 'Combat Inspiration'), f(6, 'Papildoma ataka', 'Extra Attack'), f(14, 'Mūšio magija', 'Battle Magic')] },
+    { id: 'lore', name: { lt: 'Žinių kolegija', en: 'College of Lore' }, source: 'PHB', summary: 'Žinios, kandžios replikos ir papildomos magiškos paslaptys.', lore: 'Raudotojas, žinantis dainą apie Durbę.', features: [f(3, 'Papildomi įgudimai', 'Bonus Proficiencies', 'Trys įgūdžiai.', [{ type: 'proficiencyChoice', id: 'loreSkills', kind: 'skill', count: 3 }]), f(3, 'Kandžios replikos', 'Cutting Words'), f(6, 'Papildomos magiškos paslaptys', 'Additional Magical Secrets'), f(14, 'Neprilygstamas įgūdis', 'Peerless Skill')] },
+    { id: 'valor', name: { lt: 'Narsos kolegija', en: 'College of Valor' }, source: 'PHB', summary: 'Kariaujantis dainius: šarvai, skydas, kariškieji ginklai.', lore: 'Vaidila, dainuojantis kariaunos priekyje.', features: [f(3, 'Papildomi įgudimai', 'Bonus Proficiencies', 'Vidutiniai šarvai, skydai, kariškieji ginklai.', [{ type: 'proficiencyGrant', kind: 'armor', ids: ['medium', 'shield'] }, martial]), f(3, 'Kovinis įkvėpimas', 'Combat Inspiration'), f(6, 'Papildoma ataka', 'Extra Attack'), f(14, 'Mūšio magija', 'Battle Magic')] },
   ],
   startingEquipment: {
     choices: [
@@ -58,7 +58,7 @@ export const bard: Class = {
 
 const domain = (s: Omit<Subclass, 'source' | 'features'> & { source?: Subclass['source']; f1: ReturnType<typeof f>[] }): Subclass => ({
   id: s.id, name: s.name, source: s.source ?? 'PHB', summary: s.summary, lore: s.lore, deitySynergy: s.deitySynergy, bonusSpells: s.bonusSpells,
-  features: [...s.f1, f(2, 'Kanalas: srities galia', 'Channel Divinity (Domain)'), f(6, 'Srities savybė', 'Domain Feature'), f(8, 'Dieviškasis smūgis / Galingas burtas', 'Divine Strike / Potent Spellcasting'), f(17, 'Srities viršūnė', 'Domain Capstone')],
+  features: [...s.f1, f(2, 'Dieviškasis kanalas: srities galia', 'Channel Divinity (Domain)'), f(6, 'Srities savybė', 'Domain Feature'), f(8, 'Dieviškasis smūgis / Galingas burtas', 'Divine Strike / Potent Spellcasting'), f(17, 'Srities viršūnė', 'Domain Capstone')],
 });
 
 export const cleric: Class = {
@@ -88,28 +88,28 @@ export const cleric: Class = {
       f1: [f(1, 'Žinių palaima', 'Blessings of Knowledge', 'Dvi kalbos ir du įgūdžiai su meistriškumu.', [{ type: 'languageSlots', count: 2 }, { type: 'proficiencyChoice', id: 'knowledgeSkills', kind: 'skill', count: 2, from: ['arcana', 'history', 'nature', 'religion'] }, { type: 'note', text: { lt: 'Pasirinktiems įgūdžiams — meistriškumas.', en: 'Chosen skills gain expertise.' } }])] }),
     domain({ id: 'life', name: { lt: 'Gyvybės sritis', en: 'Life Domain' }, summary: 'Gydymas ir apsauga; sunkieji šarvai.', lore: 'Žemynos žynė, gydanti žolėmis ir malda.', deitySynergy: ['zemyna', 'medine', 'laima', 'austeja'],
       bonusSpells: domainSpells([['bless', 'cureWounds'], ['lesserRestoration', 'spiritualWeapon'], ['beaconOfHope', 'revivify'], ['deathWard', 'guardianOfFaith'], ['massCureWounds', 'raiseDead']]),
-      f1: [f(1, 'Bonusinės žinios', 'Bonus Proficiency', 'Sunkieji šarvai.', [heavy]), f(1, 'Gyvybės mokinys', 'Disciple of Life', 'Gydantys burtai gydo 2 + burto lygis daugiau.')] }),
+      f1: [f(1, 'Papildomi įgudimai', 'Bonus Proficiency', 'Sunkieji šarvai.', [heavy]), f(1, 'Gyvybės mokinys', 'Disciple of Life', 'Gydomieji burtai papildomai atkuria 2 + burto lygis gyvybių.')] }),
     domain({ id: 'light', name: { lt: 'Šviesos sritis', en: 'Light Domain' }, summary: 'Ugnis ir šviesa prieš tamsą.', lore: 'Amžinosios ugnies saugotojas (Gabija, Saulė).', deitySynergy: ['gabija', 'saule', 'ausrine', 'usins'],
       bonusSpells: domainSpells([['burningHands', 'faerieFire'], ['flamingSphere', 'scorchingRay'], ['daylight', 'fireball'], ['guardianOfFaith', 'wallOfFire'], ['flameStrike', 'scrying']]),
-      f1: [f(1, 'Bonusinis triukas', 'Bonus Cantrip', 'Light triukas.', [{ type: 'spellGrant', spells: ['light'], mode: 'known' }]), f(1, 'Apsauginis blyksnis', 'Warding Flare')] }),
+      f1: [f(1, 'Papildomas triukas', 'Bonus Cantrip', 'Light triukas.', [{ type: 'spellGrant', spells: ['light'], mode: 'known' }]), f(1, 'Apsauginis blyksnis', 'Warding Flare')] }),
     domain({ id: 'nature', name: { lt: 'Gamtos sritis', en: 'Nature Domain' }, summary: 'Žvėrys, augalai ir stichijos.', lore: 'Girių vaidila, Medeinės tarnas.', deitySynergy: ['medine', 'zemyna', 'jumis', 'zaltys'],
       bonusSpells: domainSpells([['animalFriendship', 'speakWithAnimals'], ['barkskin', 'spikeGrowth'], ['plantGrowth', 'windWall'], ['dominateBeast', 'graspingVine'], ['insectPlague', 'treeStride']]),
-      f1: [f(1, 'Gamtos akolitas', 'Acolyte of Nature', 'Druido triukas ir įgūdis (Gyvūnai, Gamta ar Išgyvenimas).', [{ type: 'spellChoice', id: 'natureCantrip', count: 1, level: 0, fromClass: 'druid', ability: 'wis' }, { type: 'proficiencyChoice', id: 'natureSkill', kind: 'skill', count: 1, from: ['animalHandling', 'nature', 'survival'] }]), f(1, 'Bonusinės žinios', 'Bonus Proficiency', 'Sunkieji šarvai.', [heavy])] }),
+      f1: [f(1, 'Gamtos akolitas', 'Acolyte of Nature', 'Žynio triukas ir vienas įgūdis (Gyvūnų valdymas, Gamta ar Išgyvenimas).', [{ type: 'spellChoice', id: 'natureCantrip', count: 1, level: 0, fromClass: 'druid', ability: 'wis' }, { type: 'proficiencyChoice', id: 'natureSkill', kind: 'skill', count: 1, from: ['animalHandling', 'nature', 'survival'] }]), f(1, 'Papildomi įgudimai', 'Bonus Proficiency', 'Sunkieji šarvai.', [heavy])] }),
     domain({ id: 'tempest', name: { lt: 'Audros sritis', en: 'Tempest Domain' }, summary: 'Griaustinis, žaibas ir jūra.', lore: 'Perkūno vaidila — žaibas jo rankoje.', deitySynergy: ['perkunas', 'bangputys', 'vejopatis'],
       bonusSpells: domainSpells([['fogCloud', 'thunderwave'], ['gustOfWind', 'shatter'], ['callLightning', 'sleetStorm'], ['controlWater', 'iceStorm'], ['destructiveWave', 'insectPlague']]),
-      f1: [f(1, 'Bonusinės žinios', 'Bonus Proficiencies', 'Kariškieji ginklai ir sunkieji šarvai.', [martial, heavy]), f(1, 'Audros rūstybė', 'Wrath of the Storm', 'Reakcija: 2d8 žaibo ar griaustinio žala.', [{ type: 'resourcePool', id: 'wrathOfStorm', label: { lt: 'Audros rūstybė', en: 'Wrath of the Storm' }, max: 'mod:wis|1', resetsOn: 'long' }])] }),
+      f1: [f(1, 'Papildomi įgudimai', 'Bonus Proficiencies', 'Kariškieji ginklai ir sunkieji šarvai.', [martial, heavy]), f(1, 'Audros rūstybė', 'Wrath of the Storm', 'Reakcija: 2d8 žaibo ar griaustinio žala.', [{ type: 'resourcePool', id: 'wrathOfStorm', label: { lt: 'Audros rūstybė', en: 'Wrath of the Storm' }, max: 'mod:wis|1', resetsOn: 'long' }])] }),
     domain({ id: 'trickery', name: { lt: 'Apgaulės sritis', en: 'Trickery Domain' }, summary: 'Iliuzijos, apgaulė ir išdaigos.', lore: 'Velnio (Pinčiuko) gudrybių tarnas.', deitySynergy: ['velnias', 'aitvaras'],
       bonusSpells: domainSpells([['charmPerson', 'disguiseSelf'], ['mirrorImage', 'passWithoutTrace'], ['blink', 'dispelMagic'], ['dimensionDoor', 'polymorph'], ['dominatePerson', 'modifyMemory']]),
       f1: [f(1, 'Apgaviko palaima', 'Blessing of the Trickster')] }),
     domain({ id: 'war', name: { lt: 'Karo sritis', en: 'War Domain' }, summary: 'Karas ir dieviškai palaiminti smūgiai.', lore: 'Kariaunos vaidila prieš Ordiną.', deitySynergy: ['perkunas', 'kovas'],
       bonusSpells: domainSpells([['divineFavor', 'shieldOfFaith'], ['magicWeapon', 'spiritualWeapon'], ['crusadersMantle', 'spiritGuardians'], ['freedomOfMovement', 'stoneskin'], ['flameStrike', 'holdMonster']]),
-      f1: [f(1, 'Bonusinės žinios', 'Bonus Proficiencies', 'Kariškieji ginklai ir sunkieji šarvai.', [martial, heavy]), f(1, 'Karo žynys', 'War Priest', 'Premijos veiksmu ginklo ataka.', [{ type: 'resourcePool', id: 'warPriest', label: { lt: 'Karo žynys', en: 'War Priest' }, max: 'mod:wis|1', resetsOn: 'long' }])] }),
+      f1: [f(1, 'Papildomi įgudimai', 'Bonus Proficiencies', 'Kariškieji ginklai ir sunkieji šarvai.', [martial, heavy]), f(1, 'Karo žynys', 'War Priest', 'Papildomu veiksmu ginklo ataka.', [{ type: 'resourcePool', id: 'warPriest', label: { lt: 'Karo žynys', en: 'War Priest' }, max: 'mod:wis|1', resetsOn: 'long' }])] }),
     domain({ id: 'grave', source: 'XGtE', name: { lt: 'Kapo sritis', en: 'Grave Domain' }, summary: 'Sargas tarp gyvybės ir mirties.', lore: 'Giltinės tarnas, palydintis vėles.', deitySynergy: ['giltine', 'velnias', 'mara'],
       bonusSpells: domainSpells([['bane', 'falseLife'], ['gentleRepose', 'rayOfEnfeeblement'], ['revivify', 'vampiricTouch'], ['blight', 'deathWard'], ['antilifeShell', 'raiseDead']]),
-      f1: [f(1, 'Rato ratas', 'Circle of Mortality', 'Spare the Dying triukas; maksimalus gydymas 0 gyvybių turintiems.', [{ type: 'spellGrant', spells: ['spareTheDying'], mode: 'known' }]), f(1, 'Akys kapui', 'Eyes of the Grave')] }),
+      f1: [f(1, 'Mirtingumo ratas', 'Circle of Mortality', 'Spare the Dying triukas; maksimalus gydymas 0 gyvybių turintiems.', [{ type: 'spellGrant', spells: ['spareTheDying'], mode: 'known' }]), f(1, 'Kapo akys', 'Eyes of the Grave')] }),
     domain({ id: 'death', source: 'DMG', name: { lt: 'Mirties sritis', en: 'Death Domain' }, summary: 'Nekromantija ir mirtis (DMG).', lore: 'Tamsus Giltinės kultas.', deitySynergy: ['giltine', 'velnias'],
       bonusSpells: domainSpells([['falseLife', 'rayOfSickness'], ['blindnessDeafness', 'rayOfEnfeeblement'], ['animateDead', 'vampiricTouch'], ['blight', 'deathWard'], ['antilifeShell', 'cloudkill']]),
-      f1: [f(1, 'Bonusinės žinios', 'Bonus Proficiency', 'Kariškieji ginklai.', [martial]), f(1, 'Pjovėjas', 'Reaper')] }),
+      f1: [f(1, 'Papildomi įgudimai', 'Bonus Proficiency', 'Kariškieji ginklai.', [martial]), f(1, 'Dalgininkas', 'Reaper')] }),
   ],
   startingEquipment: {
     choices: [
@@ -151,7 +151,7 @@ export const druid: Class = {
     {
       id: 'land', name: { lt: 'Žemės ratas', en: 'Circle of the Land' }, source: 'PHB', summary: 'Papildomas triukas, atgaunami lizdai, rato burtai pagal kraštovaizdį.', lore: 'Šventosios giraitės žynys.', deitySynergy: ['zemyna', 'medine', 'zemepatis'],
       features: [
-        f(2, 'Bonusinis triukas', 'Bonus Cantrip', undefined, [{ type: 'spellChoice', id: 'landCantrip', count: 1, level: 0, fromClass: 'druid', ability: 'wis' }]),
+        f(2, 'Papildomas triukas', 'Bonus Cantrip', undefined, [{ type: 'spellChoice', id: 'landCantrip', count: 1, level: 0, fromClass: 'druid', ability: 'wis' }]),
         f(2, 'Natūralus atsigavimas', 'Natural Recovery'),
         f(3, 'Rato burtai', 'Circle Spells', undefined, [choice('landTerrain', { lt: 'Rato kraštovaizdis', en: 'Circle Terrain' }, 1, [
           opt('forest', 'Giria', 'Forest', 'Ąžuolynai ir šventosios giraitės.', landSpells([['barkskin', 'spiderClimb'], ['callLightning', 'plantGrowth'], ['divination', 'freedomOfMovement'], ['commune', 'treeStride']])),
@@ -200,16 +200,16 @@ export const sorcerer: Class = {
       opt('empowered', 'Sustiprintas burtas', 'Empowered Spell', 'Permeta žalos kauliukus.'),
       opt('extended', 'Pratęstas burtas', 'Extended Spell', 'Dviguba trukmė.'),
       opt('heightened', 'Paaukštintas burtas', 'Heightened Spell', 'Nepalankumas gelbėjimuisi.'),
-      opt('quickened', 'Paskubintas burtas', 'Quickened Spell', 'Burtas premijos veiksmu.'),
+      opt('quickened', 'Paskubintas burtas', 'Quickened Spell', 'Burtas papildomu veiksmu.'),
       opt('subtle', 'Nepastebimas burtas', 'Subtle Spell', 'Be žodžių ir gestų.'),
       opt('twinned', 'Dvynys burtas', 'Twinned Spell', 'Antras taikinys.'),
     ])]),
     asi(4), asi(8), asi(12), asi(16), asi(19), f(20, 'Kerėjimo atstatymas', 'Sorcerous Restoration'),
   ],
   subclasses: [
-    { id: 'draconic', name: { lt: 'Slibino kraujas', en: 'Draconic Bloodline' }, source: 'PHB', summary: 'Slibino protėvis: +1 gyvybė/lyg., AC 13 + VIK be šarvų.', lore: 'Slibino (aitvaro) kraujo palikuonis.', deitySynergy: ['aitvaras', 'zaltys'],
-      features: [f(1, 'Slibino protėvis', 'Dragon Ancestor', 'Slibinų kalba.', [{ type: 'proficiencyGrant', kind: 'language', ids: ['draconic'] }]), f(1, 'Slibino atsparumas', 'Draconic Resilience', '+1 gyvybė kiekvienam lygiui; AC 13 + VIK be šarvų.', [{ type: 'hpPerLevelBonus', value: 1 }, { type: 'acFormula', id: 'draconicResilience', label: 'Slibino atsparumas', base: 13, abilities: ['dex'], allowShield: true, requiresNoArmor: true }]), f(6, 'Stichijos giminystė', 'Elemental Affinity'), f(14, 'Slibino sparnai', 'Dragon Wings'), f(18, 'Slibino buvimas', 'Draconic Presence')] },
-    { id: 'wildMagic', name: { lt: 'Laukinė magija', en: 'Wild Magic' }, source: 'PHB', summary: 'Nevaldomi magijos antplūdžiai ir chaoso bangos.', lore: 'Žaibo trenktas — nuo to laiko magija veržiasi pati.', deitySynergy: ['perkunas', 'laumes'], features: [f(1, 'Laukinės magijos antplūdis', 'Wild Magic Surge'), f(1, 'Chaoso bangos', 'Tides of Chaos'), f(6, 'Sėkmės lenkimas', 'Bend Luck'), f(14, 'Valdomas chaosas', 'Controlled Chaos'), f(18, 'Laukinis bombardavimas', 'Spell Bombardment')] },
+    { id: 'draconic', name: { lt: 'Slibino kraujas', en: 'Draconic Bloodline' }, source: 'PHB', summary: 'Slibino protėvis: +1 gyvybė kiekvienam lygiui, be šarvų ŠK = 13 + VIK.', lore: 'Slibino (aitvaro) kraujo palikuonis.', deitySynergy: ['aitvaras', 'zaltys'],
+      features: [f(1, 'Slibino protėvis', 'Dragon Ancestor', 'Slibinų kalba.', [{ type: 'proficiencyGrant', kind: 'language', ids: ['draconic'] }]), f(1, 'Slibino atsparumas', 'Draconic Resilience', '+1 gyvybė kiekvienam lygiui; be šarvų ŠK = 13 + VIK.', [{ type: 'hpPerLevelBonus', value: 1 }, { type: 'acFormula', id: 'draconicResilience', label: 'Slibino atsparumas', base: 13, abilities: ['dex'], allowShield: true, requiresNoArmor: true }]), f(6, 'Stichijos artumas', 'Elemental Affinity'), f(14, 'Slibino sparnai', 'Dragon Wings'), f(18, 'Slibino didybė', 'Draconic Presence')] },
+    { id: 'wildMagic', name: { lt: 'Laukinė magija', en: 'Wild Magic' }, source: 'PHB', summary: 'Nevaldomi magijos antplūdžiai ir chaoso bangos.', lore: 'Žaibo trenktas — nuo to laiko magija veržiasi pati.', deitySynergy: ['perkunas', 'laumes'], features: [f(1, 'Laukinės magijos antplūdis', 'Wild Magic Surge'), f(1, 'Chaoso bangos', 'Tides of Chaos'), f(6, 'Sėkmės palenkimas', 'Bend Luck'), f(14, 'Valdomas chaosas', 'Controlled Chaos'), f(18, 'Burtų kruša', 'Spell Bombardment')] },
   ],
   startingEquipment: {
     choices: [
@@ -238,33 +238,33 @@ export const warlock: Class = {
   multiclassPrereq: { all: ['cha'] },
   spellcasting: { ability: 'cha', model: 'pact', progression: 'pact', list: 'warlock', cantrips: steps([1, 2], [4, 3], [10, 4]), spellsKnown: [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15] },
   features: [
-    f(1, 'Sandėrio magija', 'Pact Magic', 'Lizdai atsistato per trumpą poilsį.'),
+    f(1, 'Sandėrio magija', 'Pact Magic', 'Lizdai atsinaujina po trumpo poilsio.'),
     f(2, 'Mistiniai kvietimai', 'Eldritch Invocations', undefined, [choice('invocations', { lt: 'Mistiniai kvietimai', en: 'Eldritch Invocations' }, 2, [
       opt('agonizingBlast', 'Kankinantis spindulys', 'Agonizing Blast', '+CHA Eldritch Blast žalai.'),
-      opt('armorOfShadows', 'Šešėlių šarvai', 'Armor of Shadows', 'Mage Armor savo noru.'),
-      opt('beastSpeech', 'Žvėrių kalba', 'Beast Speech', 'Speak with Animals savo noru.'),
+      opt('armorOfShadows', 'Šešėlių šarvai', 'Armor of Shadows', 'Mage Armor bet kada, be lizdo.'),
+      opt('beastSpeech', 'Žvėrių kalba', 'Beast Speech', 'Speak with Animals bet kada, be lizdo.'),
       opt('beguilingInfluence', 'Viliojanti įtaka', 'Beguiling Influence', 'Apgaulė ir Įtikinėjimas.', [{ type: 'proficiencyGrant', kind: 'skill', ids: ['deception', 'persuasion'] }]),
       opt('devilsSight', 'Velnio regėjimas', "Devil's Sight", 'Mato magiškoje tamsoje 120 pėdų.'),
-      opt('eldritchSight', 'Mistinis regėjimas', 'Eldritch Sight', 'Detect Magic savo noru.'),
+      opt('eldritchSight', 'Mistinis regėjimas', 'Eldritch Sight', 'Detect Magic bet kada, be lizdo.'),
       opt('eldritchSpear', 'Mistinė ietis', 'Eldritch Spear', 'Eldritch Blast nuotolis 300 pėdų.'),
       opt('eyesOfRuneKeeper', 'Runų saugotojo akys', 'Eyes of the Rune Keeper', 'Skaito visus raštus.'),
-      opt('fiendishVigor', 'Velniška jėga', 'Fiendish Vigor', 'False Life savo noru.'),
-      opt('maskOfManyFaces', 'Daugelio veidų kaukė', 'Mask of Many Faces', 'Disguise Self savo noru.'),
-      opt('mistyVisions', 'Rūko vizijos', 'Misty Visions', 'Silent Image savo noru.'),
+      opt('fiendishVigor', 'Velniška jėga', 'Fiendish Vigor', 'False Life bet kada, be lizdo.'),
+      opt('maskOfManyFaces', 'Daugelio veidų kaukė', 'Mask of Many Faces', 'Disguise Self bet kada, be lizdo.'),
+      opt('mistyVisions', 'Rūko vizijos', 'Misty Visions', 'Silent Image bet kada, be lizdo.'),
       opt('repellingBlast', 'Atstumiantis spindulys', 'Repelling Blast', 'Eldritch Blast nustumia 10 pėdų.'),
       opt('thiefOfFiveFates', 'Penkių likimų vagis', 'Thief of Five Fates', 'Bane kartą per ilgą poilsį.'),
     ])]),
     f(3, 'Sandėrio dovana', 'Pact Boon', undefined, [choice('pactBoon', { lt: 'Sandėrio dovana', en: 'Pact Boon' }, 1, [
-      opt('chain', 'Grandinės sandėris', 'Pact of the Chain', 'Ypatingas pažįstamas (aitvaras, varnas, žaltys).'),
+      opt('chain', 'Grandinės sandėris', 'Pact of the Chain', 'Ypatinga dvasia palydovė (aitvaras, varnas, žaltys).'),
       opt('blade', 'Ašmenų sandėris', 'Pact of the Blade', 'Iššaukiamas sandėrio ginklas.'),
       opt('tome', 'Knygos sandėris', 'Pact of the Tome', 'Šešėlių knyga su trimis triukais iš bet kurios klasės.'),
     ])]),
     asi(4), asi(8), f(11, 'Mistinė paslaptis', 'Mystic Arcanum'), asi(12), asi(16), asi(19), f(20, 'Mistinis meistras', 'Eldritch Master'),
   ],
   subclasses: [
-    { id: 'archfey', name: { lt: 'Laumė', en: 'The Archfey' }, source: 'PHB', summary: 'Sandėris su laume ar fėjų valdove.', lore: 'Sandėris su laume ar Eglės dukra.', deitySynergy: ['laumes', 'egle', 'ragana'], bonusSpells: domainSpells([['faerieFire', 'sleep'], ['calmEmotions', 'phantasmalForce'], ['blink', 'plantGrowth'], ['dominateBeast', 'greaterInvisibility'], ['dominatePerson', 'seeming']]), features: [f(1, 'Laumių buvimas', 'Fey Presence'), f(6, 'Rūko pabėgimas', 'Misty Escape'), f(10, 'Apsauga nuo apžavų', 'Beguiling Defenses'), f(14, 'Tamsus kliedesys', 'Dark Delirium')] },
+    { id: 'archfey', name: { lt: 'Laumė', en: 'The Archfey' }, source: 'PHB', summary: 'Sandėris su laume ar fėjų valdove.', lore: 'Sandėris su laume ar Eglės dukra.', deitySynergy: ['laumes', 'egle', 'ragana'], bonusSpells: domainSpells([['faerieFire', 'sleep'], ['calmEmotions', 'phantasmalForce'], ['blink', 'plantGrowth'], ['dominateBeast', 'greaterInvisibility'], ['dominatePerson', 'seeming']]), features: [f(1, 'Laumių didybė', 'Fey Presence'), f(6, 'Pabėgimas rūke', 'Misty Escape'), f(10, 'Apsauga nuo apžavų', 'Beguiling Defenses'), f(14, 'Tamsus kliedesys', 'Dark Delirium')] },
     { id: 'fiend', name: { lt: 'Velnias', en: 'The Fiend' }, source: 'PHB', summary: 'Sandėris su Velniu ar Pinčiuku.', lore: 'Sandėris su Velniu — pasirašytas krauju po malūnu.', deitySynergy: ['velnias', 'giltine'], bonusSpells: domainSpells([['burningHands', 'command'], ['blindnessDeafness', 'scorchingRay'], ['fireball', 'stinkingCloud'], ['fireShield', 'wallOfFire'], ['flameStrike', 'hallow']]), features: [f(1, 'Tamsiojo palaima', "Dark One's Blessing"), f(6, 'Tamsiojo sėkmė', "Dark One's Own Luck"), f(10, 'Velniškas atsparumas', 'Fiendish Resilience'), f(14, 'Pragaro kelionė', 'Hurl Through Hell')] },
-    { id: 'greatOldOne', name: { lt: 'Senasis Didysis', en: 'The Great Old One' }, source: 'PHB', summary: 'Sandėris su nesuvokiama pirmapradė esybe.', lore: 'Sandėris su tuo, kas miega Baltijos gelmėse.', deitySynergy: ['bangputys', 'autrimpas'], bonusSpells: domainSpells([['dissonantWhispers', 'tashasHideousLaughter'], ['detectThoughts', 'phantasmalForce'], ['clairvoyance', 'sending'], ['dominateBeast', 'evardsBlackTentacles'], ['dominatePerson', 'telekinesis']]), features: [f(1, 'Pabudęs protas', 'Awakened Mind'), f(6, 'Entropinė apsauga', 'Entropic Ward'), f(10, 'Minčių skydas', 'Thought Shield'), f(14, 'Kurti vergą', 'Create Thrall')] },
+    { id: 'greatOldOne', name: { lt: 'Senasis Didysis', en: 'The Great Old One' }, source: 'PHB', summary: 'Sandėris su nesuvokiama pirmaprade esybe.', lore: 'Sandėris su tuo, kas miega Baltijos gelmėse.', deitySynergy: ['bangputys', 'autrimpas'], bonusSpells: domainSpells([['dissonantWhispers', 'tashasHideousLaughter'], ['detectThoughts', 'phantasmalForce'], ['clairvoyance', 'sending'], ['dominateBeast', 'evardsBlackTentacles'], ['dominatePerson', 'telekinesis']]), features: [f(1, 'Pabudęs protas', 'Awakened Mind'), f(6, 'Entropinė apsauga', 'Entropic Ward'), f(10, 'Minčių skydas', 'Thought Shield'), f(14, 'Proto pavergimas', 'Create Thrall')] },
   ],
   startingEquipment: {
     choices: [
@@ -279,7 +279,7 @@ export const warlock: Class = {
 
 const school = (id: string, lt: string, en: string, summary: string, lore: string): Subclass => ({
   id, name: { lt, en }, source: 'PHB', summary, lore,
-  features: [f(2, 'Mokyklos savantas', 'School Savant'), f(2, 'Mokyklos savybė', 'School Feature'), f(6, 'Mokyklos savybė', 'School Feature'), f(10, 'Mokyklos savybė', 'School Feature'), f(14, 'Mokyklos viršūnė', 'School Capstone')],
+  features: [f(2, 'Mokyklos žinovas', 'School Savant'), f(2, 'Mokyklos savybė', 'School Feature'), f(6, 'Mokyklos savybė', 'School Feature'), f(10, 'Mokyklos savybė', 'School Feature'), f(14, 'Mokyklos viršūnė', 'School Capstone')],
 });
 
 export const wizard: Class = {
@@ -300,7 +300,7 @@ export const wizard: Class = {
   features: [
     f(1, 'Burtai', 'Spellcasting', 'Burtų knyga: 6 burtai 1 lygyje, +2 kiekvienam lygiui. Paruošti = lygis + INT.'),
     f(1, 'Mistinis atsigavimas', 'Arcane Recovery', 'Per trumpą poilsį atgauna lizdus (⌈lygis/2⌉).', [{ type: 'resourcePool', id: 'arcaneRecovery', label: { lt: 'Mistinis atsigavimas', en: 'Arcane Recovery' }, max: '1', resetsOn: 'long' }]),
-    asi(4), asi(8), asi(12), asi(16), f(18, 'Burtų meistriškumas', 'Spell Mastery'), asi(19), f(20, 'Ženklo burtai', 'Signature Spells'),
+    asi(4), asi(8), asi(12), asi(16), f(18, 'Burtų meistriškumas', 'Spell Mastery'), asi(19), f(20, 'Būdingiausi burtai', 'Signature Spells'),
   ],
   subclasses: [
     school('abjuration', 'Apsaugos mokykla', 'School of Abjuration', 'Mistinė apsauga ir burtų atrėmimas.', 'Šventvietės saugotojas.'),
@@ -349,7 +349,7 @@ export const artificer: Class = {
     f(1, 'Magiškas meistravimas', 'Magical Tinkering'), f(1, 'Burtai', 'Spellcasting', 'Paruošti = ⌈lygis/2⌉ + INT.'),
     f(2, 'Išradimų įdiegimas', 'Infuse Item', undefined, [choice('infusions', { lt: 'Įdiegimai', en: 'Infusions Known' }, 4, [
       opt('enhancedArcaneFocus', 'Sustiprintas židinys', 'Enhanced Arcane Focus', '+1 burtų atakai.'),
-      opt('enhancedDefense', 'Sustiprinta gynyba', 'Enhanced Defense', '+1 AC šarvams ar skydui.'),
+      opt('enhancedDefense', 'Sustiprinta gynyba', 'Enhanced Defense', '+1 ŠK šarvams ar skydui.'),
       opt('enhancedWeapon', 'Sustiprintas ginklas', 'Enhanced Weapon', '+1 ginklui.'),
       opt('homunculusServant', 'Homunkulas', 'Homunculus Servant', 'Mechaninis tarnas.'),
       opt('repeatingShot', 'Kartotinis šūvis', 'Repeating Shot', '+1 nuotoliniam ginklui, be Loading.'),
@@ -359,21 +359,21 @@ export const artificer: Class = {
     ])]),
     f(3, 'Tinkamas įrankis', 'The Right Tool for the Job'), asi(4), f(6, 'Įrankių meistriškumas', 'Tool Expertise'), f(7, 'Genialumo blyksnis', 'Flash of Genius'),
     asi(8), f(10, 'Magiškų daiktų adeptas', 'Magic Item Adept'), f(11, 'Burtų saugykla', 'Spell-Storing Item'), asi(12),
-    f(14, 'Magiškų daiktų savantas', 'Magic Item Savant'), asi(16), f(18, 'Magiškų daiktų meistras', 'Magic Item Master'), asi(19), f(20, 'Išradimo siela', 'Soul of Artifice'),
+    f(14, 'Magiškų daiktų žinovas', 'Magic Item Savant'), asi(16), f(18, 'Magiškų daiktų meistras', 'Magic Item Master'), asi(19), f(20, 'Išradimo siela', 'Soul of Artifice'),
   ],
   subclasses: [
     specialist('alchemist', 'Alchemikas', 'Alchemist', 'Eliksyrai ir gydantys mišiniai.', 'Parako ir druskų maišytojas iš Karaliaučiaus.',
       [['healingWord', 'rayOfSickness'], ['flamingSphere', 'melfsAcidArrow'], ['gaseousForm', 'massHealingWord'], ['blight', 'deathWard'], ['cloudkill', 'raiseDead']],
-      [f(3, 'Įrankių žinios', 'Tool Proficiency', 'Alchemiko reikmenys.', [{ type: 'proficiencyGrant', kind: 'tool', ids: ['alchemistsSupplies'] }]), f(3, 'Eksperimentinis eliksyras', 'Experimental Elixir')]),
+      [f(3, 'Įrankių įgudimas', 'Tool Proficiency', 'Alchemiko reikmenys.', [{ type: 'proficiencyGrant', kind: 'tool', ids: ['alchemistsSupplies'] }]), f(3, 'Eksperimentinis eliksyras', 'Experimental Elixir')]),
     specialist('armorer', 'Šarvadirbys', 'Armorer', 'Magiški šarvai kaip ginklas.', 'Kalvis, nusikalęs šarvus iš Ordino laužo.',
       [['magicMissile', 'thunderwave'], ['mirrorImage', 'shatter'], ['hypnoticPattern', 'lightningBolt'], ['fireShield', 'greaterInvisibility'], ['passwall', 'wallOfForce']],
-      [f(3, 'Įrankių žinios', 'Tools of the Trade', 'Sunkieji šarvai ir kalvio įrankiai.', [heavy, { type: 'proficiencyGrant', kind: 'tool', ids: ['smithsTools'] }]), f(3, 'Mistiniai šarvai', 'Arcane Armor')]),
+      [f(3, 'Įrankių įgudimas', 'Tools of the Trade', 'Sunkieji šarvai ir kalvio įrankiai.', [heavy, { type: 'proficiencyGrant', kind: 'tool', ids: ['smithsTools'] }]), f(3, 'Mistiniai šarvai', 'Arcane Armor')]),
     specialist('artillerist', 'Artileristas', 'Artillerist', 'Mistinės patrankos ir sprogstamieji burtai.', 'Broliai Bombardieriai — patrankų meistras!',
       [['shield', 'thunderwave'], ['scorchingRay', 'shatter'], ['fireball', 'windWall'], ['iceStorm', 'wallOfFire'], ['coneOfCold', 'wallOfForce']],
-      [f(3, 'Įrankių žinios', 'Tool Proficiency', 'Drožėjo įrankiai.', [{ type: 'proficiencyGrant', kind: 'tool', ids: ['woodcarversTools'] }]), f(3, 'Mistinė patranka', 'Eldritch Cannon')]),
+      [f(3, 'Įrankių įgudimas', 'Tool Proficiency', 'Drožėjo įrankiai.', [{ type: 'proficiencyGrant', kind: 'tool', ids: ['woodcarversTools'] }]), f(3, 'Mistinė patranka', 'Eldritch Cannon')]),
     specialist('battleSmith', 'Mūšio kalvis', 'Battle Smith', 'Plieninis gynėjas ir INT atakos.', 'Kalvis su mechaniniu šunimi.',
       [['heroism', 'shield'], ['brandingSmite', 'wardingBond'], ['auraOfVitality', 'conjureBarrage'], ['auraOfPurity', 'fireShield'], ['banishingSmite', 'massCureWounds']],
-      [f(3, 'Įrankių žinios', 'Tool Proficiency', 'Kalvio įrankiai ir kariškieji ginklai.', [{ type: 'proficiencyGrant', kind: 'tool', ids: ['smithsTools'] }, martial]), f(3, 'Mūšio pasiruošimas', 'Battle Ready', 'INT atakoms magiškais ginklais.'), f(3, 'Plieninis gynėjas', 'Steel Defender')]),
+      [f(3, 'Įrankių įgudimas', 'Tool Proficiency', 'Kalvio įrankiai ir kariškieji ginklai.', [{ type: 'proficiencyGrant', kind: 'tool', ids: ['smithsTools'] }, martial]), f(3, 'Pasiruošęs mūšiui', 'Battle Ready', 'INT atakoms magiškais ginklais.'), f(3, 'Plieninis gynėjas', 'Steel Defender')]),
   ],
   startingEquipment: {
     choices: [

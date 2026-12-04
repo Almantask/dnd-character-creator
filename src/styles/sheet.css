@@ -765,11 +765,29 @@
     color: var(--sh-accent-ink);
   }
 
+  .sheet-hp-input {
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--sh-radius);
+    padding: 0.1rem 0.2rem;
+    transition: border-color var(--dur-fast), background-color var(--dur-fast);
+  }
+
+  .sheet-hp-input:hover {
+    border-color: var(--sh-border-soft);
+  }
+
+  .sheet-hp-input:focus {
+    outline: none;
+    border-color: var(--sh-accent);
+    background: var(--sh-well-bg);
+  }
+
   .sheet-hp-current {
     font-family: var(--font-display);
     font-size: 1.85rem;
     font-weight: 700;
-    min-width: 3.1rem;
+    width: 3.6rem;
     text-align: center;
     line-height: 1;
     color: var(--sh-ink);
@@ -779,7 +797,7 @@
     font-family: var(--font-display);
     font-size: 1.28rem;
     font-weight: 700;
-    min-width: 2.5rem;
+    width: 3rem;
     text-align: center;
     line-height: 1;
     color: var(--sh-ink);
@@ -1226,7 +1244,7 @@
     border: 1px solid var(--sh-border-soft);
   }
 
-  /* ---------- 2-Second Hover Stat Explanation Tooltip ---------- */
+  /* ---------- 1-Second Hover Stat Explanation Tooltip ---------- */
   .sheet-stat-tooltip {
     position: fixed;
     z-index: 60;
@@ -1272,6 +1290,227 @@
     font-size: 0.72rem;
     font-weight: 600;
     color: #5d3d22;
+  }
+
+  /* ---------- Click-to-Roll & Pinned Dice Roll Log ---------- */
+  .sheet-rollable {
+    cursor: pointer;
+    transition: background-color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+  }
+
+  .sheet-rollable:hover:not(:disabled) {
+    background: var(--sh-hover);
+  }
+
+  .sheet-rollable:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+
+  .sheet-rollable:focus-visible {
+    outline: 2px solid var(--sh-accent);
+    outline-offset: 1px;
+  }
+
+  .sheet-roll-inline {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 0 0.25rem;
+    text-decoration: underline dotted rgb(140 29 36 / 0.45);
+    text-underline-offset: 2px;
+    transition: background-color var(--dur-fast), color var(--dur-fast);
+  }
+
+  .sheet-roll-inline:hover {
+    background: var(--sh-hover);
+    color: var(--sh-accent);
+  }
+
+  .sheet-roll-log {
+    position: fixed;
+    right: 1rem;
+    bottom: 0.75rem;
+    z-index: 90;
+    width: min(24rem, calc(100vw - 2rem));
+    background: rgb(248 238 212 / 0.86);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #2b180e;
+    border: 1.5px solid #6d4b1f;
+    border-radius: 8px;
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.34), inset 0 0 0 1px rgb(165 121 30 / 0.3);
+    overflow: hidden;
+    font-family: var(--font-ui);
+  }
+
+  .sheet-roll-log[data-minimized="true"] {
+    width: auto;
+    max-width: min(24rem, calc(100vw - 2rem));
+  }
+
+  .sheet-roll-log-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.42rem 0.65rem;
+    background: rgb(226 206 159 / 0.78);
+    border-bottom: 1px solid rgb(165 121 30 / 0.4);
+  }
+
+  .sheet-roll-log[data-minimized="true"] .sheet-roll-log-head {
+    border-bottom: none;
+  }
+
+  .sheet-roll-log-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+    flex: 1;
+    font-size: 0.75rem;
+    color: #2b180e;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .sheet-roll-log-count {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.05rem 0.38rem;
+    border-radius: 999px;
+    background: rgb(140 29 36 / 0.14);
+    color: #8c1d24;
+  }
+
+  .sheet-roll-log-preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+    margin-left: 0.2rem;
+    font-size: 0.72rem;
+    color: #5d3d22;
+  }
+
+  .sheet-roll-log-preview b {
+    font-size: 0.85rem;
+    color: #2b180e;
+  }
+
+  .sheet-roll-log-preview b[data-nat="crit"] {
+    color: #2f5724;
+  }
+
+  .sheet-roll-log-preview b[data-nat="fumble"] {
+    color: #8c1d24;
+  }
+
+  .sheet-roll-log-chevron {
+    margin-left: auto;
+    font-size: 0.65rem;
+    opacity: 0.7;
+  }
+
+  .sheet-roll-log-clear {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #8c1d24;
+    cursor: pointer;
+    padding: 0.12rem 0.35rem;
+    border-radius: 4px;
+  }
+
+  .sheet-roll-log-clear:hover {
+    background: rgb(140 29 36 / 0.12);
+  }
+
+  .sheet-roll-log-body {
+    max-height: 13.5rem;
+    overflow-y: auto;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .sheet-roll-log-empty {
+    font-size: 0.73rem;
+    line-height: 1.4;
+    color: #5d3d22;
+    margin: 0.15rem 0;
+  }
+
+  .sheet-roll-log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+  }
+
+  .sheet-roll-log-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px dashed rgb(165 121 30 / 0.35);
+  }
+
+  .sheet-roll-log-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .sheet-roll-log-title {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.76rem;
+    color: #2b180e;
+  }
+
+  .sheet-roll-log-cat {
+    font-size: 0.62rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.04rem 0.32rem;
+    border-radius: 4px;
+    background: rgb(165 121 30 / 0.2);
+    color: #5d3d22;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .sheet-roll-log-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.28rem;
+    font-size: 0.69rem;
+    color: #5d3d22;
+    margin-top: 0.08rem;
+  }
+
+  .sheet-roll-log-total {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    min-width: 2.1rem;
+    text-align: center;
+    padding: 0.12rem 0.42rem;
+    border-radius: 6px;
+    background: rgb(226 206 159 / 0.75);
+    border: 1px solid rgb(165 121 30 / 0.45);
+    color: #2b180e;
+  }
+
+  .sheet-roll-log-total[data-nat="crit"] {
+    background: rgb(47 87 36 / 0.16);
+    border-color: #2f5724;
+    color: #2f5724;
+  }
+
+  .sheet-roll-log-total[data-nat="fumble"] {
+    background: rgb(140 29 36 / 0.14);
+    border-color: #8c1d24;
+    color: #8c1d24;
   }
 
   /* ========================================================================

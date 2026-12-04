@@ -9,27 +9,27 @@ export interface StatHelpEntry {
 export const ABILITY_HELP: Record<Ability, { title: string; body: string }> = {
   str: {
     title: 'Jėga (Strength · JĖG)',
-    body: 'Fizinė galia ir raumenų jėga. Lemiamas artimosios kovos ginklams (be „vikrus“ savybės), Atletikos patikrinimams, nešamam svoriui ir gebėjimui išsiveržti iš sugriebimo.',
+    body: 'Fizinė galia ir raumenų jėga. Lemia artimosios kovos atakas (išskyrus vikriais ginklais), Atletikos patikrinimus, kiek gali panešti ir ar pavyks ištrūkti iš sugriebimo.',
   },
   dex: {
     title: 'Vikrumas (Dexterity · VIK)',
-    body: 'Judrumas, reakcija ir rankų tikslumas. Pridedamas prie iniciatyvos, Šarvų klasės (be sunkiųjų šarvų), nuotolinių ir vikrių ginklų atakų bei Sėlinimo, Akrobatikos ir Miklių rankų.',
+    body: 'Judrumas, reakcija ir rankų tikslumas. Pridedamas prie iniciatyvos, Šarvų klasės (jei nevilki sunkiųjų šarvų), nuotolinių ir vikrių ginklų atakų bei Sėlinimo, Akrobatikos ir Miklių rankų patikrinimų.',
   },
   con: {
     title: 'Ištvermė (Constitution · IŠT)',
-    body: 'Sveikata, atsparumas ir gyvybingumas. Didina maksimalias gyvybes kiekviename lygyje, padeda atsispirti nuodams, šalčiui ir išlaikyti susikaupimą buriant po gautos žalos.',
+    body: 'Sveikata, atsparumas ir gyvybingumas. Didina maksimalias gyvybes kiekviename lygyje, padeda atsispirti nuodams bei šalčiui ir, gavus žalos, išlaikyti susikaupimą ant burto.',
   },
   int: {
     title: 'Intelektas (Intelligence · INT)',
-    body: 'Atmintis, logika ir žinios. Svarbus Tyrinėjimui, Mistikai, Istorijai, Gamtai ir Religijai; Burtininkų bei Išradėjų burtų savybė.',
+    body: 'Atmintis, logika ir žinios. Svarbus Tyrinėjimui, Mistikai, Istorijai, Gamtai ir Religijai; iš jo burtus kuria burtininkai ir išradėjai.',
   },
   wis: {
     title: 'Išmintis (Wisdom · IŠM)',
-    body: 'Pastabumas, intuicija ir valios tvirtumas. Lemiamas Pastabumui, Įžvalgumui, Gydymui ir Išgyvenimui; Žynių, Druidų ir Klajūnų burtų savybė.',
+    body: 'Pastabumas, intuicija ir valios tvirtumas. Lemiamas Pastabumui, Įžvalgumui, Gydymui ir Išgyvenimui; iš jos burtus kuria vaidilos, žyniai ir pėdsekiai.',
   },
   cha: {
     title: 'Charizma (Charisma · CHA)',
-    body: 'Asmenybės jėga, įtaiga ir lyderystė. Naudojama Įtikinėjimui, Apgaulei, Bauginimui ir Atlikimui; Bardų, Kerėtojų, Raganų ir Paladinų burtų savybė.',
+    body: 'Asmenybės jėga, įtaiga ir lyderystė. Naudojama Įtikinėjimui, Apgaulei, Bauginimui ir Atlikimui; iš jos burtus kuria dainiai, kerėtojai, raganiai ir paladinai.',
   },
 };
 
@@ -123,7 +123,7 @@ export const SKILL_HELP: Record<SkillId, { title: string; body: string }> = {
   },
   sleightOfHand: {
     title: 'Miklios rankos (VIK)',
-    body: 'Kišenvagystė, smulkių daiktų paslėpimas delne, spynų ar mechanizmų subtilus judinimas.',
+    body: 'Kišenvagystė, smulkių daiktų paslėpimas delne, vikrus spynų ar mechanizmų krapštymas.',
   },
   stealth: {
     title: 'Sėlinimas (VIK)',
@@ -142,7 +142,7 @@ export const CORE_HELP = {
   },
   classLevel: {
     title: 'Klasė ir lygis',
-    body: 'Klasė apibrėžia veikėjo pašaukimą, kovos stilių, gyvybės kauliuką ir gebėjimus. Lygis (1–20) rodo patirtį ir atrakinamas galias.',
+    body: 'Klasė apibrėžia veikėjo pašaukimą, kovos stilių, gyvybės kauliuką ir gebėjimus. Lygis (1–20) rodo, kiek veikėjas patyręs ir kokias galias jau įgijo.',
   },
   background: {
     title: 'Kilmė (Background)',
@@ -162,11 +162,11 @@ export const CORE_HELP = {
   },
   deity: {
     title: 'Tikėjimas',
-    body: 'Garbinamas baltų dievas, dvasia ar tikėjimas. Svarbus veikėjo pasaulėžiūrai, o Žyniams, Paladinams ar Raganams — ir magijos šaltiniui.',
+    body: 'Garbinamas baltų dievas, dvasia ar tikėjimas. Svarbus veikėjo pasaulėžiūrai, o vaidiloms, paladinams ar raganiams — ir kaip magijos šaltinis.',
   },
   inspiration: {
     title: 'Įkvėpimas (Inspiration)',
-    body: 'Žaidimo Meistro apdovanojimas už gerą vaidmenų žaidimą. Panaudojus antspaudą gali mesti vieną atakos, įgūdžio ar gelbėjimosi metimą su pranašumu (2d20, imamas didesnis).',
+    body: 'Žaidimo Meistro apdovanojimas už gerą vaidmenų žaidimą. Panaudojęs įkvėpimą, gali mesti vieną atakos, įgūdžio ar gelbėjimosi metimą su pranašumu (2d20, imamas didesnis).',
   },
   proficiencyBonus: {
     title: 'Įgudimo premija (Proficiency Bonus · ĮP)',
@@ -174,11 +174,11 @@ export const CORE_HELP = {
   },
   savingThrows: {
     title: 'Gelbėjimosi metimai (Saving Throws)',
-    body: 'Gynybiniai metimai (d20 + premija), kai reikia išvengti ar atsispirti pavojui. Pilnas taškas (●) reiškia, kad pridedama ir įgudimo premija.',
+    body: 'Gynybiniai metimai (d20 + premija), kai reikia išvengti ar atsispirti pavojui. Užpildytas taškas (●) reiškia, kad pridedama ir įgudimo premija.',
   },
   skills: {
     title: 'Įgūdžiai (Skills)',
-    body: 'Meti d20 + nurodytą premiją, kai bandai atlikti konkrečią užduotį. ○ — neįgudęs, ● — įgudęs (+ĮP), ◆ — meistriškumas (+2×ĮP). Spustelėk eilutę pavyzdžiams.',
+    body: 'Meti d20 + nurodytą premiją, kai bandai atlikti konkrečią užduotį. ○ — neįgudęs, ● — įgudęs (+ĮP), ◆ — meistriškumas (+2×ĮP). Spustelėk eilutę — pamatysi pavyzdžių.',
   },
   passivePerception: {
     title: 'Pasyvus pastabumas (Passive Perception)',
@@ -198,11 +198,11 @@ export const CORE_HELP = {
   },
   proficiencies: {
     title: 'Kiti įgudimai ir kalbos',
-    body: 'Kalbos, kurias veikėjas moka, bei šarvai, ginklai ir įrankiai, kuriais geba naudotis be baudų (vilkint neįgustus šarvus gaunamas nepalankumas ir negalima burti).',
+    body: 'Kalbos, kurias veikėjas moka, bei šarvai, ginklai ir įrankiai, kuriais geba naudotis be baudų (vilkint šarvus, kurių nemoki dėvėti, metimai daromi su nepalankumu ir negalima burti).',
   },
   ac: {
     title: 'Šarvų klasė (Armor Class · ŠK)',
-    body: 'Kaip sunku pataikyti į veikėją kovoje. Priešo atakos metimas (d20 + premija) turi prilygti arba viršyti tavo ŠK, kad smūgis pasiektų tikslą.',
+    body: 'Kaip sunku pataikyti į veikėją kovoje. Priešo atakos metimas (d20 + premija) turi būti lygus tavo ŠK arba didesnis, kad pataikytų.',
   },
   initiative: {
     title: 'Iniciatyva (Initiative)',
@@ -222,23 +222,23 @@ export const CORE_HELP = {
   },
   hpTemp: {
     title: 'Laikinos gyvybės (Temporary HP)',
-    body: 'Papildomas apsauginis skydas (iš burtų ar gebėjimų), kuris pirmiausia sugeria gautą žalą. Nesumuojamos — paliekamas didesnis kiekis.',
+    body: 'Papildomos gyvybės iš burtų ar gebėjimų, kurios pirmiausia sugeria gautą žalą. Jos nesumuojamos — paliekamas didesnis kiekis.',
   },
   hitDice: {
     title: 'Gyvybės kauliukai (Hit Dice)',
-    body: 'Per trumpą poilsį (1 val.) gali išleisti vieną ar kelis šiuos kauliukus: meti kauliuką + IŠT modifikatorių ir tiek gyvybių atstatai. Po ilgo poilsio atgauni bent pusę.',
+    body: 'Per trumpą poilsį (1 val.) gali panaudoti vieną ar kelis šiuos kauliukus: meti kauliuką + IŠT modifikatorių ir tiek gyvybių atgauni. Po ilgo poilsio atgauni bent pusę.',
   },
   deathSaves: {
     title: 'Mirties gelbėjimosi metimai',
-    body: 'Kiekvieno ėjimo pradžioje turint 0 gyvybių meti d20: 10+ — sėkmė (3 sėkmės stabilizuoja), 9 ar mažiau — nesėkmė (3 nesėkmės — mirtis). 20 atgaivina su 1 GT, 1 skaitosi kaip 2 nesėkmės.',
+    body: 'Kiekvieno ėjimo pradžioje turint 0 gyvybių meti d20: 10+ — sėkmė (3 sėkmės stabilizuoja), 9 ar mažiau — nesėkmė (3 nesėkmės — mirtis). Išmetus 20 atsigauni su 1 GT, o 1 laikomas dviem nesėkmėmis.',
   },
   attacks: {
     title: 'Atakos ir burtai',
-    body: 'Pataikymui meti d20 + Atakos premiją prieš taikinio ŠK. Pataikius meti nurodytus žalos kauliukus (išmetus natūralų 20 — kritinis smūgis, žalos kauliukai dvigubinami).',
+    body: 'Atakuodamas meti d20 + atakos premiją prieš taikinio ŠK. Pataikius meti nurodytus žalos kauliukus (išmetus natūralų 20 — kritinis smūgis, žalos kauliukai dvigubinami).',
   },
   resources: {
     title: 'Ištekliai',
-    body: 'Riboto panaudojimo klasės galios (pvz., Įniršis, Mistinis atsigavimas, Antras kvėpavimas). Pažymėk kvadratėlius panaudojus — atsistato po nurodyto poilsio.',
+    body: 'Riboto panaudojimo klasės galios (pvz., Įniršis, Mistinis atsigavimas, Antras kvėpavimas). Panaudojęs pažymėk langelį — jie atsinaujina po nurodyto poilsio.',
   },
   coinsGp: {
     title: 'Auksinai (GP)',
@@ -258,7 +258,7 @@ export const CORE_HELP = {
   },
   carryWeight: {
     title: 'Nešamas svoris',
-    body: 'Bendras inventoriaus svoris svarais. Didžiausias nešimo pajėgumas lygus JĖG × 15 svarų; jį viršijus veikėjas apkraunamas.',
+    body: 'Bendras inventoriaus svoris svarais. Didžiausias nešimo pajėgumas lygus JĖG × 15 svarų; jį viršijus, veikėjas tampa perkrautas.',
   },
   personality: {
     title: 'Asmenybės bruožai',
@@ -274,7 +274,7 @@ export const CORE_HELP = {
   },
   flaws: {
     title: 'Trūkumai ir baimės (Flaws)',
-    body: 'Silpnybės, baimės ar ydos, kurios sukuria dramatiškų situacijų ir gali uždirbti Įkvėpimą.',
+    body: 'Silpnybės, baimės ar ydos, kurios kuria dramatiškas situacijas ir už kurias galima gauti įkvėpimą.',
   },
   features: {
     title: 'Savybės ir gebėjimai',
@@ -290,7 +290,7 @@ export const CORE_HELP = {
   },
   spellClass: {
     title: 'Burtų klasė ir modelis',
-    body: 'Klasė, suteikianti burtus, bei būdas, kaip jie valdomi: Žinomi (fiksuotas sąrašas), Paruošiami (keičiami po ilgo poilsio), Burtų knyga (Burtininkas) arba Pakto magija (atsistato per trumpą poilsį).',
+    body: 'Klasė, iš kurios gauni burtus, ir kaip jie tvarkomi: Žinomi (fiksuotas sąrašas), Paruošiami (keičiami po ilgo poilsio), Burtų knyga (Burtininkas) arba sandėrio magija (lizdai atsinaujina po trumpo poilsio).',
   },
   spellAbility: {
     title: 'Burtų savybė',
@@ -306,14 +306,14 @@ export const CORE_HELP = {
   },
   cantrips: {
     title: 'Triukai (Cantrips · 0 lygis)',
-    body: 'Paprasčiausi burtai, kuriuos gali naudoti neribotai — jie nenaudoja burtų lizdų ir stiprėja 5, 11 ir 17 veikėjo lygyje.',
+    body: 'Paprasčiausi burtai, kuriuos gali burti kiek nori — jiems nereikia burtų lizdų ir stiprėja 5, 11 ir 17 veikėjo lygyje.',
   },
   spellSlots: {
     title: 'Burtų lizdai (Spell Slots)',
-    body: 'Maginės energijos atsargos. Kiekvienas 1+ lygio burtas išnaudoja tokio pat ar aukštesnio lygio lizdą. Po ilgo poilsio lizdai visiškai atsistato.',
+    body: 'Magiškos energijos atsargos. Kiekvienam 1 ar aukštesnio lygio burtui sunaudojamas to paties ar aukštesnio lygio lizdas. Po ilgo poilsio visi lizdai atsinaujina.',
   },
   pactSlots: {
-    title: 'Pakto burtų lizdai (Pact Magic)',
-    body: 'Raganius visus savo burtus leidžia aukščiausiu turimu pakto lygiu, o panaudoti lizdai atsistato jau po trumpo poilsio (1 val.).',
+    title: 'Sandėrio burtų lizdai (Pact Magic)',
+    body: 'Raganius visus burtus buria aukščiausio turimo sandėrio lizdų lygiu, o panaudoti lizdai atsinaujina jau po trumpo poilsio (1 val.).',
   },
 } as const;

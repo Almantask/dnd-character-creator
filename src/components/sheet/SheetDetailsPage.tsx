@@ -109,7 +109,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
           {c.story.secrets && (
             <details className="sheet-box sheet-no-print">
               <summary className="cursor-pointer ui text-xs font-bold uppercase tracking-wider sheet-danger-text">
-                Paslaptys (tik sau — spustelėkite parodyti)
+                Paslaptys (matote tik jūs — spustelėkite, kad atskleistumėte)
               </summary>
               <p className="text-xs sheet-muted italic mt-1.5">{SECRET_WARNING}</p>
               <p className="text-sm whitespace-pre-wrap mt-2 pt-2" style={{ borderTop: '1px solid var(--sh-border-soft)' }}>{c.story.secrets}</p>
