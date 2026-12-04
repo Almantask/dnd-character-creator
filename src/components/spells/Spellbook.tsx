@@ -14,7 +14,7 @@ const PER_PAGE = 6;
 /** Below this book width only one page is shown. */
 const SPREAD_MIN_WIDTH = 640;
 
-export interface SpellbookTab { id: string; label: string }
+export interface SpellbookTab { id: string; label: string; have?: number; need?: number }
 
 interface Props {
   /** Spells to lay out, already filtered (except by school) and sorted. */
@@ -104,7 +104,12 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
       <div className="spellbook-tabs" role="tablist" aria-label="Burtų skirtukai">
         {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={activeTab === t.id} className="spellbook-tab" onClick={() => onTab(t.id)}>
-            {t.label}
+            <span>{t.label}</span>
+            {t.need !== undefined && (
+              <span className="spellbook-tab-count" data-done={t.have === t.need || undefined}>
+                {t.have ?? 0}/{t.need}
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -113,6 +118,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
         <div className="spellbook-marks" role="group" aria-label="Burtų mokykla">
           <button type="button" className="spellbook-mark" data-school="all" aria-pressed={school === 'all'} onClick={() => onSchool('all')} title={`Visos mokyklos (${spells.length})`}>
             <Icon name="book" size={18} />
+            <span className="spellbook-mark-label">Visos ({spells.length})</span>
             <span className="visually-hidden">Visos mokyklos ({spells.length})</span>
           </button>
           {SCHOOL_ORDER.map((k) => {
@@ -121,6 +127,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
               <button key={k} type="button" className="spellbook-mark" data-school={k} aria-pressed={school === k} disabled={n === 0 && school !== k}
                 onClick={() => onSchool(school === k ? 'all' : k)} title={`${SCHOOLS[k].lt} (${SCHOOLS[k].en}) — ${n}`}>
                 <Icon name={SCHOOL_ICON[k]} size={18} />
+                <span className="spellbook-mark-label">{SCHOOLS[k].lt} ({n})</span>
                 <span className="visually-hidden">{SCHOOLS[k].lt} ({n})</span>
               </button>
             );
@@ -144,7 +151,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                       return (
                         <li key={s.id}>
                           <button type="button" className="spell-tile" data-school={s.school} aria-pressed={on} aria-disabled={blocked || undefined}
-                            onClick={() => !blocked && onToggle(s.id)}
+                            onClick={() => { setHoverId(s.id); if (!blocked) onToggle(s.id); }}
                             onMouseEnter={() => setHoverId(s.id)} onFocus={() => setHoverId(s.id)}>
                             <span className="spell-seal" aria-hidden="true">
                               <Icon name={SCHOOL_ICON[s.school]} size={34} strokeWidth={1.5} />
@@ -173,7 +180,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                       <Icon name="left" size={16} />
                     </button>
                   )}
-                  <span className="spellbook-pageno" aria-hidden="true">{pageNo}</span>
+                  <span className="spellbook-pageno num" aria-hidden="true">{pageNo} / {double ? spreads * 2 : spreads}</span>
                   {isLast && current < spreads - 1 && (
                     <button type="button" className="spellbook-corner" data-corner="next" onClick={() => turn(1, 'corner')} aria-label="Kitas puslapis">
                       <Icon name="right" size={16} />
@@ -185,7 +192,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
           })}
         </div>
 
-        <div className="spellbook-status" aria-hidden="true">
+        <div className="spellbook-status" aria-live="polite">
           {detail ? (
             <>
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -202,7 +209,10 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
               <p className="text-sm mt-1">{detail.summary}</p>
             </>
           ) : (
-            <p className="italic text-bark text-sm">Užveskite pelę ar fokusą ant burto, kad pamatytumėte jo aprašymą. Spustelėkite, kad pasirinktumėte. Puslapius verskite kampais arba ← →.</p>
+            <div className="space-y-1.5">
+              <p className="italic text-bark text-sm">Užveskite pelę, fokusuokite arba bakstelėkite burtą, kad pamatytumėte jo aprašymą ir metimus. Puslapius verskite apatiniais kampais arba ← →.</p>
+              <p className="ui text-xs text-bark"><b>Žymėjimai:</b> <b>T</b> — Triukas (Cantrip) · <b>S</b> — Susikaupimas (Concentration) · <b>R</b> — Ritualas</p>
+            </div>
           )}
         </div>
       </div>

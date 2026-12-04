@@ -6,17 +6,26 @@ import { ABILITIES } from '../../data/types';
 import { fmt, mod, POINT_BUY_BUDGET, POINT_BUY_COST, pointBuySpent, roll4d6DropLowest, STANDARD_ARRAY, type Derived } from '../../engine/calculator';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { abilityLabel, InfoPopover, Panel, SourcePill, StepHeading, useLabel } from '../ui';
+import { abilityLabel, Icon, InfoPopover, Meter, Panel, SourcePill, StepHeading, useLabel } from '../ui';
 import { ChoiceList, useDerived } from './shared';
 import { featCard } from '../../data/abilities';
 import { AbilityCard, AbilityLine } from '../abilities/AbilityCard';
 
-const METHODS: [AbilityMethod, string][] = [
-  ['pointBuy', 'Taškų pirkimas (27 tšk.)'],
-  ['standardArray', 'Standartinis rinkinys'],
-  ['roll', '4d6 (atmesti mažiausią)'],
-  ['manual', 'Rankinis įvedimas'],
+const METHODS: [AbilityMethod, string, string][] = [
+  ['pointBuy', 'Taškų pirkimas', '27 tšk. biudžetas'],
+  ['standardArray', 'Standartinis rinkinys', '15, 14, 13, 12, 10, 8'],
+  ['roll', '4d6 metimas', 'Atmesti mažiausią'],
+  ['manual', 'Rankinis įvedimas', 'Bet kokios 1–20'],
 ];
+
+/** Priority order of abilities for one-click class recommendation. */
+function recommendedOrder(primary: Ability[] = []): Ability[] {
+  const order: Ability[] = [];
+  for (const a of [...primary, 'con', 'dex', 'wis', 'cha', 'int', 'str'] as Ability[]) {
+    if (!order.includes(a)) order.push(a);
+  }
+  return order;
+}
 
 export function featPrereqMet(f: Feat, d: Derived, raceId: string): string | null {
   const p = f.prereq;
@@ -28,28 +37,125 @@ export function featPrereqMet(f: Feat, d: Derived, raceId: string): string | nul
   return null;
 }
 
-function AssignFromPool({ pool }: { pool: number[] }) {
+function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] }) {
   const draft = useStore((s) => s.draft);
   const update = useStore((s) => s.update);
+  const [pickedIdx, setPickedIdx] = useState<string | null>(null);
   const assigned = (draft.choices['scores:assign'] ?? []) as string[]; // index per ability: "str:0"
-  const map = Object.fromEntries(assigned.map((x) => x.split(':'))) as Record<Ability, string>;
-  const set = (a: Ability, idx: string) => {
-    const next = { ...map, [a]: idx };
-    for (const other of ABILITIES) if (other !== a && next[other] === idx) delete next[other];
-    const scores = Object.fromEntries(ABILITIES.map((ab) => [ab, next[ab] !== undefined && next[ab] !== '' ? pool[Number(next[ab])] : 8])) as Record<Ability, number>;
-    update((c) => ({ baseScores: scores, choices: { ...c.choices, 'scores:assign': Object.entries(next).filter(([, v]) => v !== '').map(([k, v]) => `${k}:${v}`) } }));
+  const map = Object.fromEntries(assigned.map((x) => x.split(':'))) as Partial<Record<Ability, string>>;
+  const usedByIdx = new Map<string, Ability>(Object.entries(map).map(([ab, idx]) => [idx!, ab as Ability]));
+  const unassignedCount = ABILITIES.filter((a) => !map[a]).length;
+
+  const commitMap = (next: Partial<Record<Ability, string>>) => {
+    const scores = Object.fromEntries(
+      ABILITIES.map((ab) => [ab, next[ab] !== undefined && next[ab] !== '' ? pool[Number(next[ab])] : 8]),
+    ) as Record<Ability, number>;
+    update((c) => ({
+      baseScores: scores,
+      choices: { ...c.choices, 'scores:assign': Object.entries(next).filter(([, v]) => v !== '' && v !== undefined).map(([k, v]) => `${k}:${v}`) },
+    }));
   };
+
+  const set = (a: Ability, idx: string) => {
+    const next: Partial<Record<Ability, string>> = { ...map, [a]: idx };
+    if (idx !== '') {
+      for (const other of ABILITIES) if (other !== a && next[other] === idx) delete next[other];
+    } else {
+      delete next[a];
+    }
+    setPickedIdx(null);
+    commitMap(next);
+  };
+
+  const autoAssign = () => {
+    const sortedIndices = pool.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v).map((x) => String(x.i));
+    const order = recommendedOrder(primary);
+    const next: Partial<Record<Ability, string>> = {};
+    order.forEach((ab, i) => { if (sortedIndices[i] !== undefined) next[ab] = sortedIndices[i]; });
+    setPickedIdx(null);
+    commitMap(next);
+  };
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-      {ABILITIES.map((a) => (
-        <label key={a} className="inset-scroll p-2 text-center">
-          <div className="label">{abilityLabel(a).lt}</div>
-          <select className="field mt-1 text-center" value={map[a] ?? ''} onChange={(e) => set(a, e.target.value)} aria-label={abilityLabel(a).lt}>
-            <option value="">—</option>
-            {pool.map((v, i) => <option key={i} value={i}>{v}{Object.values(map).includes(String(i)) && map[a] !== String(i) ? ' (užimta)' : ''}</option>)}
-          </select>
-        </label>
-      ))}
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Galimos reikšmės — spustelėkite, kad priskirtumėte">
+          <span className="label mr-1">Reikšmės:</span>
+          {pool.map((v, i) => {
+            const key = String(i);
+            const owner = usedByIdx.get(key);
+            const isPicked = pickedIdx === key;
+            return (
+              <button
+                key={i}
+                type="button"
+                className={`chip num ${isPicked ? '!bg-amber !text-timber !border-ink-line' : ''}`}
+                aria-pressed={isPicked}
+                onClick={() => setPickedIdx(isPicked ? null : key)}
+                title={owner ? `Priskirta: ${abilityLabel(owner).lt}` : 'Spustelėkite, tada pasirinkite savybę apačioje'}
+              >
+                <b>{v}</b>
+                {owner && <span className="text-xs opacity-80">· {abilityLabel(owner).short}</span>}
+              </button>
+            );
+          })}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn btn-dark" onClick={autoAssign}>Paskirstyti pagal klasę</button>
+          {assigned.length > 0 && (
+            <button type="button" className="btn btn-ghost" onClick={() => { setPickedIdx(null); commitMap({}); }}>Išvalyti</button>
+          )}
+        </div>
+      </div>
+
+      {pickedIdx !== null && (
+        <p className="ui text-xs font-semibold text-indigo" role="status">
+          Pasirinkta reikšmė {pool[Number(pickedIdx)]} — spustelėkite bet kurią savybę apačioje, kad ją priskirtumėte.
+        </p>
+      )}
+
+      {unassignedCount > 0 && (
+        <p className="ui text-xs text-bark bg-scroll/80 border border-amber/60 rounded-lg px-3 py-1.5" role="status">
+          Dar nepriskirta reikšmių: <b className="num">{unassignedCount} iš 6</b>. Nepriskirtoms savybėms laikinai taikoma bazė 8.
+        </p>
+      )}
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        {ABILITIES.map((a) => {
+          const isPrimary = primary.includes(a);
+          const hasVal = map[a] !== undefined && map[a] !== '';
+          return (
+            <div
+              key={a}
+              className={`inset-scroll p-2.5 text-center flex flex-col gap-1.5 ${pickedIdx !== null ? 'ring-2 ring-amber/70 cursor-pointer' : ''} ${!hasVal ? 'border-dashed' : ''}`}
+              onClick={() => { if (pickedIdx !== null) set(a, pickedIdx); }}
+            >
+              <div className="flex items-center justify-center gap-1 label">
+                <Icon name={a} size={14} className="text-bark shrink-0" />
+                <span>{abilityLabel(a).lt}</span>
+                {isPrimary && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
+              </div>
+              <select
+                className="field text-center num font-semibold"
+                value={map[a] ?? ''}
+                onClick={(e) => e.stopPropagation()}
+                onChange={(e) => set(a, e.target.value)}
+                aria-label={`Bazinis įvertis: ${abilityLabel(a).lt}`}
+              >
+                <option value="">—</option>
+                {pool.map((v, i) => {
+                  const owner = usedByIdx.get(String(i));
+                  return (
+                    <option key={i} value={i}>
+                      {v}{owner && owner !== a ? ` (${abilityLabel(owner).short})` : ''}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -60,66 +166,140 @@ export function Step5Abilities() {
   const L = useLabel();
   const d = useDerived();
   const cls = CLASS_BY_ID[draft.classId];
+  const primary = cls?.primary ?? [];
   const [featQuery, setFeatQuery] = useState('');
   const spent = pointBuySpent(draft.baseScores);
+  const remaining = POINT_BUY_BUDGET - spent;
+  const assignedMap = Object.fromEntries(((draft.choices['scores:assign'] ?? []) as string[]).map((x) => x.split(':'))) as Partial<Record<Ability, string>>;
+  const usesAssign = draft.abilityMethod === 'standardArray' || draft.abilityMethod === 'roll';
 
   const setMethod = (m: AbilityMethod) => {
     const base = m === 'pointBuy' ? { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 } : draft.baseScores;
     update((c) => ({ abilityMethod: m, baseScores: base, choices: { ...c.choices, 'scores:assign': [] } }));
   };
 
+  const applyRecommendedPointBuy = () => {
+    const order = recommendedOrder(primary);
+    const next = { ...draft.baseScores };
+    order.forEach((ab, i) => { next[ab] = STANDARD_ARRAY[i]; });
+    update({ baseScores: next });
+  };
+
   const filteredFeats = useMemo(() => searchBy(FEATS, featQuery, (f) => [f.name.lt, f.name.en, f.summary]), [featQuery]);
+  const avgHpPerLevel = cls ? Math.floor(cls.hitDie / 2) + 1 : null;
 
   return (
     <div className="space-y-5">
       <StepHeading title="5. Savybės ir talentai" subtitle="Ability Scores, gyvybės ir talentai (Feats)" />
 
       <Panel title="Savybių generavimo būdas">
-        <div className="flex flex-wrap gap-2 mb-4">
-          {METHODS.map(([m, label]) => <button key={m} type="button" className="chip" aria-pressed={draft.abilityMethod === m} onClick={() => setMethod(m)}>{label}</button>)}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4" role="group" aria-label="Generavimo būdas">
+          {METHODS.map(([m, label, hint]) => {
+            const on = draft.abilityMethod === m;
+            return (
+              <button
+                key={m}
+                type="button"
+                className="inset-scroll p-2.5 text-left flex flex-col justify-center min-h-[3.5rem]"
+                aria-pressed={on}
+                onClick={() => setMethod(m)}
+              >
+                <span className="ui font-semibold text-sm leading-tight">{on ? '✓ ' : ''}{label}</span>
+                <span className="ui text-xs text-bark mt-0.5">{hint}</span>
+              </button>
+            );
+          })}
         </div>
 
         {draft.abilityMethod === 'pointBuy' && (
-          <>
-            <div className={`pill mb-3 ${spent === POINT_BUY_BUDGET ? 'pill-moss' : spent > POINT_BUY_BUDGET ? 'pill-crimson' : 'pill-amber'}`}>Išleista {spent}/{POINT_BUY_BUDGET} tšk.</div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className={`pill num ${spent === POINT_BUY_BUDGET ? 'pill-moss' : spent > POINT_BUY_BUDGET ? 'pill-crimson' : 'pill-amber'}`}>
+                Išleista {spent}/{POINT_BUY_BUDGET} tšk.{remaining > 0 ? ` · liko ${remaining}` : ''}
+              </span>
+              <Meter
+                className="is-light flex-1 min-w-[8rem]"
+                value={spent / POINT_BUY_BUDGET}
+                label="Taškų pirkimo biudžetas"
+                valueText={`Išleista ${spent} iš ${POINT_BUY_BUDGET} taškų`}
+              />
+              <div className="flex gap-2">
+                <button type="button" className="btn btn-dark" onClick={applyRecommendedPointBuy}>Paskirstyti pagal klasę</button>
+                {spent > 0 && (
+                  <button type="button" className="btn btn-ghost" onClick={() => update({ baseScores: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 } })}>Išvalyti</button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {ABILITIES.map((a) => {
                 const v = draft.baseScores[a];
+                const isPrimary = primary.includes(a);
                 const nextCost = (POINT_BUY_COST[v + 1] ?? 99) - POINT_BUY_COST[v];
+                const canInc = v < 15 && spent + nextCost <= POINT_BUY_BUDGET;
                 return (
-                  <div key={a} className="inset-scroll p-2 text-center">
-                    <div className="label">{abilityLabel(a).lt}</div>
-                    <div className="flex items-center justify-center gap-2 mt-1">
-                      <button type="button" className="btn btn-dark !px-2" aria-label={`Mažinti ${abilityLabel(a).lt}`} disabled={v <= 8} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v - 1 } })}>−</button>
-                      <span className="display text-2xl w-8">{v}</span>
-                      <button type="button" className="btn btn-dark !px-2" aria-label={`Didinti ${abilityLabel(a).lt}`} disabled={v >= 15 || spent + nextCost > POINT_BUY_BUDGET} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v + 1 } })}>+</button>
+                  <div key={a} className="inset-scroll p-2.5 text-center flex flex-col items-center gap-1.5">
+                    <div className="flex items-center justify-center gap-1 label">
+                      <Icon name={a} size={14} className="text-bark shrink-0" />
+                      <span>{abilityLabel(a).lt}</span>
+                      {isPrimary && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
                     </div>
-                    <div className="text-xs text-bark">kaina {POINT_BUY_COST[v]}</div>
+                    <div className="flex items-center justify-center gap-1.5">
+                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`Mažinti ${abilityLabel(a).lt}`} disabled={v <= 8} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v - 1 } })}>−</button>
+                      <span className="display text-2xl num w-8 text-center">{v}</span>
+                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`Didinti ${abilityLabel(a).lt}`} disabled={!canInc} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v + 1 } })}>+</button>
+                    </div>
+                    <div className="ui text-xs text-bark num">
+                      {v < 15 ? `kaina ${POINT_BUY_COST[v]} · +1: ${nextCost} tšk.` : `maks. (${POINT_BUY_COST[v]} tšk.)`}
+                    </div>
                   </div>
                 );
               })}
             </div>
-          </>
+          </div>
         )}
-        {draft.abilityMethod === 'standardArray' && <AssignFromPool pool={STANDARD_ARRAY} />}
+
+        {draft.abilityMethod === 'standardArray' && <AssignFromPool pool={STANDARD_ARRAY} primary={primary} />}
+
         {draft.abilityMethod === 'roll' && (
-          <>
-            <div className="flex items-center gap-3 mb-3">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-3">
               <button type="button" className="btn btn-primary" onClick={() => update((c) => ({ rolledPool: Array.from({ length: 6 }, () => roll4d6DropLowest()).sort((a, b) => b - a), choices: { ...c.choices, 'scores:assign': [] }, baseScores: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 } }))}>
                 🎲 Mesti 6 × 4d6
               </button>
-              {draft.rolledPool.length > 0 && <span className="ui">Rezultatai: <b>{draft.rolledPool.join(', ')}</b></span>}
+              {draft.rolledPool.length > 0 && (
+                <span className="ui text-sm">
+                  Rezultatai: <b className="num">{draft.rolledPool.join(', ')}</b>{' '}
+                  <span className="text-bark text-xs">(suma {draft.rolledPool.reduce((s, n) => s + n, 0)})</span>
+                </span>
+              )}
             </div>
-            {draft.rolledPool.length > 0 && <AssignFromPool pool={draft.rolledPool} />}
-          </>
+            {draft.rolledPool.length > 0 ? (
+              <AssignFromPool pool={draft.rolledPool} primary={primary} />
+            ) : (
+              <p className="text-sm italic text-bark">Paspauskite „Mesti 6 × 4d6“, kad sugeneruotumėte šešias reikšmes ir priskirtumėte jas savybėms.</p>
+            )}
+          </div>
         )}
+
         {draft.abilityMethod === 'manual' && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             {ABILITIES.map((a) => (
-              <label key={a} className="inset-scroll p-2 text-center">
-                <div className="label">{abilityLabel(a).lt}</div>
-                <input type="number" min={1} max={20} className="field mt-1 text-center" value={draft.baseScores[a]}
-                  onChange={(e) => update({ baseScores: { ...draft.baseScores, [a]: Math.max(1, Math.min(20, Number(e.target.value) || 1)) } })} />
+              <label key={a} className="inset-scroll p-2.5 text-center flex flex-col gap-1.5">
+                <span className="flex items-center justify-center gap-1 label">
+                  <Icon name={a} size={14} className="text-bark shrink-0" />
+                  <span>{abilityLabel(a).lt}</span>
+                  {primary.includes(a) && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
+                </span>
+                <input
+                  type="number"
+                  min={1}
+                  max={20}
+                  className="field text-center num font-semibold"
+                  aria-label={`Bazinis įvertis: ${abilityLabel(a).lt}`}
+                  value={draft.baseScores[a]}
+                  onChange={(e) => update({ baseScores: { ...draft.baseScores, [a]: Math.max(1, Math.min(20, Number(e.target.value) || 1)) } })}
+                />
               </label>
             ))}
           </div>
@@ -127,39 +307,98 @@ export function Step5Abilities() {
       </Panel>
 
       <Panel title="Galutinės savybės">
-        <div className="overflow-x-auto">
-          <table className="w-full ui text-sm">
-            <thead><tr className="text-left text-bark"><th className="p-1">Savybė</th><th>Bazė</th><th>Premijos</th><th>Galutinė</th><th>Mod.</th><th>Gelbėjimasis</th></tr></thead>
+        {/* Mobile card list (< 640px): zero column collisions or overflow */}
+        <ul className="sm:hidden grid grid-cols-1 gap-2">
+          {ABILITIES.map((a) => {
+            const parts = d.agg.bonusBreakdown.filter((b) => b.ability === a);
+            const isPrimary = primary.includes(a);
+            const unassigned = usesAssign && !assignedMap[a];
+            return (
+              <li key={a} className="inset-scroll p-3 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5 font-semibold ui text-sm">
+                    <span>{abilityLabel(a).lt}</span>
+                    {isPrimary && <span className="pill pill-amber">★ pagr.</span>}
+                  </div>
+                  <div className="ui text-xs text-bark mt-0.5 num">
+                    Bazė: {unassigned ? '— (8)' : draft.baseScores[a]}
+                    {parts.length > 0 && <span className="text-moss"> · {parts.map((p) => `${fmt(p.value)} ${p.source}`).join(', ')}</span>}
+                  </div>
+                  <div className="ui text-xs text-bark mt-0.5 num">
+                    Gelbėjimasis: <b className="text-ink">{fmt(d.saves[a].bonus)}</b>{d.saves[a].proficient && <span className="text-moss font-bold"> ● įgudęs</span>}
+                  </div>
+                </div>
+                <div className="text-right shrink-0">
+                  <div className="display text-2xl num leading-none">{d.scores[a]}</div>
+                  <div className="ui text-xs font-bold text-bark num mt-0.5">{fmt(mod(d.scores[a]))}</div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Desktop & tablet table (≥ 640px) */}
+        <div className="hidden sm:block overflow-x-auto">
+          <table className="w-full ui text-sm border-collapse">
+            <thead>
+              <tr className="text-left text-bark border-b border-ink-line/25">
+                <th className="py-2 pr-3">Savybė</th>
+                <th className="py-2 px-2 text-right">Bazė</th>
+                <th className="py-2 px-3">Premijos</th>
+                <th className="py-2 px-2 text-right">Galutinė</th>
+                <th className="py-2 px-2 text-right">Mod.</th>
+                <th className="py-2 pl-2 text-right">Gelbėjimasis</th>
+              </tr>
+            </thead>
             <tbody>
               {ABILITIES.map((a) => {
                 const parts = d.agg.bonusBreakdown.filter((b) => b.ability === a);
-                const primary = cls?.primary.includes(a);
+                const isPrimary = primary.includes(a);
+                const unassigned = usesAssign && !assignedMap[a];
                 return (
-                  <tr key={a} className="border-t border-ink-line/20">
-                    <td className="p-1 font-semibold">{abilityLabel(a).lt} {primary && <span className="pill pill-amber ml-1" title="Pagrindinė klasės savybė">★ pagrindinė</span>}</td>
-                    <td>{draft.baseScores[a]}</td>
-                    <td className="text-moss">{parts.map((p) => `${fmt(p.value)} ${p.source}`).join(', ') || '—'}</td>
-                    <td className="display text-lg">{d.scores[a]}</td>
-                    <td className="font-bold">{fmt(mod(d.scores[a]))}</td>
-                    <td>{fmt(d.saves[a].bonus)}{d.saves[a].proficient ? ' ●' : ''}</td>
+                  <tr key={a} className="border-t border-ink-line/15">
+                    <td className="py-2 pr-3 font-semibold">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span>{abilityLabel(a).lt}</span>
+                        {isPrimary && <span className="pill pill-amber" title="Pagrindinė klasės savybė">★ pagrindinė</span>}
+                      </span>
+                    </td>
+                    <td className={`py-2 px-2 text-right num ${unassigned ? 'text-bark italic' : ''}`}>
+                      {unassigned ? '— (8)' : draft.baseScores[a]}
+                    </td>
+                    <td className="py-2 px-3 text-moss">{parts.map((p) => `${fmt(p.value)} ${p.source}`).join(', ') || '—'}</td>
+                    <td className="py-2 px-2 text-right display text-lg num">{d.scores[a]}</td>
+                    <td className="py-2 px-2 text-right font-bold num">{fmt(mod(d.scores[a]))}</td>
+                    <td className="py-2 pl-2 text-right num whitespace-nowrap">
+                      {fmt(d.saves[a].bonus)}
+                      {d.saves[a].proficient && <span className="text-moss ml-1" title="Įgudęs gelbėjimosi metimas" aria-label="įgudęs">●</span>}
+                    </td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </div>
+        <p className="ui text-xs text-bark mt-3 flex flex-wrap gap-x-4 gap-y-1">
+          <span><b className="text-amber">★</b> Pagrindinė klasės savybė</span>
+          <span><b className="text-moss">●</b> Įgudęs gelbėjimosi metimas (+{d.pb} MP)</span>
+        </p>
       </Panel>
 
-      <Panel title="Gyvybės (HP)" aside={<span className="display text-2xl">{d.hpMax}</span>}>
-        <div className="flex gap-2 mb-2">
-          <button type="button" className="chip" aria-pressed={draft.hpMode === 'average'} onClick={() => update({ hpMode: 'average' })}>Fiksuotas vidurkis (⌊HD/2⌋ + 1)</button>
-          <button type="button" className="chip" aria-pressed={draft.hpMode === 'rolled'} onClick={() => update({ hpMode: 'rolled' })}>Mesti kiekvienam lygiui</button>
+      <Panel title="Gyvybės (HP)" aside={<span className="display text-2xl num">{d.hpMax} GT</span>}>
+        <div className="flex flex-wrap gap-2 mb-3">
+          <button type="button" className="chip" aria-pressed={draft.hpMode === 'average'} onClick={() => update({ hpMode: 'average' })}>
+            Fiksuotas vidurkis{avgHpPerLevel ? ` (+${avgHpPerLevel}/lyg.)` : ''}
+          </button>
+          <button type="button" className="chip" aria-pressed={draft.hpMode === 'rolled'} onClick={() => update({ hpMode: 'rolled' })}>
+            Mesti kiekvienam lygiui
+          </button>
         </div>
         {draft.hpMode === 'rolled' && draft.level > 1 && cls && (
-          <div className="flex flex-wrap gap-2 items-center mb-2">
+          <div className="flex flex-wrap gap-2 items-center mb-3">
             {Array.from({ length: draft.level - 1 }, (_, i) => i + 1).map((i) => (
-              <label key={i} className="ui text-xs">Lyg. {i + 1}
-                <input type="number" min={1} max={cls.hitDie} className="field !w-16 ml-1" value={draft.hpRolls[i] ?? ''} onChange={(e) => {
+              <label key={i} className="ui text-xs flex items-center gap-1">Lyg. {i + 1}
+                <input type="number" min={1} max={cls.hitDie} className="field !w-16 num text-center" value={draft.hpRolls[i] ?? ''} onChange={(e) => {
                   const rolls = [...draft.hpRolls]; rolls[i] = Math.max(1, Math.min(cls.hitDie, Number(e.target.value) || 1)); update({ hpRolls: rolls });
                 }} />
               </label>
@@ -172,7 +411,15 @@ export function Step5Abilities() {
 
       {d.agg.featSlots.length > 0 && (
         <Panel title="Talentai ir savybių pagerinimai" aside={<InfoPopover title="Talentai (Feats)"><p>Kiekviename savybių pagerinimo lygyje (4, 8, 12, 16, 19; Kariui dar 6 ir 14; Plėšikui 10) galite pasirinkti +2 vienai / +1 dviem savybėms arba talentą. Variantinis žmogus ir Sava giminė gauna talentą 1 lygyje.</p></InfoPopover>}>
-          <input type="search" className="field max-w-xs mb-3" placeholder="Ieškoti talento (LT / EN)…" value={featQuery} onChange={(e) => setFeatQuery(e.target.value)} aria-label="Ieškoti talento" />
+          <div className="search-wrap max-w-xs mb-3">
+            <Icon name="search" size={16} className="search-icon" />
+            <input type="search" className="field" placeholder="Ieškoti talento (LT / EN)…" value={featQuery} onChange={(e) => setFeatQuery(e.target.value)} aria-label="Ieškoti talento" />
+            {featQuery && (
+              <button type="button" className="search-clear" aria-label="Išvalyti paiešką" onClick={() => setFeatQuery('')}>
+                <Icon name="close" size={14} />
+              </button>
+            )}
+          </div>
           <div className="space-y-4">
             {d.agg.featSlots.map((slot) => {
               const featPick = draft.feats.find((f) => f.slotId === slot.id);
@@ -185,7 +432,7 @@ export function Step5Abilities() {
                 <div key={slot.id} className="inset-scroll p-3">
                   <div className="font-bold mb-2">{slot.source}</div>
                   {!raceSlot && (
-                    <div className="flex gap-2 mb-2">
+                    <div className="flex flex-wrap gap-2 mb-2">
                       <button type="button" className="chip" aria-pressed={mode === 'asi'} onClick={() => setAsi(asi ?? [])}>Savybių pagerinimas</button>
                       <button type="button" className="chip" aria-pressed={mode === 'feat'} onClick={() => setFeat(featPick?.featId ?? '')}>Talentas</button>
                     </div>
@@ -210,10 +457,10 @@ export function Step5Abilities() {
                         const taken = !on && draft.feats.some((x) => x.featId === f.id) && f.id !== 'resilient' && f.id !== 'elementalAdept';
                         return (
                           <button key={f.id} type="button" aria-pressed={on} disabled={(!!blocked || taken) && !on} onClick={() => setFeat(on ? '' : f.id)}
-                            className={`ink-card text-left p-2 ${on ? 'is-selected' : ''} ${(blocked || taken) && !on ? 'opacity-50' : ''}`}>
+                            className={`ink-card text-left p-2.5 cursor-pointer ${on ? 'is-selected' : ''} ${(blocked || taken) && !on ? 'opacity-50' : ''}`}>
                             <div className="flex justify-between gap-1"><b>{on ? '✓ ' : ''}{L(f.name)}</b><SourcePill source={f.source} /></div>
-                            {f.halfFeat && <span className="pill pill-moss">Pusinis +1</span>}
-                            <div><AbilityLine source={featCard(f)} /></div>
+                            {f.halfFeat && <span className="pill pill-moss mt-1">Pusinis +1</span>}
+                            <div className="mt-1"><AbilityLine source={featCard(f)} /></div>
                             <div className="text-sm mt-1">{f.summary}</div>
                             {blocked && <div className="text-xs text-crimson mt-1">Reikalavimas: {blocked}</div>}
                           </button>

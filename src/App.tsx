@@ -19,6 +19,7 @@ import { Step8Equipment } from './components/steps/Step8Equipment';
 import { Step9Story } from './components/steps/Step9Story';
 import { Step10Name } from './components/steps/Step10Name';
 import { HudPanel } from './components/ui';
+import { useStepProgress } from './hooks/useStepProgress';
 import { useStore } from './store/characterStore';
 
 const COMPONENTS: Record<string, () => React.JSX.Element> = {
@@ -30,6 +31,7 @@ export default function App() {
   const hydrated = useStore((s) => s.hydrated);
   const view = useStore((s) => s.view);
   const step = useStore((s) => s.step);
+  const { done, total } = useStepProgress();
   const mainRef = useRef<HTMLElement>(null);
   const [questOpen, setQuestOpen] = useState(false);
   const [heroOpen, setHeroOpen] = useState(false);
@@ -44,19 +46,20 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <a href="#main-content" className="skip-link">Pereiti prie pagrindinio turinio</a>
       <WorldBackdrop world={creator ? stepId : view} />
       <TopBar />
 
       <div className={`shell-body ${creator ? 'has-rails' : 'is-narrow'}`}>
         {creator && (
-          <aside className="quest-rail rail">
+          <aside className="quest-rail rail" aria-label="Užduočių knyga">
             <HudPanel as="div" className="p-3"><QuestLog /></HudPanel>
           </aside>
         )}
 
         <div className="min-w-0">
           {creator && <HudStrip className="xl:hidden mb-4" />}
-          <main ref={mainRef} tabIndex={-1} className="stage outline-none">
+          <main id="main-content" ref={mainRef} tabIndex={-1} className="stage outline-none">
             {creator ? <Current /> : view === 'gallery' ? <Gallery /> : <SheetView />}
           </main>
         </div>
@@ -71,8 +74,14 @@ export default function App() {
       {creator && (
         <>
           <ActionBar onOpenQuest={() => setQuestOpen(true)} onOpenHero={() => setHeroOpen(true)} questOpen={questOpen} heroOpen={heroOpen} />
-          <Drawer open={questOpen} onOpenChange={setQuestOpen} side="left" label="Užduočių knyga">
-            <QuestLog onNavigate={() => setQuestOpen(false)} />
+          <Drawer
+            open={questOpen}
+            onOpenChange={setQuestOpen}
+            side="left"
+            label="Užduočių knyga"
+            aside={<span className="num text-xs text-scroll">{done}/{total}</span>}
+          >
+            <QuestLog hideHeading onNavigate={() => setQuestOpen(false)} />
           </Drawer>
           <Drawer open={heroOpen} onOpenChange={setHeroOpen} side="right" label="Herojaus suvestinė">
             <HeroPanel />

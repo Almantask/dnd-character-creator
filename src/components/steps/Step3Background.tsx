@@ -48,29 +48,35 @@ export function Step3Background() {
         label="Kilmės"
         items={items}
         getId={(b) => b.id}
+        getTitle={(b) => L(b.name)}
+        getTier={(b) => (b.lore?.hook ? 'gold' : b.source === 'PHB' ? 'bronze' : 'silver')}
         selectedId={draft.backgroundId}
         searchFields={fields}
+        searchPlaceholder="Ieškoti kilmės (pvz. raštininkas, sailor)…"
         onSelect={(id) => update({ backgroundId: id })}
-        renderCard={(b) => (
+        renderAction={(b) =>
+          b.id !== CUSTOM_BACKGROUND_ID ? (
+            <InfoPopover title={L(b.feature)}><p>{b.feature.summary}</p></InfoPopover>
+          ) : null
+        }
+        renderCard={(b, selected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="display text-lg leading-tight">{L(b.name)}</h3>
-              {b.id !== CUSTOM_BACKGROUND_ID && (
-                <InfoPopover title={L(b.feature)}><p>{b.feature.summary}</p></InfoPopover>
-              )}
+            <div className={b.id !== CUSTOM_BACKGROUND_ID ? 'pr-9' : ''}>
+              <h3 className="display text-lg leading-tight">{titleTrigger}</h3>
             </div>
-            <div className="flex flex-wrap gap-1 mt-1">
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {selected && <span className="pill pill-amber">✓ Pasirinkta</span>}
               <SourcePill source={b.source} />
               {b.settingBonus && <span className="pill pill-lantern">Setting Bonus</span>}
             </div>
             {b.id !== CUSTOM_BACKGROUND_ID && (
-              <div className="ui text-sm mt-2">
+              <div className="ui text-sm mt-2.5 space-y-0.5">
                 <div><span className="text-bark">Įgūdžiai:</span> {b.skills.map((s) => glossary.skills[s].lt).join(', ') || 'pasirinktiniai'}</div>
                 {(b.tools.length > 0 || b.toolChoices) && <div><span className="text-bark">Įrankiai:</span> {[...b.tools.map((t) => profLabel('tool', t)), ...(b.toolChoices ? [`+${b.toolChoices.count} pasirinkti`] : [])].join(', ')}</div>}
                 {b.languages > 0 && <div><span className="text-bark">Kalbos:</span> +{b.languages}</div>}
               </div>
             )}
-            {b.lore && <LoreBox archetype={b.lore.archetype} hook={b.lore.hook} />}
+            {b.lore && <div className="mt-auto pt-2"><LoreBox archetype={b.lore.archetype} hook={b.lore.hook} /></div>}
           </div>
         )}
       />
@@ -148,7 +154,7 @@ export function Step3Background() {
           onChange={(v) => update({ languages: v })}
           render={(id) => { const l = pool.find((x) => x.id === id)!; return l.note ? `${l.name} — ${l.note}` : l.name; }}
         />
-        {!rules.fantasyLanguages && <p className="text-xs italic text-linen/70 mt-2 text-bark">Klasikinės 5e fantastinės kalbos rodomos tik rasėms, kurios jas turi (įjunkite „Šaltiniuose“).</p>}
+        {!rules.fantasyLanguages && <p className="text-xs italic mt-2 text-bark">Klasikinės 5e fantastinės kalbos rodomos tik rasėms, kurios jas turi (įjunkite „Šaltiniuose“).</p>}
       </Panel>
     </div>
   );

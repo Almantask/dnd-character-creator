@@ -59,33 +59,39 @@ export function Step1Race() {
         label="Rasės"
         items={races}
         getId={(r) => r.id}
+        getTitle={(r) => L(r.name)}
+        getTier={(r) => (r.isDefault || r.lore ? 'gold' : r.mpmm ? 'indigo' : r.source === 'PHB' ? 'bronze' : 'silver')}
         selectedId={draft.raceId}
         searchFields={fields}
+        searchPlaceholder="Ieškoti rasės (pvz. žmogus, elfas, dwarf)…"
         onSelect={(id) => {
           const r = RACES.find((x) => x.id === id)!;
           update({ raceId: id, subraceId: r.subraces?.[0]?.id ?? '' });
         }}
-        renderCard={(r) => (
+        renderAction={(r) => (
+          <InfoPopover title={L(r.name)}>
+            <ul className="list-disc pl-5 space-y-1">{r.traits.map((t) => <li key={t.name.en}><b>{L(t.name)}</b>: {t.summary}</li>)}</ul>
+          </InfoPopover>
+        )}
+        renderCard={(r, selected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="display text-xl leading-tight">{L(r.name)}</h3>
-              <div className="flex gap-1 items-center">
-                {r.isDefault && <span className="pill pill-moss">Numatytoji</span>}
-                <InfoPopover title={L(r.name)}>
-                  <ul className="list-disc pl-5">{r.traits.map((t) => <li key={t.name.en}><b>{L(t.name)}</b>: {t.summary}</li>)}</ul>
-                </InfoPopover>
-              </div>
+            <div className="pr-9">
+              <h3 className="display text-xl leading-tight">{titleTrigger}</h3>
             </div>
-            <div className="flex flex-wrap gap-1 mt-1">
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {selected && <span className="pill pill-amber">✓ Pasirinkta</span>}
+              {r.isDefault && <span className="pill pill-moss">Numatytoji</span>}
               <SourcePill source={r.source} />
               {r.mpmm && <span className="pill pill-indigo">Legacy / MPMM</span>}
             </div>
-            <dl className="ui text-sm mt-2 grid grid-cols-2 gap-x-2">
-              <dt className="text-bark">Savybės</dt><dd>{asiSummary(r)}</dd>
-              <dt className="text-bark">Greitis</dt><dd>{r.speed} pėd.</dd>
-              <dt className="text-bark">Dydis</dt><dd>{r.size}</dd>
+            <dl className="ui text-sm mt-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
+              <dt className="text-bark">Savybės</dt><dd className="font-medium">{asiSummary(r)}</dd>
+              <dt className="text-bark">Greitis</dt><dd className="num font-medium">{r.speed} pėd.</dd>
+              <dt className="text-bark">Dydis</dt><dd className="font-medium">{r.size}</dd>
             </dl>
-            {r.lore ? <LoreBox archetype={r.lore.archetype} note={r.lore.note} /> : <NoMapping />}
+            <div className="mt-auto pt-2">
+              {r.lore ? <LoreBox archetype={r.lore.archetype} note={r.lore.note} /> : <NoMapping />}
+            </div>
           </div>
         )}
       />

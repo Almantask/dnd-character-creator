@@ -4,7 +4,7 @@ import type { Class } from '../../data/types';
 import { DEITY_BY_SLUG } from '../../data/deities';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
-import { abilityLabel, InfoPopover, Panel, SourcePill, StepHeading, toolLabel, useLabel } from '../ui';
+import { abilityLabel, CLASS_ICON, Icon, InfoPopover, Panel, SourcePill, StepHeading, toolLabel, useLabel } from '../ui';
 import { ChoiceList, LoreBox } from './shared';
 import { featureCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
@@ -35,27 +35,39 @@ export function Step2Class() {
         label="Klasės"
         items={classes}
         getId={(c) => c.id}
+        getTitle={(c) => L(c.name)}
+        getTier={(c) => (c.lore ? 'gold' : c.source === 'PHB' ? 'bronze' : 'silver')}
         selectedId={draft.classId}
         searchFields={fields}
+        searchPlaceholder="Ieškoti klasės ar subklasės (pvz. karys, wizard)…"
         onSelect={(id) => update({ classId: id })}
-        renderCard={(c) => (
+        renderAction={(c) => (
+          <InfoPopover title={L(c.name)}>
+            <p><b>Gelbėjimosi metimai:</b> {c.saves.map((a) => abilityLabel(a).lt).join(', ')}</p>
+            <p><b>Šarvai:</b> {c.armor.map((a) => toolLabel(a).lt).join(', ') || '—'}</p>
+            <p><b>Ginklai:</b> {c.weapons.map((w) => toolLabel(w).lt).join(', ')}</p>
+            <p><b>{L(c.subclassLabel)}</b> nuo {c.subclassLevel} lygio.</p>
+          </InfoPopover>
+        )}
+        renderCard={(c, selected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="display text-xl leading-tight">{L(c.name)}</h3>
-              <InfoPopover title={L(c.name)}>
-                <p><b>Gelbėjimosi metimai:</b> {c.saves.map((a) => abilityLabel(a).lt).join(', ')}</p>
-                <p><b>Šarvai:</b> {c.armor.map((a) => toolLabel(a).lt).join(', ') || '—'}</p>
-                <p><b>Ginklai:</b> {c.weapons.map((w) => toolLabel(w).lt).join(', ')}</p>
-                <p><b>{L(c.subclassLabel)}</b> nuo {c.subclassLevel} lygio.</p>
-              </InfoPopover>
+            <div className="flex items-start gap-2.5 pr-9">
+              <div className="w-10 h-10 rounded-lg bg-scroll border border-ink-line/60 grid place-items-center text-ink shrink-0" aria-hidden="true">
+                <Icon name={CLASS_ICON[c.id] ?? 'hero'} size={22} />
+              </div>
+              <h3 className="display text-lg leading-tight min-w-0">{titleTrigger}</h3>
             </div>
-            <div className="flex flex-wrap gap-1 mt-1"><SourcePill source={c.source} />{c.spellcasting && <span className="pill pill-lantern">Burtai</span>}</div>
-            <dl className="ui text-sm mt-2 grid grid-cols-2 gap-x-2">
-              <dt className="text-bark">Gyvybės k.</dt><dd>d{c.hitDie}</dd>
-              <dt className="text-bark">Pagrindinė</dt><dd>{c.primary.map((a) => abilityLabel(a).short).join(' / ')}</dd>
-              <dt className="text-bark">Įgūdžiai</dt><dd>{c.skillChoices.count} pasirinkti</dd>
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {selected && <span className="pill pill-amber">✓ Pasirinkta</span>}
+              <SourcePill source={c.source} />
+              {c.spellcasting && <span className="pill pill-lantern">Burtai</span>}
+            </div>
+            <dl className="ui text-sm mt-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
+              <dt className="text-bark">Gyvybės k.</dt><dd className="num font-medium">d{c.hitDie}</dd>
+              <dt className="text-bark">Pagrindinė</dt><dd className="font-medium">{c.primary.map((a) => abilityLabel(a).short).join(' / ')}</dd>
+              <dt className="text-bark">Įgūdžiai</dt><dd className="num font-medium">{c.skillChoices.count} pasirinkti</dd>
             </dl>
-            {c.lore && <LoreBox archetype={c.lore.archetype} />}
+            {c.lore && <div className="mt-auto pt-2"><LoreBox archetype={c.lore.archetype} /></div>}
           </div>
         )}
       />

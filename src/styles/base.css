@@ -1,25 +1,77 @@
 @layer base {
-  html { color-scheme: dark; }
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
   body {
     margin: 0;
     background: radial-gradient(ellipse at top, var(--color-oak) 0%, var(--color-timber) 55%, var(--color-night) 100%) fixed;
     color: var(--color-parchment);
     font-family: var(--font-body);
+    line-height: 1.5;
     min-height: 100vh;
   }
 
-  :focus-visible { outline: 3px solid var(--color-flame); outline-offset: 2px; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-flame);
+    outline-offset: 2px;
+  }
+
+  /* Skip-to-main link: invisible until focused by keyboard. */
+  .skip-link {
+    position: fixed;
+    top: -4rem;
+    left: .75rem;
+    z-index: 80;
+    padding: .65rem 1rem;
+    border-radius: 8px;
+    background: var(--color-amber);
+    color: var(--color-timber);
+    border: 2px solid var(--color-ink-line);
+    box-shadow: var(--shadow-woodblock);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: .875rem;
+    text-decoration: none;
+    transition: top var(--dur-fast) var(--ease-snappy);
+  }
+  .skip-link:focus { top: .75rem; }
 
   /* Native dialogs: parchment modal. Drawers override this in shell.css. */
   dialog {
-    border: 2px solid var(--color-ink-line); border-radius: 8px; padding: 0; margin: auto;
-    background: var(--color-parchment); color: var(--color-ink); box-shadow: var(--shadow-woodblock);
-    max-width: min(46rem, 94vw); max-height: 88vh; color-scheme: light;
+    border: 2px solid var(--color-ink-line);
+    border-radius: 12px;
+    padding: 0;
+    margin: auto;
+    background: var(--color-parchment);
+    color: var(--color-ink);
+    box-shadow: 0 24px 48px rgb(0 0 0 / 0.55), var(--shadow-woodblock);
+    width: min(46rem, 94vw);
+    max-width: min(46rem, 94vw);
+    max-height: min(88dvh, 48rem);
+    color-scheme: light;
+    overflow: hidden;
   }
   dialog:modal { overscroll-behavior: contain; }
-  dialog::backdrop { background: rgb(12 8 5 / 0.72); overflow: hidden; overscroll-behavior: contain; }
+  dialog::backdrop {
+    background: rgb(12 8 5 / 0.74);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
 
-  input[type='radio'], input[type='checkbox'] { accent-color: var(--color-umber); }
+  input[type='radio'], input[type='checkbox'] {
+    accent-color: var(--color-moss);
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
 
   /* Tabular numbers keep stat values from jittering while they animate. */
   .num { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }

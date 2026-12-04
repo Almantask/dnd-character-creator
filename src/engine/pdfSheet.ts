@@ -20,7 +20,7 @@ import { DEITIES } from '../data/deities';
 import { ITEM_BY_ID, ITEMS } from '../data/equipment';
 import { FEAT_BY_ID } from '../data/feats';
 import { RACE_BY_ID, RACES } from '../data/races';
-import { SPELL_BY_ID, SPELLS } from '../data/spells';
+import { SPELLS } from '../data/spells';
 import type { Ability, Alignment, Character, InventoryEntry, Label, SkillId, Spell } from '../data/types';
 import { ABILITIES } from '../data/types';
 import { CAMPAIGN, LANGUAGE_POOL, NATIVE_LANGUAGE } from '../data/zemaiciai-1398';
@@ -28,7 +28,9 @@ import { derive, fmt, SKILLS, type Derived } from './calculator';
 import { autoEquip, backgroundLabel, bracket, deityLabel, newCharacter, uid } from './character';
 import { activeSubclass, reduceEffects } from './effectsReducer';
 import { exportEnvelope, parseImport } from './importExport';
-import { castingBlock } from './spellcasting';
+import { castingBlock, spellRows } from './spellcasting';
+
+export { spellRows };
 
 export const ATTACHMENT_NAME = 'character-data.v1.json';
 
@@ -148,36 +150,6 @@ export interface ExportOptions {
   includeSecrets?: boolean;
   /** PNG/JPEG data URL for the sheet image when the stored portrait is another format (e.g. WebP). */
   portraitImage?: string;
-}
-
-interface SpellRow { spell: Spell; prepared: boolean }
-
-/** Every spell the character has, grouped by level, with the "prepared" bubble state. */
-export function spellRows(c: Character, d: Derived): SpellRow[][] {
-  const rows: SpellRow[][] = Array.from({ length: 10 }, () => []);
-  const seen = new Set<string>();
-  const add = (id: string, prepared: boolean) => {
-    const spell = SPELL_BY_ID[id];
-    if (!spell || seen.has(id)) return;
-    seen.add(id);
-    rows[spell.level].push({ spell, prepared: spell.level > 0 && prepared });
-  };
-  const block = castingBlock(c);
-  const sel = d.casting ? c.spellsByClass[d.casting.classId] : undefined;
-  for (const g of d.agg.spellGrants) if (g.mode === 'alwaysPrepared') g.spells.forEach((id) => add(id, true));
-  if (sel && block) {
-    sel.cantrips.forEach((id) => add(id, false));
-    if (block.sc.model === 'spellbook') {
-      sel.prepared.forEach((id) => add(id, true));
-      sel.spellbook.forEach((id) => add(id, false));
-    } else if (block.sc.model === 'prepared') {
-      sel.prepared.forEach((id) => add(id, true));
-    } else {
-      sel.known.forEach((id) => add(id, false));
-    }
-  }
-  for (const g of d.agg.spellGrants) if (g.mode !== 'alwaysPrepared') g.spells.forEach((id) => add(id, false));
-  return rows;
 }
 
 function featureLines(c: Character, d: Derived): { page1: string[]; page2: string[] } {

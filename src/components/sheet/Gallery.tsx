@@ -25,24 +25,44 @@ export function Gallery() {
         </div>
       </StepHeading>
       {imp.ui}
-      {saved.length === 0 && <p className="text-linen italic">Dar nėra išsaugotų veikėjų. Užbaikite vedlį ir paspauskite „Išsaugoti“.</p>}
-      <ul className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(17rem, 1fr))' }}>
+      {saved.length === 0 && (
+        <div className="hud-panel p-8 sm:p-10 text-center max-w-xl mx-auto space-y-4">
+          <div className="w-16 h-16 mx-auto rounded-full border border-gold/60 bg-oak/80 grid place-items-center text-gold-bright">
+            <Ornament name="saulute" size={36} />
+          </div>
+          <div className="space-y-1">
+            <h2 className="display text-xl text-parchment">Herojų salė dar tuščia</h2>
+            <p className="text-sm text-scroll">Sukurkite pirmąjį Žemaitijos 1398 veikėją arba importuokite anksčiau išsaugotą PDF lapą.</p>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2.5 pt-1">
+            <button type="button" className="btn btn-primary" onClick={() => { reset(); setView('creator'); }}>+ Kurti pirmą veikėją</button>
+            <button type="button" className="btn btn-hud" onClick={imp.open} disabled={imp.busy}>{imp.busy ? 'Skaitoma…' : 'Importuoti PDF'}</button>
+          </div>
+        </div>
+      )}
+      <ul className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(18rem, 1fr))' }}>
         {saved.map((c) => (
-          <li key={c.id} className="ink-card p-4 flex flex-col gap-2">
+          <li key={c.id} className="ink-card p-4 flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              {c.portrait ? <img src={c.portrait} alt="" className="w-16 h-16 rounded border-2 border-ink-line object-cover" /> : <div className="w-16 h-16 rounded border-2 border-ink-line grid place-items-center"><Ornament name="perkunas" size={36} /></div>}
-              <div>
-                <div className="display text-xl leading-tight">{c.name || 'Bevardis'}</div>
-                <div className="text-sm text-bark">{[raceLabel(c).split(' (')[0], classLabel(c).split(' (')[0]].filter(Boolean).join(' · ')}</div>
-                <div className="text-xs text-bark">Atnaujinta {new Date(c.updatedAt).toLocaleDateString('lt-LT')}</div>
+              {c.portrait ? (
+                <img src={c.portrait} alt="" className="w-16 h-16 rounded-lg border-2 border-ink-line object-cover shrink-0" />
+              ) : (
+                <div className="w-16 h-16 rounded-lg border-2 border-ink-line bg-scroll grid place-items-center shrink-0" aria-hidden="true">
+                  <Ornament name="perkunas" size={34} />
+                </div>
+              )}
+              <div className="min-w-0">
+                <div className="display text-xl leading-tight truncate">{c.name || 'Bevardis'}</div>
+                <div className="text-sm text-bark truncate">{[raceLabel(c).split(' (')[0], classLabel(c).split(' (')[0]].filter(Boolean).join(' · ')}</div>
+                <div className="text-xs text-bark mt-0.5 num">Atnaujinta {new Date(c.updatedAt).toLocaleDateString('lt-LT')}</div>
               </div>
             </div>
-            <div className="flex flex-wrap gap-1 mt-auto">
-              <button type="button" className="btn btn-primary !min-h-0 !py-1" onClick={() => setView('sheet', c.id)}>Lapas</button>
-              <button type="button" className="btn btn-dark !min-h-0 !py-1" onClick={() => editSaved(c.id)}>Redaguoti vedlyje</button>
-              <button type="button" className="btn btn-dark !min-h-0 !py-1" onClick={() => duplicate(c.id)}>Kopijuoti</button>
-              <PdfExportButton c={c} className="btn btn-dark !min-h-0 !py-1" label="PDF" />
-              <button type="button" className="btn btn-ghost !min-h-0 !py-1 text-crimson" onClick={() => setToDelete(c)}>Ištrinti</button>
+            <div className="flex flex-wrap gap-1.5 mt-auto pt-1 border-t border-ink-line/15">
+              <button type="button" className="btn btn-primary !min-h-[2.25rem] !py-1" onClick={() => setView('sheet', c.id)}>Lapas</button>
+              <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => editSaved(c.id)}>Redaguoti</button>
+              <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => duplicate(c.id)}>Kopijuoti</button>
+              <PdfExportButton c={c} className="btn btn-dark !min-h-[2.25rem] !py-1" label="PDF" />
+              <button type="button" className="btn btn-ghost !min-h-[2.25rem] !py-1 text-crimson" onClick={() => setToDelete(c)}>Ištrinti</button>
             </div>
           </li>
         ))}

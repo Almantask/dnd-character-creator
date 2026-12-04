@@ -58,14 +58,19 @@ export function InfoPopover({ title, children, label = 'Daugiau informacijos' }:
         popoverTarget={id}
         aria-label={`${label}: ${title}`}
         onClick={(e) => e.stopPropagation()}
-        className="inline-grid place-items-center w-6 h-6 rounded-full border-2 border-ink-line bg-scroll text-ink ui text-xs font-bold shrink-0"
+        className="info-btn"
       >
         ?
       </button>
-      <div id={id} popover="auto" className="info-pop text-left">
-        <h3 className="display text-lg mb-2">{title}</h3>
-        <div className="text-[0.95rem] leading-snug space-y-2">{children}</div>
-        <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-dark mt-3">Uždaryti</button>
+      <div id={id} popover="auto" className="info-pop text-left" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-start justify-between gap-3 mb-2">
+          <h3 className="display text-lg leading-snug">{title}</h3>
+          <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-ghost icon-btn !min-w-9 !min-h-9 -mt-1 -mr-1" aria-label="Uždaryti">✕</button>
+        </div>
+        <div className="text-[0.95rem] leading-relaxed space-y-2">{children}</div>
+        <div className="mt-4 flex justify-end">
+          <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-dark">Uždaryti</button>
+        </div>
       </div>
     </>
   );
@@ -82,13 +87,20 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
     if (!open && d.open) d.close();
   }, [open]);
   return (
-    <dialog ref={ref} className="modal" aria-labelledby={headingId} onClose={onClose} {...{ closedby: 'any' }}>
-      <div className="p-5 border-b-2 border-ink-line flex items-center justify-between gap-4 bg-scroll">
-        <h1 id={headingId} className="display text-xl">{title}</h1>
-        <button type="button" className="btn btn-ghost" onClick={onClose} aria-label="Uždaryti">✕</button>
+    <dialog
+      ref={ref}
+      className="modal"
+      aria-labelledby={headingId}
+      onClose={onClose}
+      onClick={(e) => { if (e.target === ref.current) onClose(); }}
+      {...{ closedby: 'any' }}
+    >
+      <div className="modal-head">
+        <h2 id={headingId} className="display text-xl leading-snug">{title}</h2>
+        <button type="button" className="btn btn-ghost icon-btn" onClick={onClose} aria-label="Uždaryti">✕</button>
       </div>
-      <div className="p-5 overflow-auto">{children}</div>
-      {footer && <div className="p-4 border-t-2 border-ink-line flex flex-wrap gap-2 justify-end">{footer}</div>}
+      <div className="modal-body">{children}</div>
+      {footer && <div className="modal-foot">{footer}</div>}
     </dialog>
   );
 }
@@ -97,9 +109,9 @@ export function StepHeading({ title, subtitle, children }: { title: string; subt
   return (
     <header className="mb-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="display text-2xl md:text-3xl text-parchment">{title}</h2>
-          {subtitle && <p className="text-linen/80 italic mt-1">{subtitle}</p>}
+        <div className="min-w-0">
+          <h1 className="display text-2xl md:text-3xl text-parchment leading-tight">{title}</h1>
+          {subtitle && <p className="text-linen/85 italic mt-1">{subtitle}</p>}
         </div>
         {children}
       </div>
@@ -110,10 +122,10 @@ export function StepHeading({ title, subtitle, children }: { title: string; subt
 
 export function Panel({ title, children, className = '', aside }: { title?: string; children: ReactNode; className?: string; aside?: ReactNode }) {
   return (
-    <section className={`ink-card p-4 ${className}`}>
+    <section className={`ink-card p-4 sm:p-5 ${className}`}>
       {title && (
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <h3 className="display text-lg">{title}</h3>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 className="display text-lg leading-snug">{title}</h2>
           {aside}
         </div>
       )}
@@ -128,7 +140,7 @@ export function SourcePill({ source }: { source: string }) {
 
 /** Multi-select chip group with a max count. */
 export function ChipSelect({
-  options, selected, max, onChange, disabled = () => false, render,
+  options, selected, max, onChange, disabled = () => false, render, ariaLabel,
 }: {
   options: string[];
   selected: string[];
@@ -136,9 +148,10 @@ export function ChipSelect({
   onChange: (next: string[]) => void;
   disabled?: (id: string) => boolean;
   render: (id: string) => string;
+  ariaLabel?: string;
 }) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2" role={ariaLabel ? 'group' : undefined} aria-label={ariaLabel}>
       {options.map((id) => {
         const on = selected.includes(id);
         const blocked = !on && (selected.length >= max || disabled(id));
@@ -149,7 +162,6 @@ export function ChipSelect({
             className="chip"
             aria-pressed={on}
             disabled={blocked}
-            style={blocked ? { opacity: 0.45 } : undefined}
             onClick={() => onChange(on ? selected.filter((x) => x !== id) : max === 1 ? [id] : [...selected, id])}
           >
             {on ? '✓ ' : ''}{render(id)}

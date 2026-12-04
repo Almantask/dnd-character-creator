@@ -4,11 +4,11 @@ import { useStepNav } from '../../hooks/useStepNav';
 import { Seal } from '../ui';
 
 const LOCK_HINT: Record<string, string> = {
-  spells: 'Atsivers, kai veikėjas mokės burti',
+  spells: 'Reikia buriančios klasės',
 };
 
 /** Steps as a quest list: seal, title, current choice, remaining items. Locked steps stay visible with a hint. */
-export function QuestLog({ onNavigate }: { onNavigate?: () => void }) {
+export function QuestLog({ onNavigate, hideHeading = false }: { onNavigate?: () => void; hideHeading?: boolean }) {
   const { rows, done, total } = useStepProgress();
   const { goTo } = useStepNav();
 
@@ -30,10 +30,12 @@ export function QuestLog({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav aria-label="Kūrimo žingsniai">
-      <div className="flex items-center justify-between gap-2 mb-2 px-1">
-        <h2 className="hud-title">Užduočių knyga</h2>
-        <span className="num text-xs text-scroll">{done}/{total}</span>
-      </div>
+      {!hideHeading && (
+        <div className="flex items-center justify-between gap-2 mb-2 px-1">
+          <h2 className="hud-title">Užduočių knyga</h2>
+          <span className="num text-xs text-scroll">{done}/{total}</span>
+        </div>
+      )}
       <ol className="quest-list">
         {rows.map((r) => {
           const state = r.locked ? 'locked' : r.done ? 'done' : r.current ? 'current' : 'open';
@@ -45,12 +47,12 @@ export function QuestLog({ onNavigate }: { onNavigate?: () => void }) {
                 className="quest-row"
                 aria-current={r.current ? 'step' : undefined}
                 aria-disabled={r.locked || undefined}
-                onClick={() => { if (r.locked) return; goTo(r.index); onNavigate?.(); }}
+                onClick={() => { if (r.locked) return; onNavigate?.(); goTo(r.index); }}
               >
                 {r.current && <span className="quest-row-current-bg" aria-hidden="true" />}
                 <Seal state={state} fresh={fresh.has(r.step.id)}>{r.number}</Seal>
-                <span className="min-w-0 flex-1">
-                  <span className="quest-title block">{r.step.title}</span>
+                <span className="min-w-0 flex-1 overflow-hidden">
+                  <span className="quest-title block truncate">{r.step.title}</span>
                   <span className="quest-sub block truncate">{sub}</span>
                 </span>
                 {!r.locked && !r.done && r.missing.length > 0 && (

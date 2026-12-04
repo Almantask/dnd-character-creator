@@ -56,6 +56,10 @@ export const ICONS = {
   left: 'M15 5l-7 7l7 7',
   right: 'M9 5l7 7l-7 7',
   forge: 'M4 20h16M7 20v-4h10v4M5 16c0-3 3-5 7-5s7 2 7 5M12 11V4M9 7l3-3l3 3',
+  search: 'M11 4a7 7 0 1 0 0 14a7 7 0 1 0 0-14M16.2 16.2L20 20',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  carousel: 'M6 5h12v14H6zM2 8h2v8H2zM20 8h2v8h-2z',
+  upload: 'M12 16V4M7 9l5-5l5 5M4 20h16',
 } as const;
 
 export type IconName = keyof typeof ICONS;

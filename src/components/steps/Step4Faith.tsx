@@ -23,15 +23,23 @@ export function Step4Faith() {
   const plannedSub = cls?.subclasses.find((s) => s.id === draft.subclassByClass[cls.id]);
   const synergy = new Set(sub?.deitySynergy ?? plannedSub?.deitySynergy ?? []);
 
+  const tabItems = useMemo(() => {
+    if (tab === 'major') return DEITIES.filter((d) => d.major && (d.role === 'God' || d.role === 'Creature' || d.role === 'Person'));
+    if (tab === 'other') return DEITIES.filter((d) => d.role === 'Christian' || d.role === 'None');
+    return DEITIES.filter((d) => d.role !== 'Christian' && d.role !== 'None');
+  }, [tab]);
+
+  const tabRoleCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: tabItems.length };
+    for (const d of tabItems) counts[d.role] = (counts[d.role] ?? 0) + 1;
+    return counts;
+  }, [tabItems]);
+
   const items = useMemo(() => {
-    let list = DEITIES;
-    if (tab === 'major') list = list.filter((d) => d.major && (d.role === 'God' || d.role === 'Creature' || d.role === 'Person'));
-    if (tab === 'other') list = list.filter((d) => d.role === 'Christian' || d.role === 'None');
-    if (tab === 'all') list = list.filter((d) => d.role !== 'Christian' && d.role !== 'None');
-    if (role !== 'all') list = list.filter((d) => d.role === role);
+    const list = role === 'all' ? tabItems : tabItems.filter((d) => d.role === role);
     return [...list].sort((a, b) => Number(synergy.has(b.slug)) - Number(synergy.has(a.slug)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, role, [...synergy].join()]);
+  }, [tabItems, role, [...synergy].join()]);
   const fields = useCallback((d: Deity) => [d.name, d.altNames, d.epithet.lt, d.epithet.en, ...d.keywords], []);
   const selected = DEITY_BY_SLUG[draft.deitySlug];
   const majorCount = DEITIES.filter((d) => d.major && ['God', 'Creature', 'Person'].includes(d.role)).length;
@@ -46,43 +54,52 @@ export function Step4Faith() {
 
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Panteono rodinys">
         {([['major', `Svarbiausi (${majorCount})`], ['all', `Visas archyvas (${total})`], ['other', 'Krikščionybė ir kt.']] as [Tab, string][]).map(([id, label]) => (
-          <button key={id} role="tab" aria-selected={tab === id} type="button" className={`btn ${tab === id ? 'btn-primary' : 'btn-dark'}`} onClick={() => setTab(id)}>{label}</button>
+          <button key={id} role="tab" aria-selected={tab === id} type="button" className={`btn ${tab === id ? 'btn-primary' : 'btn-hud'}`}
+            onClick={() => { setTab(id); if (id === 'other') setRole('all'); }}>{label}</button>
         ))}
       </div>
       {tab !== 'other' && (
-        <div className="flex flex-wrap gap-2 items-center">
-          <span className="ui text-sm text-linen/80">Vaidmuo:</span>
-          {(['all', 'God', 'Creature', 'Person'] as const).map((r) => (
-            <button key={r} type="button" className="chip" aria-pressed={role === r} onClick={() => setRole(r)} title={r === 'all' ? '' : ROLE_LABELS[r].hint}>
-              {r === 'all' ? 'Visi' : `${ROLE_LABELS[r].lt} (${DEITY_COUNTS[r] ?? 0})`}
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-2 items-center" role="group" aria-label="Filtruoti pagal vaidmenį">
+          <span className="ui text-sm text-linen/85">Vaidmuo:</span>
+          {(['all', 'God', 'Creature', 'Person'] as const).map((r) => {
+            const count = tabRoleCounts[r] ?? 0;
+            return (
+              <button key={r} type="button" className="chip" aria-pressed={role === r} disabled={r !== 'all' && count === 0}
+                onClick={() => setRole(r)} title={r === 'all' ? '' : ROLE_LABELS[r].hint}>
+                {r === 'all' ? `Visi (${count})` : `${ROLE_LABELS[r].lt} (${count})`}
+              </button>
+            );
+          })}
         </div>
       )}
-      {role !== 'all' && <p className="text-linen/80 italic text-sm">{ROLE_LABELS[role].hint}</p>}
+      {role !== 'all' && <p className="text-linen/85 italic text-sm">{ROLE_LABELS[role].hint}</p>}
 
       <CardPicker
         label="Dievai ir būtybės"
         items={items}
         getId={(d) => d.slug}
+        getTitle={(d) => d.name}
+        getTier={(d) => (synergy.has(d.slug) ? 'gold' : d.major ? 'bronze' : 'silver')}
         selectedId={draft.deitySlug}
         searchFields={fields}
+        searchPlaceholder="Ieškoti dievo ar srities (pvz. Perkūnas, žemė, ugnis)…"
         onSelect={(id) => update({ deitySlug: id })}
-        renderCard={(d) => (
+        renderCard={(d, isSelected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
             <div className="flex items-start gap-3">
-              <div className="w-12 h-12 rounded-full grid place-items-center border-2 border-ink-line shrink-0" style={{ background: d.accent, color: '#1c150e' }}>
-                <Ornament name={MOTIF_ORNAMENT[d.motif] ?? 'saulute'} size={26} />
+              <div className="w-12 h-12 rounded-full grid place-items-center border-2 border-ink-line shrink-0" style={{ background: d.accent, color: '#1c150e' }} aria-hidden="true">
+                <Ornament name={MOTIF_ORNAMENT[d.motif] ?? 'saulute'} size={24} />
               </div>
-              <div>
-                <h3 className="display text-lg leading-tight">{d.name}</h3>
-                <div className="flex flex-wrap gap-1 mt-1">
+              <div className="min-w-0 flex-1">
+                <h3 className="display text-lg leading-tight break-words">{titleTrigger}</h3>
+                <div className="flex flex-wrap gap-1 mt-1.5">
+                  {isSelected && <span className="pill pill-amber">✓ Pasirinkta</span>}
                   <span className={`pill ${d.role === 'God' ? 'pill-moss' : d.role === 'Creature' ? 'pill-lantern' : 'pill-indigo'}`}>{ROLE_LABELS[d.role].lt}</span>
                   {synergy.has(d.slug) && <span className="pill pill-amber">Dera su subklase</span>}
                 </div>
               </div>
             </div>
-            <p className="text-sm italic text-bark mt-2">{d.epithet.lt}</p>
+            <p className="text-sm italic text-bark mt-2.5">{d.epithet.lt}</p>
             <p className="text-sm mt-1 line-clamp-3">{d.summary.lt}</p>
           </div>
         )}

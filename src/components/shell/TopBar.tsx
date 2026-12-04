@@ -23,6 +23,15 @@ function LegendMeter() {
   );
 }
 
+function MobileProgressLine() {
+  const { ratio } = useStepProgress();
+  return (
+    <div className="topbar-progress-line md:hidden" aria-hidden="true">
+      <div className="topbar-progress-fill" style={{ transform: `scaleX(${Math.max(0, Math.min(1, ratio))})` }} />
+    </div>
+  );
+}
+
 function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const rules = useStore((s) => s.rules);
   const setRules = useStore((s) => s.setRules);
@@ -32,29 +41,41 @@ function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Modal open={open} onClose={onClose} title="Nustatymai: šaltiniai ir taisyklės"
       footer={<button type="button" className="btn btn-primary" onClick={onClose}>Gerai</button>}>
-      <div className="flex gap-2 mb-3">
-        <button type="button" className="btn btn-dark" onClick={() => setRules({ sources: PRESETS.recommended })}>Rekomenduojami</button>
-        <button type="button" className="btn btn-dark" onClick={() => setRules({ sources: PRESETS.all })}>Visi</button>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div className="flex gap-2">
+          <button type="button" className="btn btn-dark" onClick={() => setRules({ sources: PRESETS.recommended })}>Rekomenduojami</button>
+          <button type="button" className="btn btn-dark" onClick={() => setRules({ sources: PRESETS.all })}>Visi ({SOURCEBOOKS.length})</button>
+        </div>
+        <span className="pill pill-indigo num">Įjungta: {rules.sources.length}/{SOURCEBOOKS.length}</span>
       </div>
-      <fieldset className="grid sm:grid-cols-2 gap-1 mb-4">
-        <legend className="label mb-1">Knygos</legend>
-        {SOURCEBOOKS.map((b) => (
-          <label key={b.code} className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={rules.sources.includes(b.code)} onChange={() => toggleSource(b.code)} disabled={b.code === 'PHB'} />
-            <span><b>{b.code}</b> — {b.name}</span>
-          </label>
-        ))}
+
+      <fieldset className="mb-5">
+        <legend className="label mb-2">Knygos</legend>
+        <div className="grid sm:grid-cols-2 gap-1.5">
+          {SOURCEBOOKS.map((b) => (
+            <label key={b.code} className="setting-row text-sm items-center">
+              <input type="checkbox" checked={rules.sources.includes(b.code)} onChange={() => toggleSource(b.code)} disabled={b.code === 'PHB'} />
+              <span className="min-w-0 leading-snug"><b>{b.code}</b> — {b.name}</span>
+            </label>
+          ))}
+        </div>
       </fieldset>
-      <fieldset className="space-y-2">
-        <legend className="label mb-1">Taisyklės</legend>
-        {TOGGLES.map(([k, label, hint]) => (
-          <label key={k} className="flex items-start gap-2 text-sm">
-            <input type="checkbox" className="mt-1" checked={rules[k]} onChange={(e) => setRules({ [k]: e.target.checked })} />
-            <span><b>{label}</b><br /><span className="text-bark">{hint}</span></span>
-          </label>
-        ))}
+
+      <fieldset>
+        <legend className="label mb-2">Taisyklės</legend>
+        <div className="space-y-2">
+          {TOGGLES.map(([k, label, hint]) => (
+            <label key={k} className="setting-row text-sm">
+              <input type="checkbox" className="mt-0.5" checked={rules[k]} onChange={(e) => setRules({ [k]: e.target.checked })} />
+              <span className="min-w-0">
+                <b className="block leading-snug">{label}</b>
+                <span className="text-bark text-xs block mt-0.5">{hint}</span>
+              </span>
+            </label>
+          ))}
+        </div>
       </fieldset>
-      <p className="text-xs text-bark mt-3">Šioje versijoje pilnai aprašyti PHB + pasirinkti XGtE/TCoE/VGM/MPMM/DMG elementai; kitų knygų turinys bus papildytas.</p>
+      <p className="text-xs text-bark mt-4">Šioje versijoje pilnai aprašyti PHB + pasirinkti XGtE/TCoE/VGM/MPMM/DMG elementai; kitų knygų turinys bus papildytas.</p>
     </Modal>
   );
 }
@@ -68,29 +89,30 @@ export function TopBar() {
 
   return (
     <header className="top-bar hud-band">
-      <div className="mx-auto max-w-[1680px] px-3 sm:px-4 h-[var(--topbar-h)] flex items-center gap-3 sm:gap-5">
-        <button type="button" className="flex items-center gap-2 text-parchment shrink-0" onClick={() => goView('creator')} aria-label="Žemaitija 1398 — veikėjo kūrimas">
-          <Ornament name="saulute" size={30} className="text-flame drop-shadow-[0_0_6px_rgb(255_138_61/0.7)]" />
-          <span className="display text-lg sm:text-xl tracking-wide leading-none">Žemaitija 1398</span>
+      <div className="mx-auto max-w-[1680px] px-2.5 sm:px-4 h-[var(--topbar-h)] flex items-center gap-2 sm:gap-5 min-w-0">
+        <button type="button" className="flex items-center gap-1.5 sm:gap-2 text-parchment shrink-0 min-h-[2.5rem] rounded-lg px-0.5 sm:px-1" onClick={() => goView('creator')} aria-label="Žemaitija 1398 — veikėjo kūrimas">
+          <Ornament name="saulute" size={26} className="text-flame drop-shadow-[0_0_6px_rgb(255_138_61/0.7)] shrink-0" />
+          <span className="display text-base sm:text-xl tracking-wide leading-none whitespace-nowrap">Žemaitija 1398</span>
         </button>
 
         {view === 'creator' && <LegendMeter />}
 
-        <nav className="ml-auto flex items-center gap-1.5 sm:gap-2" aria-label="Pagrindinis meniu">
-          <button type="button" className="btn btn-hud max-sm:px-2.5" aria-current={view === 'creator' ? 'page' : undefined} aria-label="Kūrimas" onClick={() => goView('creator')}>
+        <nav className="ml-auto flex items-center gap-1 sm:gap-2 shrink-0" aria-label="Pagrindinis meniu">
+          <button type="button" className="btn btn-hud max-sm:!min-w-[2.5rem] max-sm:!min-h-[2.5rem] max-sm:!px-2" aria-current={view === 'creator' ? 'page' : undefined} aria-label="Kūrimas" title="Veikėjo kūrimas" onClick={() => goView('creator')}>
             <Icon name="forge" size={18} /><span className="max-sm:hidden">Kūrimas</span>
           </button>
-          <button type="button" className="btn btn-hud max-sm:px-2.5" aria-current={view !== 'creator' ? 'page' : undefined} aria-label="Herojai" onClick={() => goView('gallery')}>
+          <button type="button" className="btn btn-hud max-sm:!min-w-[2.5rem] max-sm:!min-h-[2.5rem] max-sm:!px-2" aria-current={view !== 'creator' ? 'page' : undefined} aria-label="Herojai" title="Mano veikėjai" onClick={() => goView('gallery')}>
             <Icon name="hero" size={18} /><span className="max-sm:hidden">Herojai</span>
           </button>
-          <button type="button" className="btn btn-hud icon-btn" aria-label="Nustatymai: šaltiniai ir taisyklės" onClick={() => setOpenRules(true)}>
+          <button type="button" className="btn btn-hud icon-btn max-sm:!min-w-[2.5rem] max-sm:!min-h-[2.5rem]" aria-label="Nustatymai: šaltiniai ir taisyklės" title="Nustatymai: šaltiniai ir taisyklės" onClick={() => setOpenRules(true)}>
             <Icon name="settings" size={18} />
           </button>
-          <button type="button" className="btn btn-hud icon-btn num" aria-label={`Kalba: ${lang === 'lt' ? 'lietuvių' : 'anglų'}`} onClick={() => setLang(lang === 'lt' ? 'en' : 'lt')}>
+          <button type="button" className="btn btn-hud icon-btn num max-sm:!min-w-[2.5rem] max-sm:!min-h-[2.5rem]" aria-label={`Kalba: ${lang === 'lt' ? 'lietuvių' : 'anglų'}`} title={`Kalba: ${lang === 'lt' ? 'lietuvių' : 'anglų'}`} onClick={() => setLang(lang === 'lt' ? 'en' : 'lt')}>
             {lang === 'lt' ? 'LT' : 'EN'}
           </button>
         </nav>
       </div>
+      {view === 'creator' && <MobileProgressLine />}
       <RulesModal open={openRules} onClose={() => setOpenRules(false)} />
     </header>
   );

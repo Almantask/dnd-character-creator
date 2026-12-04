@@ -49,12 +49,16 @@ export function Step10Name() {
         </div>
       </Panel>
 
-      <div className="flex flex-wrap justify-center gap-0 py-6" aria-label="Pasirinkimų santrauka">
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap sm:justify-center gap-3 sm:gap-0 py-3 sm:py-6" aria-label="Pasirinkimų santrauka">
         {fan.map((f, i) => (
-          <div key={f.t} className="ink-card w-44 h-56 p-3 flex flex-col justify-between -mx-3 first:ml-0" style={{ transform: `rotate(${(i - 1.5) * 7}deg) translateY(${Math.abs(i - 1.5) * 8}px)` }}>
+          <div
+            key={f.t}
+            className="ink-card fan-card sm:w-44 min-h-[8rem] sm:h-52 p-3.5 flex flex-col justify-between sm:-mx-3 sm:first:ml-0"
+            style={{ ['--fan-rot' as string]: `${(i - 1.5) * 6}deg`, ['--fan-y' as string]: `${Math.abs(i - 1.5) * 8}px` }}
+          >
             <div className="label">{f.t}</div>
-            <div className="display text-center text-lg leading-tight">{f.v || '—'}</div>
-            <div className="text-center text-amber">✦</div>
+            <div className="display text-center text-base sm:text-lg leading-tight break-words">{f.v || '—'}</div>
+            <div className="text-center text-amber" aria-hidden="true">✦</div>
           </div>
         ))}
       </div>

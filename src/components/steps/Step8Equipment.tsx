@@ -9,7 +9,7 @@ import { fmt } from '../../engine/calculator';
 import { buildStartingInventory, uid } from '../../engine/character';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { InfoPopover, Panel, StepHeading } from '../ui';
+import { Icon, InfoPopover, Panel, StepHeading } from '../ui';
 import { useDerived } from './shared';
 import { weaponCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
@@ -37,20 +37,35 @@ export function Step8Equipment() {
   const cls = CLASS_BY_ID[draft.classId];
   const bg = BACKGROUND_BY_ID[draft.backgroundId];
   const [shopQuery, setShopQuery] = useState('');
+  const [shopCat, setShopCat] = useState<'all' | 'weapon' | 'armor' | 'gear'>('all');
+  const [notice, setNotice] = useState('');
+  const flash = (msg: string) => { setNotice(msg); setTimeout(() => setNotice(''), 2800); };
+
   const shop = useMemo(
-    () => searchBy(ITEMS.filter((i) => rules.earlyFirearms || i.source !== 'DMG'), shopQuery, (i) => [i.name.lt, i.name.en, i.alias1398]),
-    [shopQuery, rules.earlyFirearms],
+    () =>
+      searchBy(
+        ITEMS.filter((i) => (rules.earlyFirearms || i.source !== 'DMG') && (
+          shopCat === 'all' ? true : shopCat === 'weapon' ? !!i.weapon : shopCat === 'armor' ? !!i.armor : !i.weapon && !i.armor
+        )),
+        shopQuery,
+        (i) => [i.name.lt, i.name.en, i.alias1398],
+      ),
+    [shopQuery, shopCat, rules.earlyFirearms],
   );
 
   const applyBundle = () => {
     const gold = bg?.gold ?? 0;
-    update({ inventory: buildStartingInventory(draft), coins: splitCp(Math.round(gold * 100)) });
+    const inv = buildStartingInventory(draft);
+    update({ inventory: inv, coins: splitCp(Math.round(gold * 100)) });
+    flash(`Sudėta į inventorių: ${inv.length} pozicijų ir ${gold} auks.`);
   };
   const rollWealth = (average: boolean) => {
     if (!cls) return;
     const [n, sides] = cls.startingWealth.dice.split('d').map(Number);
     const sum = average ? n * ((sides + 1) / 2) : Array.from({ length: n }, () => 1 + Math.floor(Math.random() * sides)).reduce((a, b) => a + b, 0);
-    update({ coins: splitCp(Math.round(sum * cls.startingWealth.multiplier * 100)), inventory: [] });
+    const totalGp = Math.round(sum * cls.startingWealth.multiplier);
+    update({ coins: splitCp(totalGp * 100), inventory: [] });
+    flash(`Pradinis kapitalas: ${totalGp} auks.`);
   };
   const buy = (item: Item) => {
     const total = draft.coins.gp * 100 + draft.coins.sp * 10 + draft.coins.cp;
@@ -68,28 +83,34 @@ export function Step8Equipment() {
       <StepHeading title="8. Įranga ir monetos" subtitle="Auksinai, grašiai ir denarai — Vytauto laikų pinigai">
         <InfoPopover title="LDK pinigai ir 5e atitikmenys">
           <p>1 Auksinas (GP) = 10 Grašių (SP) = 100 Denarų (CP).</p>
-          <p>Denaras — kasdienė duona ar bokalas; Grašis — sočią vakarienė; Auksinas — pirklių ir bajorų pinigas.</p>
+          <p>Denaras — kasdienė duona ar bokalas; Grašis — soti vakarienė; Auksinas — pirklių ir bajorų pinigas.</p>
         </InfoPopover>
       </StepHeading>
 
-      <div className="flex gap-2">
-        <button type="button" className={`btn ${draft.equipmentMode === 'bundle' ? 'btn-primary' : 'btn-dark'}`} onClick={() => update({ equipmentMode: 'bundle' })}>Pradinė įranga (a)/(b)</button>
-        <button type="button" className={`btn ${draft.equipmentMode === 'wealth' ? 'btn-primary' : 'btn-dark'}`} onClick={() => update({ equipmentMode: 'wealth' })}>Pradiniai auksinai</button>
+      <div className="seg-group" role="group" aria-label="Įrangos gavimo būdas">
+        <button type="button" className="btn btn-hud" aria-pressed={draft.equipmentMode === 'bundle'} onClick={() => update({ equipmentMode: 'bundle' })}>Pradinė įranga (a)/(b)</button>
+        <button type="button" className="btn btn-hud" aria-pressed={draft.equipmentMode === 'wealth'} onClick={() => update({ equipmentMode: 'wealth' })}>Pradiniai auksinai</button>
       </div>
+
+      {notice && (
+        <div role="status" aria-live="polite" className="hud-panel px-4 py-2.5 inline-flex items-center gap-2 ui text-sm text-moss-light font-semibold">
+          <Icon name="check" size={16} /><span>{notice}</span>
+        </div>
+      )}
 
       {draft.equipmentMode === 'bundle' && cls && (
         <Panel title={`${cls.name.lt}: pradinė įranga`}>
           <div className="space-y-3">
             {cls.startingEquipment.choices.map((group, gi) => (
-              <fieldset key={gi} className="inset-scroll p-3">
+              <fieldset key={gi} className="inset-scroll p-3 space-y-1.5">
                 <legend className="label px-1">Pasirinkimas {gi + 1}</legend>
                 {group.map((opt, oi) => (
-                  <label key={oi} className="flex items-start gap-2 py-1">
-                    <input type="radio" name={`g${gi}`} checked={(draft.equipmentChoices[`g${gi}`] ?? 0) === oi} onChange={() => update({ equipmentChoices: { ...draft.equipmentChoices, [`g${gi}`]: oi } })} />
-                    <span>({String.fromCharCode(97 + oi)}) {opt.label}
+                  <label key={oi} className="flex items-start gap-2.5 py-1 cursor-pointer">
+                    <input type="radio" className="mt-1" name={`g${gi}`} checked={(draft.equipmentChoices[`g${gi}`] ?? 0) === oi} onChange={() => update({ equipmentChoices: { ...draft.equipmentChoices, [`g${gi}`]: oi } })} />
+                    <span className="min-w-0 flex-1">({String.fromCharCode(97 + oi)}) {opt.label}
                       {(draft.equipmentChoices[`g${gi}`] ?? 0) === oi && opt.items.map((it, ii) => it.id.startsWith('any:') && (
-                        <select key={ii} className="field !w-56 ml-2 !py-0.5" value={draft.choices[`equip:${gi}:${ii}`]?.[0] ?? ''} onChange={(e) => setChoice(`equip:${gi}:${ii}`, [e.target.value])} aria-label="Pasirinkite ginklą">
-                          <option value="">— ginklas —</option>
+                        <select key={ii} className="field !w-full sm:!w-60 sm:ml-2 mt-1 sm:mt-0" value={draft.choices[`equip:${gi}:${ii}`]?.[0] ?? ''} onChange={(e) => setChoice(`equip:${gi}:${ii}`, [e.target.value])} aria-label="Pasirinkite ginklą">
+                          <option value="">— pasirinkite ginklą —</option>
                           {ANY[it.id].map((id) => <option key={id} value={id}>{itemName(ITEM_BY_ID[id])}</option>)}
                         </select>
                       ))}
@@ -100,7 +121,7 @@ export function Step8Equipment() {
             ))}
             {cls.startingEquipment.fixed.length > 0 && (
               <p className="text-sm"><span className="label">Taip pat:</span> {cls.startingEquipment.fixed.map((it, ii) => it.id.startsWith('any:') ? (
-                <select key={ii} className="field !w-56 mx-1 !py-0.5" value={draft.choices[`equip:fixed:${ii}`]?.[0] ?? ''} onChange={(e) => setChoice(`equip:fixed:${ii}`, [e.target.value])} aria-label="Pasirinkite ginklą">
+                <select key={ii} className="field !w-56 mx-1" value={draft.choices[`equip:fixed:${ii}`]?.[0] ?? ''} onChange={(e) => setChoice(`equip:fixed:${ii}`, [e.target.value])} aria-label="Pasirinkite ginklą">
                   <option value="">— ginklas —</option>
                   {ANY[it.id].map((id) => <option key={id} value={id}>{itemName(ITEM_BY_ID[id])}</option>)}
                 </select>
@@ -114,12 +135,27 @@ export function Step8Equipment() {
 
       {draft.equipmentMode === 'wealth' && cls && (
         <Panel title="Pradiniai auksinai ir turgus">
-          <p className="mb-2">{cls.name.lt}: {cls.startingWealth.dice} × {cls.startingWealth.multiplier} auksinų.</p>
-          <div className="flex gap-2 mb-3">
+          <p className="mb-3 text-sm">{cls.name.lt}: <b className="num">{cls.startingWealth.dice} × {cls.startingWealth.multiplier}</b> auksinų.</p>
+          <div className="flex flex-wrap gap-2 mb-4">
             <button type="button" className="btn btn-primary" onClick={() => rollWealth(false)}>🎲 Mesti</button>
             <button type="button" className="btn btn-dark" onClick={() => rollWealth(true)}>Vidurkis</button>
           </div>
-          <input type="search" className="field max-w-xs mb-2" placeholder="Ieškoti prekės (LT / EN)…" value={shopQuery} onChange={(e) => setShopQuery(e.target.value)} aria-label="Ieškoti prekės" />
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <div className="search-wrap flex-1 min-w-[13rem] max-w-xs">
+              <Icon name="search" size={16} className="search-icon" />
+              <input type="search" className="field" placeholder="Ieškoti prekės (LT / EN)…" value={shopQuery} onChange={(e) => setShopQuery(e.target.value)} aria-label="Ieškoti prekės" />
+              {shopQuery && (
+                <button type="button" className="search-clear" aria-label="Išvalyti paiešką" onClick={() => setShopQuery('')}>
+                  <Icon name="close" size={14} />
+                </button>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Prekių kategorija">
+              {([['all', 'Visi'], ['weapon', 'Ginklai'], ['armor', 'Šarvai'], ['gear', 'Įranga']] as const).map(([cat, label]) => (
+                <button key={cat} type="button" className="chip" aria-pressed={shopCat === cat} onClick={() => setShopCat(cat)}>{label}</button>
+              ))}
+            </div>
+          </div>
           <div className="max-h-80 overflow-auto">
             <table className="w-full text-sm">
               <tbody>
@@ -128,9 +164,9 @@ export function Step8Equipment() {
                   const affordable = price <= draft.coins.gp * 100 + draft.coins.sp * 10 + draft.coins.cp;
                   return (
                     <tr key={i.id} className="border-t border-ink-line/20">
-                      <td className="p-1">{itemName(i)}</td>
-                      <td className="ui whitespace-nowrap">{i.cost.amount} {CURRENCY[i.cost.unit].short}</td>
-                      <td className="text-right"><button type="button" className="btn btn-dark !min-h-0 !py-0.5" disabled={!affordable} onClick={() => buy(i)}>Pirkti</button></td>
+                      <td className="py-2 pr-2">{itemName(i)}</td>
+                      <td className="ui num whitespace-nowrap px-2">{i.cost.amount} {CURRENCY[i.cost.unit].short}</td>
+                      <td className="text-right py-1"><button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" disabled={!affordable} onClick={() => buy(i)}>Pirkti</button></td>
                     </tr>
                   );
                 })}
@@ -140,52 +176,58 @@ export function Step8Equipment() {
         </Panel>
       )}
 
-      <Panel title="Inventorius" aside={<span className="ui font-bold">{coinsToText(draft.coins)}</span>}>
-        <div className="grid grid-cols-3 gap-2 mb-3 max-w-md">
+      <Panel title="Inventorius" aside={<span className="ui font-bold num">{coinsToText(draft.coins)}</span>}>
+        <div className="grid grid-cols-3 gap-2.5 mb-4 max-w-md">
           {(['gp', 'sp', 'cp'] as const).map((k) => (
             <label key={k} className="ui text-xs">{CURRENCY[k].plural} ({CURRENCY[k].en})
-              <input type="number" min={0} className="field mt-1" value={draft.coins[k]} onChange={(e) => update({ coins: { ...draft.coins, [k]: Math.max(0, Number(e.target.value) || 0) } })} />
+              <input type="number" min={0} className="field mt-1 num" value={draft.coins[k]} onChange={(e) => update({ coins: { ...draft.coins, [k]: Math.max(0, Number(e.target.value) || 0) } })} />
             </label>
           ))}
         </div>
-        {draft.inventory.length === 0 ? <p className="italic text-bark">Inventorius tuščias.</p> : (
-          <table className="w-full text-sm">
-            <thead><tr className="text-left text-bark ui"><th>Daiktas</th><th>Kiekis</th><th>Užsidėta</th><th /></tr></thead>
-            <tbody>
-              {draft.inventory.map((e) => {
-                const item = e.itemId ? ITEM_BY_ID[e.itemId] : undefined;
-                const equippable = !!(item?.weapon || item?.armor);
-                return (
-                  <tr key={e.uid} className="border-t border-ink-line/20">
-                    <td className="p-1">{e.name ?? (item ? itemName(item) : '?')}{item?.contents && <div className="text-xs text-bark">{item.contents}</div>}</td>
-                    <td><input type="number" min={1} className="field !w-16 !py-0.5" value={e.qty} aria-label="Kiekis" onChange={(ev) => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, qty: Math.max(1, Number(ev.target.value) || 1) } : x)) })} /></td>
-                    <td>
-                      {equippable && <input type="checkbox" checked={e.equipped} aria-label="Užsidėta" onChange={() => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, equipped: !x.equipped } : x)) })} />}
-                      {item?.weapon?.versatile && e.equipped && (
-                        <label className="ui text-xs ml-2"><input type="checkbox" checked={!!e.twoHanded} onChange={() => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, twoHanded: !x.twoHanded } : x)) })} /> abiem rankom</label>
-                      )}
-                    </td>
-                    <td className="text-right"><button type="button" className="btn btn-ghost !min-h-0 !py-0.5 text-crimson" aria-label="Pašalinti" onClick={() => update({ inventory: draft.inventory.filter((x) => x.uid !== e.uid) })}>✕</button></td>
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
+        {draft.inventory.length === 0 ? <p className="italic text-bark text-sm">Inventorius tuščias — paspauskite „Sudėti į inventorių“ aukščiau arba pirkite turguje.</p> : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead><tr className="text-left text-bark ui border-b border-ink-line/25"><th className="py-1.5 pr-2">Daiktas</th><th className="py-1.5 px-2">Kiekis</th><th className="py-1.5 px-2">Užsidėta</th><th className="py-1.5" /></tr></thead>
+              <tbody>
+                {draft.inventory.map((e) => {
+                  const item = e.itemId ? ITEM_BY_ID[e.itemId] : undefined;
+                  const equippable = !!(item?.weapon || item?.armor);
+                  return (
+                    <tr key={e.uid} className="border-t border-ink-line/15">
+                      <td className="py-2 pr-2">{e.name ?? (item ? itemName(item) : '?')}{item?.contents && <div className="text-xs text-bark mt-0.5">{item.contents}</div>}</td>
+                      <td className="py-1.5 px-2"><input type="number" min={1} className="field !w-16 !min-h-[2.25rem] !py-1 num text-center" value={e.qty} aria-label="Kiekis" onChange={(ev) => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, qty: Math.max(1, Number(ev.target.value) || 1) } : x)) })} /></td>
+                      <td className="py-1.5 px-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {equippable && <input type="checkbox" checked={e.equipped} aria-label="Užsidėta" onChange={() => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, equipped: !x.equipped } : x)) })} />}
+                          {item?.weapon?.versatile && e.equipped && (
+                            <label className="ui text-xs inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" checked={!!e.twoHanded} onChange={() => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, twoHanded: !x.twoHanded } : x)) })} /> abiem rankom</label>
+                          )}
+                        </div>
+                      </td>
+                      <td className="text-right py-1.5"><button type="button" className="btn btn-ghost icon-btn !min-w-[2.25rem] !min-h-[2.25rem] text-crimson" aria-label="Pašalinti" onClick={() => update({ inventory: draft.inventory.filter((x) => x.uid !== e.uid) })}>✕</button></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </Panel>
 
       <Panel title="Kovos rodikliai">
-        <div className="flex flex-wrap gap-4 ui mb-3">
+        <div className="flex flex-wrap gap-4 ui text-sm mb-3 num">
           <span>Šarvų klasė: <b>{d.ac}</b> <span className="text-bark text-xs">({d.acSource})</span></span>
           <span>Greitis: <b>{d.speed} pėd.</b></span>
           {d.stealthDisadvantage && <span className="pill pill-crimson">Sėlinimas su nepalankumu</span>}
-          <span>Nešama: {d.carry.weight} / {d.carry.capacity} sv.</span>
+          <span>Nešama: <b>{d.carry.weight} / {d.carry.capacity} sv.</b></span>
         </div>
         {d.attacks.length > 0 && (
-          <table className="w-full text-sm">
-            <thead><tr className="text-left text-bark ui"><th>Ginklas</th><th>Ataka</th><th>Žala</th><th>Nuotolis</th></tr></thead>
-            <tbody>{d.attacks.map((a, i) => <tr key={i} className="border-t border-ink-line/20"><td className="p-1">{a.name}{!a.proficient && <span className="pill pill-crimson ml-1">neįgudęs</span>}</td><td>{fmt(a.bonus)}</td><td>{a.damage} {a.type}</td><td>{a.range ?? '5 pėd.'}</td></tr>)}</tbody>
-          </table>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead><tr className="text-left text-bark ui border-b border-ink-line/25"><th className="py-1.5 pr-2">Ginklas</th><th className="py-1.5 px-2">Ataka</th><th className="py-1.5 px-2">Žala</th><th className="py-1.5 pl-2">Nuotolis</th></tr></thead>
+              <tbody>{d.attacks.map((a, i) => <tr key={i} className="border-t border-ink-line/15"><td className="py-1.5 pr-2">{a.name}{!a.proficient && <span className="pill pill-crimson ml-1">neįgudęs</span>}</td><td className="py-1.5 px-2 num font-semibold">{fmt(a.bonus)}</td><td className="py-1.5 px-2 num">{a.damage} {a.type}</td><td className="py-1.5 pl-2 num">{a.range ?? '5 pėd.'}</td></tr>)}</tbody>
+            </table>
+          </div>
         )}
         <div className="label mt-3 mb-1">Atakos — spustelėkite, kad matytumėte metimus</div>
         <ul className="text-sm">

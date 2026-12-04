@@ -1,25 +1,44 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { GameCard } from '../ui';
+import { GameCard, Icon, type CardTier } from '../ui';
 
 interface Props<T> {
   items: T[];
   getId: (item: T) => string;
   selectedId: string;
   onSelect: (id: string) => void;
-  renderCard: (item: T, selected: boolean) => ReactNode;
+  /** Render the card content. Use `titleTrigger` inside a heading for the accessible stretched select button. */
+  renderCard: (item: T, selected: boolean, titleTrigger: ReactNode) => ReactNode;
+  getTitle: (item: T) => string;
+  getTier?: (item: T) => CardTier | undefined;
+  /** Optional secondary control (e.g. InfoPopover) rendered as a sibling above the card trigger — zero nested interactive elements. */
+  renderAction?: (item: T) => ReactNode;
   searchFields: (item: T) => (string | undefined | null)[];
+  searchPlaceholder?: string;
   label: string;
   emptyText?: string;
 }
 
 /**
- * Card selection with DnD-Cauldron-style carousel and a one-click grid toggle.
- * Carousel follows modern-web-guidance `carousel`: native scroll-snap track, real <button> controls,
- * polite status after scrolling settles, no fixed-width scrolling.
+ * Accessible card selection with carousel and grid modes.
+ * Uses the stretched-button card pattern (real <button aria-pressed> inside the card heading + sibling action slot)
+ * so there are zero nested interactive controls while keeping the entire card clickable.
  */
-export function CardPicker<T>({ items, getId, selectedId, onSelect, renderCard, searchFields, label, emptyText = 'Nieko nerasta.' }: Props<T>) {
+export function CardPicker<T>({
+  items,
+  getId,
+  selectedId,
+  onSelect,
+  renderCard,
+  getTitle,
+  getTier,
+  renderAction,
+  searchFields,
+  searchPlaceholder = 'Paieška (LT / EN)…',
+  label,
+  emptyText = 'Nieko nerasta.',
+}: Props<T>) {
   const layout = useStore((s) => s.layout);
   const setLayout = useStore((s) => s.setLayout);
   const [query, setQuery] = useState('');
@@ -53,7 +72,12 @@ export function CardPicker<T>({ items, getId, selectedId, onSelect, renderCard, 
   useEffect(() => {
     if (layout !== 'carousel') return;
     const i = filtered.findIndex((x) => getId(x) === selectedId);
-    if (i >= 0) requestAnimationFrame(() => scrollToIndex(i));
+    if (i >= 0) {
+      setCurrent(i);
+      requestAnimationFrame(() => scrollToIndex(i));
+    } else {
+      setCurrent(0);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [layout, query]);
 
@@ -90,61 +114,91 @@ export function CardPicker<T>({ items, getId, selectedId, onSelect, renderCard, 
   const card = (item: T, i: number) => {
     const id = getId(item);
     const selected = id === selectedId;
+    const title = getTitle(item);
+    const action = renderAction?.(item);
+    const titleTrigger = (
+      <button
+        type="button"
+        className="card-select-btn"
+        aria-pressed={selected}
+        onClick={() => onSelect(id)}
+      >
+        {title}
+      </button>
+    );
     return (
-      <div key={id} role="group" aria-roledescription="kortelė" aria-label={`${i + 1} iš ${filtered.length}`} className="h-full">
-        <GameCard
-          role="button"
-          tabIndex={0}
-          aria-pressed={selected}
-          selected={selected}
-          onClick={() => onSelect(id)}
-          onKeyDown={(e) => {
-            if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) { e.preventDefault(); onSelect(id); }
-          }}
-          className="h-full cursor-pointer"
-        >
-          {renderCard(item, selected)}
+      <div key={id} role="group" aria-roledescription="kortelė" aria-label={`${i + 1} iš ${filtered.length}: ${title}`} className="h-full">
+        <GameCard tier={getTier?.(item)} selected={selected} className="h-full">
+          {action && <div className="card-action-slot absolute top-3 right-3 flex items-center gap-1.5">{action}</div>}
+          {renderCard(item, selected, titleTrigger)}
         </GameCard>
       </div>
     );
   };
 
   return (
-    <section aria-roledescription="carousel" aria-label={label} className="relative">
-      <div className="flex flex-wrap items-center gap-2 mb-2">
-        <input
-          type="search"
-          className="field max-w-xs !bg-parchment"
-          placeholder="Paieška LT / EN (pvz. zemyna, fireball)…"
-          aria-label={`Ieškoti: ${label}`}
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <div className="ui text-sm text-linen/80" aria-live="polite">{filtered.length} / {items.length}</div>
-        <div className="ml-auto flex gap-1" role="group" aria-label="Rodymo būdas">
-          <button type="button" className="btn btn-dark" aria-pressed={layout === 'carousel'} onClick={() => setLayout('carousel')}>Karuselė</button>
-          <button type="button" className="btn btn-dark" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}>Tinklelis (Grid)</button>
+    <section aria-roledescription={layout === 'carousel' ? 'carousel' : undefined} aria-label={label} className="relative">
+      <div className="flex flex-wrap items-center gap-2.5 mb-3">
+        <div className="search-wrap flex-1 min-w-[14rem] max-w-sm">
+          <Icon name="search" size={16} className="search-icon" />
+          <input
+            type="search"
+            className="field !bg-parchment"
+            placeholder={searchPlaceholder}
+            aria-label={`Ieškoti: ${label}`}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query && (
+            <button type="button" className="search-clear" aria-label="Išvalyti paiešką" onClick={() => setQuery('')}>
+              <Icon name="close" size={14} />
+            </button>
+          )}
+        </div>
+        <div className="ui text-sm text-linen/85 num" aria-live="polite">{filtered.length} / {items.length}</div>
+        <div className="ml-auto seg-group" role="group" aria-label="Rodymo būdas">
+          <button type="button" className="btn btn-hud" aria-pressed={layout === 'carousel'} onClick={() => setLayout('carousel')}>
+            <Icon name="carousel" size={16} /><span>Karuselė</span>
+          </button>
+          <button type="button" className="btn btn-hud" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}>
+            <Icon name="grid" size={16} /><span>Tinklelis</span>
+          </button>
         </div>
       </div>
 
-      {filtered.length === 0 && <p className="text-linen/80 italic py-6">{emptyText}</p>}
+      {filtered.length === 0 && (
+        <div className="hud-panel p-6 text-center space-y-2">
+          <p className="text-linen/90 italic">{emptyText}</p>
+          {query && (
+            <button type="button" className="btn btn-hud" onClick={() => setQuery('')}>Išvalyti paiešką</button>
+          )}
+        </div>
+      )}
 
       {layout === 'carousel' && filtered.length > 0 ? (
         <>
-          <div className="flex gap-2 justify-end">
-            <button type="button" className="btn btn-dark" disabled={current <= 0} onClick={() => scrollToIndex(Math.max(0, nearest() - 1))} aria-label="Ankstesnė kortelė">←</button>
-            <button type="button" className="btn btn-dark" disabled={current >= filtered.length - 1} onClick={() => scrollToIndex(Math.min(filtered.length - 1, nearest() + 1))} aria-label="Kita kortelė">→</button>
+          <div className="flex items-center justify-between gap-2 mb-1">
+            <span className="ui text-xs text-scroll">Slinkite arba naudokite rodykles</span>
+            <div className="flex items-center gap-2">
+              <button type="button" className="btn btn-hud icon-btn" disabled={current <= 0} onClick={() => scrollToIndex(Math.max(0, nearest() - 1))} aria-label="Ankstesnė kortelė">
+                <Icon name="left" size={18} />
+              </button>
+              <span className="ui text-xs text-linen num min-w-[3.5rem] text-center">{Math.min(current + 1, filtered.length)} / {filtered.length}</span>
+              <button type="button" className="btn btn-hud icon-btn" disabled={current >= filtered.length - 1} onClick={() => scrollToIndex(Math.min(filtered.length - 1, nearest() + 1))} aria-label="Kita kortelė">
+                <Icon name="right" size={18} />
+              </button>
+            </div>
           </div>
           <div ref={track} className="carousel-track" tabIndex={0} role="group" aria-label={`${label} — kortelės`} onKeyDown={onKeyDown}>
             {filtered.map(card)}
           </div>
           <p className="visually-hidden" role="status" aria-live="polite">{status}</p>
         </>
-      ) : (
-        <div className="grid gap-4 py-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(15rem, 1fr))' }}>
+      ) : filtered.length > 0 ? (
+        <div className="grid gap-4 py-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}>
           {filtered.map(card)}
         </div>
-      )}
+      ) : null}
     </section>
   );
 }

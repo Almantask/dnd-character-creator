@@ -150,3 +150,36 @@ export function bonusSpells(agg: Aggregate) {
 export function hasSpells(c: Character, agg: Aggregate): boolean {
   return !!castingBlock(c) || agg.spellGrants.length > 0 || agg.pending.some((p) => p.effect.type === 'spellChoice');
 }
+
+export interface SpellRow {
+  spell: Spell;
+  prepared: boolean;
+}
+
+/** Every spell the character has, grouped by level (0 = cantrips, 1–9 = leveled), with prepared state. */
+export function spellRows(c: Character, d: { casting?: CastingInfo; agg: Aggregate }): SpellRow[][] {
+  const rows: SpellRow[][] = Array.from({ length: 10 }, () => []);
+  const seen = new Set<string>();
+  const add = (id: string, prepared: boolean) => {
+    const spell = SPELL_BY_ID[id];
+    if (!spell || seen.has(id)) return;
+    seen.add(id);
+    rows[spell.level].push({ spell, prepared: spell.level > 0 && prepared });
+  };
+  const block = castingBlock(c);
+  const sel = d.casting ? c.spellsByClass[d.casting.classId] : undefined;
+  for (const g of d.agg.spellGrants) if (g.mode === 'alwaysPrepared') g.spells.forEach((id) => add(id, true));
+  if (sel && block) {
+    sel.cantrips.forEach((id) => add(id, false));
+    if (block.sc.model === 'spellbook') {
+      sel.prepared.forEach((id) => add(id, true));
+      sel.spellbook.forEach((id) => add(id, false));
+    } else if (block.sc.model === 'prepared') {
+      sel.prepared.forEach((id) => add(id, true));
+    } else {
+      sel.known.forEach((id) => add(id, false));
+    }
+  }
+  for (const g of d.agg.spellGrants) if (g.mode !== 'alwaysPrepared') g.spells.forEach((id) => add(id, false));
+  return rows;
+}

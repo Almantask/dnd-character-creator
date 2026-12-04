@@ -4,7 +4,7 @@ import type { Spell, SpellSchool, SpellSelection } from '../../data/types';
 import { bonusSpells, selectableSpells, validateSpells } from '../../engine/spellcasting';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { Counter, InfoPopover, Panel, StepHeading, useLabel } from '../ui';
+import { Counter, Icon, InfoPopover, Panel, StepHeading, useLabel } from '../ui';
 import { Spellbook } from '../spells/Spellbook';
 import { useDerived } from './shared';
 import { spellCard } from '../../data/abilities';
@@ -21,15 +21,16 @@ export function Step7Spells() {
   const d = useDerived();
   const info = d.casting;
   const sel = info ? draft.spellsByClass[info.classId] ?? EMPTY : EMPTY;
-  const tabs: [Tab, string][] = [];
+  const tabs: { id: Tab; label: string; have: number; need: number }[] = [];
   if (info) {
-    if (info.cantrips > 0) tabs.push(['cantrips', 'Triukai (Cantrips)']);
-    if (info.known !== undefined && info.maxSpellLevel > 0) tabs.push(['known', 'Žinomi burtai (Spells Known)']);
-    if (info.spellbookSize !== undefined) tabs.push(['spellbook', 'Burtų knyga (Spellbook)']);
-    if (info.prepared !== undefined && info.maxSpellLevel > 0) tabs.push(['prepared', 'Paruošti burtai (Prepared)']);
+    const v = validateSpells(draft, info);
+    if (info.cantrips > 0) tabs.push({ id: 'cantrips', label: 'Triukai', have: v.cantrips.have, need: v.cantrips.need });
+    if (info.known !== undefined && info.maxSpellLevel > 0 && v.known) tabs.push({ id: 'known', label: 'Žinomi', have: v.known.have, need: v.known.need });
+    if (info.spellbookSize !== undefined && v.spellbook) tabs.push({ id: 'spellbook', label: 'Burtų knyga', have: v.spellbook.have, need: v.spellbook.need });
+    if (info.prepared !== undefined && info.maxSpellLevel > 0 && v.prepared) tabs.push({ id: 'prepared', label: 'Paruošti', have: v.prepared.have, need: v.prepared.need });
   }
-  const [tab, setTab] = useState<Tab>(tabs[0]?.[0] ?? 'cantrips');
-  const activeTab = tabs.some(([t]) => t === tab) ? tab : tabs[0]?.[0];
+  const [tab, setTab] = useState<Tab>(tabs[0]?.id ?? 'cantrips');
+  const activeTab = tabs.some((t) => t.id === tab) ? tab : tabs[0]?.id;
   const [q, setQ] = useState('');
   const [level, setLevel] = useState<number | 'all'>('all');
   const [school, setSchool] = useState<SpellSchool | 'all'>('all');
@@ -77,10 +78,13 @@ export function Step7Spells() {
     update((c) => ({ spellsByClass: { ...c.spellsByClass, [info.classId]: next } }));
   };
 
+  const hasFilters = q !== '' || level !== 'all' || school !== 'all' || flag !== 'all' || time !== 'all';
+  const clearFilters = () => { setQ(''); setLevel('all'); setSchool('all'); setFlag('all'); setTime('all'); };
+
   return (
     <div className="space-y-5">
       <StepHeading title="7. Burtai" subtitle={`${info.label}: ${info.sc.model === 'prepared' ? 'ruošiantis burtininkas' : info.sc.model === 'spellbook' ? 'burtų knyga' : info.sc.model === 'pact' ? 'sandėrio magija' : 'žinomi burtai'}`}>
-        <div className="ink-card px-3 py-2 ui text-sm flex flex-wrap gap-3">
+        <div className="ink-card px-3.5 py-2 ui text-sm flex flex-wrap gap-3 num">
           <span>SK <b>{info.dc}</b></span>
           <span>Ataka <b>{info.attack >= 0 ? '+' : ''}{info.attack}</b></span>
           {info.pact ? <span>Sandėrio lizdai: <b>{info.pact.count} × {info.pact.level} lyg.</b></span> : <span>Lizdai: <b>{info.slots.map((n, i) => `${i + 1}:${n}`).join(' ')}</b></span>}
@@ -96,26 +100,37 @@ export function Step7Spells() {
       </div>
 
       {info.sc.model === 'prepared' && (
-        <p className="text-linen/85 italic text-sm">Visas klasės sąrašas prieinamas. Paruoštus burtus (lygis{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {glossary.abilities[info.sc.ability].short}, min. 1) galėsite keisti po kiekvieno ilgo poilsio.</p>
+        <p className="text-linen/90 italic text-sm">Visas klasės sąrašas prieinamas. Paruoštus burtus (lygis{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {glossary.abilities[info.sc.ability].short}, min. 1) galėsite keisti po kiekvieno ilgo poilsio.</p>
       )}
       {info.sc.model === 'spellbook' && (
-        <p className="text-linen/85 italic text-sm">1 skirtukas — Burtų knyga (6 burtai 1 lygyje, +2 kiekvienam lygiui). 2 skirtukas — paruošti iš knygos. [Ritualas] burtus iš knygos galima burti ir neparuoštus.</p>
+        <p className="text-linen/90 italic text-sm">Skirtuke „Burtų knyga“ įrašykite burtus (6 burtai 1 lygyje, +2 kiekvienam lygiui), tada skirtuke „Paruošti“ paruoškite iš knygos. [R] Ritualus iš knygos galima burti ir neparuoštus.</p>
       )}
 
-      <div className="flex flex-wrap gap-2 items-center ink-card p-3">
-        <input type="search" className="field !w-56" placeholder="Paieška LT / EN…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Ieškoti burto" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2 items-center ink-card p-3">
+        <div className="search-wrap sm:col-span-2 lg:flex-1 lg:min-w-[13rem]">
+          <Icon name="search" size={16} className="search-icon" />
+          <input type="search" className="field" placeholder="Ieškoti burto (LT / EN)…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Ieškoti burto" />
+          {q && (
+            <button type="button" className="search-clear" aria-label="Išvalyti paiešką" onClick={() => setQ('')}>
+              <Icon name="close" size={14} />
+            </button>
+          )}
+        </div>
         {activeTab !== 'cantrips' && (
-          <select className="field !w-28" value={level} onChange={(e) => setLevel(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label="Burto lygis">
+          <select className="field lg:!w-32" value={level} onChange={(e) => setLevel(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label="Burto lygis">
             <option value="all">Visi lygiai</option>
             {Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((l) => <option key={l} value={l}>{l} lygis</option>)}
           </select>
         )}
-        <select className="field !w-40" value={flag} onChange={(e) => setFlag(e.target.value as typeof flag)} aria-label="Ypatybės">
-          <option value="all">Visi</option><option value="conc">Susikaupimas</option><option value="ritual">Ritualai</option>
+        <select className="field lg:!w-40" value={flag} onChange={(e) => setFlag(e.target.value as typeof flag)} aria-label="Ypatybės">
+          <option value="all">Visos ypatybės</option><option value="conc">Susikaupimas</option><option value="ritual">Ritualai</option>
         </select>
-        <select className="field !w-36" value={time} onChange={(e) => setTime(e.target.value as typeof time)} aria-label="Burimo laikas">
+        <select className="field lg:!w-40" value={time} onChange={(e) => setTime(e.target.value as typeof time)} aria-label="Burimo laikas">
           <option value="all">Bet koks laikas</option><option value="A">Veiksmas</option><option value="BA">Premijos v.</option><option value="R">Reakcija</option>
         </select>
+        {hasFilters && (
+          <button type="button" className="btn btn-ghost sm:col-span-2 lg:col-span-1" onClick={clearFilters}>Išvalyti filtrus</button>
+        )}
       </div>
 
       <Spellbook
@@ -125,11 +140,11 @@ export function Step7Spells() {
         onToggle={toggle}
         school={school}
         onSchool={setSchool}
-        tabs={tabs.map(([id, label]) => ({ id, label }))}
+        tabs={tabs}
         activeTab={activeTab!}
         onTab={(t) => setTab(t as Tab)}
-        heading={<>{tabs.find(([t]) => t === activeTab)?.[1].replace(/ \(.*\)$/, '')} <span className="num">{current.length}/{cap}</span></>}
-        emptyText={activeTab === 'prepared' && info.spellbookSize ? 'Pirmiausia įrašykite burtų į knygą.' : 'Nieko nerasta.'}
+        heading={<>{tabs.find((t) => t.id === activeTab)?.label} <span className="num">{current.length}/{cap}</span></>}
+        emptyText={activeTab === 'prepared' && info.spellbookSize ? 'Pirmiausia įrašykite burtų į „Burtų knyga“ skirtuką.' : 'Nieko nerasta.'}
       />
 
       <BonusDrawer bonus={bonus} />

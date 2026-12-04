@@ -1,0 +1,901 @@
+/*
+ * Standard D&D 5e character sheet layout, styled in the Baltic 1398 dawn-parchment & hand-inked
+ * woodblock aesthetic. Follows the official 3-page 5e sheet structure:
+ *   Page 1: Header banner + 3 columns (Abilities/Saves/Skills · Combat/HP/Attacks/Equipment · Personality/Features)
+ *   Page 2: Header + Portrait, Appearance, Allies/Faith, 1398 Backstory & Anketa
+ *   Page 3: Spellcasting header + 3-column Cantrips & Levels 1–9 grid
+ */
+
+@layer components {
+  /* ---------- Top action bar above the parchment pages ---------- */
+  .sheet-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .sheet-page-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  /* ---------- Physical parchment sheet page ---------- */
+  .sheet-page {
+    background: var(--color-parchment);
+    color: var(--color-ink);
+    border: 2px solid var(--color-ink-line);
+    border-radius: 6px;
+    box-shadow: var(--shadow-woodblock);
+    padding: clamp(0.85rem, 2vw, 1.45rem);
+    color-scheme: light;
+    position: relative;
+  }
+
+  .sheet-page + .sheet-page {
+    margin-top: 1.5rem;
+  }
+
+  /* Subtle double-ruled inner frame accent */
+  .sheet-page-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ---------- Official 5e Header Banner ---------- */
+  .sheet-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 2px solid var(--color-ink-line);
+  }
+
+  @media (min-width: 900px) {
+    .sheet-header {
+      grid-template-columns: minmax(15rem, 1.05fr) minmax(20rem, 1.65fr);
+      align-items: stretch;
+    }
+  }
+
+  .sheet-name-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    background: var(--color-scroll);
+    border: 2px solid var(--color-ink-line);
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .sheet-name-portrait {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--color-ink-line);
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--color-parchment);
+  }
+
+  .sheet-name-value {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-ink);
+    word-break: break-word;
+  }
+
+  .sheet-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 4px;
+    background: #fbf7ed;
+  }
+
+  @media (min-width: 600px) {
+    .sheet-meta-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .sheet-meta-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 0;
+  }
+
+  .sheet-meta-val {
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.25;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px solid rgb(42 26 16 / 0.45);
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .sheet-meta-lbl {
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+    padding-top: 0.12rem;
+  }
+
+  /* ---------- Page 1: Iconic 3-column 5e sheet grid ---------- */
+  .sheet-p1-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+  }
+
+  @media (min-width: 768px) {
+    .sheet-p1-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sheet-col-right {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .sheet-p1-grid {
+      grid-template-columns: minmax(19.5rem, 1.08fr) minmax(18.5rem, 1fr) minmax(17.5rem, 0.98fr);
+    }
+    .sheet-col-right {
+      grid-column: auto;
+    }
+  }
+
+  .sheet-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  /* ---------- Reusable 5e framed boxes & captions ---------- */
+  .sheet-box {
+    background: #fbf7ed;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 5px;
+    padding: 0.55rem 0.65rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .sheet-well {
+    background: var(--color-scroll);
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 6px;
+    padding: 0.55rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sheet-box-head {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    text-align: center;
+    padding-bottom: 0.3rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1.5px solid rgb(42 26 16 / 0.35);
+  }
+
+  .sheet-caption {
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+    text-align: center;
+    line-height: 1.15;
+    margin-top: auto;
+    padding-top: 0.3rem;
+  }
+
+  /* ---------- Column 1: Abilities rail + Saves/Skills split ---------- */
+  .sheet-stats-split {
+    display: grid;
+    grid-template-columns: 5.35rem minmax(0, 1fr);
+    gap: 0.55rem;
+    align-items: start;
+  }
+
+  .sheet-abilities-rail {
+    background: var(--color-scroll);
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 6px;
+    padding: 0.45rem 0.4rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  @media (max-width: 420px) {
+    .sheet-stats-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sheet-abilities-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem 0.5rem;
+    }
+  }
+
+  /* Classic 5e ability score card with bottom oval pill */
+  .sheet-ability-card {
+    position: relative;
+    background: #fbf7ed;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 7px;
+    padding: 0.25rem 0.2rem 0.9rem;
+    text-align: center;
+    box-shadow: 0 1px 0 rgb(42 26 16 / 0.15);
+  }
+
+  .sheet-ability-short {
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+    line-height: 1.1;
+  }
+
+  .sheet-ability-mod {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+
+  .sheet-ability-score {
+    position: absolute;
+    left: 50%;
+    bottom: -0.58rem;
+    transform: translateX(-50%);
+    min-width: 2.35rem;
+    padding: 0.05rem 0.4rem;
+    background: var(--color-parchment);
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  /* Inspiration & Proficiency Bonus horizontal badges */
+  .sheet-badge-bar {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: center;
+    background: #fbf7ed;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 5px;
+    min-height: 2.35rem;
+    overflow: hidden;
+  }
+
+  .sheet-badge-box {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    background: var(--color-scroll);
+    border-right: 1.5px solid var(--color-ink-line);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  button.sheet-badge-bar {
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  button.sheet-badge-bar:hover .sheet-badge-box {
+    background: rgb(217 130 43 / 0.22);
+  }
+
+  .sheet-badge-label {
+    padding: 0.25rem 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+  }
+
+  /* Saving throws & Skills rows */
+  .sheet-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.14rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sheet-check-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-size: 0.84rem;
+    line-height: 1.3;
+    padding: 0.08rem 0;
+  }
+
+  .sheet-prof-dot {
+    width: 0.85rem;
+    text-align: center;
+    flex-shrink: 0;
+    font-size: 0.72rem;
+    color: var(--color-ink);
+  }
+
+  .sheet-prof-dot[data-state='expertise'] {
+    color: var(--color-moss);
+  }
+
+  .sheet-prof-dot[data-state='none'] {
+    color: var(--color-bark);
+    opacity: 0.7;
+  }
+
+  .sheet-bonus-line {
+    min-width: 1.7rem;
+    text-align: center;
+    border-bottom: 1px solid rgb(42 26 16 / 0.55);
+    font-family: var(--font-ui);
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+    color: var(--color-ink);
+  }
+
+  .sheet-skill-tag {
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    color: var(--color-bark);
+    margin-left: 0.2rem;
+  }
+
+  .sheet-skill-details {
+    border-bottom: 0;
+    padding: 0;
+  }
+
+  .sheet-skill-details > summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.1rem 0.15rem;
+    border-radius: 3px;
+    font-size: 0.84rem;
+    line-height: 1.3;
+  }
+
+  .sheet-skill-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sheet-skill-details > summary:hover {
+    background: rgb(201 161 74 / 0.18);
+  }
+
+  .sheet-skill-details[open] > summary {
+    background: rgb(201 161 74 / 0.22);
+    font-weight: 600;
+  }
+
+  .sheet-skill-details-body {
+    margin: 0.25rem 0 0.4rem 0.9rem;
+    padding: 0.45rem 0.55rem;
+    background: var(--color-parchment);
+    border: 1px solid rgb(42 26 16 / 0.35);
+    border-radius: 4px;
+  }
+
+  /* Passive Perception pill bar */
+  .sheet-passive-bar {
+    display: grid;
+    grid-template-columns: 2.8rem minmax(0, 1fr);
+    align-items: center;
+    background: #fbf7ed;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .sheet-passive-val {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding: 0.35rem 0;
+    background: var(--color-scroll);
+    border-right: 1.5px solid var(--color-ink-line);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .sheet-passive-lbl {
+    padding: 0.3rem 0.65rem;
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+  }
+
+  /* ---------- Column 2: Combat Trio, HP, Hit Dice, Death Saves, Attacks, Equipment ---------- */
+  .sheet-combat-trio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .sheet-ac-shield {
+    position: relative;
+    background: #fbf7ed;
+    border: 2px solid var(--color-ink-line);
+    border-radius: 6px 6px 46% 46% / 6px 6px 20% 20%;
+    padding: 0.45rem 0.45rem 0.85rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sheet-combat-stat {
+    background: #fbf7ed;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 6px;
+    padding: 0.45rem 0.35rem 0.4rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sheet-combat-num {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-ink);
+  }
+
+  /* HP card */
+  .sheet-hp-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .sheet-hp-box {
+    background: #fbf7ed;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 5px;
+    padding: 0.45rem 0.6rem;
+  }
+
+  .sheet-hp-max-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    color: var(--color-bark);
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid rgb(42 26 16 / 0.25);
+  }
+
+  .sheet-hp-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.35rem 0 0.1rem;
+  }
+
+  .sheet-step-btn {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--color-ink-line);
+    background: var(--color-scroll);
+    color: var(--color-ink);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .sheet-step-btn:hover {
+    background: var(--color-amber);
+    color: var(--color-timber);
+  }
+
+  .sheet-hp-current {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    min-width: 3rem;
+    text-align: center;
+    line-height: 1;
+  }
+
+  .sheet-hp-temp-val {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    min-width: 2.5rem;
+    text-align: center;
+    line-height: 1;
+  }
+
+  /* Hit dice & Death saves 2-col row */
+  .sheet-vital-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .sheet-death-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    font-family: var(--font-ui);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--color-bark);
+  }
+
+  .sheet-pip-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .sheet-pip {
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-ink-line);
+    background: var(--color-parchment);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color var(--dur-fast);
+  }
+
+  .sheet-pip.is-square {
+    border-radius: 3px;
+  }
+
+  .sheet-pip[aria-pressed='true'] {
+    background: var(--color-ink);
+  }
+
+  .sheet-pip[data-tone='success'][aria-pressed='true'] {
+    background: var(--color-moss);
+    border-color: var(--color-moss);
+  }
+
+  .sheet-pip[data-tone='fail'][aria-pressed='true'] {
+    background: var(--color-crimson);
+    border-color: var(--color-crimson);
+  }
+
+  /* Attacks table */
+  .sheet-atk-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) 3.1rem minmax(0, 1.05fr);
+    gap: 0.3rem;
+    font-family: var(--font-ui);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-bark);
+    padding: 0 0.25rem 0.2rem;
+  }
+
+  .sheet-atk-row {
+    border-bottom: 1px dashed rgb(84 61 43 / 0.35);
+    padding: 0.2rem 0;
+  }
+
+  .sheet-atk-row > summary {
+    cursor: pointer;
+    list-style: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) 3.1rem minmax(0, 1.05fr);
+    gap: 0.3rem;
+    align-items: center;
+    padding: 0.18rem 0.25rem;
+    border-radius: 4px;
+    font-size: 0.84rem;
+  }
+
+  .sheet-atk-row > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .sheet-atk-row > summary:hover,
+  .sheet-atk-row[open] > summary {
+    background: rgb(201 161 74 / 0.18);
+  }
+
+  .sheet-atk-cell {
+    background: var(--color-scroll);
+    border: 1px solid rgb(42 26 16 / 0.35);
+    border-radius: 3px;
+    padding: 0.1rem 0.3rem;
+    font-family: var(--font-ui);
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  /* Equipment + Coins split */
+  .sheet-equip-grid {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: start;
+  }
+
+  .sheet-coins {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .sheet-coin-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.22rem 0.3rem;
+    background: var(--color-scroll);
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 5px;
+    text-align: center;
+  }
+
+  .sheet-coin-code {
+    font-family: var(--font-ui);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-bark);
+    text-transform: uppercase;
+  }
+
+  .sheet-coin-amt {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    line-height: 1.15;
+  }
+
+  /* ---------- Column 3: Personality & Features ---------- */
+  .sheet-trait-card {
+    background: #fbf7ed;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 5px;
+    padding: 0.45rem 0.6rem 0.35rem;
+    min-height: 3.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .sheet-trait-text {
+    font-size: 0.88rem;
+    line-height: 1.35;
+    white-space: pre-wrap;
+    color: var(--color-ink);
+  }
+
+  /* ---------- Page 2: Character Details & Backstory ---------- */
+  .sheet-p2-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .sheet-p2-grid {
+      grid-template-columns: minmax(16rem, 1fr) minmax(24rem, 1.85fr);
+    }
+  }
+
+  .sheet-portrait-frame {
+    aspect-ratio: 4 / 5;
+    max-height: 22rem;
+    width: 100%;
+    background: var(--color-scroll);
+    border: 2px solid var(--color-ink-line);
+    border-radius: 5px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+
+  .sheet-portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ---------- Page 3: Standard 5e Spellcasting Sheet ---------- */
+  .sheet-spell-header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding-bottom: 0.9rem;
+    margin-bottom: 0.9rem;
+    border-bottom: 2px solid var(--color-ink-line);
+  }
+
+  @media (min-width: 820px) {
+    .sheet-spell-header {
+      grid-template-columns: minmax(14rem, 1fr) minmax(20rem, 1.5fr);
+      align-items: stretch;
+    }
+  }
+
+  .sheet-spell-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .sheet-spell-stat {
+    background: #fbf7ed;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 5px;
+    padding: 0.4rem 0.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .sheet-spell-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .sheet-spell-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .sheet-spell-level-bar {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    align-items: stretch;
+    border: 1.5px solid var(--color-ink-line);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.45rem;
+    background: var(--color-scroll);
+  }
+
+  .sheet-spell-level-num {
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--color-ink);
+    color: var(--color-parchment);
+  }
+
+  .sheet-spell-level-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  /* ---------- Print stylesheet for clean physical character sheet output ---------- */
+  @media print {
+    body {
+      background: #fff !important;
+      color: #000 !important;
+    }
+    .world,
+    .top-bar,
+    .sheet-toolbar,
+    .sheet-no-print {
+      display: none !important;
+    }
+    .shell-body,
+    .shell-body.is-narrow {
+      max-width: none !important;
+      padding: 0 !important;
+    }
+    .sheet-page {
+      box-shadow: none !important;
+      border-width: 1.5px !important;
+      break-after: page;
+      page-break-after: always;
+    }
+    .sheet-page:last-of-type {
+      break-after: auto;
+      page-break-after: auto;
+    }
+    .sheet-p1-grid {
+      grid-template-columns: 1.08fr 1fr 0.98fr !important;
+    }
+    .sheet-header {
+      grid-template-columns: 1.05fr 1.65fr !important;
+    }
+    .sheet-spell-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+  }
+}
