@@ -1,8 +1,10 @@
 import { useMemo, useRef, useState } from 'react';
 import { derive } from '../../engine/calculator';
+import { canLevelUp, MAX_LEVEL } from '../../engine/levelUp';
 import { useStore } from '../../store/characterStore';
 import { AbilityCharacterProvider } from '../abilities/AbilityCard';
 import { HudPanel } from '../ui';
+import { LevelUpDialog } from './LevelUpDialog';
 import { PdfExportButton } from './PdfExportButton';
 import { SheetDetailsPage } from './SheetDetailsPage';
 import { SheetMainPage } from './SheetMainPage';
@@ -18,6 +20,7 @@ export function SheetView() {
   const setView = useStore((s) => s.setView);
   const d = useMemo(() => (c ? derive(c) : null), [c]);
   const [page, setPage] = useState<SheetPage>('all');
+  const [levelUpOpen, setLevelUpOpen] = useState(false);
   const spellsRef = useRef<HTMLDivElement>(null);
 
   if (!c || !d) {
@@ -77,7 +80,16 @@ export function SheetView() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <button type="button" className="btn btn-primary" onClick={() => editSaved(c.id)}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setLevelUpOpen(true)}
+                disabled={!canLevelUp(c)}
+                title={c.level >= MAX_LEVEL ? `Pasiektas didžiausias ${MAX_LEVEL} lygis` : `Kelti į ${c.level + 1} lygį`}
+              >
+                ⬆ Kelti lygį ({c.level} → {Math.min(MAX_LEVEL, c.level + 1)})
+              </button>
+              <button type="button" className="btn btn-hud" onClick={() => editSaved(c.id)}>
                 Redaguoti vedlyje
               </button>
               <PdfExportButton c={c} secretsToggle />
@@ -87,6 +99,7 @@ export function SheetView() {
             </div>
           </div>
         </HudPanel>
+        <LevelUpDialog c={c} open={levelUpOpen} onClose={() => setLevelUpOpen(false)} />
 
         {/* ---------- Rules warnings (armor prof, encumbrance, etc.) ---------- */}
         {d.warnings.length > 0 && (

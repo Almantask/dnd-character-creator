@@ -35,7 +35,9 @@ interface State {
   setLayout: (layout: 'carousel' | 'grid') => void;
   setView: (view: View, sheetId?: string) => void;
   saveDraft: () => string;
-  editSaved: (id: string) => void;
+  editSaved: (id: string, step?: number) => void;
+  /** Replace a saved character in place (level-up, undo); keeps an open draft of it in step. */
+  replaceSaved: (c: Character) => void;
   duplicate: (id: string) => void;
   remove: (id: string) => void;
   importCharacter: (c: Character, mode: 'update' | 'copy') => void;
@@ -72,10 +74,15 @@ export const useStore = create<State>()(
         setState({ saved: exists ? saved.map((c) => (c.id === draft.id ? stamped : c)) : [stamped, ...saved], draft: stamped });
         return draft.id;
       },
-      editSaved: (id) => {
+      editSaved: (id, step = 0) => {
         const c = getState().saved.find((x) => x.id === id);
-        if (c) setState({ draft: structuredClone(c), step: 0, view: 'creator' });
+        if (c) setState({ draft: structuredClone(c), step, view: 'creator' });
       },
+      replaceSaved: (c) =>
+        setState((s) => ({
+          saved: s.saved.map((x) => (x.id === c.id ? c : x)),
+          ...(s.draft.id === c.id ? { draft: structuredClone(c) } : {}),
+        })),
       duplicate: (id) => {
         const c = getState().saved.find((x) => x.id === id);
         if (!c) return;
