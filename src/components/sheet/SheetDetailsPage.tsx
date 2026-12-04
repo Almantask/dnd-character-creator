@@ -6,6 +6,9 @@ import { CAMPAIGN, SECRET_WARNING } from '../../data/zemaiciai-1398';
 import { formatAnketa } from '../../engine/anketaFormatter';
 import { backgroundLabel, deityLabel, raceLabel } from '../../engine/character';
 import { Ornament, useLabel } from '../ui';
+import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
+import { CORE_HELP } from './statHelp';
+import { useStatTip } from './StatTip';
 
 const SIZE_LT: Record<string, string> = {
   Small: 'Mažas (Small)',
@@ -17,6 +20,7 @@ const ESSENTIALS = (CAMPAIGN.questionnaire as { essentialsFields: string[] }).es
 
 export function SheetDetailsPage({ c }: { c: Character }) {
   const L = useLabel();
+  const tip = useStatTip();
   const [copied, setCopied] = useState(false);
   const race = RACE_BY_ID[c.raceId];
   const deity = DEITY_BY_SLUG[c.deitySlug];
@@ -32,11 +36,12 @@ export function SheetDetailsPage({ c }: { c: Character }) {
 
   return (
     <article className="sheet-page" aria-label="Veikėjo aprašymas ir istorija — 2 puslapis">
+      <PageCornerOrnaments />
       <div className="sheet-page-tag">2 puslapis · Aprašymas, portretas ir istorija</div>
 
       {/* ---------- Standard 5e Page 2 Header ---------- */}
       <header className="sheet-header">
-        <div className="sheet-name-banner">
+        <div className="sheet-name-banner" {...tip(CORE_HELP.characterName)}>
           <div className="min-w-0 flex-1">
             <h2 className="sheet-name-value">{c.name || 'Bevardis'}</h2>
             <div className="sheet-meta-lbl">Veikėjo vardas</div>
@@ -44,32 +49,34 @@ export function SheetDetailsPage({ c }: { c: Character }) {
         </div>
 
         <div className="sheet-meta-grid">
-          <div className="sheet-meta-cell">
+          <div className="sheet-meta-cell" {...tip(CORE_HELP.age)}>
             <span className="sheet-meta-val">{c.story.age || '—'}</span>
             <span className="sheet-meta-lbl">Amžius (1398 m.)</span>
           </div>
-          <div className="sheet-meta-cell">
+          <div className="sheet-meta-cell" {...tip(CORE_HELP.size)}>
             <span className="sheet-meta-val">{race ? SIZE_LT[race.size] ?? race.size : '—'}</span>
             <span className="sheet-meta-lbl">Dydis</span>
           </div>
-          <div className="sheet-meta-cell">
+          <div className="sheet-meta-cell" {...tip(CORE_HELP.homeland)}>
             <span className="sheet-meta-val">{c.homeland || '—'}</span>
             <span className="sheet-meta-lbl">Žemė / kraštas</span>
           </div>
-          <div className="sheet-meta-cell">
+          <div className="sheet-meta-cell" {...tip(CORE_HELP.homeland)}>
             <span className="sheet-meta-val">{c.village || '—'}</span>
             <span className="sheet-meta-lbl">Kaimas / miestas</span>
           </div>
-          <div className="sheet-meta-cell">
+          <div className="sheet-meta-cell" {...tip(CORE_HELP.deity)}>
             <span className="sheet-meta-val">{deityLabel(c) || '—'}</span>
             <span className="sheet-meta-lbl">Tikėjimas</span>
           </div>
-          <div className="sheet-meta-cell">
+          <div className="sheet-meta-cell" {...tip(CORE_HELP.background)}>
             <span className="sheet-meta-val">{backgroundLabel(c) || raceLabel(c) || '—'}</span>
             <span className="sheet-meta-lbl">Kilmė</span>
           </div>
         </div>
       </header>
+
+      <TaperedRule />
 
       {/* ---------- Standard 5e Page 2 Two-Column Body ---------- */}
       <div className="sheet-p2-grid">
@@ -80,7 +87,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
               {c.portrait ? (
                 <img src={c.portrait} alt={`${c.name || 'Veikėjo'} portretas`} />
               ) : (
-                <div className="text-center text-bark p-6">
+                <div className="text-center sheet-muted p-6">
                   <Ornament name="saulute" size={48} className="mx-auto mb-2 opacity-60" />
                   <p className="ui text-xs">Portretas neįkeltas</p>
                 </div>
@@ -93,27 +100,27 @@ export function SheetDetailsPage({ c }: { c: Character }) {
             <div className="sheet-box-head">Tikėjimas ir ryšiai</div>
             {deity ? (
               <div className="space-y-1 text-sm">
-                <div className="font-bold display text-base">{deity.name}</div>
-                {deity.epithet && <div className="italic text-bark text-xs">{L(deity.epithet)}</div>}
+                <div className="font-bold display text-base" style={{ color: 'var(--sh-accent)' }}>{deity.name}</div>
+                {deity.epithet && <div className="italic sheet-muted text-xs">{L(deity.epithet)}</div>}
                 {deity.summary && <p className="text-sm leading-snug">{L(deity.summary)}</p>}
                 {deity.url && (
-                  <a href={deity.url} target="_blank" rel="noreferrer" className="ui text-xs underline text-indigo inline-block mt-1">
+                  <a href={deity.url} target="_blank" rel="noreferrer" className="ui text-xs sheet-link inline-block mt-1">
                     baltic-gods.lt ↗
                   </a>
                 )}
               </div>
             ) : (
-              <p className="text-sm text-bark italic">Tikėjimas nepasirinktas.</p>
+              <p className="text-sm sheet-muted italic">Tikėjimas nepasirinktas.</p>
             )}
           </section>
 
           {c.story.secrets && (
             <details className="sheet-box sheet-no-print">
-              <summary className="cursor-pointer ui text-xs font-bold uppercase tracking-wider text-crimson">
+              <summary className="cursor-pointer ui text-xs font-bold uppercase tracking-wider sheet-danger-text">
                 Paslaptys (tik sau — spustelėkite parodyti)
               </summary>
-              <p className="text-xs text-bark italic mt-1.5">{SECRET_WARNING}</p>
-              <p className="text-sm whitespace-pre-wrap mt-2 pt-2 border-t border-ink-line/25">{c.story.secrets}</p>
+              <p className="text-xs sheet-muted italic mt-1.5">{SECRET_WARNING}</p>
+              <p className="text-sm whitespace-pre-wrap mt-2 pt-2" style={{ borderTop: '1px solid var(--sh-border-soft)' }}>{c.story.secrets}</p>
             </details>
           )}
         </div>
@@ -123,7 +130,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
           <section className="sheet-box" aria-label="Išvaizda">
             <div className="sheet-box-head">Išvaizda</div>
             <p className="text-sm whitespace-pre-wrap leading-relaxed">
-              {c.story.appearance || <span className="text-bark/70 italic">Išvaizda neaprašyta.</span>}
+              {c.story.appearance || <span className="sheet-muted italic opacity-75">Išvaizda neaprašyta.</span>}
             </p>
           </section>
 
@@ -131,10 +138,10 @@ export function SheetDetailsPage({ c }: { c: Character }) {
             <div className="sheet-box-head">Veikėjo istorija (Žemaitija 1398)</div>
             <dl className="space-y-2.5 text-sm">
               {ESSENTIALS.map((prompt, i) => (
-                <div key={i} className="border-b border-ink-line/15 pb-2 last:border-b-0 last:pb-0">
-                  <dt className="ui text-[0.72rem] font-bold text-bark">{prompt}</dt>
+                <div key={i} className="pb-2 last:pb-0" style={{ borderBottom: i < ESSENTIALS.length - 1 ? '1px solid var(--sh-border-soft)' : 'none' }}>
+                  <dt className="sheet-sublabel">{prompt}</dt>
                   <dd className="mt-0.5 whitespace-pre-wrap leading-snug">
-                    {c.story.hooks[i] || <span className="text-bark/50 italic">—</span>}
+                    {c.story.hooks[i] || <span className="sheet-muted italic opacity-60">—</span>}
                   </dd>
                 </div>
               ))}
@@ -143,17 +150,17 @@ export function SheetDetailsPage({ c }: { c: Character }) {
 
           <details className="sheet-box sheet-no-print">
             <summary className="cursor-pointer flex items-center justify-between gap-2">
-              <span className="ui text-xs font-bold uppercase tracking-wider text-bark">
+              <span className="sheet-sublabel">
                 Žaidimo anketa (tekstas kopijavimui)
               </span>
             </summary>
-            <div className="mt-2 pt-2 border-t border-ink-line/25">
+            <div className="mt-2 pt-2" style={{ borderTop: '1px solid var(--sh-border-soft)' }}>
               <div className="flex justify-end mb-2">
                 <button type="button" className="btn btn-dark !min-h-0 !py-1 !text-xs" onClick={() => void copyAnketa()}>
                   {copied ? '✓ Nukopijuota!' : 'Kopijuoti anketą'}
                 </button>
               </div>
-              <pre className="whitespace-pre-wrap text-sm font-body bg-parchment p-3 rounded border border-ink-line/30">{anketa}</pre>
+              <pre className="sheet-anketa-pre">{anketa}</pre>
             </div>
           </details>
         </div>

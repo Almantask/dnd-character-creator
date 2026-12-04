@@ -7,6 +7,7 @@ import { PdfExportButton } from './PdfExportButton';
 import { SheetDetailsPage } from './SheetDetailsPage';
 import { SheetMainPage } from './SheetMainPage';
 import { SheetSpellsPage } from './SheetSpellsPage';
+import { StatTipProvider } from './StatTip';
 
 type SheetPage = 'all' | 'main' | 'details' | 'spells';
 
@@ -49,38 +50,41 @@ export function SheetView() {
 
   return (
     <AbilityCharacterProvider d={d} level={c.level}>
-      <div className="space-y-4">
+      <StatTipProvider>
+        <div className="space-y-4">
         {/* ---------- HUD Toolbar (hidden when printing) ---------- */}
         <HudPanel as="div" className="sheet-toolbar">
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className="btn btn-hud" onClick={() => setView('gallery')}>
-              ← Mano veikėjai
-            </button>
-            <div className="sheet-page-tabs" role="tablist" aria-label="Veikėjo lapo puslapiai">
-              {tabs.map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  role="tab"
-                  aria-selected={activePage === id}
-                  aria-pressed={activePage === id}
-                  className="btn btn-hud !min-h-[2rem] !py-1 !px-2.5 !text-xs"
-                  onClick={() => setPage(id)}
-                >
-                  {label}
-                </button>
-              ))}
+          <div className="sheet-toolbar-row">
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" className="btn btn-hud" onClick={() => setView('gallery')}>
+                ← Mano veikėjai
+              </button>
+              <div className="sheet-page-tabs" role="tablist" aria-label="Veikėjo lapo puslapiai">
+                {tabs.map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activePage === id}
+                    aria-pressed={activePage === id}
+                    className="btn btn-hud !min-h-[2rem] !py-1 !px-2.5 !text-xs"
+                    onClick={() => setPage(id)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button type="button" className="btn btn-primary" onClick={() => editSaved(c.id)}>
-              Redaguoti vedlyje
-            </button>
-            <PdfExportButton c={c} secretsToggle />
-            <button type="button" className="btn btn-hud" onClick={() => window.print()}>
-              Spausdinti
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button type="button" className="btn btn-primary" onClick={() => editSaved(c.id)}>
+                Redaguoti vedlyje
+              </button>
+              <PdfExportButton c={c} secretsToggle />
+              <button type="button" className="btn btn-hud" onClick={() => window.print()}>
+                Spausdinti
+              </button>
+            </div>
           </div>
         </HudPanel>
 
@@ -94,8 +98,8 @@ export function SheetView() {
           </div>
         )}
 
-        {/* ---------- Standard 5e Character Sheet Pages (keep mounted via `hidden` so live HP/slot trackers persist across tab switches) ---------- */}
-        <div className="flex flex-col gap-6">
+        {/* ---------- Standard 5e Character Sheet Pages (kept mounted via `hidden` so live play trackers persist) ---------- */}
+        <div className="sheet-scope flex flex-col gap-6">
           <div hidden={activePage !== 'all' && activePage !== 'main'}>
             <SheetMainPage key={resetKey} c={c} d={d} onOpenSpells={hasSpells ? openSpells : undefined} />
           </div>
@@ -111,6 +115,7 @@ export function SheetView() {
           )}
         </div>
       </div>
+      </StatTipProvider>
     </AbilityCharacterProvider>
   );
 }

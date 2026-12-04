@@ -1,20 +1,22 @@
 /*
- * Standard D&D 5e character sheet layout, styled in the Baltic 1398 dawn-parchment & hand-inked
- * woodblock aesthetic. Follows the official 3-page 5e sheet structure:
- *   Page 1: Header banner + 3 columns (Abilities/Saves/Skills · Combat/HP/Attacks/Equipment · Personality/Features)
- *   Page 2: Header + Portrait, Appearance, Allies/Faith, 1398 Backstory & Anketa
- *   Page 3: Spellcasting header + 3-column Cantrips & Levels 1–9 grid
+ * Standard D&D 5e character sheet layout — „Pergamentas ir vaškas“ (Illuminated Vellum Manuscript).
  */
 
 @layer components {
-  /* ---------- Top action bar above the parchment pages ---------- */
+  /* ---------- Toolbar ---------- */
   .sheet-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .sheet-toolbar-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.65rem 0.9rem;
+    gap: 0.65rem;
   }
 
   .sheet-page-tabs {
@@ -23,49 +25,111 @@
     gap: 0.35rem;
   }
 
-  /* ---------- Physical parchment sheet page ---------- */
+  /* ========================================================================
+   * Theme Variables — „Pergamentas ir vaškas“ (Illuminated Vellum Manuscript)
+   * ======================================================================== */
+  .sheet-scope {
+    --sh-page-bg: #efe0bd;
+    --sh-page-vignette: radial-gradient(ellipse at 50% 45%, rgb(255 248 228 / 0.35) 0%, transparent 52%, rgb(118 76 28 / 0.28) 100%);
+    --sh-card-bg: #f8eed4;
+    --sh-well-bg: #e2ce9f;
+    --sh-banner-bg: linear-gradient(135deg, #e7d19f 0%, #f3e4bd 50%, #dfc58c 100%);
+    --sh-ink: #2b180e;
+    --sh-muted: #5d3d22;
+    --sh-accent: #8c1d24;
+    --sh-accent-2: #a5791e;
+    --sh-accent-ink: #fdf6e2;
+    --sh-border: #6d4b1f;
+    --sh-border-soft: rgb(165 121 30 / 0.45);
+    --sh-ornament: #9a6e19;
+    --sh-badge-bg: #e7d4a8;
+    --sh-hover: rgb(165 121 30 / 0.22);
+    --sh-shadow: 0 14px 36px rgb(0 0 0 / 0.48), 0 0 0 1px rgb(165 121 30 / 0.65);
+    --sh-inner-ring: inset 0 0 0 6px #efe0bd, inset 0 0 0 7.5px #a5791e, inset 0 0 0 10px #efe0bd, inset 0 0 0 11px rgb(140 29 36 / 0.45);
+    --sh-success: #2f5724;
+    --sh-danger: #8c1d24;
+    --sh-wax: #9c1922;
+    --sh-wax-star: #f9e6b3;
+    --sh-radius: 6px;
+    --sh-box-shadow: inset 0 0 0 1px rgb(165 121 30 / 0.28), 0 2px 5px rgb(68 42 12 / 0.12);
+    --sh-atk-pill-bg: #ead7ae;
+    --sh-color-scheme: light;
+  }
+
+  /* ========================================================================
+   * Physical Parchment / Folio Sheet Page
+   * ======================================================================== */
   .sheet-page {
-    background: var(--color-parchment);
-    color: var(--color-ink);
-    border: 2px solid var(--color-ink-line);
-    border-radius: 6px;
-    box-shadow: var(--shadow-woodblock);
-    padding: clamp(0.85rem, 2vw, 1.45rem);
-    color-scheme: light;
     position: relative;
+    background-color: var(--sh-page-bg);
+    background-image:
+      var(--sh-page-vignette),
+      radial-gradient(rgb(110 80 40 / 0.06) 1px, transparent 0),
+      radial-gradient(rgb(110 80 40 / 0.04) 1px, transparent 0);
+    background-size: 100% 100%, 24px 24px, 37px 37px;
+    background-position: 0 0, 0 0, 11px 17px;
+    color: var(--sh-ink);
+    border: 2px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+    box-shadow: var(--sh-shadow), var(--sh-inner-ring);
+    padding: clamp(1.15rem, 2.5vw, 1.85rem);
+    color-scheme: var(--sh-color-scheme);
+    overflow: hidden;
   }
 
-  .sheet-page + .sheet-page {
-    margin-top: 1.5rem;
+  /* Ornamental SVG corner filigree */
+  .sheet-corners {
+    position: absolute;
+    inset: 0.42rem;
+    pointer-events: none;
+    color: var(--sh-ornament);
   }
 
-  /* Subtle double-ruled inner frame accent */
+  .sheet-corner {
+    position: absolute;
+    width: 2.35rem;
+    height: 2.35rem;
+    opacity: 0.78;
+  }
+
+  .sheet-corner-tl { top: 0; left: 0; }
+  .sheet-corner-tr { top: 0; right: 0; transform: scaleX(-1); }
+  .sheet-corner-bl { bottom: 0; left: 0; transform: scaleY(-1); }
+  .sheet-corner-br { bottom: 0; right: 0; transform: scale(-1); }
+
   .sheet-page-tag {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     font-family: var(--font-ui);
     font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-bark);
-    margin-bottom: 0.5rem;
+    color: var(--sh-accent);
+    margin-bottom: 0.55rem;
   }
 
-  /* ---------- Official 5e Header Banner ---------- */
+  .sheet-taper-rule {
+    color: var(--sh-accent);
+    line-height: 0;
+    margin: 0.35rem 0 0.75rem;
+    opacity: 0.85;
+  }
+
+  /* ========================================================================
+   * Official 5e Header Banner (Scrolled Ribbon + 2×3 Meta Grid)
+   * ======================================================================== */
   .sheet-header {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding-bottom: 0.9rem;
-    margin-bottom: 0.9rem;
-    border-bottom: 2px solid var(--color-ink-line);
+    gap: 0.85rem;
+    margin-bottom: 0.35rem;
   }
 
   @media (min-width: 900px) {
     .sheet-header {
-      grid-template-columns: minmax(15rem, 1.05fr) minmax(20rem, 1.65fr);
+      grid-template-columns: minmax(15.5rem, 1.05fr) minmax(20rem, 1.65fr);
       align-items: stretch;
     }
   }
@@ -73,41 +137,60 @@
   .sheet-name-banner {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 0.85rem;
-    background: var(--color-scroll);
-    border: 2px solid var(--color-ink-line);
-    border-radius: 4px;
+    gap: 0.8rem;
+    padding: 0.7rem 0.95rem;
+    background: var(--sh-banner-bg);
+    border: 2px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+    box-shadow: inset 0 0 0 2px var(--sh-page-bg), inset 0 0 0 3px var(--sh-border-soft), var(--sh-box-shadow);
     position: relative;
   }
 
+  /* Subtle ribbon end-notches on banner */
+  .sheet-name-banner::before,
+  .sheet-name-banner::after {
+    content: '◆';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.55rem;
+    color: var(--sh-accent);
+    opacity: 0.8;
+  }
+  .sheet-name-banner::before { left: 0.22rem; }
+  .sheet-name-banner::after { right: 0.22rem; }
+
   .sheet-name-portrait {
-    width: 3.5rem;
-    height: 3.5rem;
-    border-radius: 4px;
-    border: 1.5px solid var(--color-ink-line);
+    width: 3.7rem;
+    height: 3.7rem;
+    border-radius: 999px;
+    border: 2px solid var(--sh-accent);
+    box-shadow: 0 0 0 2px var(--sh-page-bg), 0 0 0 3px var(--sh-border);
     object-fit: cover;
     flex-shrink: 0;
-    background: var(--color-parchment);
+    background: var(--sh-card-bg);
+    color: var(--sh-accent);
   }
 
   .sheet-name-value {
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+    font-size: clamp(1.3rem, 2.3vw, 1.8rem);
     font-weight: 700;
-    line-height: 1.1;
-    color: var(--color-ink);
+    line-height: 1.08;
+    color: var(--sh-ink);
     word-break: break-word;
+    letter-spacing: 0.04em;
   }
 
   .sheet-meta-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem 0.75rem;
-    padding: 0.5rem 0.75rem;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 4px;
-    background: #fbf7ed;
+    gap: 0.45rem 0.85rem;
+    padding: 0.6rem 0.85rem;
+    border: 1.5px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+    background: var(--sh-card-bg);
+    box-shadow: var(--sh-box-shadow);
   }
 
   @media (min-width: 600px) {
@@ -127,27 +210,29 @@
     font-size: 0.92rem;
     font-weight: 600;
     line-height: 1.25;
-    padding-bottom: 0.15rem;
-    border-bottom: 1px solid rgb(42 26 16 / 0.45);
-    color: var(--color-ink);
+    padding-bottom: 0.16rem;
+    border-bottom: 1px solid var(--sh-border-soft);
+    color: var(--sh-ink);
     overflow-wrap: anywhere;
   }
 
   .sheet-meta-lbl {
     font-family: var(--font-ui);
-    font-size: 0.62rem;
+    font-size: 0.61rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--color-bark);
-    padding-top: 0.12rem;
+    color: var(--sh-muted);
+    padding-top: 0.14rem;
   }
 
-  /* ---------- Page 1: Iconic 3-column 5e sheet grid ---------- */
+  /* ========================================================================
+   * Page 1: Iconic 3-Column 5e Sheet Grid
+   * ======================================================================== */
   .sheet-p1-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.9rem;
+    gap: 0.95rem;
     align-items: start;
   }
 
@@ -172,73 +257,126 @@
   .sheet-col {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.8rem;
     min-width: 0;
   }
 
-  /* ---------- Reusable 5e framed boxes & captions ---------- */
+  /* ========================================================================
+   * Reusable Stylized 5e Framed Boxes & Wells
+   * ======================================================================== */
   .sheet-box {
-    background: #fbf7ed;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 5px;
-    padding: 0.55rem 0.65rem;
+    position: relative;
+    background: var(--sh-card-bg);
+    border: 1.5px solid var(--sh-accent-2);
+    border-radius: var(--sh-radius);
+    padding: 0.6rem 0.7rem;
     display: flex;
     flex-direction: column;
     min-width: 0;
+    box-shadow: inset 0 0 0 2px var(--sh-card-bg), inset 0 0 0 3px rgb(140 29 36 / 0.22), 0 2px 6px rgb(68 42 12 / 0.12);
   }
 
   .sheet-well {
-    background: var(--color-scroll);
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 6px;
-    padding: 0.55rem;
+    background: var(--sh-well-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: calc(var(--sh-radius) + 2px);
+    padding: 0.6rem;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.55rem;
+    box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.12);
   }
 
   .sheet-box-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
     font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: var(--color-ink);
+    color: var(--sh-accent);
     text-align: center;
-    padding-bottom: 0.3rem;
-    margin-bottom: 0.35rem;
-    border-bottom: 1.5px solid rgb(42 26 16 / 0.35);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 2px solid var(--sh-border-soft);
+    position: relative;
+  }
+
+  .sheet-box-head::after {
+    content: '◆';
+    position: absolute;
+    bottom: -0.45rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.52rem;
+    line-height: 1;
+    padding: 0 0.25rem;
+    background: var(--sh-card-bg);
+    color: var(--sh-accent-2);
   }
 
   .sheet-caption {
-    font-family: var(--font-ui);
+    font-family: var(--font-display);
     font-size: 0.62rem;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: var(--color-bark);
+    color: var(--sh-accent);
     text-align: center;
     line-height: 1.15;
     margin-top: auto;
-    padding-top: 0.3rem;
+    padding-top: 0.35rem;
   }
 
-  /* ---------- Column 1: Abilities rail + Saves/Skills split ---------- */
+  .sheet-sublabel {
+    font-family: var(--font-ui);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sh-accent);
+  }
+
+  .sheet-muted {
+    color: var(--sh-muted);
+  }
+
+  .sheet-chip {
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    background: var(--sh-badge-bg);
+    border: 1px solid var(--sh-border-soft);
+    color: var(--sh-muted);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+  }
+
+  .sheet-chip b {
+    color: var(--sh-ink);
+  }
+
+  /* ========================================================================
+   * Column 1: Abilities Rail + Inspiration, PB, Saves, Skills
+   * ======================================================================== */
   .sheet-stats-split {
     display: grid;
-    grid-template-columns: 5.35rem minmax(0, 1fr);
-    gap: 0.55rem;
+    grid-template-columns: 5.6rem minmax(0, 1fr);
+    gap: 0.6rem;
     align-items: start;
   }
 
   .sheet-abilities-rail {
-    background: var(--color-scroll);
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 6px;
-    padding: 0.45rem 0.4rem 0.75rem;
+    background: var(--sh-well-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: calc(var(--sh-radius) + 2px);
+    padding: 0.5rem 0.42rem 0.85rem;
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
+    gap: 0.82rem;
+    box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.12);
   }
 
   @media (max-width: 420px) {
@@ -248,78 +386,85 @@
     .sheet-abilities-rail {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem 0.5rem;
+      gap: 0.9rem 0.5rem;
     }
   }
 
-  /* Classic 5e ability score card with bottom oval pill */
+  /* Classic D&D Ability Card: glyph header, engraved modifier, double-ringed oval score medallion */
   .sheet-ability-card {
     position: relative;
-    background: #fbf7ed;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 7px;
-    padding: 0.25rem 0.2rem 0.9rem;
+    background: var(--sh-card-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: 7px 7px 14px 14px;
+    padding: 0.28rem 0.22rem 0.95rem;
     text-align: center;
-    box-shadow: 0 1px 0 rgb(42 26 16 / 0.15);
+    box-shadow: inset 0 0 0 1px var(--sh-border-soft), var(--sh-box-shadow);
   }
 
-  .sheet-ability-short {
-    font-family: var(--font-ui);
-    font-size: 0.62rem;
+  .sheet-ability-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.18rem;
+    font-family: var(--font-display);
+    font-size: 0.64rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-bark);
+    color: var(--sh-accent);
     line-height: 1.1;
   }
 
   .sheet-ability-mod {
     font-family: var(--font-display);
-    font-size: 1.45rem;
+    font-size: 1.55rem;
     font-weight: 700;
     line-height: 1.25;
-    color: var(--color-ink);
+    color: var(--sh-ink);
   }
 
   .sheet-ability-score {
     position: absolute;
     left: 50%;
-    bottom: -0.58rem;
+    bottom: -0.62rem;
     transform: translateX(-50%);
-    min-width: 2.35rem;
-    padding: 0.05rem 0.4rem;
-    background: var(--color-parchment);
-    border: 1.5px solid var(--color-ink-line);
+    min-width: 2.45rem;
+    padding: 0.06rem 0.45rem;
+    background: var(--sh-badge-bg);
+    border: 1.5px solid var(--sh-border);
+    box-shadow: 0 0 0 1.5px var(--sh-card-bg);
     border-radius: 999px;
     font-family: var(--font-ui);
     font-size: 0.78rem;
     font-weight: 700;
     line-height: 1.2;
-    color: var(--color-ink);
+    color: var(--sh-ink);
   }
 
-  /* Inspiration & Proficiency Bonus horizontal badges */
+  /* Inspiration (Wax Seal) & Proficiency Bonus (D20 Emblem) bars */
   .sheet-badge-bar {
     display: grid;
-    grid-template-columns: 2.5rem minmax(0, 1fr);
+    grid-template-columns: 2.75rem minmax(0, 1fr);
     align-items: center;
-    background: #fbf7ed;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 5px;
-    min-height: 2.35rem;
+    background: var(--sh-card-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+    min-height: 2.5rem;
     overflow: hidden;
+    box-shadow: var(--sh-box-shadow);
   }
 
   .sheet-badge-box {
     display: grid;
     place-items: center;
     height: 100%;
-    background: var(--color-scroll);
-    border-right: 1.5px solid var(--color-ink-line);
+    background: var(--sh-badge-bg);
+    border-right: 1.5px solid var(--sh-border);
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: var(--color-ink);
+    color: var(--sh-accent);
+    position: relative;
   }
 
   button.sheet-badge-bar {
@@ -330,17 +475,28 @@
   }
 
   button.sheet-badge-bar:hover .sheet-badge-box {
-    background: rgb(217 130 43 / 0.22);
+    background: var(--sh-hover);
+  }
+
+  .sheet-wax-seal {
+    color: var(--sh-muted);
+    transition: transform var(--dur-fast) var(--ease-out-back), color var(--dur-fast);
+  }
+
+  .sheet-wax-seal.is-active {
+    color: var(--sh-wax);
+    transform: scale(1.08);
+    filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.25));
   }
 
   .sheet-badge-label {
-    padding: 0.25rem 0.5rem;
-    font-family: var(--font-ui);
-    font-size: 0.68rem;
+    padding: 0.25rem 0.55rem;
+    font-family: var(--font-display);
+    font-size: 0.67rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-bark);
+    color: var(--sh-ink);
   }
 
   /* Saving throws & Skills rows */
@@ -357,8 +513,8 @@
     display: flex;
     align-items: baseline;
     gap: 0.35rem;
-    font-size: 0.84rem;
-    line-height: 1.3;
+    font-size: 0.85rem;
+    line-height: 1.32;
     padding: 0.08rem 0;
   }
 
@@ -367,35 +523,35 @@
     text-align: center;
     flex-shrink: 0;
     font-size: 0.72rem;
-    color: var(--color-ink);
+    color: var(--sh-accent);
   }
 
   .sheet-prof-dot[data-state='expertise'] {
-    color: var(--color-moss);
+    color: var(--sh-success);
   }
 
   .sheet-prof-dot[data-state='none'] {
-    color: var(--color-bark);
-    opacity: 0.7;
+    color: var(--sh-muted);
+    opacity: 0.65;
   }
 
   .sheet-bonus-line {
-    min-width: 1.7rem;
+    min-width: 1.75rem;
     text-align: center;
-    border-bottom: 1px solid rgb(42 26 16 / 0.55);
+    border-bottom: 1px solid var(--sh-border-soft);
     font-family: var(--font-ui);
     font-size: 0.78rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     flex-shrink: 0;
-    color: var(--color-ink);
+    color: var(--sh-ink);
   }
 
   .sheet-skill-tag {
     font-family: var(--font-ui);
-    font-size: 0.66rem;
-    color: var(--color-bark);
-    margin-left: 0.2rem;
+    font-size: 0.65rem;
+    color: var(--sh-muted);
+    margin-left: 0.22rem;
   }
 
   .sheet-skill-details {
@@ -409,10 +565,10 @@
     display: flex;
     align-items: baseline;
     gap: 0.35rem;
-    padding: 0.1rem 0.15rem;
+    padding: 0.1rem 0.18rem;
     border-radius: 3px;
     font-size: 0.84rem;
-    line-height: 1.3;
+    line-height: 1.32;
   }
 
   .sheet-skill-details > summary::-webkit-details-marker {
@@ -420,107 +576,151 @@
   }
 
   .sheet-skill-details > summary:hover {
-    background: rgb(201 161 74 / 0.18);
+    background: var(--sh-hover);
   }
 
   .sheet-skill-details[open] > summary {
-    background: rgb(201 161 74 / 0.22);
+    background: var(--sh-hover);
     font-weight: 600;
   }
 
   .sheet-skill-details-body {
-    margin: 0.25rem 0 0.4rem 0.9rem;
+    margin: 0.28rem 0 0.42rem 0.85rem;
     padding: 0.45rem 0.55rem;
-    background: var(--color-parchment);
-    border: 1px solid rgb(42 26 16 / 0.35);
+    background: var(--sh-page-bg);
+    border: 1px solid var(--sh-border-soft);
     border-radius: 4px;
   }
 
-  /* Passive Perception pill bar */
+  /* Passive Perception ornate pill */
   .sheet-passive-bar {
     display: grid;
-    grid-template-columns: 2.8rem minmax(0, 1fr);
+    grid-template-columns: 3rem minmax(0, 1fr);
     align-items: center;
-    background: #fbf7ed;
-    border: 1.5px solid var(--color-ink-line);
+    background: var(--sh-card-bg);
+    border: 1.5px solid var(--sh-border);
     border-radius: 999px;
     overflow: hidden;
+    box-shadow: var(--sh-box-shadow);
   }
 
   .sheet-passive-val {
     display: grid;
     place-items: center;
     height: 100%;
-    padding: 0.35rem 0;
-    background: var(--color-scroll);
-    border-right: 1.5px solid var(--color-ink-line);
+    padding: 0.38rem 0;
+    background: var(--sh-badge-bg);
+    border-right: 1.5px solid var(--sh-border);
     font-family: var(--font-display);
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     font-weight: 700;
+    color: var(--sh-accent);
   }
 
   .sheet-passive-lbl {
-    padding: 0.3rem 0.65rem;
-    font-family: var(--font-ui);
-    font-size: 0.68rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.7rem;
+    font-family: var(--font-display);
+    font-size: 0.67rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-bark);
+    color: var(--sh-ink);
   }
 
-  /* ---------- Column 2: Combat Trio, HP, Hit Dice, Death Saves, Attacks, Equipment ---------- */
+  /* ========================================================================
+   * Column 2: Heraldic AC Shield, Combat Stats, HP, Hit Dice, Death Saves, Attacks, Equipment
+   * ======================================================================== */
   .sheet-combat-trio {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.45rem;
+    gap: 0.5rem;
+    align-items: stretch;
   }
 
-  .sheet-ac-shield {
+  /* True SVG heraldic shield for AC */
+  .sheet-ac-frame {
     position: relative;
-    background: #fbf7ed;
-    border: 2px solid var(--color-ink-line);
-    border-radius: 6px 6px 46% 46% / 6px 6px 20% 20%;
-    padding: 0.45rem 0.45rem 0.85rem;
-    text-align: center;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-height: 5.8rem;
+    padding: 0.7rem 0.9rem 1.15rem;
+  }
+
+  .sheet-ac-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.16));
+  }
+
+  .sheet-ac-fill {
+    fill: var(--sh-card-bg);
+    stroke: var(--sh-border);
+    stroke-width: 3.2;
+  }
+
+  .sheet-ac-inner {
+    fill: none;
+    stroke: var(--sh-accent);
+    stroke-width: 1.2;
+    opacity: 0.65;
+  }
+
+  .sheet-ac-content {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    text-align: center;
+    width: 100%;
   }
 
   .sheet-combat-stat {
-    background: #fbf7ed;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 6px;
-    padding: 0.45rem 0.35rem 0.4rem;
+    background: var(--sh-card-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+    padding: 0.5rem 0.35rem 0.42rem;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    box-shadow: var(--sh-box-shadow);
+  }
+
+  .sheet-combat-icon {
+    color: var(--sh-accent);
+    opacity: 0.82;
+    margin-bottom: 0.1rem;
   }
 
   .sheet-combat-num {
     font-family: var(--font-display);
-    font-size: 1.55rem;
+    font-size: 1.6rem;
     font-weight: 700;
-    line-height: 1.1;
-    color: var(--color-ink);
+    line-height: 1.08;
+    color: var(--sh-ink);
   }
 
-  /* HP card */
+  /* Hit Points stack */
   .sheet-hp-stack {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.4rem;
   }
 
   .sheet-hp-box {
-    background: #fbf7ed;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 5px;
-    padding: 0.45rem 0.6rem;
+    background: var(--sh-card-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+    padding: 0.48rem 0.65rem;
+    box-shadow: var(--sh-box-shadow);
   }
 
   .sheet-hp-max-row {
@@ -530,26 +730,26 @@
     gap: 0.4rem;
     font-family: var(--font-ui);
     font-size: 0.72rem;
-    color: var(--color-bark);
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid rgb(42 26 16 / 0.25);
+    color: var(--sh-muted);
+    padding-bottom: 0.28rem;
+    border-bottom: 1px solid var(--sh-border-soft);
   }
 
   .sheet-hp-controls {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    padding: 0.35rem 0 0.1rem;
+    gap: 0.65rem;
+    padding: 0.38rem 0 0.1rem;
   }
 
   .sheet-step-btn {
-    width: 1.75rem;
-    height: 1.75rem;
-    border-radius: 4px;
-    border: 1.5px solid var(--color-ink-line);
-    background: var(--color-scroll);
-    color: var(--color-ink);
+    width: 1.78rem;
+    height: 1.78rem;
+    border-radius: var(--sh-radius);
+    border: 1.5px solid var(--sh-border);
+    background: var(--sh-badge-bg);
+    color: var(--sh-ink);
     font-family: var(--font-ui);
     font-weight: 700;
     font-size: 0.95rem;
@@ -557,29 +757,36 @@
     cursor: pointer;
     display: inline-grid;
     place-items: center;
+    transition: background-color var(--dur-fast), color var(--dur-fast);
   }
 
   .sheet-step-btn:hover {
-    background: var(--color-amber);
-    color: var(--color-timber);
+    background: var(--sh-accent);
+    color: var(--sh-accent-ink);
   }
 
   .sheet-hp-current {
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: 1.85rem;
     font-weight: 700;
-    min-width: 3rem;
+    min-width: 3.1rem;
     text-align: center;
     line-height: 1;
+    color: var(--sh-ink);
   }
 
   .sheet-hp-temp-val {
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.28rem;
     font-weight: 700;
     min-width: 2.5rem;
     text-align: center;
     line-height: 1;
+    color: var(--sh-ink);
+  }
+
+  .sheet-danger-text {
+    color: var(--sh-danger);
   }
 
   /* Hit dice & Death saves 2-col row */
@@ -597,7 +804,7 @@
     font-family: var(--font-ui);
     font-size: 0.68rem;
     font-weight: 600;
-    color: var(--color-bark);
+    color: var(--sh-muted);
   }
 
   .sheet-pip-group {
@@ -611,11 +818,15 @@
     width: 0.95rem;
     height: 0.95rem;
     border-radius: 999px;
-    border: 1.5px solid var(--color-ink-line);
-    background: var(--color-parchment);
+    border: 1.5px solid var(--sh-border);
+    background: var(--sh-page-bg);
     cursor: pointer;
     padding: 0;
-    transition: background-color var(--dur-fast);
+    transition: background-color var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast);
+  }
+
+  .sheet-pip:hover {
+    transform: scale(1.1);
   }
 
   .sheet-pip.is-square {
@@ -623,17 +834,18 @@
   }
 
   .sheet-pip[aria-pressed='true'] {
-    background: var(--color-ink);
+    background: var(--sh-accent);
+    border-color: var(--sh-accent);
   }
 
   .sheet-pip[data-tone='success'][aria-pressed='true'] {
-    background: var(--color-moss);
-    border-color: var(--color-moss);
+    background: var(--sh-success);
+    border-color: var(--sh-success);
   }
 
   .sheet-pip[data-tone='fail'][aria-pressed='true'] {
-    background: var(--color-crimson);
-    border-color: var(--color-crimson);
+    background: var(--sh-danger);
+    border-color: var(--sh-danger);
   }
 
   /* Attacks table */
@@ -644,14 +856,14 @@
     font-family: var(--font-ui);
     font-size: 0.62rem;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-bark);
+    color: var(--sh-muted);
     padding: 0 0.25rem 0.2rem;
   }
 
   .sheet-atk-row {
-    border-bottom: 1px dashed rgb(84 61 43 / 0.35);
+    border-bottom: 1px dashed var(--sh-border-soft);
     padding: 0.2rem 0;
   }
 
@@ -662,9 +874,9 @@
     grid-template-columns: minmax(0, 1.5fr) 3.1rem minmax(0, 1.05fr);
     gap: 0.3rem;
     align-items: center;
-    padding: 0.18rem 0.25rem;
+    padding: 0.2rem 0.25rem;
     border-radius: 4px;
-    font-size: 0.84rem;
+    font-size: 0.85rem;
   }
 
   .sheet-atk-row > summary::-webkit-details-marker {
@@ -673,86 +885,117 @@
 
   .sheet-atk-row > summary:hover,
   .sheet-atk-row[open] > summary {
-    background: rgb(201 161 74 / 0.18);
+    background: var(--sh-hover);
   }
 
   .sheet-atk-cell {
-    background: var(--color-scroll);
-    border: 1px solid rgb(42 26 16 / 0.35);
+    background: var(--sh-atk-pill-bg);
+    border: 1px solid var(--sh-border-soft);
     border-radius: 3px;
-    padding: 0.1rem 0.3rem;
+    padding: 0.12rem 0.32rem;
     font-family: var(--font-ui);
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.25;
+    color: var(--sh-ink);
+  }
+
+  .sheet-caster-strip {
+    margin-top: 0.65rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: var(--sh-radius);
+    background: var(--sh-badge-bg);
+    border: 1px solid var(--sh-border-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+    font-family: var(--font-ui);
+    font-size: 0.74rem;
   }
 
   /* Equipment + Coins split */
   .sheet-equip-grid {
     display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    gap: 0.6rem;
+    grid-template-columns: 4.6rem minmax(0, 1fr);
+    gap: 0.65rem;
     align-items: start;
   }
 
   .sheet-coins {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
+    gap: 0.38rem;
   }
 
   .sheet-coin-pill {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0.22rem 0.3rem;
-    background: var(--color-scroll);
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 5px;
+    padding: 0.25rem 0.32rem;
+    background: var(--sh-badge-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: 6px 6px 10px 10px;
     text-align: center;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15);
   }
 
   .sheet-coin-code {
-    font-family: var(--font-ui);
-    font-size: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 0.58rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--color-bark);
+    letter-spacing: 0.08em;
+    color: var(--sh-accent);
     text-transform: uppercase;
   }
 
   .sheet-coin-amt {
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    color: var(--color-ink);
+    color: var(--sh-ink);
     line-height: 1.15;
   }
 
-  /* ---------- Column 3: Personality & Features ---------- */
+  .sheet-inv-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--sh-border-soft);
+    padding-bottom: 0.18rem;
+  }
+
+  /* ========================================================================
+   * Column 3: Personality & Features
+   * ======================================================================== */
   .sheet-trait-card {
-    background: #fbf7ed;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 5px;
-    padding: 0.45rem 0.6rem 0.35rem;
-    min-height: 3.6rem;
+    background: var(--sh-card-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+    padding: 0.5rem 0.65rem 0.38rem;
+    min-height: 3.7rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: var(--sh-box-shadow);
   }
 
   .sheet-trait-text {
-    font-size: 0.88rem;
-    line-height: 1.35;
+    font-size: 0.89rem;
+    line-height: 1.38;
     white-space: pre-wrap;
-    color: var(--color-ink);
+    color: var(--sh-ink);
   }
 
-  /* ---------- Page 2: Character Details & Backstory ---------- */
+  /* ========================================================================
+   * Page 2: Character Details & Backstory
+   * ======================================================================== */
   .sheet-p2-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.9rem;
+    gap: 0.95rem;
     align-items: start;
   }
 
@@ -766,9 +1009,10 @@
     aspect-ratio: 4 / 5;
     max-height: 22rem;
     width: 100%;
-    background: var(--color-scroll);
-    border: 2px solid var(--color-ink-line);
-    border-radius: 5px;
+    background: var(--sh-well-bg);
+    border: 2px solid var(--sh-border);
+    box-shadow: inset 0 0 0 3px var(--sh-page-bg), inset 0 0 0 4px var(--sh-border-soft);
+    border-radius: var(--sh-radius);
     overflow: hidden;
     display: grid;
     place-items: center;
@@ -780,14 +1024,14 @@
     object-fit: cover;
   }
 
-  /* ---------- Page 3: Standard 5e Spellcasting Sheet ---------- */
+  /* ========================================================================
+   * Page 3: Standard 5e Spellcasting Sheet
+   * ======================================================================== */
   .sheet-spell-header {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 0.75rem;
-    padding-bottom: 0.9rem;
-    margin-bottom: 0.9rem;
-    border-bottom: 2px solid var(--color-ink-line);
+    gap: 0.8rem;
+    margin-bottom: 0.35rem;
   }
 
   @media (min-width: 820px) {
@@ -800,18 +1044,19 @@
   .sheet-spell-stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
+    gap: 0.55rem;
   }
 
   .sheet-spell-stat {
-    background: #fbf7ed;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 5px;
-    padding: 0.4rem 0.5rem;
+    background: var(--sh-card-bg);
+    border: 1.5px solid var(--sh-border);
+    border-radius: var(--sh-radius);
+    padding: 0.45rem 0.5rem;
     text-align: center;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: var(--sh-box-shadow);
   }
 
   .sheet-spell-grid {
@@ -829,23 +1074,23 @@
 
   .sheet-spell-level-bar {
     display: grid;
-    grid-template-columns: 2.2rem minmax(0, 1fr);
+    grid-template-columns: 2.3rem minmax(0, 1fr);
     align-items: stretch;
-    border: 1.5px solid var(--color-ink-line);
-    border-radius: 4px;
+    border: 1.5px solid var(--sh-border);
+    border-radius: var(--sh-radius);
     overflow: hidden;
     margin-bottom: 0.45rem;
-    background: var(--color-scroll);
+    background: var(--sh-badge-bg);
   }
 
   .sheet-spell-level-num {
     display: grid;
     place-items: center;
     font-family: var(--font-display);
-    font-size: 1rem;
+    font-size: 1.05rem;
     font-weight: 700;
-    background: var(--color-ink);
-    color: var(--color-parchment);
+    background: var(--sh-accent);
+    color: var(--sh-accent-ink);
   }
 
   .sheet-spell-level-meta {
@@ -854,14 +1099,120 @@
     align-items: center;
     justify-content: space-between;
     gap: 0.35rem;
-    padding: 0.25rem 0.5rem;
+    padding: 0.28rem 0.55rem;
     font-family: var(--font-ui);
     font-size: 0.72rem;
     font-weight: 600;
-    color: var(--color-ink);
+    color: var(--sh-ink);
   }
 
-  /* ---------- Print stylesheet for clean physical character sheet output ---------- */
+  .sheet-pact-bar {
+    margin-bottom: 1rem;
+    padding: 0.6rem 0.8rem;
+    border-radius: var(--sh-radius);
+    background: var(--sh-badge-bg);
+    border: 1.5px solid var(--sh-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  /* ========================================================================
+   * Nested AbilityRow / AbilityFacts contrast overrides for Dark Fantasy theme
+   * ======================================================================== */
+  .sheet-scope .ability-row {
+    border-bottom-color: var(--sh-border-soft);
+  }
+
+  .sheet-scope .ability-row > summary::before {
+    color: var(--sh-accent);
+  }
+
+  .sheet-scope .ability-details,
+  .sheet-scope .ability-facts {
+    color: var(--sh-ink);
+  }
+
+  .sheet-scope .af-where dt,
+  .sheet-scope .af-label,
+  .sheet-scope .af-roll-label,
+  .sheet-scope .af-roll-note,
+  .sheet-scope .af-upcast,
+  .sheet-scope .af-visual,
+  .sheet-scope .ability-line {
+    color: var(--sh-muted);
+  }
+
+  .sheet-link {
+    color: var(--sh-accent);
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  .sheet-anketa-pre {
+    white-space: pre-wrap;
+    font-size: 0.88rem;
+    font-family: var(--font-body);
+    background: var(--sh-page-bg);
+    color: var(--sh-ink);
+    padding: 0.75rem;
+    border-radius: var(--sh-radius);
+    border: 1px solid var(--sh-border-soft);
+  }
+
+  /* ---------- 2-Second Hover Stat Explanation Tooltip ---------- */
+  .sheet-stat-tooltip {
+    position: fixed;
+    z-index: 60;
+    pointer-events: none;
+    max-width: min(21rem, calc(100vw - 24px));
+    padding: 0.65rem 0.8rem;
+    border-radius: 6px;
+    background: #f8eed4;
+    color: #2b180e;
+    border: 1.5px solid #8c1d24;
+    box-shadow:
+      inset 0 0 0 2px #f8eed4,
+      inset 0 0 0 3px rgb(165 121 30 / 0.5),
+      0 10px 28px rgb(0 0 0 / 0.48);
+    font-family: var(--font-body);
+    transition: opacity 160ms ease;
+  }
+
+  .sheet-stat-tooltip-title {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8c1d24;
+    padding-bottom: 0.28rem;
+    margin-bottom: 0.32rem;
+    border-bottom: 1px solid rgb(165 121 30 / 0.55);
+  }
+
+  .sheet-stat-tooltip-body {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.38;
+    color: #2b180e;
+  }
+
+  .sheet-stat-tooltip-detail {
+    margin-top: 0.38rem;
+    padding-top: 0.3rem;
+    border-top: 1px dashed rgb(109 75 31 / 0.45);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #5d3d22;
+  }
+
+  /* ========================================================================
+   * Print Stylesheet (preserves 3-column 5e layout)
+   * ======================================================================== */
   @media print {
     body {
       background: #fff !important;
