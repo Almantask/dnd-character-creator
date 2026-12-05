@@ -4,6 +4,7 @@ import type { Alignment } from '../../data/types';
 import { ALIGNMENT_QUIZ, alignmentFromScores } from '../../data/zemaiciai-1398';
 import { useStore } from '../../store/characterStore';
 import { Icon, Meter, Ornament, Panel, StepHeading } from '../ui';
+import { tl } from '../../i18n';
 
 const GRID: Alignment[] = ['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE'];
 const AL = glossary.alignments as Record<Alignment, { lt: string; en: string }>;
@@ -74,8 +75,7 @@ export function Step6Alignment() {
               <Ornament name="saulute" size={48} />
             </div>
             <div>
-              <div className="display text-2xl sm:text-3xl">{AL[result].lt}</div>
-              <div className="italic text-bark">{AL[result].en}</div>
+              <div className="display text-2xl sm:text-3xl">{tl(AL[result])}</div>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 mt-4">
@@ -99,8 +99,7 @@ export function Step6Alignment() {
                 onClick={() => update({ alignment: a })}
                 className={`ink-card p-4 text-center cursor-pointer transition-transform hover:-translate-y-0.5 ${on ? 'is-selected' : ''}`}
               >
-                <div className="display text-lg">{on ? '✓ ' : ''}{AL[a].lt}</div>
-                <div className="text-xs text-bark italic mt-0.5">{AL[a].en}</div>
+                <div className="display text-lg">{on ? '✓ ' : ''}{tl(AL[a])}</div>
               </button>
             );
           })}
@@ -110,7 +109,7 @@ export function Step6Alignment() {
       {draft.alignment && (
         <div className="hud-panel px-4 py-2.5 inline-flex items-center gap-2 ui text-sm text-linen" role="status">
           <span className="text-moss-light font-bold">✓</span>
-          <span>Pasirinkta pasaulėžiūra: <b className="text-parchment">{AL[draft.alignment as Alignment].lt}</b> <span className="text-scroll">({AL[draft.alignment as Alignment].en})</span></span>
+          <span>Pasirinkta pasaulėžiūra: <b className="text-parchment">{tl(AL[draft.alignment as Alignment])}</b></span>
         </div>
       )}
     </div>

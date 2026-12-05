@@ -95,6 +95,8 @@
     border-radius: 10px; background: rgb(20 14 9 / 0.82); border: 1px solid var(--hud-border);
   }
   .seg-group .btn { min-height: 2.25rem; border-radius: 7px; border-color: transparent; padding: .35rem .75rem; }
+  .lang-switch .btn { padding: .25rem .55rem; font-weight: 600; letter-spacing: .04em; }
+  .lang-switch .btn:not([aria-pressed='true']) { background: transparent; color: rgb(232 220 196 / 0.7); }
 
   @media (pointer: coarse), (max-width: 640px) {
     .btn { min-height: 2.75rem; }

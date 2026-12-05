@@ -5,6 +5,7 @@ import { ITEM_BY_ID } from '../data/equipment';
 import { RACE_BY_ID } from '../data/races';
 import type { Character, InventoryEntry, Label } from '../data/types';
 import { activeSubclass } from './effectsReducer';
+import { t, tl } from '../i18n';
 
 export const uid = () =>
   typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -51,8 +52,8 @@ export function newCharacter(): Character {
   };
 }
 
-/** "Lietuviškas (English)" with the original 5e name kept in brackets. */
-export const bracket = (l: Label | undefined) => (l ? (l.lt === l.en ? l.lt : `${l.lt} (${l.en})`) : '');
+/** Label in the active language only (LT or EN, no brackets). */
+export const bracket = (l: Label | undefined) => tl(l);
 
 export function raceLabel(c: Character): string {
   const race = RACE_BY_ID[c.raceId];
@@ -69,7 +70,7 @@ export function classLabel(c: Character): string {
 }
 
 export function backgroundLabel(c: Character): string {
-  if (c.backgroundId === CUSTOM_BACKGROUND_ID) return `Sava kilmė${c.customBackground.title ? `: ${c.customBackground.title}` : ''}`;
+  if (c.backgroundId === CUSTOM_BACKGROUND_ID) return `${t('Sava kilmė', 'Custom background')}${c.customBackground.title ? `: ${c.customBackground.title}` : ''}`;
   return bracket(BACKGROUND_BY_ID[c.backgroundId]?.name);
 }
 

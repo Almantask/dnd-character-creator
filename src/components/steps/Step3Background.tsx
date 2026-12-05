@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import glossary from '../../data/glossary-lt.json';
 import { ARTISAN_TOOLS, BACKGROUNDS, CUSTOM_BACKGROUND_ID, GAMING_TOOLS, INSTRUMENT_TOOLS } from '../../data/backgrounds';
 import type { Background, SkillId } from '../../data/types';
-import { CAMPAIGN, LANGUAGE_POOL, NATIVE_LANGUAGE, SECRET_LANGUAGES } from '../../data/zemaiciai-1398';
+import { CAMPAIGN, LANGUAGE_POOL, NATIVE_LANGUAGE, languageName } from '../../data/zemaiciai-1398';
 import { findDuplicates } from '../../engine/proficiencies';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
@@ -10,6 +10,7 @@ import { ChipSelect, InfoPopover, Panel, SourcePill, StepHeading, useLabel } fro
 import { ChoiceList, LoreBox, profLabel, useDerived } from './shared';
 import { backgroundCard } from '../../data/abilities';
 import { AbilityCard } from '../abilities/AbilityCard';
+import { getLang, t, tl } from '../../i18n';
 
 const CUSTOM: Background = {
   id: CUSTOM_BACKGROUND_ID, name: { lt: 'Sava kilmė', en: 'Custom Background' }, source: 'PHB', skills: [], tools: [], languages: 0,
@@ -71,7 +72,7 @@ export function Step3Background() {
             </div>
             {b.id !== CUSTOM_BACKGROUND_ID && (
               <div className="ui text-sm mt-2.5 space-y-0.5">
-                <div><span className="text-bark">Įgūdžiai:</span> {b.skills.map((s) => glossary.skills[s].lt).join(', ') || 'pasirinktiniai'}</div>
+                <div><span className="text-bark">Įgūdžiai:</span> {b.skills.map((s) => tl(glossary.skills[s])).join(', ') || 'pasirinktiniai'}</div>
                 {(b.tools.length > 0 || b.toolChoices) && <div><span className="text-bark">Įrankiai:</span> {[...b.tools.map((t) => profLabel('tool', t)), ...(b.toolChoices ? [`+${b.toolChoices.count} pasirinktinai`] : [])].join(', ')}</div>}
                 {b.languages > 0 && <div><span className="text-bark">Kalbos:</span> +{b.languages}</div>}
               </div>
@@ -82,7 +83,7 @@ export function Step3Background() {
       />
 
       {draft.backgroundId === CUSTOM_BACKGROUND_ID && (
-        <Panel title="Sava kilmė (Custom Background)" aside={<InfoPopover title="Sava kilmė"><p>{CAMPAIGN.customBackgroundNote}</p></InfoPopover>}>
+        <Panel title={t('Sava kilmė', 'Custom Background')} aside={<InfoPopover title={t('Sava kilmė', 'Custom Background')}><p>{CAMPAIGN.customBackgroundNote}</p></InfoPopover>}>
           <label className="block mb-3"><span className="label">Pavadinimas</span>
             <input className="field mt-1" value={cb.title} onChange={(e) => update({ customBackground: { ...cb, title: e.target.value } })} placeholder="pvz. Drevių bitininkas" />
           </label>
@@ -99,7 +100,7 @@ export function Step3Background() {
           <label className="block mt-3"><span className="label">Kilmės savybė (feature), paimta iš bet kurios kilmės</span>
             <select className="field mt-1" value={cb.featureFrom} onChange={(e) => update({ customBackground: { ...cb, featureFrom: e.target.value } })}>
               <option value="">— pasirinkite —</option>
-              {BACKGROUNDS.map((b) => <option key={b.id} value={b.id}>{L(b.feature)} — {b.name.lt}</option>)}
+              {BACKGROUNDS.map((b) => <option key={b.id} value={b.id}>{L(b.feature)} — {L(b.name)}</option>)}
             </select>
           </label>
         </Panel>
@@ -109,7 +110,7 @@ export function Step3Background() {
         const featBg = BACKGROUNDS.find((b) => b.id === (draft.backgroundId === CUSTOM_BACKGROUND_ID ? cb.featureFrom : draft.backgroundId));
         return featBg ? (
           <Panel title="Kilmės savybė">
-            <AbilityCard title={L(featBg.feature)} subtitle={featBg.feature.en} source={backgroundCard(featBg)}>
+            <AbilityCard title={L(featBg.feature)} source={backgroundCard(featBg)}>
               <p>{featBg.feature.summary}</p>
             </AbilityCard>
           </Panel>
@@ -142,9 +143,9 @@ export function Step3Background() {
 
       <Panel title="Kalbos" aside={<span className={`pill ${draft.languages.length === d.agg.languageSlots ? 'pill-moss' : 'pill-amber'}`}>{draft.languages.length}/{d.agg.languageSlots} pasirinkta</span>}>
         <div className="flex flex-wrap gap-2 mb-3">
-          <span className="pill pill-moss">{NATIVE_LANGUAGE} — gimtoji</span>
+          <span className="pill pill-moss">{tl(NATIVE_LANGUAGE)} — gimtoji</span>
           {fixedLangs.map((id) => (
-            <span key={id} className="pill pill-indigo">{SECRET_LANGUAGES[id === 'druidic' ? 'druid' : id === 'thievesCant' ? 'rogue' : ''] ?? LANGUAGE_POOL.find((l) => l.id === id)?.name ?? id}</span>
+            <span key={id} className="pill pill-indigo">{languageName(id, getLang())}</span>
           ))}
         </div>
         <ChipSelect
@@ -152,7 +153,7 @@ export function Step3Background() {
           selected={draft.languages}
           max={d.agg.languageSlots}
           onChange={(v) => update({ languages: v })}
-          render={(id) => { const l = pool.find((x) => x.id === id)!; return l.note ? `${l.name} — ${l.note}` : l.name; }}
+          render={(id) => { const l = pool.find((x) => x.id === id)!; const n = languageName(id, getLang()); return l.note ? `${n} — ${l.note}` : n; }}
         />
         {!rules.fantasyLanguages && <p className="text-xs italic mt-2 text-bark">Klasikinės 5e fantastinės kalbos rodomos tik toms rasėms, kurios jas moka (visas galite įjungti „Šaltiniuose“).</p>}
       </Panel>

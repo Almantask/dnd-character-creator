@@ -29,6 +29,8 @@ const COMPONENTS: Record<string, () => React.JSX.Element> = {
 
 export default function App() {
   const hydrated = useStore((s) => s.hydrated);
+  // Re-render the whole tree on LT/EN switch so every label helper picks up the new language.
+  useStore((s) => s.lang);
   const view = useStore((s) => s.view);
   const step = useStore((s) => s.step);
   const { done, total } = useStepProgress();

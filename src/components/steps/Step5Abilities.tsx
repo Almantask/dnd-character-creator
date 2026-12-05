@@ -6,10 +6,11 @@ import { ABILITIES } from '../../data/types';
 import { fmt, mod, POINT_BUY_BUDGET, POINT_BUY_COST, pointBuySpent, roll4d6DropLowest, STANDARD_ARRAY, type Derived } from '../../engine/calculator';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { abilityLabel, Icon, InfoPopover, Meter, Panel, SourcePill, StepHeading, useLabel } from '../ui';
+import { abilityName, abilityShort, Icon, InfoPopover, Meter, Panel, SourcePill, StepHeading, useLabel } from '../ui';
 import { ChoiceList, useDerived } from './shared';
 import { featCard } from '../../data/abilities';
 import { AbilityCard, AbilityLine } from '../abilities/AbilityCard';
+import { t } from '../../i18n';
 
 const METHODS: [AbilityMethod, string, string][] = [
   ['pointBuy', 'Taškų pirkimas', '27 tšk. biudžetas'],
@@ -30,7 +31,7 @@ function recommendedOrder(primary: Ability[] = []): Ability[] {
 export function featPrereqMet(f: Feat, d: Derived, raceId: string): string | null {
   const p = f.prereq;
   if (!p) return null;
-  if (p.ability && !p.ability.abilities.some((a) => d.scores[a] >= p.ability!.min)) return `${p.ability.abilities.map((a) => abilityLabel(a).short).join(' arba ')} ≥ ${p.ability.min}`;
+  if (p.ability && !p.ability.abilities.some((a) => d.scores[a] >= p.ability!.min)) return `${p.ability.abilities.map((a) => abilityShort(a)).join(' arba ')} ≥ ${p.ability.min}`;
   if (p.spellcasting && !d.casting && d.agg.spellGrants.length === 0) return 'Reikia mokėti burti';
   if (p.armor && !d.agg.proficiencies.armor.has(p.armor)) return `Reikia ${p.armor === 'light' ? 'lengvųjų' : p.armor === 'medium' ? 'vidutinių' : 'sunkiųjų'} šarvų įgudimo`;
   if (p.races && !p.races.includes(raceId)) return 'Netinka šiai rasei';
@@ -92,10 +93,10 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
                 className={`chip num ${isPicked ? '!bg-amber !text-timber !border-ink-line' : ''}`}
                 aria-pressed={isPicked}
                 onClick={() => setPickedIdx(isPicked ? null : key)}
-                title={owner ? `Priskirta: ${abilityLabel(owner).lt}` : 'Spustelėkite, tada pasirinkite savybę apačioje'}
+                title={owner ? `Priskirta: ${abilityName(owner)}` : 'Spustelėkite, tada pasirinkite savybę apačioje'}
               >
                 <b>{v}</b>
-                {owner && <span className="text-xs opacity-80">· {abilityLabel(owner).short}</span>}
+                {owner && <span className="text-xs opacity-80">· {abilityShort(owner)}</span>}
               </button>
             );
           })}
@@ -132,7 +133,7 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
             >
               <div className="flex items-center justify-center gap-1 label">
                 <Icon name={a} size={14} className="text-bark shrink-0" />
-                <span>{abilityLabel(a).lt}</span>
+                <span>{abilityName(a)}</span>
                 {isPrimary && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
               </div>
               <select
@@ -140,14 +141,14 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
                 value={map[a] ?? ''}
                 onClick={(e) => e.stopPropagation()}
                 onChange={(e) => set(a, e.target.value)}
-                aria-label={`Pradinė reikšmė: ${abilityLabel(a).lt}`}
+                aria-label={`Pradinė reikšmė: ${abilityName(a)}`}
               >
                 <option value="">—</option>
                 {pool.map((v, i) => {
                   const owner = usedByIdx.get(String(i));
                   return (
                     <option key={i} value={i}>
-                      {v}{owner && owner !== a ? ` (${abilityLabel(owner).short})` : ''}
+                      {v}{owner && owner !== a ? ` (${abilityShort(owner)})` : ''}
                     </option>
                   );
                 })}
@@ -241,13 +242,13 @@ export function Step5Abilities() {
                   <div key={a} className="inset-scroll p-2.5 text-center flex flex-col items-center gap-1.5">
                     <div className="flex items-center justify-center gap-1 label">
                       <Icon name={a} size={14} className="text-bark shrink-0" />
-                      <span>{abilityLabel(a).lt}</span>
+                      <span>{abilityName(a)}</span>
                       {isPrimary && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
                     </div>
                     <div className="flex items-center justify-center gap-1.5">
-                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`Mažinti ${abilityLabel(a).lt}`} disabled={v <= 8} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v - 1 } })}>−</button>
+                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`Mažinti ${abilityName(a)}`} disabled={v <= 8} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v - 1 } })}>−</button>
                       <span className="display text-2xl num w-8 text-center">{v}</span>
-                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`Didinti ${abilityLabel(a).lt}`} disabled={!canInc} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v + 1 } })}>+</button>
+                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`Didinti ${abilityName(a)}`} disabled={!canInc} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v + 1 } })}>+</button>
                     </div>
                     <div className="ui text-xs text-bark num">
                       {v < 15 ? `kaina ${POINT_BUY_COST[v]} · +1: ${nextCost} tšk.` : `maks. (${POINT_BUY_COST[v]} tšk.)`}
@@ -288,7 +289,7 @@ export function Step5Abilities() {
               <label key={a} className="inset-scroll p-2.5 text-center flex flex-col gap-1.5">
                 <span className="flex items-center justify-center gap-1 label">
                   <Icon name={a} size={14} className="text-bark shrink-0" />
-                  <span>{abilityLabel(a).lt}</span>
+                  <span>{abilityName(a)}</span>
                   {primary.includes(a) && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
                 </span>
                 <input
@@ -296,7 +297,7 @@ export function Step5Abilities() {
                   min={1}
                   max={20}
                   className="field text-center num font-semibold"
-                  aria-label={`Pradinė reikšmė: ${abilityLabel(a).lt}`}
+                  aria-label={`Pradinė reikšmė: ${abilityName(a)}`}
                   value={draft.baseScores[a]}
                   onChange={(e) => update({ baseScores: { ...draft.baseScores, [a]: Math.max(1, Math.min(20, Number(e.target.value) || 1)) } })}
                 />
@@ -317,7 +318,7 @@ export function Step5Abilities() {
               <li key={a} className="inset-scroll p-3 flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 font-semibold ui text-sm">
-                    <span>{abilityLabel(a).lt}</span>
+                    <span>{abilityName(a)}</span>
                     {isPrimary && <span className="pill pill-amber">★ pagr.</span>}
                   </div>
                   <div className="ui text-xs text-bark mt-0.5 num">
@@ -359,7 +360,7 @@ export function Step5Abilities() {
                   <tr key={a} className="border-t border-ink-line/15">
                     <td className="py-2 pr-3 font-semibold">
                       <span className="inline-flex items-center gap-1.5">
-                        <span>{abilityLabel(a).lt}</span>
+                        <span>{abilityName(a)}</span>
                         {isPrimary && <span className="pill pill-amber" title="Pagrindinė klasės savybė">★ pagrindinė</span>}
                       </span>
                     </td>
@@ -385,7 +386,7 @@ export function Step5Abilities() {
         </p>
       </Panel>
 
-      <Panel title="Gyvybės (HP)" aside={<span className="display text-2xl num">{d.hpMax} GT</span>}>
+      <Panel title={t('Gyvybės', 'Hit Points')} aside={<span className="display text-2xl num">{d.hpMax} {t('GT', 'HP')}</span>}>
         <div className="flex flex-wrap gap-2 mb-3">
           <button type="button" className="chip" aria-pressed={draft.hpMode === 'average'} onClick={() => update({ hpMode: 'average' })}>
             Fiksuotas vidurkis{avgHpPerLevel ? ` (+${avgHpPerLevel}/lyg.)` : ''}
@@ -410,7 +411,7 @@ export function Step5Abilities() {
       </Panel>
 
       {d.agg.featSlots.length > 0 && (
-        <Panel title="Talentai ir savybių pagerinimai" aside={<InfoPopover title="Talentai (Feats)"><p>Pasiekę savybių pagerinimo lygį (4, 8, 12, 16, 19; kariui dar 6 ir 14, plėšikui — 10), galite vieną savybę padidinti +2, dvi savybes — po +1 arba pasirinkti talentą. Žmogaus variantas ir Sava giminė talentą gauna jau 1 lygyje.</p></InfoPopover>}>
+        <Panel title="Talentai ir savybių pagerinimai" aside={<InfoPopover title={t('Talentai', 'Feats')}><p>Pasiekę savybių pagerinimo lygį (4, 8, 12, 16, 19; kariui dar 6 ir 14, plėšikui — 10), galite vieną savybę padidinti +2, dvi savybes — po +1 arba pasirinkti talentą. Žmogaus variantas ir Sava giminė talentą gauna jau 1 lygyje.</p></InfoPopover>}>
           <div className="search-wrap max-w-xs mb-3">
             <Icon name="search" size={16} className="search-icon" />
             <input type="search" className="field" placeholder="Ieškoti talento (LT / EN)…" value={featQuery} onChange={(e) => setFeatQuery(e.target.value)} aria-label="Ieškoti talento" />
@@ -443,7 +444,7 @@ export function Step5Abilities() {
                         <select key={i} className="field !w-48" value={asi?.[i] ?? ''} aria-label={`Pagerinimas ${i + 1}`}
                           onChange={(e) => { const next = [...(asi ?? [])]; next[i] = e.target.value as Ability; setAsi(next.filter(Boolean)); }}>
                           <option value="">— +1 —</option>
-                          {ABILITIES.map((a) => <option key={a} value={a} disabled={d.scores[a] >= 20 && asi?.[i] !== a}>{abilityLabel(a).lt} ({d.scores[a]})</option>)}
+                          {ABILITIES.map((a) => <option key={a} value={a} disabled={d.scores[a] >= 20 && asi?.[i] !== a}>{abilityName(a)} ({d.scores[a]})</option>)}
                         </select>
                       ))}
                       <span className="text-xs text-bark">Dukart ta pati savybė = +2</span>
@@ -470,7 +471,7 @@ export function Step5Abilities() {
                   )}
                   {mode === 'feat' && featPick?.featId && (() => {
                     const f = FEATS.find((x) => x.id === featPick.featId);
-                    return f ? <div className="mt-2"><AbilityCard title={`✓ ${L(f.name)}`} subtitle={f.name.en} source={featCard(f)}><p>{f.summary}</p></AbilityCard></div> : null;
+                    return f ? <div className="mt-2"><AbilityCard title={`✓ ${L(f.name)}`} source={featCard(f)}><p>{f.summary}</p></AbilityCard></div> : null;
                   })()}
                 </div>
               );

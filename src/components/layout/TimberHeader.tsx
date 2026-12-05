@@ -3,13 +3,14 @@ import { PRESETS, SOURCEBOOKS, type RulesOptions } from '../../data/sourcebooks'
 import { readCharacterFile } from '../../engine/pdfActions';
 import type { Character } from '../../data/types';
 import { useStore } from '../../store/characterStore';
-import { Modal, Ornament } from '../ui';
+import { LangSwitch, Modal, Ornament } from '../ui';
+import { tl } from '../../i18n';
 
-const TOGGLES: [keyof Omit<RulesOptions, 'sources'>, string, string][] = [
-  ['customizingOrigin', 'Kilmės pritaikymas (Customizing Your Origin)', 'TCoE: rasės suteikiamus savybių padidinimus galima perskirstyti.'],
-  ['optionalClassFeatures', 'Pasirenkamos klasių savybės (Optional Class Features)', 'Papildomos klasių savybės iš TCoE.'],
-  ['earlyFirearms', 'Ankstyvieji šaunamieji ginklai', 'Pistoletas ir muškieta iš DMG — 1398 m. parakas jau žinomas.'],
-  ['fantasyLanguages', 'Fantastinės kalbos', 'Į kalbų sąrašą įtraukiamos elfų, nykštukų ir kitos kalbos.'],
+const TOGGLES: [keyof Omit<RulesOptions, 'sources'>, { lt: string; en: string }, string][] = [
+  ['customizingOrigin', { lt: 'Kilmės pritaikymas', en: 'Customizing Your Origin' }, 'TCoE: rasės suteikiamus savybių padidinimus galima perskirstyti.'],
+  ['optionalClassFeatures', { lt: 'Pasirenkamos klasių savybės', en: 'Optional Class Features' }, 'Papildomos klasių savybės iš TCoE.'],
+  ['earlyFirearms', { lt: 'Ankstyvieji šaunamieji ginklai', en: 'Early Firearms' }, 'Pistoletas ir muškieta iš DMG — 1398 m. parakas jau žinomas.'],
+  ['fantasyLanguages', { lt: 'Fantastinės kalbos', en: 'Fantasy Languages' }, 'Į kalbų sąrašą įtraukiamos elfų, nykštukų ir kitos kalbos.'],
 ];
 
 /** Shared import flow: read the PDF, then ask update/copy on UUID collision. */
@@ -59,8 +60,6 @@ export function useImport() {
 export function TimberHeader() {
   const rules = useStore((s) => s.rules);
   const setRules = useStore((s) => s.setRules);
-  const lang = useStore((s) => s.lang);
-  const setLang = useStore((s) => s.setLang);
   const view = useStore((s) => s.view);
   const setView = useStore((s) => s.setView);
   const [openRules, setOpenRules] = useState(false);
@@ -82,7 +81,7 @@ export function TimberHeader() {
           <button type="button" className={`btn ${view !== 'creator' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setView('gallery')}>Mano veikėjai</button>
           <button type="button" className="btn btn-ghost" onClick={imp.open} disabled={imp.busy}>{imp.busy ? 'Skaitoma…' : 'Importuoti PDF'}</button>
           <button type="button" className="btn btn-ghost" onClick={() => setOpenRules(true)}>⚙ Šaltiniai</button>
-          <button type="button" className="btn btn-ghost" aria-label={`Kalba: ${lang === 'lt' ? 'lietuvių' : 'anglų'}`} onClick={() => setLang(lang === 'lt' ? 'en' : 'lt')}>{lang === 'lt' ? 'LT' : 'EN'}</button>
+          <LangSwitch />
         </nav>
       </div>
       {imp.ui}
@@ -106,7 +105,7 @@ export function TimberHeader() {
           {TOGGLES.map(([k, label, hint]) => (
             <label key={k} className="flex items-start gap-2 text-sm">
               <input type="checkbox" className="mt-1" checked={rules[k]} onChange={(e) => setRules({ [k]: e.target.checked })} />
-              <span><b>{label}</b><br /><span className="text-bark">{hint}</span></span>
+              <span><b>{tl(label)}</b><br /><span className="text-bark">{hint}</span></span>
             </label>
           ))}
         </fieldset>

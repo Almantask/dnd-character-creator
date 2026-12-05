@@ -3,13 +3,14 @@ import { PRESETS, SOURCEBOOKS, type RulesOptions } from '../../data/sourcebooks'
 import { useStepProgress } from '../../hooks/useStepProgress';
 import { useViewNav } from '../../hooks/useStepNav';
 import { useStore } from '../../store/characterStore';
-import { Icon, Meter, Modal, Ornament } from '../ui';
+import { Icon, LangSwitch, Meter, Modal, Ornament } from '../ui';
+import { tl } from '../../i18n';
 
-const TOGGLES: [keyof Omit<RulesOptions, 'sources'>, string, string][] = [
-  ['customizingOrigin', 'Kilmės pritaikymas (Customizing Your Origin)', 'TCoE: rasės suteikiamus savybių padidinimus galima perskirstyti.'],
-  ['optionalClassFeatures', 'Pasirenkamos klasių savybės (Optional Class Features)', 'Papildomos klasių savybės iš TCoE.'],
-  ['earlyFirearms', 'Ankstyvieji šaunamieji ginklai', 'Pistoletas ir muškieta iš DMG — 1398 m. parakas jau žinomas.'],
-  ['fantasyLanguages', 'Fantastinės kalbos', 'Į kalbų sąrašą įtraukiamos elfų, nykštukų ir kitos kalbos.'],
+const TOGGLES: [keyof Omit<RulesOptions, 'sources'>, { lt: string; en: string }, string][] = [
+  ['customizingOrigin', { lt: 'Kilmės pritaikymas', en: 'Customizing Your Origin' }, 'TCoE: rasės suteikiamus savybių padidinimus galima perskirstyti.'],
+  ['optionalClassFeatures', { lt: 'Pasirenkamos klasių savybės', en: 'Optional Class Features' }, 'Papildomos klasių savybės iš TCoE.'],
+  ['earlyFirearms', { lt: 'Ankstyvieji šaunamieji ginklai', en: 'Early Firearms' }, 'Pistoletas ir muškieta iš DMG — 1398 m. parakas jau žinomas.'],
+  ['fantasyLanguages', { lt: 'Fantastinės kalbos', en: 'Fantasy Languages' }, 'Į kalbų sąrašą įtraukiamos elfų, nykštukų ir kitos kalbos.'],
 ];
 
 function LegendMeter() {
@@ -68,7 +69,7 @@ function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
             <label key={k} className="setting-row text-sm">
               <input type="checkbox" className="mt-0.5" checked={rules[k]} onChange={(e) => setRules({ [k]: e.target.checked })} />
               <span className="min-w-0">
-                <b className="block leading-snug">{label}</b>
+                <b className="block leading-snug">{tl(label)}</b>
                 <span className="text-bark text-xs block mt-0.5">{hint}</span>
               </span>
             </label>
@@ -81,8 +82,6 @@ function RulesModal({ open, onClose }: { open: boolean; onClose: () => void }) {
 }
 
 export function TopBar() {
-  const lang = useStore((s) => s.lang);
-  const setLang = useStore((s) => s.setLang);
   const view = useStore((s) => s.view);
   const goView = useViewNav();
   const [openRules, setOpenRules] = useState(false);
@@ -107,9 +106,7 @@ export function TopBar() {
           <button type="button" className="btn btn-hud icon-btn max-sm:!min-w-[2.5rem] max-sm:!min-h-[2.5rem]" aria-label="Nustatymai: šaltiniai ir taisyklės" title="Nustatymai: šaltiniai ir taisyklės" onClick={() => setOpenRules(true)}>
             <Icon name="settings" size={18} />
           </button>
-          <button type="button" className="btn btn-hud icon-btn num max-sm:!min-w-[2.5rem] max-sm:!min-h-[2.5rem]" aria-label={`Kalba: ${lang === 'lt' ? 'lietuvių' : 'anglų'}`} title={`Kalba: ${lang === 'lt' ? 'lietuvių' : 'anglų'}`} onClick={() => setLang(lang === 'lt' ? 'en' : 'lt')}>
-            {lang === 'lt' ? 'LT' : 'EN'}
-          </button>
+          <LangSwitch />
         </nav>
       </div>
       {view === 'creator' && <MobileProgressLine />}

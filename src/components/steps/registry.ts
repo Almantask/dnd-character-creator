@@ -6,6 +6,7 @@ import { backgroundLabel, deityLabel } from '../../engine/character';
 import { findDuplicates } from '../../engine/proficiencies';
 import { validateSpells } from '../../engine/spellcasting';
 import { RACE_BY_ID } from '../../data/races';
+import { tl } from '../../i18n';
 
 export interface StepDef {
   id: string;
@@ -24,16 +25,16 @@ export const STEPS: StepDef[] = [
   {
     id: 'race', title: 'Kraštas ir rasė', short: 'Rasė', visible: () => true,
     missing: (c, d) => [...(c.homeland ? [] : ['Pasirinkite kraštą']), ...pendingMissing(d, ['race'])],
-    summary: (c) => RACE_BY_ID[c.raceId]?.name.lt ?? '',
+    summary: (c) => tl(RACE_BY_ID[c.raceId]?.name),
   },
   {
     id: 'class', title: 'Klasė ir lygis', short: 'Klasė', visible: () => true,
     missing: (c, d) => {
       const cls = CLASS_BY_ID[c.classId];
       if (!cls) return ['Pasirinkite klasę'];
-      return [...(c.level >= cls.subclassLevel && !c.subclassByClass[cls.id] ? [`Pasirinkite ${cls.subclassLabel.lt}`] : []), ...pendingMissing(d, ['class', 'subclass'])];
+      return [...(c.level >= cls.subclassLevel && !c.subclassByClass[cls.id] ? [`Pasirinkite ${tl(cls.subclassLabel)}`] : []), ...pendingMissing(d, ['class', 'subclass'])];
     },
-    summary: (c) => (CLASS_BY_ID[c.classId] ? `${CLASS_BY_ID[c.classId].name.lt} ${c.level}` : ''),
+    summary: (c) => (CLASS_BY_ID[c.classId] ? `${tl(CLASS_BY_ID[c.classId].name)} ${c.level}` : ''),
   },
   {
     id: 'background', title: 'Kilmė ir kalbos', short: 'Kilmė', visible: () => true,
@@ -43,7 +44,7 @@ export const STEPS: StepDef[] = [
       ...findDuplicates(d.agg, c).filter((x) => !x.replacement).map((x) => `Pakeiskite pasikartojantį: ${x.id}`),
       ...(c.languages.length < d.agg.languageSlots ? [`Kalbos: ${c.languages.length}/${d.agg.languageSlots}`] : []),
     ],
-    summary: (c) => backgroundLabel(c).split(' (')[0],
+    summary: (c) => backgroundLabel(c),
   },
   { id: 'faith', title: 'Tikėjimas', short: 'Tikėjimas', visible: () => true, missing: (c) => (c.deitySlug ? [] : ['Pasirinkite tikėjimą']), summary: (c) => deityLabel(c) },
   {
@@ -58,7 +59,7 @@ export const STEPS: StepDef[] = [
   {
     id: 'alignment', title: 'Pasaulėžiūra', short: 'Pasaulėžiūra', visible: () => true,
     missing: (c) => (c.alignment ? [] : ['Pasirinkite pasaulėžiūrą']),
-    summary: (c) => (c.alignment ? glossary.alignments[c.alignment as Alignment].lt : ''),
+    summary: (c) => (c.alignment ? tl(glossary.alignments[c.alignment as Alignment]) : ''),
   },
   {
     id: 'spells', title: 'Burtai', short: 'Burtai', visible: (_c, d) => d.castsSpells,

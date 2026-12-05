@@ -6,12 +6,13 @@ import { searchBy } from '../../engine/search';
 import { bonusSpells, preparedPool, spellRows, type CastingInfo } from '../../engine/spellcasting';
 import { useStore } from '../../store/characterStore';
 import { AbilityRow } from '../abilities/AbilityCard';
-import { Spellbook } from '../spells/Spellbook';
-import { Counter, Icon, Modal, SCHOOL_ICON, abilityLabel, useLabel } from '../ui';
+import { Spellbook, type SpellbookTab } from '../spells/Spellbook';
+import { Counter, Icon, Modal, SCHOOL_ICON, abilityName, abilityShort, useLabel } from '../ui';
 import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
 import { CORE_HELP } from './statHelp';
 import { useDiceRoll } from './DiceRollLog';
 import { useStatTip } from './StatTip';
+import { t } from '../../i18n';
 
 const MODEL_LT: Record<string, string> = {
   known: 'Žinomi burtai',
@@ -106,23 +107,23 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
             type="button"
             className="sheet-spell-stat sheet-rollable"
             disabled={!casting}
-            onClick={() => casting && dice?.rollD20(`Burtų savybė (${abilityLabel(casting.sc.ability).short})`, d.mods[casting.sc.ability], 'Burtų patikrinimas')}
+            onClick={() => casting && dice?.rollD20(`Burtų savybė (${abilityShort(casting.sc.ability)})`, d.mods[casting.sc.ability], 'Burtų patikrinimas')}
             {...tip({
               ...CORE_HELP.spellAbility,
-              detail: casting ? `${abilityLabel(casting.sc.ability).lt}: modifikatorius ${fmt(d.mods[casting.sc.ability])}` : undefined,
+              detail: casting ? `${abilityName(casting.sc.ability)}: modifikatorius ${fmt(d.mods[casting.sc.ability])}` : undefined,
             })}
           >
             <div className="display text-xl font-bold">
-              {casting ? abilityLabel(casting.sc.ability).short : '—'}
+              {casting ? abilityShort(casting.sc.ability) : '—'}
             </div>
-            {casting && <div className="ui text-[0.66rem] sheet-muted">{abilityLabel(casting.sc.ability).lt}</div>}
+            {casting && <div className="ui text-[0.66rem] sheet-muted">{abilityName(casting.sc.ability)}</div>}
             <div className="sheet-caption">Burtų savybė</div>
           </button>
           <div
             className="sheet-spell-stat"
             {...tip({
               ...CORE_HELP.spellDc,
-              detail: casting ? `8 + ${d.pb} (ĮP) + ${d.mods[casting.sc.ability]} (${abilityLabel(casting.sc.ability).short}) = ${casting.dc}` : undefined,
+              detail: casting ? `8 + ${d.pb} (ĮP) + ${d.mods[casting.sc.ability]} (${abilityShort(casting.sc.ability)}) = ${casting.dc}` : undefined,
             })}
           >
             <div className="display text-2xl font-bold num">{casting ? casting.dc : '—'}</div>
@@ -135,7 +136,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
             onClick={() => casting && dice?.rollD20(casting.label, casting.attack, 'Burtų ataka')}
             {...tip({
               ...CORE_HELP.spellAttack,
-              detail: casting ? `Metimas: d20 ${fmt(casting.attack)} (${d.pb} ĮP + ${d.mods[casting.sc.ability]} ${abilityLabel(casting.sc.ability).short})` : undefined,
+              detail: casting ? `Metimas: d20 ${fmt(casting.attack)} (${d.pb} ĮP + ${d.mods[casting.sc.ability]} ${abilityShort(casting.sc.ability)})` : undefined,
             })}
           >
             <div className="display text-2xl font-bold num">{casting ? fmt(casting.attack) : '—'}</div>
@@ -191,7 +192,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
               >
                 <span className="sheet-spell-level-num num">{lvl}</span>
                 <div className="sheet-spell-level-meta">
-                  <span>{lvl === 0 ? 'Triukai (Cantrips)' : `${lvl} lygio burtai`}</span>
+                  <span>{lvl === 0 ? t('Triukai', 'Cantrips') : `${lvl} lygio burtai`}</span>
                   {lvl > 0 && slotMax > 0 && !pact && (
                     <span className="inline-flex items-center gap-1.5">
                       <span className="text-[0.68rem] sheet-muted num">Lizdai: {slotMax - spent}/{slotMax}</span>
@@ -282,25 +283,26 @@ function PreparedSpellsModal({ c, d, casting, open, onClose }: {
   const sel = c.spellsByClass[casting.classId] ?? EMPTY_SEL;
   const [draftPrepared, setDraftPrepared] = useState<string[]>(sel.prepared);
   const [q, setQ] = useState('');
-  const [level, setLevel] = useState<number | 'all'>('all');
+  const [level, setLevel] = useState<number>(1);
   const [school, setSchool] = useState<SpellSchool | 'all'>('all');
 
   const pool = useMemo(() => preparedPool(c, casting, d.agg), [c, casting, d.agg]);
   const cap = casting.prepared ?? 0;
-  const effectiveLevel = typeof level === 'number' && level > casting.maxSpellLevel ? 'all' : level;
+  const effectiveLevel = Math.min(level, Math.max(1, casting.maxSpellLevel));
 
   const filtered = useMemo(
     () =>
       searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary])
-        .filter((s) => effectiveLevel === 'all' || s.level === effectiveLevel)
+        .filter((s) => s.level === effectiveLevel)
         .sort((a, b) => a.level - b.level || a.name.lt.localeCompare(b.name.lt, 'lt')),
     [pool, q, effectiveLevel],
   );
 
   const selectedSet = new Set(draftPrepared);
-  const levelTabs = Array.from({ length: casting.maxSpellLevel }, (_, i) => i + 1).map((lvl) => ({
-    level: lvl,
-    count: pool.filter((s) => s.level === lvl && selectedSet.has(s.id)).length,
+  const tabs: SpellbookTab[] = Array.from({ length: casting.maxSpellLevel }, (_, i) => i + 1).map((lvl) => ({
+    id: String(lvl),
+    label: `${lvl} lyg.`,
+    have: pool.filter((s) => s.level === lvl && selectedSet.has(s.id)).length,
   }));
 
   const toggle = (id: string) => {
@@ -360,14 +362,11 @@ function PreparedSpellsModal({ c, d, casting, open, onClose }: {
           onToggle={toggle}
           school={school}
           onSchool={setSchool}
-          tabs={[{ id: 'prepared', label: 'Paruošti', have: draftPrepared.length, need: cap }]}
-          activeTab="prepared"
-          onTab={() => {}}
-          levelTabs={levelTabs}
-          activeLevel={effectiveLevel}
-          onLevel={setLevel}
-          heading={<>Paruošti{typeof effectiveLevel === 'number' ? ` · L${effectiveLevel}` : ''} <span className="num">{draftPrepared.length}/{cap}</span></>}
-          emptyText={casting.spellbookSize ? 'Burtų knygoje nėra burtų.' : 'Nieko nerasta.'}
+          tabs={tabs}
+          activeTab={String(effectiveLevel)}
+          onTab={(id) => setLevel(Number(id))}
+          heading={<>Paruošti · L{effectiveLevel} <span className="num">{draftPrepared.length}/{cap}</span></>}
+          emptyText={casting.spellbookSize ? 'Burtų knygoje šio lygio burtų nėra.' : 'Nieko nerasta.'}
         />
       </div>
     </Modal>

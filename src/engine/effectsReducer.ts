@@ -11,6 +11,7 @@ import type {
   Ability, Character, ChoiceEffect, Class, EffectOrigin, FeatureOption, Label, ProficiencyKind, Race, ResetOn, Subclass,
 } from '../data/types';
 import { ABILITIES } from '../data/types';
+import { tl } from '../i18n';
 
 export interface PendingChoice {
   key: string;
@@ -182,7 +183,7 @@ function apply(ctx: Ctx, effects: ChoiceEffect[], origin: EffectOrigin, source: 
         agg.pending.push({ key, origin, source, effect: e, selected });
         for (const optId of selected) {
           const option: FeatureOption | undefined = e.options.find((o) => o.id === optId);
-          if (option?.effects) apply(ctx, option.effects, origin, `${source} · ${option.name.lt}`, scope);
+          if (option?.effects) apply(ctx, option.effects, origin, `${source} · ${tl(option.name)}`, scope);
         }
         break;
       }
@@ -248,12 +249,12 @@ export function reduceEffects(c: Character): Aggregate {
 
   // Race
   const race = RACE_BY_ID[c.raceId];
-  if (race) apply(ctx, raceEffects(c, race), 'race', race.name.lt, 'race:');
+  if (race) apply(ctx, raceEffects(c, race), 'race', tl(race.name), 'race:');
 
   // Class
   const cls = CLASS_BY_ID[c.classId];
   if (cls) {
-    const src = cls.name.lt;
+    const src = tl(cls.name);
     apply(ctx, [
       { type: 'proficiencyGrant', kind: 'save', ids: cls.saves },
       { type: 'proficiencyGrant', kind: 'armor', ids: cls.armor },
@@ -262,16 +263,16 @@ export function reduceEffects(c: Character): Aggregate {
       { type: 'proficiencyChoice', id: 'skills', kind: 'skill', count: cls.skillChoices.count, from: cls.skillChoices.from },
     ], 'class', src, `class:${cls.id}:`);
     for (const feat of cls.features.filter((f) => f.level <= c.level)) {
-      if (feat.effects) apply(ctx, feat.effects, 'class', `${src} ${feat.level}: ${feat.name.lt}`, `class:${cls.id}:`);
+      if (feat.effects) apply(ctx, feat.effects, 'class', `${src} ${feat.level}: ${tl(feat.name)}`, `class:${cls.id}:`);
     }
     const sub = activeSubclass(c, cls);
     if (sub) {
       for (const feat of sub.features.filter((f) => f.level <= c.level)) {
-        if (feat.effects) apply(ctx, feat.effects, 'subclass', `${sub.name.lt}: ${feat.name.lt}`, `subclass:${sub.id}:`);
+        if (feat.effects) apply(ctx, feat.effects, 'subclass', `${tl(sub.name)}: ${tl(feat.name)}`, `subclass:${sub.id}:`);
       }
       if (sub.bonusSpells && cls.id !== 'warlock') {
         const spells = sub.bonusSpells.filter((b) => b.level <= c.level).flatMap((b) => b.spells);
-        if (spells.length) agg.spellGrants.push({ spells, mode: 'alwaysPrepared', origin: 'subclass', source: sub.name.lt });
+        if (spells.length) agg.spellGrants.push({ spells, mode: 'alwaysPrepared', origin: 'subclass', source: tl(sub.name) });
       }
     }
   }
@@ -295,7 +296,7 @@ export function reduceEffects(c: Character): Aggregate {
         ...(bg.effects ?? []),
       ];
       if (bg.toolChoices) effects.push({ type: 'proficiencyChoice', id: 'tools', kind: 'tool', count: bg.toolChoices.count, from: bg.toolChoices.from });
-      apply(ctx, effects, 'background', bg.name.lt, 'background:');
+      apply(ctx, effects, 'background', tl(bg.name), 'background:');
     }
   }
 
@@ -304,7 +305,7 @@ export function reduceEffects(c: Character): Aggregate {
   for (const { slotId, featId } of c.feats) {
     const feat = FEAT_BY_ID[featId];
     if (!feat || !slotIds.has(slotId)) continue;
-    apply(ctx, feat.effects, 'feat', feat.name.lt, `feat:${slotId}:`);
+    apply(ctx, feat.effects, 'feat', tl(feat.name), `feat:${slotId}:`);
   }
   for (const [slotId, abilities] of Object.entries(c.asiPicks)) {
     if (!slotIds.has(slotId) || c.feats.some((f) => f.slotId === slotId)) continue;

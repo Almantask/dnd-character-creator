@@ -4,7 +4,7 @@ import type { Class } from '../../data/types';
 import { DEITY_BY_SLUG } from '../../data/deities';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
-import { abilityLabel, CLASS_ICON, Icon, InfoPopover, Panel, SourcePill, StepHeading, toolLabel, useLabel } from '../ui';
+import { abilityName, abilityShort, CLASS_ICON, Icon, InfoPopover, Panel, SourcePill, StepHeading, toolLabel, useLabel } from '../ui';
 import { ChoiceList, LoreBox } from './shared';
 import { featureCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
@@ -43,9 +43,9 @@ export function Step2Class() {
         onSelect={(id) => update({ classId: id })}
         renderAction={(c) => (
           <InfoPopover title={L(c.name)}>
-            <p><b>Gelbėjimosi metimai:</b> {c.saves.map((a) => abilityLabel(a).lt).join(', ')}</p>
-            <p><b>Šarvai:</b> {c.armor.map((a) => toolLabel(a).lt).join(', ') || '—'}</p>
-            <p><b>Ginklai:</b> {c.weapons.map((w) => toolLabel(w).lt).join(', ')}</p>
+            <p><b>Gelbėjimosi metimai:</b> {c.saves.map((a) => abilityName(a)).join(', ')}</p>
+            <p><b>Šarvai:</b> {c.armor.map((a) => L(toolLabel(a))).join(', ') || '—'}</p>
+            <p><b>Ginklai:</b> {c.weapons.map((w) => L(toolLabel(w))).join(', ')}</p>
             <p><b>{L(c.subclassLabel)}</b> nuo {c.subclassLevel} lygio.</p>
           </InfoPopover>
         )}
@@ -64,7 +64,7 @@ export function Step2Class() {
             </div>
             <dl className="ui text-sm mt-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
               <dt className="text-bark">Gyvybės k.</dt><dd className="num font-medium">d{c.hitDie}</dd>
-              <dt className="text-bark">Pagrindinė</dt><dd className="font-medium">{c.primary.map((a) => abilityLabel(a).short).join(' / ')}</dd>
+              <dt className="text-bark">Pagrindinė</dt><dd className="font-medium">{c.primary.map((a) => abilityShort(a)).join(' / ')}</dd>
               <dt className="text-bark">Įgūdžiai</dt><dd className="num font-medium">renkatės {c.skillChoices.count}</dd>
             </dl>
             {c.lore && <div className="mt-auto pt-2"><LoreBox archetype={c.lore.archetype} /></div>}
@@ -93,7 +93,7 @@ export function Step2Class() {
                     {s.deitySynergy && (
                       <div className="text-xs mt-1 text-moss">Dievai: {s.deitySynergy.map((d) => DEITY_BY_SLUG[d]?.name ?? d).join(', ')}</div>
                     )}
-                    <div className="text-xs mt-1 text-bark">{s.features.filter((f) => f.level <= Math.max(draft.level, cls.subclassLevel)).map((f) => `${f.level}: ${f.name.lt}`).join(' · ')}</div>
+                    <div className="text-xs mt-1 text-bark">{s.features.filter((f) => f.level <= Math.max(draft.level, cls.subclassLevel)).map((f) => `${f.level}: ${L(f.name)}`).join(' · ')}</div>
                   </button>
                 );
               })}

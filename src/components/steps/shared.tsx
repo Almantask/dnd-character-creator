@@ -7,7 +7,8 @@ import { derive } from '../../engine/calculator';
 import type { PendingChoice } from '../../engine/effectsReducer';
 import { heldElsewhere } from '../../engine/proficiencies';
 import { useStore } from '../../store/characterStore';
-import { ChipSelect, InfoPopover, skillLabel, toolLabel, useLabel } from '../ui';
+import { ChipSelect, InfoPopover, abilityName, skillLabel, toolLabel, useLabel } from '../ui';
+import { t, tl } from '../../i18n';
 import { ARTISAN_TOOLS, GAMING_TOOLS, INSTRUMENT_TOOLS } from '../../data/backgrounds';
 import { MARTIAL_WEAPONS, SIMPLE_WEAPONS, ITEM_BY_ID } from '../../data/equipment';
 import { optionCard, spellCard } from '../../data/abilities';
@@ -15,7 +16,8 @@ import { AbilityCard, AbilityLine, AbilityRow } from '../abilities/AbilityCard';
 
 export function useDerived() {
   const draft = useStore((s) => s.draft);
-  return useMemo(() => derive(draft), [draft]);
+  const lang = useStore((s) => s.lang);
+  return useMemo(() => derive(draft), [draft, lang]);
 }
 
 const ALL_SKILLS = Object.keys(glossary.skills);
@@ -30,11 +32,10 @@ function optionsFor(kind: ProficiencyKind, from?: string[]): string[] {
 }
 
 export function profLabel(kind: ProficiencyKind, id: string): string {
-  if (kind === 'skill') return skillLabel(id) ? `${skillLabel(id).lt} (${skillLabel(id).en})` : id;
-  if (kind === 'weapon') return ITEM_BY_ID[id]?.name.lt ?? toolLabel(id).lt;
-  if (kind === 'save') return glossary.abilities[id as Ability]?.lt ?? id;
-  const t = toolLabel(id);
-  return t.lt === t.en ? t.lt : `${t.lt} (${t.en})`;
+  if (kind === 'skill') return skillLabel(id) ? tl(skillLabel(id)) : id;
+  if (kind === 'weapon') return ITEM_BY_ID[id] ? tl(ITEM_BY_ID[id].name) : tl(toolLabel(id));
+  if (kind === 'save') return glossary.abilities[id as Ability] ? tl(glossary.abilities[id as Ability]) : id;
+  return tl(toolLabel(id));
 }
 
 export function isChoiceComplete(p: PendingChoice): boolean {
@@ -73,7 +74,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
                 max={e.count}
                 onChange={(v) => setChoice(p.key, v)}
                 disabled={(a) => p.key.endsWith('flex1') && (d.agg.pending.find((x) => x.key === 'race:flex2')?.selected.includes(a) ?? false)}
-                render={(a) => `${glossary.abilities[a as Ability].lt} (${glossary.abilities[a as Ability].short})`}
+                render={(a) => abilityName(a as Ability)}
               />
             </div>
           );
@@ -86,7 +87,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
           const otherExpertise = e.type === 'expertiseChoice' ? new Set([...d.agg.expertise].filter((x) => !p.selected.includes(x))) : new Set<string>();
           return (
             <div key={p.key}>
-              {head(e.type === 'expertiseChoice' ? 'Meistriškumas (Expertise)' : kind === 'skill' ? 'Įgūdžiai (Skills)' : kind === 'tool' ? 'Įrankiai (Tools)' : 'Ginklai')}
+              {head(e.type === 'expertiseChoice' ? t('Meistriškumas', 'Expertise') : kind === 'skill' ? t('Įgūdžiai', 'Skills') : kind === 'tool' ? t('Įrankiai', 'Tools') : t('Ginklai', 'Weapons'))}
               <ChipSelect
                 options={options}
                 selected={p.selected}
@@ -137,7 +138,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
           const list = SPELLS.filter((s) => s.level === e.level && (!p.spellClass || s.classes.includes(p.spellClass)) && (!e.schools || e.schools.includes(s.school)));
           return (
             <div key={p.key}>
-              {head(e.level === 0 ? 'Triukas (Cantrip)' : `${e.level} lygio burtas`)}
+              {head(e.level === 0 ? t('Triukas', 'Cantrip') : `${e.level} lygio burtas`)}
               {!p.spellClass && e.fromClass?.startsWith('$') ? (
                 <p className="text-sm italic text-bark">Pirmiausia pasirinkite klasę aukščiau.</p>
               ) : (

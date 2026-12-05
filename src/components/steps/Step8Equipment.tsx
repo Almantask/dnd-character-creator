@@ -9,19 +9,21 @@ import { fmt } from '../../engine/calculator';
 import { buildStartingInventory, uid } from '../../engine/character';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { Icon, InfoPopover, Panel, StepHeading } from '../ui';
+import { Icon, InfoPopover, Panel, StepHeading, coinShort } from '../ui';
 import { useDerived } from './shared';
 import { weaponCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
+import { getLang, t, tl } from '../../i18n';
 
 const ANY: Record<string, string[]> = {
   'any:simple': SIMPLE_WEAPONS, 'any:martial': MARTIAL_WEAPONS, 'any:simpleMelee': SIMPLE_MELEE, 'any:martialMelee': MARTIAL_MELEE,
 };
 
-export const itemName = (item: Item) => (item.alias1398 ? `${item.alias1398} (${item.name.en})` : `${item.name.lt} (${item.name.en})`);
+/** Item name in the active language; LT prefers the 1398 campaign alias. */
+export const itemName = (item: Item) => (getLang() === 'lt' ? item.alias1398 ?? item.name.lt : item.name.en);
 
 export function coinsToText(c: { cp: number; sp: number; gp: number }) {
-  return `${c.gp} ${CURRENCY.gp.short} · ${c.sp} ${CURRENCY.sp.short} · ${c.cp} ${CURRENCY.cp.short}`;
+  return `${c.gp} ${coinShort('gp')} · ${c.sp} ${coinShort('sp')} · ${c.cp} ${coinShort('cp')}`;
 }
 
 function splitCp(total: number) {
@@ -82,7 +84,7 @@ export function Step8Equipment() {
     <div className="space-y-5">
       <StepHeading title="8. Įranga ir monetos" subtitle="Auksinai, grašiai ir denarai — Vytauto laikų pinigai">
         <InfoPopover title="LDK pinigai ir 5e atitikmenys">
-          <p>1 Auksinas (GP) = 10 Grašių (SP) = 100 Denarų (CP).</p>
+          <p>{t('1 Auksinas = 10 Grašių = 100 Denarų.', '1 GP = 10 SP = 100 CP.')}</p>
           <p>Denaras — kasdienė duona ar bokalas; Grašis — soti vakarienė; Auksinas — pirklių ir bajorų pinigas.</p>
         </InfoPopover>
       </StepHeading>
@@ -99,7 +101,7 @@ export function Step8Equipment() {
       )}
 
       {draft.equipmentMode === 'bundle' && cls && (
-        <Panel title={`${cls.name.lt}: pradinė įranga`}>
+        <Panel title={`${tl(cls.name)}: pradinė įranga`}>
           <div className="space-y-3">
             {cls.startingEquipment.choices.map((group, gi) => (
               <fieldset key={gi} className="inset-scroll p-3 space-y-1.5">
@@ -127,7 +129,7 @@ export function Step8Equipment() {
                 </select>
               ) : `${it.qty ? `${it.qty}× ` : ''}${itemName(ITEM_BY_ID[it.id])}`).reduce<ReactNode[]>((acc, x, i) => (i ? [...acc, ', ', x] : [x]), [])}</p>
             )}
-            {bg && <p className="text-sm"><span className="label">Kilmės rinkinys ({bg.name.lt}):</span> {bg.equipment.map((e) => e.label ?? ITEM_BY_ID[e.id]?.name.lt).join(', ')} + {bg.gold} auks.</p>}
+            {bg && <p className="text-sm"><span className="label">Kilmės rinkinys ({tl(bg.name)}):</span> {bg.equipment.map((e) => e.label ?? (ITEM_BY_ID[e.id] ? itemName(ITEM_BY_ID[e.id]) : e.id)).join(', ')} + {bg.gold} {coinShort('gp')}</p>}
             <button type="button" className="btn btn-primary" onClick={applyBundle}>Sudėti į inventorių</button>
           </div>
         </Panel>
@@ -135,7 +137,7 @@ export function Step8Equipment() {
 
       {draft.equipmentMode === 'wealth' && cls && (
         <Panel title="Pradiniai auksinai ir turgus">
-          <p className="mb-3 text-sm">{cls.name.lt}: <b className="num">{cls.startingWealth.dice} × {cls.startingWealth.multiplier}</b> auksinų.</p>
+          <p className="mb-3 text-sm">{tl(cls.name)}: <b className="num">{cls.startingWealth.dice} × {cls.startingWealth.multiplier}</b> auksinų.</p>
           <div className="flex flex-wrap gap-2 mb-4">
             <button type="button" className="btn btn-primary" onClick={() => rollWealth(false)}>🎲 Mesti</button>
             <button type="button" className="btn btn-dark" onClick={() => rollWealth(true)}>Vidurkis</button>
@@ -165,7 +167,7 @@ export function Step8Equipment() {
                   return (
                     <tr key={i.id} className="border-t border-ink-line/20">
                       <td className="py-2 pr-2">{itemName(i)}</td>
-                      <td className="ui num whitespace-nowrap px-2">{i.cost.amount} {CURRENCY[i.cost.unit].short}</td>
+                      <td className="ui num whitespace-nowrap px-2">{i.cost.amount} {coinShort(i.cost.unit)}</td>
                       <td className="text-right py-1"><button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" disabled={!affordable} onClick={() => buy(i)}>Pirkti</button></td>
                     </tr>
                   );
@@ -179,7 +181,7 @@ export function Step8Equipment() {
       <Panel title="Inventorius" aside={<span className="ui font-bold num">{coinsToText(draft.coins)}</span>}>
         <div className="grid grid-cols-3 gap-2.5 mb-4 max-w-md">
           {(['gp', 'sp', 'cp'] as const).map((k) => (
-            <label key={k} className="ui text-xs">{CURRENCY[k].plural} ({CURRENCY[k].en})
+            <label key={k} className="ui text-xs">{tl({ lt: CURRENCY[k].plural, en: CURRENCY[k].en })}
               <input type="number" min={0} className="field mt-1 num" value={draft.coins[k]} onChange={(e) => update({ coins: { ...draft.coins, [k]: Math.max(0, Number(e.target.value) || 0) } })} />
             </label>
           ))}

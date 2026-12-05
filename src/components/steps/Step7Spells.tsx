@@ -4,16 +4,17 @@ import type { Spell, SpellSchool, SpellSelection } from '../../data/types';
 import { bonusSpells, preparedPool, selectableSpells, validateSpells } from '../../engine/spellcasting';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { Counter, Icon, InfoPopover, Panel, StepHeading, useLabel } from '../ui';
-import { Spellbook } from '../spells/Spellbook';
+import { Counter, Icon, InfoPopover, Panel, StepHeading, abilityShort, useLabel } from '../ui';
+import { Spellbook, type SpellbookTab } from '../spells/Spellbook';
 import { useDerived } from './shared';
 import { spellCard } from '../../data/abilities';
 import { AbilityLine, AbilityPopover } from '../abilities/AbilityCard';
+import { tl } from '../../i18n';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const EMPTY: SpellSelection = { cantrips: [], known: [], spellbook: [], prepared: [] };
 
-type Tab = 'cantrips' | 'known' | 'spellbook' | 'prepared';
+type Tab = 'cantrips' | 'known' | 'spellbook' | `prepared:${number}`;
 
 export function Step7Spells() {
   const draft = useStore((s) => s.draft);
@@ -21,16 +22,28 @@ export function Step7Spells() {
   const d = useDerived();
   const info = d.casting;
   const sel = info ? draft.spellsByClass[info.classId] ?? EMPTY : EMPTY;
-  const tabs: { id: Tab; label: string; have: number; need: number }[] = [];
+  const tabs: SpellbookTab[] = [];
   if (info) {
     const v = validateSpells(draft, info);
     if (info.cantrips > 0) tabs.push({ id: 'cantrips', label: 'Triukai', have: v.cantrips.have, need: v.cantrips.need });
     if (info.known !== undefined && info.maxSpellLevel > 0 && v.known) tabs.push({ id: 'known', label: 'Žinomi', have: v.known.have, need: v.known.need });
     if (info.spellbookSize !== undefined && v.spellbook) tabs.push({ id: 'spellbook', label: 'Burtų knyga', have: v.spellbook.have, need: v.spellbook.need });
-    if (info.prepared !== undefined && info.maxSpellLevel > 0 && v.prepared) tabs.push({ id: 'prepared', label: 'Paruošti', have: v.prepared.have, need: v.prepared.need });
+    if (info.prepared !== undefined && info.maxSpellLevel > 0 && v.prepared) {
+      const preparedSet = new Set(sel.prepared);
+      const prepPool = preparedPool(draft, info, d.agg);
+      for (let lvl = 1; lvl <= info.maxSpellLevel; lvl++) {
+        tabs.push({
+          id: `prepared:${lvl}`,
+          label: `Paruošti L${lvl}`,
+          have: prepPool.filter((s) => s.level === lvl && preparedSet.has(s.id)).length,
+        });
+      }
+    }
   }
-  const [tab, setTab] = useState<Tab>(tabs[0]?.id ?? 'cantrips');
-  const activeTab = tabs.some((t) => t.id === tab) ? tab : tabs[0]?.id;
+  const [tab, setTab] = useState<Tab>((tabs[0]?.id as Tab) ?? 'cantrips');
+  const activeTab = (tabs.some((t) => t.id === tab) ? tab : tabs[0]?.id) as Tab | undefined;
+  const isPreparedTab = activeTab?.startsWith('prepared:') ?? false;
+  const preparedLevel = isPreparedTab ? Number(activeTab!.split(':')[1]) : null;
   const [q, setQ] = useState('');
   const [level, setLevel] = useState<number | 'all'>('all');
   const [school, setSchool] = useState<SpellSchool | 'all'>('all');
@@ -42,15 +55,15 @@ export function Step7Spells() {
   const pool: Spell[] = useMemo(() => {
     if (!info || !activeTab) return [];
     if (activeTab === 'cantrips') return selectableSpells(info, 'cantrip');
-    if (activeTab === 'prepared') return preparedPool(draft, info, d.agg);
+    if (activeTab.startsWith('prepared:')) return preparedPool(draft, info, d.agg);
     return selectableSpells(info, 'leveled');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [info?.classId, info?.maxSpellLevel, activeTab, sel.spellbook.join()]);
 
-  const effectiveLevel = !info || activeTab === 'cantrips' || (typeof level === 'number' && level > info.maxSpellLevel) ? 'all' : level;
+  const effectiveLevel = !info || activeTab === 'cantrips' || isPreparedTab || (typeof level === 'number' && level > info.maxSpellLevel) ? 'all' : level;
 
   const filtered = searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary])
-    .filter((s) => effectiveLevel === 'all' || s.level === effectiveLevel)
+    .filter((s) => (isPreparedTab ? s.level === preparedLevel : effectiveLevel === 'all' || s.level === effectiveLevel))
     .filter((s) => flag === 'all' || (flag === 'conc' ? s.concentration : s.ritual))
     .filter((s) => time === 'all' || s.castingTime === time)
     .sort((a, b) => a.level - b.level || a.name.lt.localeCompare(b.name.lt, 'lt'));
@@ -77,15 +90,8 @@ export function Step7Spells() {
     update((c) => ({ spellsByClass: { ...c.spellsByClass, [info.classId]: next } }));
   };
 
-  const hasFilters = q !== '' || effectiveLevel !== 'all' || school !== 'all' || flag !== 'all' || time !== 'all';
+  const hasFilters = q !== '' || (!isPreparedTab && effectiveLevel !== 'all') || school !== 'all' || flag !== 'all' || time !== 'all';
   const clearFilters = () => { setQ(''); setLevel('all'); setSchool('all'); setFlag('all'); setTime('all'); };
-  const preparedSet = new Set(sel.prepared);
-  const levelTabs = activeTab === 'prepared' && info.maxSpellLevel > 0
-    ? Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((lvl) => ({
-        level: lvl,
-        count: pool.filter((s) => s.level === lvl && preparedSet.has(s.id)).length,
-      }))
-    : undefined;
 
   return (
     <div className="space-y-5">
@@ -102,11 +108,11 @@ export function Step7Spells() {
         {v.known && <Counter have={v.known.have} need={v.known.need} label="Žinomi" />}
         {v.spellbook && <Counter have={v.spellbook.have} need={v.spellbook.need} label="Knygoje" />}
         {v.prepared && <Counter have={v.prepared.have} need={v.prepared.need} label="Paruošti" />}
-        {v.offSchool && <span className={`pill ${v.offSchool.have <= v.offSchool.allowed ? 'pill-moss' : 'pill-crimson'}`}>Ne iš {info.sc.schools!.map((s) => SCHOOLS[s as SpellSchool].lt).join('/')}: {v.offSchool.have}/{v.offSchool.allowed}</span>}
+        {v.offSchool && <span className={`pill ${v.offSchool.have <= v.offSchool.allowed ? 'pill-moss' : 'pill-crimson'}`}>Ne iš {info.sc.schools!.map((s) => tl(SCHOOLS[s as SpellSchool])).join('/')}: {v.offSchool.have}/{v.offSchool.allowed}</span>}
       </div>
 
       {info.sc.model === 'prepared' && (
-        <p className="text-linen/90 italic text-sm">Galite rinktis iš viso klasės burtų sąrašo. Paruoštus burtus (lygis{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {glossary.abilities[info.sc.ability].short}, min. 1) galėsite keisti po kiekvieno ilgo poilsio.</p>
+        <p className="text-linen/90 italic text-sm">Galite rinktis iš viso klasės burtų sąrašo. Paruoštus burtus (lygis{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {abilityShort(info.sc.ability)}, min. 1) galėsite keisti po kiekvieno ilgo poilsio.</p>
       )}
       {info.sc.model === 'spellbook' && (
         <p className="text-linen/90 italic text-sm">Skirtuke „Burtų knyga“ įrašykite burtus (6 burtai 1 lygyje, +2 kiekvienam lygiui), tada skirtuke „Paruošti“ paruoškite iš knygos. [R] Ritualus iš knygos galima burti ir jų neparuošus.</p>
@@ -122,7 +128,7 @@ export function Step7Spells() {
             </button>
           )}
         </div>
-        {activeTab !== 'cantrips' && (
+        {activeTab !== 'cantrips' && !isPreparedTab && (
           <select className="field lg:!w-32" value={effectiveLevel} onChange={(e) => setLevel(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label="Burto lygis">
             <option value="all">Visi lygiai</option>
             {Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((l) => <option key={l} value={l}>{l} lygis</option>)}
@@ -149,11 +155,16 @@ export function Step7Spells() {
         tabs={tabs}
         activeTab={activeTab!}
         onTab={(t) => setTab(t as Tab)}
-        levelTabs={levelTabs}
-        activeLevel={effectiveLevel}
-        onLevel={setLevel}
-        heading={<>{tabs.find((t) => t.id === activeTab)?.label}{typeof effectiveLevel === 'number' ? ` · L${effectiveLevel}` : ''} <span className="num">{current.length}/{cap}</span></>}
-        emptyText={activeTab === 'prepared' && info.spellbookSize ? 'Pirmiausia įrašykite burtų į „Burtų knyga“ skirtuką.' : 'Nieko nerasta.'}
+        heading={
+          isPreparedTab
+            ? <>Paruošti · L{preparedLevel} <span className="num">{current.length}/{cap}</span></>
+            : <>{tabs.find((t) => t.id === activeTab)?.label}{typeof effectiveLevel === 'number' ? ` · L${effectiveLevel}` : ''} <span className="num">{current.length}/{cap}</span></>
+        }
+        emptyText={
+          isPreparedTab && info.spellbookSize
+            ? (sel.spellbook.length === 0 ? 'Pirmiausia įrašykite burtų į „Burtų knyga“ skirtuką.' : 'Burtų knygoje šio lygio burtų nėra.')
+            : 'Nieko nerasta.'
+        }
       />
 
       <BonusDrawer bonus={bonus} />

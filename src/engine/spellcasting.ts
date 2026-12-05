@@ -5,6 +5,7 @@ import { CLASS_BY_ID } from '../data/classes';
 import { SPELL_BY_ID, SPELLS } from '../data/spells';
 import type { Ability, Character, Class, Spell, Spellcasting, Subclass } from '../data/types';
 import { activeSubclass, type Aggregate } from './effectsReducer';
+import { tl } from '../i18n';
 
 /** Full-caster slots per spell level (index 0 = 1st-level slots) for caster levels 1–20. */
 const FULL_SLOTS: number[][] = [
@@ -73,7 +74,7 @@ export function getCasting(c: Character, scores: Record<Ability, number>, pb: nu
   const info: CastingInfo = {
     classId: cls.id,
     sc,
-    label: sub?.spellcasting ? sub.name.lt : cls.name.lt,
+    label: sub?.spellcasting ? tl(sub.name) : tl(cls.name),
     level: L,
     slots: [],
     maxSpellLevel: 0,

@@ -19,7 +19,8 @@ export function SheetView() {
   const c = useStore((s) => s.saved.find((x) => x.id === s.sheetId));
   const editSaved = useStore((s) => s.editSaved);
   const setView = useStore((s) => s.setView);
-  const d = useMemo(() => (c ? derive(c) : null), [c]);
+  const lang = useStore((s) => s.lang);
+  const d = useMemo(() => (c ? derive(c) : null), [c, lang]);
   const [page, setPage] = useState<SheetPage>('all');
   const [levelUpOpen, setLevelUpOpen] = useState(false);
   const spellsRef = useRef<HTMLDivElement>(null);

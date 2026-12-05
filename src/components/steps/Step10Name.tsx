@@ -9,6 +9,7 @@ import { useStore } from '../../store/characterStore';
 import { Modal, Panel, StepHeading } from '../ui';
 import { STEPS } from './registry';
 import { useDerived } from './shared';
+import { tl } from '../../i18n';
 
 export function Step10Name() {
   const draft = useStore((s) => s.draft);
@@ -65,7 +66,7 @@ export function Step10Name() {
 
       <Panel title="Santrauka">
         <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
-          <div><span className="label">Pasaulėžiūra:</span> {draft.alignment ? glossary.alignments[draft.alignment as Alignment].lt : '—'}</div>
+          <div><span className="label">Pasaulėžiūra:</span> {draft.alignment ? tl(glossary.alignments[draft.alignment as Alignment]) : '—'}</div>
           <div><span className="label">Iš kur:</span> {[draft.homeland, draft.village].filter(Boolean).join(', ') || '—'}</div>
           <div><span className="label">GT / ŠK / Greitis:</span> {d.hpMax} / {d.ac} / {d.speed} pėd.</div>
           <div><span className="label">Iniciatyva / PB:</span> {d.initiative >= 0 ? '+' : ''}{d.initiative} / +{d.pb}</div>

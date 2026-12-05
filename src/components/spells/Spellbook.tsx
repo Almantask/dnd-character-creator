@@ -5,6 +5,7 @@ import { useStore } from '../../store/characterStore';
 import { Icon, SCHOOL_ICON, SourcePill } from '../ui';
 import { spellCard } from '../../data/abilities';
 import { AbilityFacts, useAbility } from '../abilities/AbilityCard';
+import { t, tl } from '../../i18n';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const SCHOOL_ORDER: SpellSchool[] = ['abj', 'con', 'div', 'enc', 'evo', 'ill', 'nec', 'trs'];
@@ -31,17 +32,13 @@ interface Props {
   /** Running head on the right page, e.g. "Paruošti 3/5". */
   heading: ReactNode;
   emptyText: string;
-  /** Unlocked spell levels to split by (e.g. L1..Lmax for prepared spells). */
-  levelTabs?: { level: number; count: number }[];
-  activeLevel?: number | 'all';
-  onLevel?: (l: number | 'all') => void;
 }
 
 /**
  * Open-spellbook spell picker: leather cover, two parchment pages with six spell seals each,
  * school bookmarks on the fore-edge, dog-ear corners to turn pages and a description strip at the bottom.
  */
-export function Spellbook({ spells, selected, full, onToggle, school, onSchool, tabs, activeTab, onTab, heading, emptyText, levelTabs, activeLevel = 'all', onLevel }: Props) {
+export function Spellbook({ spells, selected, full, onToggle, school, onSchool, tabs, activeTab, onTab, heading, emptyText }: Props) {
   const lang = useStore((s) => s.lang);
   const wrapRef = useRef<HTMLDivElement>(null);
   const spreadRef = useRef<HTMLDivElement>(null);
@@ -100,8 +97,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
 
   const detail = shown.find((s) => s.id === hoverId) ?? null;
   const name = (s: Spell) => (lang === 'lt' ? s.name.lt : s.name.en);
-  const other = (s: Spell) => (lang === 'lt' ? s.name.en : s.name.lt);
-  const schoolTitle = school === 'all' ? 'Visos mokyklos' : SCHOOLS[school].lt;
+  const schoolTitle = school === 'all' ? 'Visos mokyklos' : tl(SCHOOLS[school], lang);
 
   return (
     <div ref={wrapRef} className="spellbook-wrap" data-spread={double ? 'double' : 'single'}>
@@ -109,29 +105,18 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
         {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={activeTab === t.id} className="spellbook-tab" onClick={() => onTab(t.id)}>
             <span>{t.label}</span>
-            {t.need !== undefined && (
+            {t.need !== undefined ? (
               <span className="spellbook-tab-count" data-done={t.have === t.need || undefined}>
                 {t.have ?? 0}/{t.need}
               </span>
-            )}
+            ) : t.have !== undefined && t.have > 0 ? (
+              <span className="spellbook-tab-count">{t.have}</span>
+            ) : null}
           </button>
         ))}
       </div>
 
       <div className="spellbook">
-        {levelTabs && levelTabs.length > 0 && onLevel && (
-          <div className="spellbook-levels" role="group" aria-label="Burtų lygiai">
-            <button type="button" className="spellbook-level-btn" aria-pressed={activeLevel === 'all'} onClick={() => onLevel('all')}>
-              Visi
-            </button>
-            {levelTabs.map((lt) => (
-              <button key={lt.level} type="button" className="spellbook-level-btn" aria-pressed={activeLevel === lt.level} onClick={() => onLevel(lt.level)}>
-                <span>L{lt.level}</span>
-                {lt.count > 0 && <span className="spellbook-level-count">{lt.count}</span>}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="spellbook-marks" role="group" aria-label="Burtų mokykla">
           <button type="button" className="spellbook-mark" data-school="all" aria-pressed={school === 'all'} onClick={() => onSchool('all')} title={`Visos mokyklos (${spells.length})`}>
             <Icon name="book" size={18} />
@@ -142,10 +127,10 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
             const n = counts.get(k) ?? 0;
             return (
               <button key={k} type="button" className="spellbook-mark" data-school={k} aria-pressed={school === k} disabled={n === 0 && school !== k}
-                onClick={() => onSchool(school === k ? 'all' : k)} title={`${SCHOOLS[k].lt} (${SCHOOLS[k].en}) — ${n}`}>
+                onClick={() => onSchool(school === k ? 'all' : k)} title={`${tl(SCHOOLS[k], lang)} — ${n}`}>
                 <Icon name={SCHOOL_ICON[k]} size={18} />
-                <span className="spellbook-mark-label">{SCHOOLS[k].lt} ({n})</span>
-                <span className="visually-hidden">{SCHOOLS[k].lt} ({n})</span>
+                <span className="spellbook-mark-label">{tl(SCHOOLS[k], lang)} ({n})</span>
+                <span className="visually-hidden">{tl(SCHOOLS[k], lang)} ({n})</span>
               </button>
             );
           })}
@@ -181,7 +166,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                             <span className="spell-name">{name(s)}</span>
                             <span className="spell-meta">{s.level === 0 ? 'Triukas' : `${s.level} lyg.`} · {TIME_LABEL[s.castingTime]}</span>
                             <span className="visually-hidden">
-                              {SCHOOLS[s.school].lt}. {s.concentration ? 'Susikaupimas. ' : ''}{s.ritual ? 'Ritualas. ' : ''}{s.range}, {s.duration}. {s.summary}
+                              {tl(SCHOOLS[s.school], lang)}. {s.concentration ? 'Susikaupimas. ' : ''}{s.ritual ? 'Ritualas. ' : ''}{s.range}, {s.duration}. {s.summary}
                             </span>
                           </button>
                         </li>
@@ -214,8 +199,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
             <>
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <b className="display">{name(detail)}</b>
-                {other(detail) !== name(detail) && <i className="text-bark">({other(detail)})</i>}
-                <span className="pill pill-indigo">{SCHOOLS[detail.school].lt}</span>
+                <span className="pill pill-indigo">{tl(SCHOOLS[detail.school], lang)}</span>
                 <span className="pill pill-lantern">{detail.level === 0 ? 'Triukas' : `${detail.level} lyg.`}</span>
                 {detail.concentration && <span className="pill pill-amber">[S] Susikaupimas</span>}
                 {detail.ritual && <span className="pill pill-moss">[R] Ritualas</span>}
@@ -228,7 +212,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
           ) : (
             <div className="space-y-1.5">
               <p className="italic text-bark text-sm">Užveskite pelę, fokusuokite arba bakstelėkite burtą, kad pamatytumėte jo aprašymą ir metimus. Puslapius verskite apatiniais kampais arba ← →.</p>
-              <p className="ui text-xs text-bark"><b>Žymėjimai:</b> <b>T</b> — Triukas (Cantrip) · <b>S</b> — Susikaupimas (Concentration) · <b>R</b> — Ritualas</p>
+              <p className="ui text-xs text-bark"><b>Žymėjimai:</b> <b>T</b> — {t('Triukas', 'Cantrip')} · <b>S</b> — {t('Susikaupimas', 'Concentration')} · <b>R</b> — {t('Ritualas', 'Ritual')}</p>
             </div>
           )}
         </div>

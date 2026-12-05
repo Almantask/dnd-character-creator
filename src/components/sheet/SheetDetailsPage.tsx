@@ -10,11 +10,12 @@ import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
 import { SheetPortraitFrame } from './SheetPortrait';
 import { CORE_HELP } from './statHelp';
 import { useStatTip } from './StatTip';
+import { tl } from '../../i18n';
 
-const SIZE_LT: Record<string, string> = {
-  Small: 'Mažas (Small)',
-  Medium: 'Vidutinis (Medium)',
-  'Small/Medium': 'Mažas / Vidutinis',
+const SIZE_LABEL: Record<string, { lt: string; en: string }> = {
+  Small: { lt: 'Mažas', en: 'Small' },
+  Medium: { lt: 'Vidutinis', en: 'Medium' },
+  'Small/Medium': { lt: 'Mažas / Vidutinis', en: 'Small / Medium' },
 };
 
 const ESSENTIALS = (CAMPAIGN.questionnaire as { essentialsFields: string[] }).essentialsFields;
@@ -55,7 +56,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
             <span className="sheet-meta-lbl">Amžius (1398 m.)</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.size)}>
-            <span className="sheet-meta-val">{race ? SIZE_LT[race.size] ?? race.size : '—'}</span>
+            <span className="sheet-meta-val">{race ? tl(SIZE_LABEL[race.size]) || race.size : '—'}</span>
             <span className="sheet-meta-lbl">Dydis</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.homeland)}>

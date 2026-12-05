@@ -10,6 +10,7 @@ import type { Ability, Character, Item, SkillId } from '../data/types';
 import { ABILITIES } from '../data/types';
 import { reduceEffects, type Aggregate } from './effectsReducer';
 import { castingBlock, getCasting, type CastingInfo } from './spellcasting';
+import { tl } from '../i18n';
 
 export const SKILLS = Object.keys(glossary.skills) as SkillId[];
 export const SKILL_ABILITY = Object.fromEntries(
@@ -117,7 +118,7 @@ export function weaponAttack(
   const die = opts.twoHanded && w.versatile ? w.versatile : w.damage;
   return {
     itemId: item.id,
-    name: item.alias1398 ?? item.name.lt,
+    name: item.alias1398 ?? tl(item.name),
     bonus,
     damage: `${die}${dmgBonus ? fmt(dmgBonus) : ''}`,
     type: w.damageType,
@@ -164,8 +165,8 @@ export function derive(c: Character): Derived {
     const a = armor.armor!;
     const dex = a.dexCap === undefined ? mods.dex : Math.min(a.dexCap, mods.dex);
     ac = a.base + dex;
-    acSource = armor.name.lt;
-    if (!hasArmorProf(agg, armor)) warnings.push(`Neįgudęs vilkėti „${armor.name.lt}“ — JĖG ir VIK metimai su nepalankumu, burti negalima.`);
+    acSource = tl(armor.name);
+    if (!hasArmorProf(agg, armor)) warnings.push(`Neįgudęs vilkėti „${tl(armor.name)}“ — JĖG ir VIK metimai su nepalankumu, burti negalima.`);
   } else {
     for (const f of agg.acFormulas) {
       const value = f.base + f.abilities.reduce((s, ab) => s + mods[ab], 0);
@@ -193,7 +194,7 @@ export function derive(c: Character): Derived {
   }
   if (heavy && armor!.armor!.strMin && scores.str < armor!.armor!.strMin && race?.id !== 'dwarf') {
     speed -= 10;
-    warnings.push(`„${armor!.name.lt}“ reikalauja JĖG ${armor!.armor!.strMin} — greitis −10 pėdų.`);
+    warnings.push(`„${tl(armor!.name)}“ reikalauja JĖG ${armor!.armor!.strMin} — greitis −10 pėdų.`);
   }
 
   // Initiative
@@ -228,7 +229,7 @@ export function derive(c: Character): Derived {
 
   // Resources
   const resources = agg.resources
-    .map((r) => ({ id: r.id, label: r.label.lt, max: evalFormula(r.max, c.level, mods, pb), die: r.die, resetsOn: r.resetsOn }))
+    .map((r) => ({ id: r.id, label: tl(r.label), max: evalFormula(r.max, c.level, mods, pb), die: r.die, resetsOn: r.resetsOn }))
     .filter((r) => r.max > 0);
   if (resources.find((r) => r.id === 'bardicInspiration') && c.level >= 5) {
     resources.find((r) => r.id === 'bardicInspiration')!.resetsOn = 'short';

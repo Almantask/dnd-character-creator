@@ -41,32 +41,6 @@
     .spellbook-tab { min-height: 2.75rem; padding: .45rem .75rem; font-size: .76rem; }
   }
 
-  /* ---------- Level filter strip inside the cover (prepared spells) ---------- */
-  .spellbook-levels {
-    display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
-    margin-bottom: .65rem;
-  }
-  .spellbook-level-btn {
-    display: inline-flex; align-items: center; gap: .3rem;
-    min-height: 2rem; padding: .2rem .6rem; border-radius: 999px; cursor: pointer;
-    font-family: var(--font-display); font-weight: 700; font-size: .74rem; letter-spacing: .04em;
-    color: var(--color-linen); background: rgb(0 0 0 / 0.28);
-    border: 1px solid rgb(201 161 74 / 0.45);
-    transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
-  }
-  .spellbook-level-btn:hover { color: var(--color-gold-bright); border-color: var(--color-gold); }
-  .spellbook-level-btn[aria-pressed='true'] {
-    background: var(--color-parchment); color: var(--color-ink); border-color: var(--color-gold-bright);
-  }
-  .spellbook-level-count {
-    font-family: var(--font-ui); font-size: .68rem; font-weight: 700; font-variant-numeric: tabular-nums;
-    padding: 0 .32rem; border-radius: 999px;
-    background: rgb(0 0 0 / 0.35); color: var(--color-gold-bright);
-  }
-  .spellbook-level-btn[aria-pressed='true'] .spellbook-level-count {
-    background: var(--color-scroll); color: var(--color-ink);
-  }
-
   /* ---------- Leather cover ---------- */
   .spellbook {
     position: relative; padding: 12px; border-radius: 14px; min-width: 0; max-width: 100%;

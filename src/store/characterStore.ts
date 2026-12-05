@@ -8,6 +8,7 @@ import { createJSONStorage, persist, type StateStorage } from 'zustand/middlewar
 import { DEFAULT_RULES, type RulesOptions } from '../data/sourcebooks';
 import type { Character } from '../data/types';
 import { newCharacter, uid } from '../engine/character';
+import { setCurrentLang } from '../i18n';
 
 const idbStorage: StateStorage = {
   getItem: async (name) => (await get<string>(name)) ?? null,
@@ -69,7 +70,10 @@ export const useStore = create<State>()(
       setChoice: (key, values) => setState((s) => ({ draft: { ...s.draft, choices: { ...s.draft.choices, [key]: values } } })),
       setStep: (step) => setState({ step }),
       setRules: (patch) => setState((s) => ({ rules: { ...s.rules, ...patch } })),
-      setLang: (lang) => setState({ lang }),
+      setLang: (lang) => {
+        setCurrentLang(lang);
+        setState({ lang });
+      },
       setLayout: (layout) => setState({ layout }),
       setView: (view, sheetId = '') =>
         setState(() => ({
@@ -124,7 +128,10 @@ export const useStore = create<State>()(
       name: 'zemaiciai-1398-creator',
       storage: createJSONStorage(() => idbStorage),
       partialize: (s) => ({ draft: s.draft, step: s.step, saved: s.saved, rules: s.rules, lang: s.lang, layout: s.layout }),
-      onRehydrateStorage: () => () => useStore.setState({ hydrated: true }),
+      onRehydrateStorage: () => (state) => {
+        setCurrentLang(state?.lang ?? 'lt');
+        useStore.setState({ hydrated: true });
+      },
     },
   ),
 );

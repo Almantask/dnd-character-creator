@@ -2,23 +2,43 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import glossary from '../../data/glossary-lt.json';
 import type { Ability, Label, SkillId } from '../../data/types';
 import { useStore } from '../../store/characterStore';
+import { abilityShortFor, tl } from '../../i18n';
+import { CURRENCY } from '../../data/zemaiciai-1398';
 export { Icon, HudPanel, StatBadge, Meter, Seal, GameCard, type SealState, type CardTier } from './hud';
 export { ICONS, CLASS_ICON, SCHOOL_ICON, type IconName } from './icons';
 
-/** Bracketed bilingual label honouring the LT/EN toggle: "Ugnies kamuolys (Fireball)". */
+/** Label in the selected language only — "Ugnies kamuolys" or "Fireball", never both. Subscribes to the LT/EN toggle. */
 export function useLabel() {
   const lang = useStore((s) => s.lang);
-  return (l: Label | undefined) => {
-    if (!l) return '';
-    if (l.lt === l.en) return l.lt;
-    return lang === 'lt' ? `${l.lt} (${l.en})` : `${l.en} (${l.lt})`;
-  };
+  return (l: Label | undefined) => tl(l, lang);
 }
 
 export const abilityLabel = (a: Ability) => glossary.abilities[a];
+/** Full ability name in the active language: Jėga / Strength. */
+export const abilityName = (a: Ability) => tl(glossary.abilities[a]);
+/** Ability abbreviation in the active language: JĖG / STR. */
+export const abilityShort = (a: Ability) => abilityShortFor(a, glossary.abilities[a].short);
+/** Coin abbreviation: campaign names in LT (auks./gr./den.), GP/SP/CP in EN. */
+export const coinShort = (k: keyof typeof CURRENCY) => tl({ lt: CURRENCY[k].short, en: CURRENCY[k].en });
 export const skillLabel = (s: string) => (glossary.skills as Record<string, { lt: string; en: string }>)[s as SkillId];
 export const toolLabel = (t: string): Label =>
   (glossary.tools as Record<string, Label>)[t] ?? (glossary.armorCategories as Record<string, Label>)[t] ?? (glossary.weaponCategories as Record<string, Label>)[t] ?? { lt: t, en: t };
+
+/** Both languages always visible; the active one is pressed. */
+export function LangSwitch({ className = '' }: { className?: string }) {
+  const lang = useStore((s) => s.lang);
+  const setLang = useStore((s) => s.setLang);
+  return (
+    <div className={`seg-group lang-switch ${className}`} role="group" aria-label={lang === 'lt' ? 'Kalba' : 'Language'}>
+      {(['lt', 'en'] as const).map((l) => (
+        <button key={l} type="button" className="btn btn-hud num" aria-pressed={lang === l} lang={l}
+          title={l === 'lt' ? 'Lietuvių' : 'English'} onClick={() => setLang(l)}>
+          {l.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /** Pure path-data ornament registry: renders identically in the DOM and (later) in @react-pdf. */
 export const ORNAMENTS = {

@@ -10,13 +10,14 @@ import glossary from '../../data/glossary-lt.json';
 import { RACE_BY_ID } from '../../data/races';
 import type { Ability, Alignment, Character, Item, SkillId } from '../../data/types';
 import { ABILITIES } from '../../data/types';
-import { CURRENCY, LANGUAGE_POOL, NATIVE_LANGUAGE, SECRET_LANGUAGES } from '../../data/zemaiciai-1398';
+import { NATIVE_LANGUAGE, SECRET_LANGUAGES, languageName } from '../../data/zemaiciai-1398';
+import { getLang, tl } from '../../i18n';
 import { fmt, SKILL_ABILITY, SKILLS, type Attack, type Derived } from '../../engine/calculator';
 import { backgroundLabel, classLabel, deityLabel, raceLabel } from '../../engine/character';
 import { activeSubclass } from '../../engine/effectsReducer';
 import { AbilityFacts, AbilityRow, useAbility } from '../abilities/AbilityCard';
 import { itemName } from '../steps/Step8Equipment';
-import { CLASS_ICON, Icon, InfoPopover, Ornament, abilityLabel, skillLabel, toolLabel, useLabel } from '../ui';
+import { CLASS_ICON, Icon, InfoPopover, Ornament, abilityName, abilityShort, coinShort, skillLabel, toolLabel, useLabel } from '../ui';
 import { AcShieldFrame, D20Icon, HitDieIcon, PageCornerOrnaments, TaperedRule, WaxSealIcon } from './SheetOrnaments';
 import { ABILITY_HELP, CORE_HELP, SAVE_HELP, SKILL_HELP } from './statHelp';
 import { usePortraitUpload } from './SheetPortrait';
@@ -99,8 +100,8 @@ function SkillRow({ skillId, bonus, proficient, expertise, pb }: {
   const tip = useStatTip();
   const dice = useDiceRoll();
   const ability = SKILL_ABILITY[skillId];
-  const abilityShort = abilityLabel(ability).short;
-  const labelLt = skillLabel(skillId).lt;
+  const abilityShortLbl = abilityShort(ability);
+  const labelLt = tl(skillLabel(skillId));
   const state = expertise ? 'expertise' : proficient ? 'proficient' : 'none';
   const dot = expertise ? '◆' : proficient ? '●' : '○';
   const dotTitle = expertise ? 'Meistriškumas (×2 ĮP)' : proficient ? 'Įgudęs' : 'Neįgudęs';
@@ -115,14 +116,14 @@ function SkillRow({ skillId, bonus, proficient, expertise, pb }: {
       <button
         type="button"
         className="sheet-check-row sheet-rollable w-full text-left"
-        onClick={() => dice?.rollD20(`${labelLt} (${abilityShort})`, bonus, 'Įgūdis')}
+        onClick={() => dice?.rollD20(`${labelLt} (${abilityShortLbl})`, bonus, 'Įgūdis')}
         {...tip({ ...SKILL_HELP[skillId], detail: profDetail })}
       >
         <span className="sheet-prof-dot" data-state={state} aria-label={dotTitle}>{dot}</span>
         <span className="sheet-bonus-line">{fmt(bonus)}</span>
         <span className="min-w-0 truncate">
           {labelLt}
-          <span className="sheet-skill-tag">({abilityShort})</span>
+          <span className="sheet-skill-tag">({abilityShortLbl})</span>
         </span>
       </button>
     </li>
@@ -241,11 +242,11 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
   // Proficiencies & languages
   const secretLang = SECRET_LANGUAGES[c.classId];
   const languages = [
-    NATIVE_LANGUAGE,
-    ...(secretLang ? [secretLang] : []),
-    ...[...d.agg.proficiencies.language.keys()].map((id) => LANGUAGE_POOL.find((l) => l.id === id)?.name ?? id),
+    tl(NATIVE_LANGUAGE),
+    ...(secretLang ? [tl(secretLang)] : []),
+    ...[...d.agg.proficiencies.language.keys()].filter((id) => !(secretLang && languageName(id, 'lt') === secretLang.lt)).map((id) => languageName(id, getLang())),
   ];
-  const profLabel = (id: string) => ITEM_BY_ID[id]?.name.lt ?? toolLabel(id).lt;
+  const profLabel = (id: string) => tl(ITEM_BY_ID[id]?.name ?? toolLabel(id));
   const armorProfs = [...d.agg.proficiencies.armor.keys()].map(profLabel);
   const weaponProfs = [...d.agg.proficiencies.weapon.keys()].map(profLabel);
   const toolProfs = [...d.agg.proficiencies.tool.keys()].map(profLabel);
@@ -299,7 +300,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             <span className="sheet-meta-lbl">Rasė</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.alignment)}>
-            <span className="sheet-meta-val">{c.alignment ? glossary.alignments[c.alignment as Alignment].lt : '—'}</span>
+            <span className="sheet-meta-val">{c.alignment ? tl(glossary.alignments[c.alignment as Alignment]) : '—'}</span>
             <span className="sheet-meta-lbl">Pasaulėžiūra</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.deity)}>
@@ -319,7 +320,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             {/* Left vertical rail of 6 classic D&D Ability Score boxes */}
             <div className="sheet-abilities-rail" aria-label="Pagrindinės savybės">
               {ABILITIES.map((a: Ability) => {
-                const lbl = abilityLabel(a);
+                const lbl = { name: abilityName(a), short: abilityShort(a) };
                 const bonusParts = d.agg.bonusBreakdown
                   .filter((b) => b.ability === a)
                   .map((b) => `${fmt(b.value)} (${b.source})`);
@@ -329,7 +330,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                     key={a}
                     type="button"
                     className="sheet-ability-card sheet-rollable"
-                    onClick={() => dice?.rollD20(`${lbl.lt} (${lbl.short})`, d.mods[a], 'Savybė')}
+                    onClick={() => dice?.rollD20(`${lbl.name} (${lbl.short})`, d.mods[a], 'Savybė')}
                     {...tip({ ...ABILITY_HELP[a], detail })}
                   >
                     <div className="sheet-ability-top">
@@ -337,7 +338,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                       <span>{lbl.short}</span>
                     </div>
                     <div className="sheet-ability-mod num">{fmt(d.mods[a])}</div>
-                    <div className="sheet-ability-score num" aria-label={`${lbl.lt}: ${d.scores[a]}`}>{d.scores[a]}</div>
+                    <div className="sheet-ability-score num" aria-label={`${lbl.name}: ${d.scores[a]}`}>{d.scores[a]}</div>
                   </button>
                 );
               })}
@@ -380,7 +381,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 <ul className="sheet-check-list">
                   {ABILITIES.map((a) => {
                     const prof = d.saves[a].proficient;
-                    const saveLbl = abilityLabel(a).lt;
+                    const saveLbl = abilityName(a);
                     return (
                       <li key={a}>
                         <button
@@ -812,15 +813,15 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             <div className="sheet-equip-grid">
               <div className="sheet-coins" aria-label="Monetos">
                 <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsGp, detail: `Turima: ${c.coins.gp} auks.` })}>
-                  <span className="sheet-coin-code">{CURRENCY.gp.short}</span>
+                  <span className="sheet-coin-code">{coinShort('gp')}</span>
                   <span className="sheet-coin-amt num">{c.coins.gp}</span>
                 </div>
                 <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsSp, detail: `Turima: ${c.coins.sp} gr.` })}>
-                  <span className="sheet-coin-code">{CURRENCY.sp.short}</span>
+                  <span className="sheet-coin-code">{coinShort('sp')}</span>
                   <span className="sheet-coin-amt num">{c.coins.sp}</span>
                 </div>
                 <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsCp, detail: `Turima: ${c.coins.cp} den.` })}>
-                  <span className="sheet-coin-code">{CURRENCY.cp.short}</span>
+                  <span className="sheet-coin-code">{coinShort('cp')}</span>
                   <span className="sheet-coin-amt num">{c.coins.cp}</span>
                 </div>
               </div>
@@ -923,7 +924,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                       if (!opt) return null;
                       return (
                         <li key={`${p.key}-${optId}`}>
-                          <AbilityRow title={L(opt.name)} lead={<span className="pill pill-amber">{eff.label.lt}</span>} source={optionCard(eff.id, opt)}>
+                          <AbilityRow title={L(opt.name)} lead={<span className="pill pill-amber">{L(eff.label)}</span>} source={optionCard(eff.id, opt)}>
                             {opt.summary && <p>{opt.summary}</p>}
                           </AbilityRow>
                         </li>

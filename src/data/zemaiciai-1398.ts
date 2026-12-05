@@ -32,42 +32,58 @@ export const HOMELANDS: { group: string; items: string[] }[] = [
 export const SETTING_BRIEF =
   '1398 m. ruduo. Spalio 12 d. Salyno sutartimi Vytautas atidavė Žemaitiją iki Nevėžio Vokiečių ordinui — žemaičiams niekas nepranešė. Nemunu plaukia Ordino laivai su kalkėmis ir kirtėjais, prie Dubysos kyla Dubysenburgas ir Friedeburgas, bajorų vaikai imami įkaitais, o kapelionai kerta šventąsias giraites. Po 1387 m. Vilniaus krikšto sakoma, kad visos šventos baltų dvasios perbėgo į Žemaitiją — paskutinę pagonišką Europos žemę.';
 
-export const NATIVE_LANGUAGE = 'Žemaičių / Lietuvių';
+export const NATIVE_LANGUAGE = { lt: 'Žemaičių / Lietuvių', en: 'Samogitian / Lithuanian' };
 
 export interface LanguageOption {
   id: string;
   name: string;
+  /** English name; the LT/EN toggle shows one or the other. */
+  en: string;
   note?: string;
   fantasy?: boolean;
 }
 
+const CAMPAIGN_LANGUAGE_EN: Record<string, string> = {
+  'Vokiečių': 'German', 'Lotynų': 'Latin', 'Rusėnų': 'Ruthenian', 'Lenkų': 'Polish', 'Prūsų': 'Old Prussian',
+};
+
 export const LANGUAGE_POOL: LanguageOption[] = [
-  ...CAMPAIGN.languages.map((l: { name: string; note?: string }) => ({ id: l.name.toLowerCase(), name: l.name, note: l.note })),
-  { id: 'kursiu', name: 'Kuršių / Latgalių' },
-  { id: 'totoriu', name: 'Totorių', note: 'Tochtamyšo raiteliai, Trakų totoriai' },
-  { id: 'karaimu', name: 'Karaimų', note: 'Trakuose apgyvendinti 1397 m.' },
-  { id: 'graiku', name: 'Graikų', note: 'Bizantijos piligrimai ir pirkliai' },
-  { id: 'gnomish', name: 'Gnomų (Gnomish)', fantasy: true },
-  { id: 'dwarvish', name: 'Nykštukų (Dwarvish)', fantasy: true },
-  { id: 'elvish', name: 'Laumių (Elvish)', fantasy: true },
-  { id: 'giant', name: 'Milžinų (Giant)', fantasy: true },
-  { id: 'halfling', name: 'Barzdukų (Halfling)', fantasy: true },
-  { id: 'orc', name: 'Vilkatų (Orc)', fantasy: true },
-  { id: 'sylvan', name: 'Girių (Sylvan)', fantasy: true },
-  { id: 'infernal', name: 'Pragaro (Infernal)', fantasy: true },
-  { id: 'celestial', name: 'Dangaus (Celestial)', fantasy: true },
-  { id: 'draconic', name: 'Slibinų (Draconic)', fantasy: true },
-  { id: 'primordial', name: 'Pirmapradė (Primordial)', fantasy: true },
-  { id: 'abyssal', name: 'Bedugnės (Abyssal)', fantasy: true },
-  { id: 'deepSpeech', name: 'Gelmių (Deep Speech)', fantasy: true },
-  { id: 'undercommon', name: 'Požemių (Undercommon)', fantasy: true },
+  ...CAMPAIGN.languages.map((l: { name: string; note?: string }) => ({ id: l.name.toLowerCase(), name: l.name, en: CAMPAIGN_LANGUAGE_EN[l.name] ?? l.name, note: l.note })),
+  { id: 'kursiu', name: 'Kuršių / Latgalių', en: 'Curonian / Latgalian' },
+  { id: 'totoriu', name: 'Totorių', en: 'Tatar', note: 'Tochtamyšo raiteliai, Trakų totoriai' },
+  { id: 'karaimu', name: 'Karaimų', en: 'Karaim', note: 'Trakuose apgyvendinti 1397 m.' },
+  { id: 'graiku', name: 'Graikų', en: 'Greek', note: 'Bizantijos piligrimai ir pirkliai' },
+  { id: 'gnomish', name: 'Gnomų', en: 'Gnomish', fantasy: true },
+  { id: 'dwarvish', name: 'Nykštukų', en: 'Dwarvish', fantasy: true },
+  { id: 'elvish', name: 'Laumių', en: 'Elvish', fantasy: true },
+  { id: 'giant', name: 'Milžinų', en: 'Giant', fantasy: true },
+  { id: 'halfling', name: 'Barzdukų', en: 'Halfling', fantasy: true },
+  { id: 'orc', name: 'Vilkatų', en: 'Orc', fantasy: true },
+  { id: 'sylvan', name: 'Girių', en: 'Sylvan', fantasy: true },
+  { id: 'infernal', name: 'Pragaro', en: 'Infernal', fantasy: true },
+  { id: 'celestial', name: 'Dangaus', en: 'Celestial', fantasy: true },
+  { id: 'draconic', name: 'Slibinų', en: 'Draconic', fantasy: true },
+  { id: 'primordial', name: 'Pirmapradė', en: 'Primordial', fantasy: true },
+  { id: 'abyssal', name: 'Bedugnės', en: 'Abyssal', fantasy: true },
+  { id: 'deepSpeech', name: 'Gelmių', en: 'Deep Speech', fantasy: true },
+  { id: 'undercommon', name: 'Požemių', en: 'Undercommon', fantasy: true },
 ];
 
 /** Class secret tongues, re-flavoured for 1398. */
-export const SECRET_LANGUAGES: Record<string, string> = {
-  druid: 'Žynių ženklai (Druidic)',
-  rogue: 'Kontrabandininkų šnekta (Thieves\' Cant)',
+export const SECRET_LANGUAGES: Record<string, { lt: string; en: string }> = {
+  druid: { lt: 'Žynių ženklai', en: 'Druidic' },
+  rogue: { lt: 'Kontrabandininkų šnekta', en: "Thieves' Cant" },
 };
+
+const SECRET_BY_LANG_ID: Record<string, { lt: string; en: string }> = { druidic: SECRET_LANGUAGES.druid, thievesCant: SECRET_LANGUAGES.rogue };
+
+/** Language name by id in the requested language (secret tongues included). */
+export function languageName(id: string, lang: 'lt' | 'en'): string {
+  const secret = SECRET_BY_LANG_ID[id];
+  if (secret) return secret[lang];
+  const l = LANGUAGE_POOL.find((x) => x.id === id);
+  return l ? (lang === 'en' ? l.en : l.name) : id;
+}
 
 /** Map 5e race names in the campaign table to our race ids. */
 export const RACE_LORE_KEYS: Record<string, string[]> = {

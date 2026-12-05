@@ -13,7 +13,7 @@ describe('Kopijuoti anketą', () => {
   it('fills the verbatim template', () => {
     expect(text.startsWith('VEIKĖJO ANKETA · Žemaitija 1398')).toBe(true);
     expect(text).toContain('- Vardas: Vykintas');
-    expect(text).toContain('- Klasė (subklasė): Vaidila (kunigas) (Cleric), Audros sritis (Tempest Domain)');
+    expect(text).toContain('- Klasė (subklasė): Vaidila (kunigas), Audros sritis');
     expect(text).toContain('- Iš kur (žemė, kaimas): Medininkai, Varniai');
     expect(text).toContain('1. Ryšys su Žemaitija: Gimęs Medininkuose');
     expect(text).toContain('7. Dvi stiprybės: Nebijo mirusiųjų');

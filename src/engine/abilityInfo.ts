@@ -28,6 +28,7 @@ import type { Ability, Item, SkillId } from '../data/types';
 import { ABILITIES } from '../data/types';
 import { fmt, weaponAttack, type Attack, type Derived } from './calculator';
 import { averageDice, evalDice, formatDice, hasDice, type DicePool } from './diceExpr';
+import { abilityShortFor, t, tl } from '../i18n';
 
 export interface RollLine {
   label: string;
@@ -73,7 +74,7 @@ const OUTCOME: Record<string, string> = {
   repeat: 'pavykus išvengia; paveiktas kartoja metimą kiekvieno savo ėjimo pabaigoje',
 };
 
-const ABILITY_SHORT = (a: Ability) => glossary.abilities[a].short;
+const ABILITY_SHORT = (a: Ability) => abilityShortFor(a, glossary.abilities[a].short);
 const SKILLS = glossary.skills as Record<SkillId, { lt: string; en: string; ability: Ability }>;
 
 const step = (lvl: number, table: [number, number][]) => table.reduce((v, [from, val]) => (lvl >= from ? val : v), table[0][1]);
@@ -107,16 +108,16 @@ function poolText(p: DicePool): { value: string; note?: string } {
 
 function checkFor(id: string, ctx: AbilityContext): { label: string; bonus: number } {
   const { d } = ctx;
-  if (id in SKILLS) return { label: `${SKILLS[id as SkillId].lt} (${ABILITY_SHORT(SKILLS[id as SkillId].ability)})`, bonus: d.skills[id as SkillId].bonus };
-  if ((ABILITIES as string[]).includes(id)) return { label: glossary.abilities[id as Ability].lt, bonus: d.mods[id as Ability] };
-  if (id === 'init') return { label: 'Iniciatyva', bonus: d.initiative };
+  if (id in SKILLS) return { label: `${tl(SKILLS[id as SkillId])} (${ABILITY_SHORT(SKILLS[id as SkillId].ability as Ability)})`, bonus: d.skills[id as SkillId].bonus };
+  if ((ABILITIES as string[]).includes(id)) return { label: tl(glossary.abilities[id as Ability]), bonus: d.mods[id as Ability] };
+  if (id === 'init') return { label: t('Iniciatyva', 'Initiative'), bonus: d.initiative };
   const spell = ctx.spellAbility ?? d.casting?.sc.ability;
-  if (id === 'mod' && spell) return { label: `${glossary.abilities[spell].lt} (burtų savybė)`, bonus: d.mods[spell] };
+  if (id === 'mod' && spell) return { label: `${tl(glossary.abilities[spell])} (${t('burtų savybė', 'spellcasting ability')})`, bonus: d.mods[spell] };
   return { label: id, bonus: 0 };
 }
 
 const checkName = (id: string) =>
-  id in SKILLS ? SKILLS[id as SkillId].lt : (ABILITIES as string[]).includes(id) ? glossary.abilities[id as Ability].lt : id === 'mod' ? 'burtų savybė' : id;
+  id in SKILLS ? tl(SKILLS[id as SkillId]) : (ABILITIES as string[]).includes(id) ? tl(glossary.abilities[id as Ability]) : id === 'mod' ? t('burtų savybė', 'spellcasting ability') : id;
 
 /** The attack the card refers to: its own weapon, else the first equipped one. */
 function pickAttack(ctx: AbilityContext): Attack | undefined {

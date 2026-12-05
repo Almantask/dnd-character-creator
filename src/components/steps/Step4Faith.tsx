@@ -6,6 +6,7 @@ import { activeSubclass } from '../../engine/effectsReducer';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
 import { Ornament, ORNAMENTS, Panel, StepHeading } from '../ui';
+import { tl } from '../../i18n';
 
 const MOTIF_ORNAMENT: Record<string, keyof typeof ORNAMENTS> = {
   thunder: 'perkunas', sun: 'saulute', fire: 'ugnis', creature: 'zaltys', water: 'zaltys', moon: 'saulute', fate: 'juosta', earth: 'saulute', person: 'perkunas',
@@ -66,7 +67,7 @@ export function Step4Faith() {
             return (
               <button key={r} type="button" className="chip" aria-pressed={role === r} disabled={r !== 'all' && count === 0}
                 onClick={() => setRole(r)} title={r === 'all' ? '' : ROLE_LABELS[r].hint}>
-                {r === 'all' ? `Visi (${count})` : `${ROLE_LABELS[r].lt} (${count})`}
+                {r === 'all' ? `Visi (${count})` : `${tl(ROLE_LABELS[r])} (${count})`}
               </button>
             );
           })}
@@ -94,32 +95,32 @@ export function Step4Faith() {
                 <h3 className="display text-lg leading-tight break-words">{titleTrigger}</h3>
                 <div className="flex flex-wrap gap-1 mt-1.5">
                   {isSelected && <span className="pill pill-amber">✓ Pasirinkta</span>}
-                  <span className={`pill ${d.role === 'God' ? 'pill-moss' : d.role === 'Creature' ? 'pill-lantern' : 'pill-indigo'}`}>{ROLE_LABELS[d.role].lt}</span>
+                  <span className={`pill ${d.role === 'God' ? 'pill-moss' : d.role === 'Creature' ? 'pill-lantern' : 'pill-indigo'}`}>{tl(ROLE_LABELS[d.role])}</span>
                   {synergy.has(d.slug) && <span className="pill pill-amber">Dera su subklase</span>}
                 </div>
               </div>
             </div>
-            <p className="text-sm italic text-bark mt-2.5">{d.epithet.lt}</p>
-            <p className="text-sm mt-1 line-clamp-3">{d.summary.lt}</p>
+            <p className="text-sm italic text-bark mt-2.5">{tl(d.epithet)}</p>
+            <p className="text-sm mt-1 line-clamp-3">{tl(d.summary)}</p>
           </div>
         )}
       />
 
       {selected && (
         <Panel title={selected.name}>
-          <p className="italic text-bark">{selected.epithet.lt} <span className="text-xs">({selected.epithet.en})</span></p>
-          <p className="mt-2">{selected.summary.lt}</p>
+          <p className="italic text-bark">{tl(selected.epithet)}</p>
+          <p className="mt-2">{tl(selected.summary)}</p>
           {selected.altNames && <p className="text-sm mt-2"><span className="label">Kiti vardai:</span> {selected.altNames}</p>}
           {selected.keywords.length > 0 && <p className="text-sm mt-1"><span className="label">Sritys ir simboliai:</span> {selected.keywords.join(', ')}</p>}
           {selected.url && <a className="inline-block mt-3 text-indigo underline" href={selected.url} target="_blank" rel="noreferrer">Plačiau baltic-gods.lt →</a>}
           {matchingSubs.length > 0 && (
             <div className="mt-3 inset-scroll p-3">
-              <div className="label mb-1">Šiam dievui tinka ({cls!.name.lt}):</div>
+              <div className="label mb-1">Šiam dievui tinka ({tl(cls!.name)}):</div>
               <div className="flex flex-wrap gap-2">
                 {matchingSubs.map((s) => (
                   <button key={s.id} type="button" className="chip" aria-pressed={draft.subclassByClass[cls!.id] === s.id}
                     onClick={() => update((c) => ({ subclassByClass: { ...c.subclassByClass, [cls!.id]: s.id } }))}>
-                    {s.name.lt} ({s.name.en})
+                    {tl(s.name)}
                   </button>
                 ))}
               </div>

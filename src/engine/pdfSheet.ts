@@ -23,12 +23,13 @@ import { RACE_BY_ID, RACES } from '../data/races';
 import { SPELLS } from '../data/spells';
 import type { Ability, Alignment, Character, InventoryEntry, Label, SkillId, Spell } from '../data/types';
 import { ABILITIES } from '../data/types';
-import { CAMPAIGN, LANGUAGE_POOL, NATIVE_LANGUAGE } from '../data/zemaiciai-1398';
+import { CAMPAIGN, NATIVE_LANGUAGE, languageName } from '../data/zemaiciai-1398';
 import { derive, fmt, SKILLS, type Derived } from './calculator';
 import { autoEquip, backgroundLabel, bracket, deityLabel, newCharacter, uid } from './character';
 import { activeSubclass, reduceEffects } from './effectsReducer';
 import { exportEnvelope, parseImport } from './importExport';
 import { castingBlock, spellRows } from './spellcasting';
+import { abilityShortFor, getLang, t as tr, tl } from '../i18n';
 
 export { spellRows };
 
@@ -111,14 +112,14 @@ export const slotField = (level: number) => `SlotsTotal ${18 + level}`;
 // Labels (engine-side: no React imports)
 // ---------------------------------------------------------------------------
 
-const ABILITY_SHORT = (a: Ability) => glossary.abilities[a].short;
+const ABILITY_SHORT = (a: Ability) => abilityShortFor(a, glossary.abilities[a].short);
 const anyLabel = (id: string): Label =>
   (glossary.tools as Record<string, Label>)[id] ?? (glossary.armorCategories as Record<string, Label>)[id]
   ?? (glossary.weaponCategories as Record<string, Label>)[id] ?? ITEM_BY_ID[id]?.name ?? { lt: id, en: id };
 const itemLabel = (e: InventoryEntry) => {
   const item = e.itemId ? ITEM_BY_ID[e.itemId] : undefined;
   if (!item) return e.name ?? '?';
-  return item.alias1398 ? `${item.alias1398} (${item.name.en})` : bracket(item.name);
+  return item.alias1398 && getLang() === 'lt' ? item.alias1398 : bracket(item.name);
 };
 const spellLabel = (s: Spell) => bracket(s.name);
 
@@ -127,17 +128,17 @@ function headerClass(c: Character): string {
   const cls = CLASS_BY_ID[c.classId];
   if (!cls) return '';
   const sub = activeSubclass(c, cls);
-  return `${cls.name.lt}${sub ? `, ${sub.name.lt}` : ''} ${c.level}`;
+  return `${tl(cls.name)}${sub ? `, ${tl(sub.name)}` : ''} ${c.level}`;
 }
 function headerRace(c: Character): string {
   const race = RACE_BY_ID[c.raceId];
   const sub = race?.subraces?.find((s) => s.id === c.subraceId);
   if (!race) return '';
-  if (!sub || sub.id === 'standard') return race.name.lt;
-  return norm(sub.name.lt).includes(norm(race.name.lt)) ? sub.name.lt : `${race.name.lt}, ${sub.name.lt}`;
+  if (!sub || sub.id === 'standard') return tl(race.name);
+  return norm(tl(sub.name)).includes(norm(tl(race.name))) ? tl(sub.name) : `${tl(race.name)}, ${tl(sub.name)}`;
 }
 const headerBackground = (c: Character) =>
-  c.backgroundId === CUSTOM_BACKGROUND_ID ? backgroundLabel(c) : BACKGROUND_BY_ID[c.backgroundId]?.name.lt ?? '';
+  c.backgroundId === CUSTOM_BACKGROUND_ID ? backgroundLabel(c) : tl(BACKGROUND_BY_ID[c.backgroundId]?.name);
 const essentials = (CAMPAIGN.questionnaire as { essentialsFields: string[] }).essentialsFields;
 const REST: Record<string, string> = { short: 'trump. poilsis', long: 'ilgas poilsis', dawn: 'aušra' };
 
@@ -160,28 +161,28 @@ function featureLines(c: Character, d: Derived): { page1: string[]; page2: strin
     const names = new Set<string>();
     for (const f of cls.features.filter((f) => f.level <= c.level)) names.add(bracket(f.name));
     const sub = activeSubclass(c, cls);
-    if (sub) for (const f of sub.features.filter((f) => f.level <= c.level)) names.add(`${bracket(f.name)} — ${sub.name.lt}`);
+    if (sub) for (const f of sub.features.filter((f) => f.level <= c.level)) names.add(`${bracket(f.name)} — ${tl(sub.name)}`);
     page1.push(...[...names].map((n) => `• ${n}`));
   }
   for (const p of d.agg.pending) {
     if (p.effect.type !== 'featureChoice' || !p.selected.length) continue;
     const opts = p.effect.options;
-    page1.push(`• ${p.effect.label.lt}: ${p.selected.map((id) => opts.find((o) => o.id === id)?.name.lt ?? id).join(', ')}`);
+    page1.push(`• ${tl(p.effect.label)}: ${p.selected.map((id) => tl(opts.find((o) => o.id === id)?.name) || id).join(', ')}`);
   }
   const bg = c.backgroundId === CUSTOM_BACKGROUND_ID ? BACKGROUND_BY_ID[c.customBackground.featureFrom] : BACKGROUND_BY_ID[c.backgroundId];
-  if (bg) page1.push(`• ${bracket(bg.feature)} (kilmė)`);
+  if (bg) page1.push(`• ${bracket(bg.feature)} (${tr('kilmė', 'background')})`);
   for (const r of d.resources) page1.push(`• ${r.label}: ${r.max}${r.die ? ` × ${r.die}` : ''} / ${REST[r.resetsOn] ?? r.resetsOn}`);
 
   const race = RACE_BY_ID[c.raceId];
   if (race) {
     const traits = [...(race.mpmm && c.raceRuleset === 'mpmm' ? race.mpmm.traits : race.traits), ...(race.subraces?.find((s) => s.id === c.subraceId)?.traits ?? [])];
-    page2.push(`${race.name.lt.toUpperCase()}`);
+    page2.push(`${tl(race.name).toUpperCase()}`);
     page2.push(...traits.map((t) => `• ${bracket(t.name)}: ${t.summary}`));
-    if (d.agg.darkvision && !traits.some((t) => /darkvision/i.test(t.name.en))) page2.push(`• Tamsoregė (Darkvision): ${d.agg.darkvision} pėd.`);
+    if (d.agg.darkvision && !traits.some((t) => /darkvision/i.test(t.name.en))) page2.push(`• ${tr('Tamsoregė', 'Darkvision')}: ${d.agg.darkvision} ${tr('pėd.', 'ft.')}`);
   }
   const feats = c.feats.map((f) => FEAT_BY_ID[f.featId]).filter(Boolean);
   if (feats.length) {
-    page2.push('', 'TALENTAI (FEATS)');
+    page2.push('', tr('TALENTAI', 'FEATS'));
     page2.push(...feats.map((f) => `• ${bracket(f.name)}: ${f.summary}`));
   }
   if (bg) page2.push('', `KILMĖ: ${bracket(bg.feature)}`, bg.feature.summary);
@@ -189,8 +190,8 @@ function featureLines(c: Character, d: Derived): { page1: string[]; page2: strin
 }
 
 function proficiencyText(d: Derived): string {
-  const list = (kind: 'armor' | 'weapon' | 'tool') => [...d.agg.proficiencies[kind].keys()].map((id) => anyLabel(id).lt).join(', ');
-  const langs = [NATIVE_LANGUAGE, ...[...d.agg.proficiencies.language.keys()].map((id) => LANGUAGE_POOL.find((l) => l.id === id)?.name ?? id)];
+  const list = (kind: 'armor' | 'weapon' | 'tool') => [...d.agg.proficiencies[kind].keys()].map((id) => tl(anyLabel(id))).join(', ');
+  const langs = [tl(NATIVE_LANGUAGE), ...[...d.agg.proficiencies.language.keys()].map((id) => languageName(id, getLang()))];
   return [
     `Kalbos: ${langs.join(', ')}`,
     `Šarvai: ${list('armor') || '—'}`,
@@ -278,7 +279,7 @@ export async function fillCharacterSheet(
   text('ClassLevel', headerClass(c), 11);
   text('Background', headerBackground(c), 11);
   text('Race ', headerRace(c), 11);
-  text('Alignment', c.alignment ? glossary.alignments[c.alignment as Alignment].lt : '', 11);
+  text('Alignment', c.alignment ? tl(glossary.alignments[c.alignment as Alignment]) : '', 11);
 
   // Abilities, saves, skills
   for (const a of ABILITIES) {
@@ -307,7 +308,7 @@ export async function fillCharacterSheet(
   text('HD', `d${hd}`);
   d.attacks.slice(0, 3).forEach((at, i) => {
     const [n, b, dmg] = WEAPON_FIELDS[i];
-    text(n, ITEM_BY_ID[at.itemId]?.name.lt ?? at.name, 9);
+    text(n, (ITEM_BY_ID[at.itemId] ? tl(ITEM_BY_ID[at.itemId].name) : at.name), 9);
     text(b, fmt(at.bonus));
     text(dmg, `${at.damage} ${at.type}`, 9);
   });
@@ -529,7 +530,7 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
   if (c.backgroundId === CUSTOM_BACKGROUND_ID && left.length) {
     c.customBackground.skills = left.splice(0, 2);
   }
-  if (left.length) notes.push(`Įgūdžiai be šaltinio: ${left.map((s) => glossary.skills[s].lt).join(', ')}.`);
+  if (left.length) notes.push(`Įgūdžiai be šaltinio: ${left.map((s) => tl(glossary.skills[s])).join(', ')}.`);
 
   // Coins (electrum / platinum folded into gold)
   c.coins = {
