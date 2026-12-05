@@ -17,10 +17,10 @@ export function HeroStats() {
     <>
       <StatBadge icon="hp" label={t('GT', 'HP')} title={t('Gyvybės taškai', 'Hit Points')} value={d.hpMax} numeric={d.hpMax} />
       <StatBadge icon="ac" label={t('ŠK', 'AC')} title={t('Šarvų klasė', 'Armor Class')} value={d.ac} numeric={d.ac} />
-      <StatBadge icon="initiative" label="Inic." title={t('Iniciatyva', 'Initiative')} value={fmt(d.initiative)} numeric={d.initiative} />
-      <StatBadge icon="speed" label="Greitis" title={t('Greitis, pėdomis', 'Speed, in feet')} value={<>{d.speed}<span className="text-xs text-scroll"> pėd.</span></>} numeric={d.speed} />
-      <StatBadge icon="pb" label="ĮP" title={t('Įgudimo premija', 'Proficiency Bonus')} value={fmt(d.pb)} numeric={d.pb} />
-      <StatBadge icon="perception" label="Pas. past." title={t('Pasyvus pastabumas', 'Passive Perception')} value={d.passive.perception} numeric={d.passive.perception} />
+      <StatBadge icon="initiative" label={t('Inic.', 'Init.')} title={t('Iniciatyva', 'Initiative')} value={fmt(d.initiative)} numeric={d.initiative} />
+      <StatBadge icon="speed" label={t('Greitis', 'Speed')} title={t('Greitis, pėdomis', 'Speed, in feet')} value={<>{d.speed}<span className="text-xs text-scroll"> {t('pėd.', 'ft.')}</span></>} numeric={d.speed} />
+      <StatBadge icon="pb" label={t('ĮP', 'PB')} title={t('Įgudimo premija', 'Proficiency Bonus')} value={fmt(d.pb)} numeric={d.pb} />
+      <StatBadge icon="perception" label={t('Pas. past.', 'Pass. Perc.')} title={t('Pasyvus pastabumas', 'Passive Perception')} value={d.passive.perception} numeric={d.passive.perception} />
     </>
   );
 }
@@ -28,7 +28,7 @@ export function HeroStats() {
 /** Compact stat strip for widths where the hero rail is hidden. */
 export function HudStrip({ className = '' }: { className?: string }) {
   return (
-    <dl className={`hud-panel hud-strip ${className}`} aria-label="Veikėjo rodikliai">
+    <dl className={`hud-panel hud-strip ${className}`} aria-label={t('Veikėjo rodikliai', 'Character stats')}>
       <HeroStats />
     </dl>
   );
@@ -49,7 +49,7 @@ function AbilityRadar({ scores, mods, primary }: { scores: Record<Ability, numbe
   const shape = hexPath(radii);
   const summary = ABILITIES.map((a) => `${abilityName(a)} ${scores[a]} (${fmt(mods[a])})`).join(', ');
   return (
-    <svg viewBox="0 0 200 188" className="w-full max-w-[15rem] mx-auto" role="img" aria-label={`Savybės: ${summary}`}>
+    <svg viewBox="0 0 200 188" className="w-full max-w-[15rem] mx-auto" role="img" aria-label={`${t('Savybės', 'Abilities')}: ${summary}`}>
       {[0.25, 0.5, 0.75, 1].map((k) => (
         <path key={k} d={hexPath(Array(6).fill(R * k))} fill="none" stroke="rgb(201 161 74 / 0.28)" strokeWidth={k === 1 ? 1.2 : 0.7} />
       ))}
@@ -98,29 +98,29 @@ export function HeroPanel() {
           )}
         </div>
         <div className="min-w-0">
-          <p className="hud-title">Tavo herojus</p>
-          <h2 className="display text-xl text-parchment leading-tight break-words">{draft.name || 'Bevardis'}</h2>
+          <p className="hud-title">{t('Tavo herojus', 'Your hero')}</p>
+          <h2 className="display text-xl text-parchment leading-tight break-words">{draft.name || t('Bevardis', 'Nameless')}</h2>
           <p className="ui text-sm text-scroll leading-snug">
-            {[tl(subrace?.name ?? race?.name), cls ? `${tl(cls.name)} ${draft.level}` : ''].filter(Boolean).join(' · ') || 'Dar neapibrėžtas'}
+            {[tl(subrace?.name ?? race?.name), cls ? `${tl(cls.name)} ${draft.level}` : ''].filter(Boolean).join(' · ') || t('Dar neapibrėžtas', 'Not yet defined')}
           </p>
           {subclass && <p className="ui text-xs text-gold-bright">{tl(subclass.name)}</p>}
         </div>
       </div>
 
       <hr className="gold-rule" />
-      <dl className="grid grid-cols-2 gap-2" aria-label="Veikėjo rodikliai"><HeroStats /></dl>
+      <dl className="grid grid-cols-2 gap-2" aria-label={t('Veikėjo rodikliai', 'Character stats')}><HeroStats /></dl>
 
       <hr className="gold-rule" />
       <AbilityRadar scores={d.scores} mods={d.mods} primary={cls?.primary ?? []} />
 
       <hr className="gold-rule" />
-      <section aria-label="Įgyta">
-        <h3 className="hud-title mb-1.5">Įgūdžiai <span className="num text-scroll">({skills.length})</span></h3>
+      <section aria-label={t('Įgyta', 'Gained')}>
+        <h3 className="hud-title mb-1.5">{t('Įgūdžiai', 'Skills')} <span className="num text-scroll">({skills.length})</span></h3>
         <ul className="flex flex-wrap gap-1">
-          {skills.length === 0 && <li className="ui text-xs text-scroll italic">Dar nėra</li>}
+          {skills.length === 0 && <li className="ui text-xs text-scroll italic">{t('Dar nėra', 'None yet')}</li>}
           {skills.map((s) => <li key={s} className="hero-chip" data-origin="skill">{d.skills[s].expertise ? '◆ ' : ''}{tl(skillLabel(s))}</li>)}
         </ul>
-        <h3 className="hud-title mt-3 mb-1.5">Kalbos <span className="num text-scroll">({languages.length})</span></h3>
+        <h3 className="hud-title mt-3 mb-1.5">{t('Kalbos', 'Languages')} <span className="num text-scroll">({languages.length})</span></h3>
         <ul className="flex flex-wrap gap-1">
           {languages.map((l) => <li key={l} className="hero-chip" data-origin="lang">{l}</li>)}
         </ul>
@@ -128,8 +128,8 @@ export function HeroPanel() {
 
       <p className="ui text-xs text-center text-scroll">
         {missingTotal === 0
-          ? <span className="text-moss-light font-bold">Legenda paruošta — belieka išsaugoti.</span>
-          : <>Iki legendos liko pasirinkimų: <b className="num text-gold-bright">{missingTotal}</b></>}
+          ? <span className="text-moss-light font-bold">{t('Legenda paruošta — belieka išsaugoti.', 'Your legend is ready — just save it.')}</span>
+          : <>{t('Iki legendos liko pasirinkimų', 'Choices left until your legend')}: <b className="num text-gold-bright">{missingTotal}</b></>}
       </p>
     </div>
   );

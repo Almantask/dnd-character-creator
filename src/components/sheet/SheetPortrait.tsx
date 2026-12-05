@@ -3,6 +3,7 @@ import type { Character } from '../../data/types';
 import { compressPortrait } from '../../engine/portrait';
 import { useStore } from '../../store/characterStore';
 import { Icon, Ornament } from '../ui';
+import { t } from '../../i18n';
 
 /**
  * Upload / replace / remove a saved character's portrait straight from the sheet.
@@ -21,7 +22,7 @@ export function usePortraitUpload(c: Character) {
   const upload = async (file: File | undefined) => {
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      setError('Tai ne paveikslėlis.');
+      setError(t('Tai ne paveikslėlis.', 'That is not an image.'));
       return;
     }
     setBusy(true);
@@ -29,7 +30,7 @@ export function usePortraitUpload(c: Character) {
     try {
       save(await compressPortrait(file));
     } catch {
-      setError('Nepavyko nuskaityti paveikslėlio.');
+      setError(t('Nepavyko nuskaityti paveikslėlio.', 'Could not read the image.'));
     } finally {
       setBusy(false);
     }
@@ -74,21 +75,21 @@ export function SheetPortraitFrame({ c }: { c: Character }) {
       dropProps.onDrop(e);
     },
   };
-  const status: ReactNode = busy ? <span className="sheet-portrait-status">Įkeliama…</span> : null;
+  const status: ReactNode = busy ? <span className="sheet-portrait-status">{t('Įkeliama…', 'Uploading…')}</span> : null;
 
   return (
     <>
       {input}
       {c.portrait ? (
         <div className={`sheet-portrait-frame has-image ${dragging ? 'is-dragging' : ''}`} {...drag}>
-          <img src={c.portrait} alt={`${c.name || 'Veikėjo'} portretas`} />
+          <img src={c.portrait} alt={t(`${c.name || 'Veikėjo'} portretas`, `Portrait of ${c.name || 'the character'}`)} />
           {status}
           <div className="sheet-portrait-actions sheet-no-print">
             <button type="button" className="btn btn-hud !min-h-[2rem] !py-1 !px-2.5 !text-xs" onClick={pick} disabled={busy}>
-              <Icon name="upload" size={14} /> Keisti
+              <Icon name="upload" size={14} /> {t('Keisti', 'Change')}
             </button>
             <button type="button" className="btn btn-hud !min-h-[2rem] !py-1 !px-2.5 !text-xs" onClick={remove} disabled={busy}>
-              Pašalinti
+              {t('Pašalinti', 'Remove')}
             </button>
           </div>
         </div>
@@ -102,11 +103,11 @@ export function SheetPortraitFrame({ c }: { c: Character }) {
         >
           <span className="text-center sheet-muted p-6">
             <Ornament name="saulute" size={48} className="mx-auto mb-2 opacity-60" />
-            <span className="ui text-xs block">Portretas neįkeltas</span>
+            <span className="ui text-xs block">{t('Portretas neįkeltas', 'No portrait yet')}</span>
             <span className="ui text-sm font-bold sheet-no-print mt-2 inline-flex items-center gap-1.5" style={{ color: 'var(--sh-accent)' }}>
-              <Icon name="upload" size={16} /> Įkelti portretą
+              <Icon name="upload" size={16} /> {t('Įkelti portretą', 'Upload portrait')}
             </span>
-            <span className="ui text-xs block sheet-no-print mt-1">arba nutempkite paveikslėlį čia</span>
+            <span className="ui text-xs block sheet-no-print mt-1">{t('arba nutempkite paveikslėlį čia', 'or drag an image here')}</span>
           </span>
           {status}
         </button>

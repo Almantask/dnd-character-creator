@@ -9,7 +9,10 @@ import { t, tl } from '../../i18n';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const SCHOOL_ORDER: SpellSchool[] = ['abj', 'con', 'div', 'enc', 'evo', 'ill', 'nec', 'trs'];
-const TIME_LABEL: Record<string, string> = { A: 'Veiksmas', BA: 'Papild. veiksmas', R: 'Reakcija', min: '1+ min', hr: '1+ val' };
+const TIME_LABELS: Record<string, { lt: string; en: string }> = {
+  A: { lt: 'Veiksmas', en: 'Action' }, BA: { lt: 'Papild. veiksmas', en: 'Bonus action' }, R: { lt: 'Reakcija', en: 'Reaction' }, min: { lt: '1+ min', en: '1+ min' }, hr: { lt: '1+ val', en: '1+ hr' },
+};
+const timeLabel = (k: string) => (TIME_LABELS[k] ? tl(TIME_LABELS[k]) : k);
 /** Spells per page: a 2 × 3 grid, so an open book shows 12. */
 const PER_PAGE = 6;
 /** Below this book width only one page is shown. */
@@ -97,11 +100,11 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
 
   const detail = shown.find((s) => s.id === hoverId) ?? null;
   const name = (s: Spell) => (lang === 'lt' ? s.name.lt : s.name.en);
-  const schoolTitle = school === 'all' ? 'Visos mokyklos' : tl(SCHOOLS[school], lang);
+  const schoolTitle = school === 'all' ? t('Visos mokyklos', 'All schools') : tl(SCHOOLS[school], lang);
 
   return (
     <div ref={wrapRef} className="spellbook-wrap" data-spread={double ? 'double' : 'single'}>
-      <div className="spellbook-tabs" role="tablist" aria-label="Burtų skirtukai">
+      <div className="spellbook-tabs" role="tablist" aria-label={t('Burtų skirtukai', 'Spell tabs')}>
         {tabs.map((t) => (
           <button key={t.id} type="button" role="tab" aria-selected={activeTab === t.id} className="spellbook-tab" onClick={() => onTab(t.id)}>
             <span>{t.label}</span>
@@ -117,8 +120,8 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
       </div>
 
       <div className="spellbook">
-        <div className="spellbook-marks" role="group" aria-label="Burtų mokykla">
-          <button type="button" className="spellbook-mark" data-school="all" aria-pressed={school === 'all'} onClick={() => onSchool('all')} title={`Visos mokyklos (${spells.length})`}>
+        <div className="spellbook-marks" role="group" aria-label={t('Burtų mokykla', 'School of magic')}>
+          <button type="button" className="spellbook-mark" data-school="all" aria-pressed={school === 'all'} onClick={() => onSchool('all')} title={`${t('Visos mokyklos', 'All schools')} (${spells.length})`}>
             <Icon name="book" size={18} />
             <span className="spellbook-mark-label">Visos ({spells.length})</span>
             <span className="visually-hidden">Visos mokyklos ({spells.length})</span>
@@ -137,7 +140,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
         </div>
 
         <div ref={spreadRef} key={`${current}-${double}`} className="spellbook-spread" data-dir={dir} onKeyDown={onKey}
-          aria-label={`Burtų knyga, ${double ? `puslapiai ${current * 2 + 1}–${current * 2 + 2}` : `puslapis ${current + 1}`} iš ${double ? spreads * 2 : spreads}`} role="region">
+          aria-label={`${t('Burtų knyga', 'Spellbook')}, ${double ? `${t('puslapiai', 'pages')} ${current * 2 + 1}–${current * 2 + 2}` : `${t('puslapis', 'page')} ${current + 1}`} ${t('iš', 'of')} ${double ? spreads * 2 : spreads}`} role="region">
           {pages.map((list, i) => {
             const pageNo = double ? current * 2 + i + 1 : current + 1;
             const isLeft = i === 0;
@@ -159,14 +162,14 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                               <Icon name={SCHOOL_ICON[s.school]} size={34} strokeWidth={1.5} />
                               <span className="spell-level">{s.level === 0 ? 'T' : s.level}</span>
                               {(s.concentration || s.ritual) && (
-                                <span className="spell-flags">{s.concentration && <span title="Susikaupimas">S</span>}{s.ritual && <span title="Ritualas">R</span>}</span>
+                                <span className="spell-flags">{s.concentration && <span title={t('Susikaupimas', 'Concentration')}>S</span>}{s.ritual && <span title={t('Ritualas', 'Ritual')}>R</span>}</span>
                               )}
                               {on && <span className="spell-check"><Icon name="check" size={14} strokeWidth={3} /></span>}
                             </span>
                             <span className="spell-name">{name(s)}</span>
-                            <span className="spell-meta">{s.level === 0 ? 'Triukas' : `${s.level} lyg.`} · {TIME_LABEL[s.castingTime]}</span>
+                            <span className="spell-meta">{s.level === 0 ? t('Triukas', 'Cantrip') : t(`${s.level} lyg.`, `Lvl ${s.level}`)} · {timeLabel(s.castingTime)}</span>
                             <span className="visually-hidden">
-                              {tl(SCHOOLS[s.school], lang)}. {s.concentration ? 'Susikaupimas. ' : ''}{s.ritual ? 'Ritualas. ' : ''}{s.range}, {s.duration}. {s.summary}
+                              {tl(SCHOOLS[s.school], lang)}. {s.concentration ? t('Susikaupimas. ', 'Concentration. ') : ''}{s.ritual ? t('Ritualas. ', 'Ritual. ') : ''}{s.range}, {s.duration}. {s.summary}
                             </span>
                           </button>
                         </li>
@@ -178,13 +181,13 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                 )}
                 <footer className="spellbook-foot">
                   {isLeft && current > 0 && (
-                    <button type="button" className="spellbook-corner" data-corner="prev" onClick={() => turn(-1, 'corner')} aria-label="Ankstesnis puslapis">
+                    <button type="button" className="spellbook-corner" data-corner="prev" onClick={() => turn(-1, 'corner')} aria-label={t('Ankstesnis puslapis', 'Previous page')}>
                       <Icon name="left" size={16} />
                     </button>
                   )}
                   <span className="spellbook-pageno num" aria-hidden="true">{pageNo} / {double ? spreads * 2 : spreads}</span>
                   {isLast && current < spreads - 1 && (
-                    <button type="button" className="spellbook-corner" data-corner="next" onClick={() => turn(1, 'corner')} aria-label="Kitas puslapis">
+                    <button type="button" className="spellbook-corner" data-corner="next" onClick={() => turn(1, 'corner')} aria-label={t('Kitas puslapis', 'Next page')}>
                       <Icon name="right" size={16} />
                     </button>
                   )}
@@ -200,18 +203,18 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <b className="display">{name(detail)}</b>
                 <span className="pill pill-indigo">{tl(SCHOOLS[detail.school], lang)}</span>
-                <span className="pill pill-lantern">{detail.level === 0 ? 'Triukas' : `${detail.level} lyg.`}</span>
-                {detail.concentration && <span className="pill pill-amber">[S] Susikaupimas</span>}
-                {detail.ritual && <span className="pill pill-moss">[R] Ritualas</span>}
+                <span className="pill pill-lantern">{detail.level === 0 ? t('Triukas', 'Cantrip') : t(`${detail.level} lyg.`, `Level ${detail.level}`)}</span>
+                {detail.concentration && <span className="pill pill-amber">[S] {t('Susikaupimas', 'Concentration')}</span>}
+                {detail.ritual && <span className="pill pill-moss">[R] {t('Ritualas', 'Ritual')}</span>}
                 <SourcePill source={detail.source} />
               </div>
               <SpellFacts spell={detail} />
-              <div className="ui text-xs text-bark mt-1">{TIME_LABEL[detail.castingTime]} · {detail.range} · {detail.components} · {detail.duration}</div>
+              <div className="ui text-xs text-bark mt-1">{timeLabel(detail.castingTime)} · {detail.range} · {detail.components} · {detail.duration}</div>
               <p className="text-sm mt-1">{detail.summary}</p>
             </>
           ) : (
             <div className="space-y-1.5">
-              <p className="italic text-bark text-sm">Užveskite pelę, fokusuokite arba bakstelėkite burtą, kad pamatytumėte jo aprašymą ir metimus. Puslapius verskite apatiniais kampais arba ← →.</p>
+              <p className="italic text-bark text-sm">{t('Užveskite pelę, fokusuokite arba bakstelėkite burtą, kad pamatytumėte jo aprašymą ir metimus. Puslapius verskite apatiniais kampais arba ← →.', 'Hover, focus or tap a spell to see its description and rolls. Turn pages with the bottom corners or ← →.')}</p>
               <p className="ui text-xs text-bark"><b>Žymėjimai:</b> <b>T</b> — {t('Triukas', 'Cantrip')} · <b>S</b> — {t('Susikaupimas', 'Concentration')} · <b>R</b> — {t('Ritualas', 'Ritual')}</p>
             </div>
           )}

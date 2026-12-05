@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useStepProgress } from '../../hooks/useStepProgress';
 import { useStepNav } from '../../hooks/useStepNav';
 import { Seal } from '../ui';
+import { t } from '../../i18n';
 
-const LOCK_HINT: Record<string, string> = {
-  spells: 'Reikia klasės, kuri moka burti',
+const LOCK_HINT: Record<string, () => string> = {
+  spells: () => t('Reikia klasės, kuri moka burti', 'Needs a spellcasting class'),
 };
 
 /** Steps as a quest list: seal, title, current choice, remaining items. Locked steps stay visible with a hint. */
@@ -29,17 +30,17 @@ export function QuestLog({ onNavigate, hideHeading = false }: { onNavigate?: () 
   }, [doneKey]);
 
   return (
-    <nav aria-label="Kūrimo žingsniai">
+    <nav aria-label={t('Kūrimo žingsniai', 'Creation steps')}>
       {!hideHeading && (
         <div className="flex items-center justify-between gap-2 mb-2 px-1">
-          <h2 className="hud-title">Užduočių knyga</h2>
+          <h2 className="hud-title">{t('Užduočių knyga', 'Quest log')}</h2>
           <span className="num text-xs text-scroll">{done}/{total}</span>
         </div>
       )}
       <ol className="quest-list">
         {rows.map((r) => {
           const state = r.locked ? 'locked' : r.done ? 'done' : r.current ? 'current' : 'open';
-          const sub = r.locked ? LOCK_HINT[r.step.id] ?? 'Dar neatrakinta' : r.summary || (r.done ? 'Atlikta' : 'Nepradėta');
+          const sub = r.locked ? LOCK_HINT[r.step.id]?.() ?? t('Dar neatrakinta', 'Not unlocked yet') : r.summary || (r.done ? t('Atlikta', 'Done') : t('Nepradėta', 'Not started'));
           return (
             <li key={r.step.id}>
               <button
@@ -59,7 +60,7 @@ export function QuestLog({ onNavigate, hideHeading = false }: { onNavigate?: () 
                   <span className="quest-missing num" aria-hidden="true" title={r.missing.join('\n')}>{r.missing.length}</span>
                 )}
                 <span className="visually-hidden">
-                  {r.locked ? ', užrakinta' : r.done ? ', atlikta' : `, liko ${r.missing.length}`}
+                  {r.locked ? t(', užrakinta', ', locked') : r.done ? t(', atlikta', ', done') : t(`, liko ${r.missing.length}`, `, ${r.missing.length} left`)}
                 </span>
               </button>
             </li>

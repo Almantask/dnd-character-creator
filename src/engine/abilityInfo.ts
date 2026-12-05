@@ -60,18 +60,26 @@ export interface AbilityContext {
   weapon?: Item;
 }
 
-const DAMAGE_LT: Record<string, string> = {
-  fire: 'ugnies', cold: 'šalčio', lightning: 'žaibo', thunder: 'griaustinio', acid: 'rūgšties', poison: 'nuodų',
-  necrotic: 'nekrozinė', radiant: 'spinduliavimo', force: 'jėgos', psychic: 'psichinė',
-  slashing: 'kertamoji', piercing: 'durtinė', bludgeoning: 'smūginė',
-  var: 'pasirinkto tipo', weapon: 'ginklo tipo', breath: 'protėvio stichijos',
+const DAMAGE_NAMES: Record<string, { lt: string; en: string }> = {
+  fire: { lt: 'ugnies', en: 'fire' }, cold: { lt: 'šalčio', en: 'cold' }, lightning: { lt: 'žaibo', en: 'lightning' },
+  thunder: { lt: 'griaustinio', en: 'thunder' }, acid: { lt: 'rūgšties', en: 'acid' }, poison: { lt: 'nuodų', en: 'poison' },
+  necrotic: { lt: 'nekrozinė', en: 'necrotic' }, radiant: { lt: 'spinduliavimo', en: 'radiant' }, force: { lt: 'jėgos', en: 'force' },
+  psychic: { lt: 'psichinė', en: 'psychic' }, slashing: { lt: 'kertamoji', en: 'slashing' }, piercing: { lt: 'durtinė', en: 'piercing' },
+  bludgeoning: { lt: 'smūginė', en: 'bludgeoning' }, var: { lt: 'pasirinkto tipo', en: 'of a chosen type' },
+  weapon: { lt: 'ginklo tipo', en: 'weapon type' }, breath: { lt: 'protėvio stichijos', en: 'ancestral element' },
+};
+const damageName = (k: string) => (DAMAGE_NAMES[k] ? tl(DAMAGE_NAMES[k]) : k);
+
+const OUTCOME: Record<string, { lt: string; en: string }> = {
+  half: { lt: 'pavykus — perpus žalos', en: 'on success — half damage' },
+  neg: { lt: 'pavykus — poveikio išvengia', en: 'on success — no effect' },
+  negdmg: { lt: 'pavykus — jokios žalos', en: 'on success — no damage' },
+  repeat: { lt: 'pavykus išvengia; paveiktas kartoja metimą kiekvieno savo ėjimo pabaigoje', en: 'avoids on success; an affected target repeats the save at the end of each of its turns' },
 };
 
-const OUTCOME: Record<string, string> = {
-  half: 'pavykus — perpus žalos',
-  neg: 'pavykus — poveikio išvengia',
-  negdmg: 'pavykus — jokios žalos',
-  repeat: 'pavykus išvengia; paveiktas kartoja metimą kiekvieno savo ėjimo pabaigoje',
+const KIND_LABEL_EN: Record<string, string> = {
+  dmg: 'Damage', heal: 'Healing', cc: 'Control', buff: 'Buff', debuff: 'Debuff', def: 'Defense',
+  move: 'Movement', util: 'Utility', summon: 'Summoning', sense: 'Senses', social: 'Social', passive: 'Passive trait',
 };
 
 const ABILITY_SHORT = (a: Ability) => abilityShortFor(a, glossary.abilities[a].short);
@@ -103,7 +111,7 @@ export function abilityVars(ctx: AbilityContext): Record<string, number> {
 function poolText(p: DicePool): { value: string; note?: string } {
   if (!hasDice(p)) return { value: String(p.flat) };
   const avg = averageDice(p);
-  return { value: formatDice(p), note: `vid. ${Number.isInteger(avg) ? avg : avg.toFixed(1).replace('.', ',')}` };
+  return { value: formatDice(p), note: `${t('vid.', 'avg.')} ${Number.isInteger(avg) ? avg : avg.toFixed(1).replace('.', ',')}` };
 }
 
 function checkFor(id: string, ctx: AbilityContext): { label: string; bonus: number } {
@@ -158,40 +166,40 @@ export function resolveAbility(
         attacked = true;
         if (arg === 'weapon') {
           const a = pickAttack(ctx);
-          const v = a ? `d20 ${fmt(a.bonus)}` : 'd20 + ginklo premija';
+          const v = a ? `d20 ${fmt(a.bonus)}` : t('d20 + ginklo premija', 'd20 + weapon bonus');
           yours.push(a
-            ? { label: `Ginklo ataka — ${a.name}`, value: v, roll: v, note: a.proficient ? 'prieš taikinio ŠK' : 'prieš taikinio ŠK; neįgudęs — be ĮP' }
-            : { label: 'Ginklo ataka', value: v, note: 'paimkite ginklą į rankas, kad matytumėte tikslų skaičių' });
+            ? { label: `${t('Ginklo ataka', 'Weapon attack')} — ${a.name}`, value: v, roll: v, note: a.proficient ? t('prieš taikinio ŠK', 'vs. target AC') : t('prieš taikinio ŠK; neįgudęs — be ĮP', 'vs. target AC; not proficient — no PB') }
+            : { label: t('Ginklo ataka', 'Weapon attack'), value: v, note: t('paimkite ginklą į rankas, kad matytumėte tikslų skaičių', 'equip a weapon to see the exact number') });
         } else if (arg === 'unarmed') {
           const v = `d20 ${fmt(ctx.d.pb + ctx.d.mods.str)}`;
-          yours.push({ label: 'Smūgis be ginklo', value: v, roll: v, note: 'prieš taikinio ŠK' });
+          yours.push({ label: t('Smūgis be ginklo', 'Unarmed strike'), value: v, roll: v, note: t('prieš taikinio ŠK', 'vs. target AC') });
         } else if (arg === 'martial') {
           const v = `d20 ${fmt(ctx.d.pb + Math.max(ctx.d.mods.str, ctx.d.mods.dex))}`;
-          yours.push({ label: 'Kovos menų smūgis', value: v, roll: v, note: 'prieš taikinio ŠK' });
+          yours.push({ label: t('Kovos menų smūgis', 'Martial arts strike'), value: v, roll: v, note: t('prieš taikinio ŠK', 'vs. target AC') });
         } else {
           const atk = spell ? ctx.d.pb + ctx.d.mods[spell] : ctx.d.pb;
           const v = `d20 ${fmt(atk)}`;
-          yours.push({ label: 'Burto ataka', value: v, roll: v, note: 'prieš taikinio ŠK' });
+          yours.push({ label: t('Burto ataka', 'Spell attack'), value: v, roll: v, note: t('prieš taikinio ŠK', 'vs. target AC') });
         }
         break;
       }
       case 'dmg': {
         const type = tail[0] ?? '';
-        const label = tail.slice(1).join(':') || 'Žala';
+        const label = tail.slice(1).join(':') || t('Žala', 'Damage');
         if (arg === 'weapon') {
           const a = pickAttack(ctx);
           const p = a ? evalOr(a.damage) : undefined;
-          const t = a ? DAMAGE_LT[a.type] ?? a.type : 'ginklo tipo';
+          const ty = a ? damageName(a.type) : damageName('weapon');
           yours.push(p
-            ? { label, value: `${formatDice(p)} ${t}`, roll: hasDice(p) ? formatDice(p) : undefined, note: poolText(p).note }
-            : { label, value: 'ginklo žala', note: 'paimkite ginklą į rankas' });
+            ? { label, value: `${formatDice(p)} ${ty}`, roll: hasDice(p) ? formatDice(p) : undefined, note: poolText(p).note }
+            : { label, value: t('ginklo žala', 'weapon damage'), note: t('paimkite ginklą į rankas', 'equip a weapon') });
           break;
         }
         const p = evalOr(arg);
-        const t = DAMAGE_LT[type] ?? type;
+        const ty = damageName(type);
         if (p) {
           const pt = poolText(p);
-          yours.push({ label, value: `${pt.value} ${t}`.trim(), roll: hasDice(p) ? formatDice(p) : undefined, note: pt.note });
+          yours.push({ label, value: `${pt.value} ${ty}`.trim(), roll: hasDice(p) ? formatDice(p) : undefined, note: pt.note });
         }
         break;
       }
@@ -201,25 +209,25 @@ export function resolveAbility(
       case 'val': {
         const p = evalOr(arg);
         if (!p) break;
-        const label = tail.join(':') || (kind === 'heal' ? 'Gydymas' : kind === 'thp' ? 'Laikinos gyvybės' : kind === 'bonus' ? 'Priedas' : 'Reikšmė');
-        const t = poolText(p);
-        yours.push({ label, value: kind === 'bonus' ? `+${t.value}` : t.value, roll: hasDice(p) ? formatDice(p) : undefined, note: t.note });
+        const label = tail.join(':') || (kind === 'heal' ? t('Gydymas', 'Healing') : kind === 'thp' ? t('Laikinos gyvybės', 'Temporary hit points') : kind === 'bonus' ? t('Priedas', 'Bonus') : t('Reikšmė', 'Value'));
+        const pt = poolText(p);
+        yours.push({ label, value: kind === 'bonus' ? `+${pt.value}` : pt.value, roll: hasDice(p) ? formatDice(p) : undefined, note: pt.note });
         break;
       }
       case 'check': {
         const c = checkFor(arg, ctx);
         const v = `d20 ${fmt(c.bonus)}`;
-        yours.push({ label: tail.join(':') || `${c.label} patikrinimas`, value: v, roll: v });
+        yours.push({ label: tail.join(':') || `${c.label} ${t('patikrinimas', 'check')}`, value: v, roll: v });
         break;
       }
       case 'selfsave': {
         const note = tail.join(':') || undefined;
         if (arg === 'any') {
-          yours.push({ label: 'Jūsų gelbėjimosi metimai', value: 'd20 + atitinkama premija', note });
+          yours.push({ label: t('Jūsų gelbėjimosi metimai', 'Your saving throws'), value: t('d20 + atitinkama premija', 'd20 + matching bonus'), note });
         } else {
           const s = ctx.d.saves[arg as Ability];
           const v = `d20 ${fmt(s.bonus)}`;
-          yours.push({ label: `Jūsų ${ABILITY_SHORT(arg as Ability)} gelbėjimasis`, value: v, roll: v, note });
+          yours.push({ label: t(`Jūsų ${ABILITY_SHORT(arg as Ability)} gelbėjimasis`, `Your ${ABILITY_SHORT(arg as Ability)} save`), value: v, roll: v, note });
         }
         break;
       }
@@ -227,8 +235,8 @@ export function resolveAbility(
         const [mine, other = ''] = arg.split('/');
         const c = checkFor(mine, ctx);
         const v = `d20 ${fmt(c.bonus)}`;
-        yours.push({ label: `${c.label} patikrinimas`, value: v, roll: v, note: 'priešpriešinis patikrinimas' });
-        theirs.push({ label: 'Taikinys priešinasi', value: other.split(',').map(checkName).join(' arba '), note: 'laimi didesnis rezultatas; lygiosios — nieko nepasikeičia' });
+        yours.push({ label: `${c.label} ${t('patikrinimas', 'check')}`, value: v, roll: v, note: t('priešpriešinis patikrinimas', 'contested check') });
+        theirs.push({ label: t('Taikinys priešinasi', 'Target resists'), value: other.split(',').map(checkName).join(t(' arba ', ' or ')), note: t('laimi didesnis rezultatas; lygiosios — nieko nepasikeičia', 'higher result wins; a tie changes nothing') });
         break;
       }
       case 'dc': {
@@ -239,38 +247,38 @@ export function resolveAbility(
       case 'save': {
         const outcome = tail.join(':');
         theirs.push({
-          label: `${ABILITY_SHORT(arg as Ability)} gelbėjimasis`,
-          value: dc !== undefined ? `SK ${dc}` : 'SK 8 + ĮP + savybė',
-          note: OUTCOME[outcome] ?? outcome,
+          label: `${ABILITY_SHORT(arg as Ability)} ${t('gelbėjimasis', 'save')}`,
+          value: dc !== undefined ? `${t('SK', 'DC')} ${dc}` : t('SK 8 + ĮP + savybė', 'DC 8 + PB + ability'),
+          note: OUTCOME[outcome] ? tl(OUTCOME[outcome]) : outcome,
         });
         break;
       }
       case 'vs':
-        theirs.push({ label: `${checkName(arg)} patikrinimas`, value: dc !== undefined ? `SK ${dc}` : 'SK', note: tail.join(':') || 'pavykus perpranta ar pastebi' });
+        theirs.push({ label: `${checkName(arg)} ${t('patikrinimas', 'check')}`, value: dc !== undefined ? `${t('SK', 'DC')} ${dc}` : t('SK', 'DC'), note: tail.join(':') || t('pavykus perpranta ar pastebi', 'on success sees through or notices it') });
         break;
       case 'passive':
-        theirs.push({ label: 'Taikinio pasyvusis rodiklis', value: checkName(arg), note: tail.join(':') || 'jūsų rezultatas turi jį viršyti' });
+        theirs.push({ label: t('Taikinio pasyvusis rodiklis', "Target's passive score"), value: checkName(arg), note: tail.join(':') || t('jūsų rezultatas turi jį viršyti', 'your result must beat it') });
         break;
       case 'their':
-        theirs.push({ label: 'Taikinys', value: [arg, ...tail].join(':') });
+        theirs.push({ label: t('Taikinys', 'Target'), value: [arg, ...tail].join(':') });
         break;
       case 'up': {
         const p = evalOr(arg);
-        if (p) upcast = `+${formatDice(p)} už kiekvieną aukštesnį lizdo lygį`;
+        if (p) upcast = t(`+${formatDice(p)} už kiekvieną aukštesnį lizdo lygį`, `+${formatDice(p)} per slot level above`);
         break;
       }
     }
   }
 
-  if (yours.length === 0) yours.push({ label: 'Metimo nereikia', value: '—' });
+  if (yours.length === 0) yours.push({ label: t('Metimo nereikia', 'No roll needed'), value: '—' });
   if (theirs.length === 0) {
     theirs.push(attacked
-      ? { label: 'Taikinys nemeta', value: '—', note: 'jūsų atakos metimas lyginamas su jo ŠK' }
-      : { label: 'Taikinys nemeta', value: '—' });
+      ? { label: t('Taikinys nemeta', 'Target does not roll'), value: '—', note: t('jūsų atakos metimas lyginamas su jo ŠK', 'your attack roll is compared to its AC') }
+      : { label: t('Taikinys nemeta', 'Target does not roll'), value: '—' });
   }
 
   return {
-    kinds: info.kinds.map((id) => ({ id, label: ABILITY_KIND_LABEL[id] ?? id })),
+    kinds: info.kinds.map((id) => ({ id, label: t(ABILITY_KIND_LABEL[id] ?? id, KIND_LABEL_EN[id] ?? id) })),
     target: info.target || '—',
     range: info.range || fallback.range || '—',
     area: info.area,

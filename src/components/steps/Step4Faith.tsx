@@ -6,7 +6,7 @@ import { activeSubclass } from '../../engine/effectsReducer';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
 import { Ornament, ORNAMENTS, Panel, StepHeading } from '../ui';
-import { tl } from '../../i18n';
+import { tl, t } from '../../i18n';
 
 const MOTIF_ORNAMENT: Record<string, keyof typeof ORNAMENTS> = {
   thunder: 'perkunas', sun: 'saulute', fire: 'ugnis', creature: 'zaltys', water: 'zaltys', moon: 'saulute', fate: 'juosta', earth: 'saulute', person: 'perkunas',
@@ -51,39 +51,39 @@ export function Step4Faith() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="4. Tikėjimas" subtitle="Baltų panteonas iš baltic-gods.lt — ar kitas tikėjimas" />
+      <StepHeading title={t('4. Tikėjimas', '4. Faith')} subtitle={t('Baltų panteonas iš baltic-gods.lt — ar kitas tikėjimas', 'The Baltic pantheon from baltic-gods.lt — or another faith')} />
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Panteono rodinys">
-        {([['major', `Svarbiausi (${majorCount})`], ['all', `Visas archyvas (${total})`], ['other', 'Krikščionybė ir kt.']] as [Tab, string][]).map(([id, label]) => (
+      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('Panteono rodinys', 'Pantheon view')}>
+        {([['major', `${t('Svarbiausi', 'Major')} (${majorCount})`], ['all', `${t('Visas archyvas', 'Full archive')} (${total})`], ['other', t('Krikščionybė ir kt.', 'Christianity & other')]] as [Tab, string][]).map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} type="button" className={`btn ${tab === id ? 'btn-primary' : 'btn-hud'}`}
             onClick={() => { setTab(id); if (id === 'other') setRole('all'); }}>{label}</button>
         ))}
       </div>
       {tab !== 'other' && (
-        <div className="flex flex-wrap gap-2 items-center" role="group" aria-label="Filtruoti pagal vaidmenį">
-          <span className="ui text-sm text-linen/85">Vaidmuo:</span>
+        <div className="flex flex-wrap gap-2 items-center" role="group" aria-label={t('Filtruoti pagal vaidmenį', 'Filter by role')}>
+          <span className="ui text-sm text-linen/85">{t('Vaidmuo', 'Role')}:</span>
           {(['all', 'God', 'Creature', 'Person'] as const).map((r) => {
             const count = tabRoleCounts[r] ?? 0;
             return (
               <button key={r} type="button" className="chip" aria-pressed={role === r} disabled={r !== 'all' && count === 0}
-                onClick={() => setRole(r)} title={r === 'all' ? '' : ROLE_LABELS[r].hint}>
-                {r === 'all' ? `Visi (${count})` : `${tl(ROLE_LABELS[r])} (${count})`}
+                onClick={() => setRole(r)} title={r === 'all' ? '' : tl(ROLE_LABELS[r].hint)}>
+                {r === 'all' ? `${t('Visi', 'All')} (${count})` : `${tl(ROLE_LABELS[r])} (${count})`}
               </button>
             );
           })}
         </div>
       )}
-      {role !== 'all' && <p className="text-linen/85 italic text-sm">{ROLE_LABELS[role].hint}</p>}
+      {role !== 'all' && <p className="text-linen/85 italic text-sm">{tl(ROLE_LABELS[role].hint)}</p>}
 
       <CardPicker
-        label="Dievai ir būtybės"
+        label={t('Dievai ir būtybės', 'Gods and beings')}
         items={items}
         getId={(d) => d.slug}
         getTitle={(d) => d.name}
         getTier={(d) => (synergy.has(d.slug) ? 'gold' : d.major ? 'bronze' : 'silver')}
         selectedId={draft.deitySlug}
         searchFields={fields}
-        searchPlaceholder="Ieškoti dievo ar srities (pvz. Perkūnas, žemė, ugnis)…"
+        searchPlaceholder={t('Ieškoti dievo ar srities (pvz. Perkūnas, žemė, ugnis)…', 'Search a god or domain (e.g. Perkūnas, earth, fire)…')}
         onSelect={(id) => update({ deitySlug: id })}
         renderCard={(d, isSelected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
@@ -94,9 +94,9 @@ export function Step4Faith() {
               <div className="min-w-0 flex-1">
                 <h3 className="display text-lg leading-tight break-words">{titleTrigger}</h3>
                 <div className="flex flex-wrap gap-1 mt-1.5">
-                  {isSelected && <span className="pill pill-amber">✓ Pasirinkta</span>}
+                  {isSelected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
                   <span className={`pill ${d.role === 'God' ? 'pill-moss' : d.role === 'Creature' ? 'pill-lantern' : 'pill-indigo'}`}>{tl(ROLE_LABELS[d.role])}</span>
-                  {synergy.has(d.slug) && <span className="pill pill-amber">Dera su subklase</span>}
+                  {synergy.has(d.slug) && <span className="pill pill-amber">{t('Dera su subklase', 'Fits your subclass')}</span>}
                 </div>
               </div>
             </div>
@@ -110,12 +110,12 @@ export function Step4Faith() {
         <Panel title={selected.name}>
           <p className="italic text-bark">{tl(selected.epithet)}</p>
           <p className="mt-2">{tl(selected.summary)}</p>
-          {selected.altNames && <p className="text-sm mt-2"><span className="label">Kiti vardai:</span> {selected.altNames}</p>}
-          {selected.keywords.length > 0 && <p className="text-sm mt-1"><span className="label">Sritys ir simboliai:</span> {selected.keywords.join(', ')}</p>}
-          {selected.url && <a className="inline-block mt-3 text-indigo underline" href={selected.url} target="_blank" rel="noreferrer">Plačiau baltic-gods.lt →</a>}
+          {selected.altNames && <p className="text-sm mt-2"><span className="label">{t('Kiti vardai', 'Other names')}:</span> {selected.altNames}</p>}
+          {selected.keywords.length > 0 && <p className="text-sm mt-1"><span className="label">{t('Sritys ir simboliai', 'Domains and symbols')}:</span> {selected.keywords.join(', ')}</p>}
+          {selected.url && <a className="inline-block mt-3 text-indigo underline" href={selected.url} target="_blank" rel="noreferrer">{t('Plačiau baltic-gods.lt', 'More on baltic-gods.lt')} →</a>}
           {matchingSubs.length > 0 && (
             <div className="mt-3 inset-scroll p-3">
-              <div className="label mb-1">Šiam dievui tinka ({tl(cls!.name)}):</div>
+              <div className="label mb-1">{t('Šiam dievui tinka', 'Suits this god')} ({tl(cls!.name)}):</div>
               <div className="flex flex-wrap gap-2">
                 {matchingSubs.map((s) => (
                   <button key={s.id} type="button" className="chip" aria-pressed={draft.subclassByClass[cls!.id] === s.id}

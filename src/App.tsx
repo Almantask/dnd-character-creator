@@ -21,6 +21,7 @@ import { Step10Name } from './components/steps/Step10Name';
 import { HudPanel } from './components/ui';
 import { useStepProgress } from './hooks/useStepProgress';
 import { useStore } from './store/characterStore';
+import { t } from './i18n';
 
 const COMPONENTS: Record<string, () => React.JSX.Element> = {
   race: Step1Race, class: Step2Class, background: Step3Background, faith: Step4Faith, abilities: Step5Abilities,
@@ -44,17 +45,17 @@ export default function App() {
   useEffect(() => { mainRef.current?.focus({ preventScroll: true }); }, [step, view]);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [view]);
 
-  if (!hydrated) return <div className="min-h-dvh grid place-items-center text-linen display text-2xl">Kraunama…</div>;
+  if (!hydrated) return <div className="min-h-dvh grid place-items-center text-linen display text-2xl">{t('Kraunama…', 'Loading…')}</div>;
 
   return (
     <div className="app-shell">
-      <a href="#main-content" className="skip-link">Pereiti prie pagrindinio turinio</a>
+      <a href="#main-content" className="skip-link">{t('Pereiti prie pagrindinio turinio', 'Skip to main content')}</a>
       <WorldBackdrop world={creator ? stepId : view} />
       <TopBar />
 
       <div className={`shell-body ${creator ? 'has-rails' : 'is-narrow'}`}>
         {creator && (
-          <aside className="quest-rail rail" aria-label="Užduočių knyga">
+          <aside className="quest-rail rail" aria-label={t('Užduočių knyga', 'Quest log')}>
             <HudPanel as="div" className="p-3"><QuestLog /></HudPanel>
           </aside>
         )}
@@ -67,7 +68,7 @@ export default function App() {
         </div>
 
         {creator && (
-          <aside className="hero-rail rail" aria-label="Herojaus suvestinė">
+          <aside className="hero-rail rail" aria-label={t('Herojaus suvestinė', 'Hero summary')}>
             <HudPanel as="div" className="p-4"><HeroPanel /></HudPanel>
           </aside>
         )}
@@ -80,12 +81,12 @@ export default function App() {
             open={questOpen}
             onOpenChange={setQuestOpen}
             side="left"
-            label="Užduočių knyga"
+            label={t('Užduočių knyga', 'Quest log')}
             aside={<span className="num text-xs text-scroll">{done}/{total}</span>}
           >
             <QuestLog hideHeading onNavigate={() => setQuestOpen(false)} />
           </Drawer>
-          <Drawer open={heroOpen} onOpenChange={setHeroOpen} side="right" label="Herojaus suvestinė">
+          <Drawer open={heroOpen} onOpenChange={setHeroOpen} side="right" label={t('Herojaus suvestinė', 'Hero summary')}>
             <HeroPanel />
           </Drawer>
         </>

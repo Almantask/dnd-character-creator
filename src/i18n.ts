@@ -12,7 +12,10 @@ let current: Lang = 'lt';
 export const getLang = (): Lang => current;
 export const setCurrentLang = (lang: Lang) => {
   current = lang;
-  if (typeof document !== 'undefined') document.documentElement.lang = lang;
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lang;
+    document.title = lang === 'en' ? 'Žemaitija 1398 · Character creation' : 'Žemaitija 1398 · Veikėjo kūrimas';
+  }
 };
 
 /** The label in the active language (falls back to Lithuanian). */

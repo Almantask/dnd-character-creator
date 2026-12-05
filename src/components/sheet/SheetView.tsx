@@ -11,6 +11,7 @@ import { SheetDetailsPage } from './SheetDetailsPage';
 import { SheetMainPage } from './SheetMainPage';
 import { SheetSpellsPage } from './SheetSpellsPage';
 import { StatTipProvider } from './StatTip';
+import { t } from '../../i18n';
 
 type SheetPage = 'all' | 'main' | 'details' | 'spells';
 
@@ -28,8 +29,8 @@ export function SheetView() {
   if (!c || !d) {
     return (
       <p className="text-linen">
-        Veikėjas nerastas ({sheetId}).{' '}
-        <button type="button" className="underline" onClick={() => setView('gallery')}>Grįžti</button>
+        {t('Veikėjas nerastas', 'Character not found')} ({sheetId}).{' '}
+        <button type="button" className="underline" onClick={() => setView('gallery')}>{t('Grįžti', 'Back')}</button>
       </p>
     );
   }
@@ -47,10 +48,10 @@ export function SheetView() {
   };
 
   const tabs: [SheetPage, string][] = [
-    ['all', 'Visi lapai'],
-    ['main', '1. Pagrindinis'],
-    ['details', '2. Istorija'],
-    ...(hasSpells ? ([['spells', '3. Burtai']] as [SheetPage, string][]) : []),
+    ['all', t('Visi lapai', 'All pages')],
+    ['main', t('1. Pagrindinis', '1. Main')],
+    ['details', t('2. Istorija', '2. Story')],
+    ...(hasSpells ? ([['spells', t('3. Burtai', '3. Spells')]] as [SheetPage, string][]) : []),
   ];
 
   return (
@@ -63,9 +64,9 @@ export function SheetView() {
           <div className="sheet-toolbar-row">
             <div className="flex flex-wrap items-center gap-2">
               <button type="button" className="btn btn-hud" onClick={() => setView('gallery')}>
-                ← Mano veikėjai
+                ← {t('Mano veikėjai', 'My characters')}
               </button>
-              <div className="sheet-page-tabs" role="tablist" aria-label="Veikėjo lapo puslapiai">
+              <div className="sheet-page-tabs" role="tablist" aria-label={t('Veikėjo lapo puslapiai', 'Character sheet pages')}>
                 {tabs.map(([id, label]) => (
                   <button
                     key={id}
@@ -88,16 +89,16 @@ export function SheetView() {
                 className="btn btn-primary"
                 onClick={() => setLevelUpOpen(true)}
                 disabled={!canLevelUp(c)}
-                title={c.level >= MAX_LEVEL ? `Pasiektas didžiausias ${MAX_LEVEL} lygis` : `Kelti į ${c.level + 1} lygį`}
+                title={c.level >= MAX_LEVEL ? t(`Pasiektas didžiausias ${MAX_LEVEL} lygis`, `Maximum level ${MAX_LEVEL} reached`) : t(`Kelti į ${c.level + 1} lygį`, `Level up to ${c.level + 1}`)}
               >
-                ⬆ Kelti lygį ({c.level} → {Math.min(MAX_LEVEL, c.level + 1)})
+                ⬆ {t('Kelti lygį', 'Level up')} ({c.level} → {Math.min(MAX_LEVEL, c.level + 1)})
               </button>
               <button type="button" className="btn btn-hud" onClick={() => editSaved(c.id)}>
-                Redaguoti vedlyje
+                {t('Redaguoti vedlyje', 'Edit in wizard')}
               </button>
               <PdfExportButton c={c} secretsToggle />
               <button type="button" className="btn btn-hud" onClick={() => window.print()}>
-                Spausdinti
+                {t('Spausdinti', 'Print')}
               </button>
             </div>
           </div>
@@ -107,7 +108,7 @@ export function SheetView() {
         {/* ---------- Rules warnings (armor prof, encumbrance, etc.) ---------- */}
         {d.warnings.length > 0 && (
           <div role="status" className="ink-card !border-crimson p-3 text-sm sheet-no-print">
-            <div className="ui text-xs font-bold uppercase tracking-wider text-crimson mb-1">Įspėjimai</div>
+            <div className="ui text-xs font-bold uppercase tracking-wider text-crimson mb-1">{t('Įspėjimai', 'Warnings')}</div>
             <ul className="list-disc pl-4 space-y-0.5">
               {d.warnings.map((w, i) => <li key={i}>{w}</li>)}
             </ul>

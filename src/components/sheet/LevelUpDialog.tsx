@@ -6,6 +6,7 @@ import { applyLevelUp, levelUpPreview } from '../../engine/levelUp';
 import { useStore } from '../../store/characterStore';
 import { newRequirements } from '../steps/registry';
 import { Modal, useLabel } from '../ui';
+import { t as tr } from '../../i18n';
 
 const fmt = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 
@@ -50,22 +51,22 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
       <Modal
         open={open}
         onClose={close}
-        title={`Pasiektas ${c.level} lygis!`}
+        title={tr(`Pasiektas ${c.level} lygis!`, `Reached level ${c.level}!`)}
         footer={
           <>
-            <button type="button" className="btn btn-ghost" onClick={undo}>Grįžti į {prev.level} lygį</button>
-            <button type="button" className="btn btn-primary" onClick={close}>Gerai</button>
+            <button type="button" className="btn btn-ghost" onClick={undo}>{tr(`Grįžti į ${prev.level} lygį`, `Back to level ${prev.level}`)}</button>
+            <button type="button" className="btn btn-primary" onClick={close}>{tr('Gerai', 'OK')}</button>
           </>
         }
       >
         <p className="mb-3">
-          {L(cls.name)} {prev.level} → <b>{c.level}</b> · HP {derive(prev).hpMax} → <b>{derive(c).hpMax}</b>
+          {L(cls.name)} {prev.level} → <b>{c.level}</b> · {tr('GT', 'HP')} {derive(prev).hpMax} → <b>{derive(c).hpMax}</b>
         </p>
         {todo.length === 0 ? (
-          <p className="text-moss font-bold">Viskas paruošta — lapas atnaujintas.</p>
+          <p className="text-moss font-bold">{tr('Viskas paruošta — lapas atnaujintas.', 'All set — the sheet is updated.')}</p>
         ) : (
           <div className="space-y-2">
-            <div className="label">Liko pasirinkti</div>
+            <div className="label">{tr('Liko pasirinkti', 'Still to choose')}</div>
             {todo.map((t) => (
               <div key={t.index} className="ink-card p-2.5 flex flex-wrap items-start justify-between gap-2">
                 <div>
@@ -79,11 +80,11 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
                   className="btn btn-dark !text-sm"
                   onClick={() => editSaved(c.id, t.index, { steps: todo.map((x) => x.index), baseline: prev })}
                 >
-                  Pasirinkti vedlyje →
+                  {tr('Pasirinkti vedlyje', 'Choose in wizard')} →
                 </button>
               </div>
             ))}
-            <p className="text-xs text-bark">Vedlys parodys tik pasikeitusius žingsnius — pabaigę išsaugokite, ir lapas atsinaujins.</p>
+            <p className="text-xs text-bark">{tr('Vedlys parodys tik pasikeitusius žingsnius — pabaigę išsaugokite, ir lapas atsinaujins.', 'The wizard shows only the changed steps — save when done and the sheet updates.')}</p>
           </div>
         )}
       </Modal>
@@ -96,30 +97,30 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
     <Modal
       open={open}
       onClose={close}
-      title={`Lygio kėlimas: ${preview.from} → ${preview.to}`}
+      title={`${tr('Lygio kėlimas', 'Level up')}: ${preview.from} → ${preview.to}`}
       footer={
         <>
-          <button type="button" className="btn btn-ghost" onClick={close}>Atšaukti</button>
+          <button type="button" className="btn btn-ghost" onClick={close}>{tr('Atšaukti', 'Cancel')}</button>
           <button type="button" className="btn btn-primary" onClick={confirm} disabled={hpChoice === 'roll' && !roll}>
-            Kelti į {preview.to} lygį
+            {tr(`Kelti į ${preview.to} lygį`, `Level up to ${preview.to}`)}
           </button>
         </>
       }
     >
       <div className="space-y-4">
         <section>
-          <div className="label mb-1.5">Gyvybės taškai (GT)</div>
+          <div className="label mb-1.5">{tr('Gyvybės taškai (GT)', 'Hit points (HP)')}</div>
           <div className="flex flex-wrap items-center gap-2">
             <button type="button" className="chip" aria-pressed={hpChoice === 'average'} onClick={() => setHpChoice('average')}>
-              Vidurkis ({preview.average})
+              {tr('Vidurkis', 'Average')} ({preview.average})
             </button>
             <button type="button" className="chip" aria-pressed={hpChoice === 'roll'} onClick={() => setHpChoice('roll')}>
-              Mesti d{preview.hitDie}
+              {tr('Mesti', 'Roll')} d{preview.hitDie}
             </button>
             {hpChoice === 'roll' && (
               <>
                 <button type="button" className="btn btn-dark !text-sm" onClick={() => setRoll(1 + Math.floor(Math.random() * preview.hitDie))}>
-                  🎲 Mesti
+                  🎲 {tr('Mesti', 'Roll')}
                 </button>
                 <input
                   type="number"
@@ -128,7 +129,7 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
                   max={preview.hitDie}
                   value={roll ?? ''}
                   placeholder={`1–${preview.hitDie}`}
-                  aria-label={`Kauliuko d${preview.hitDie} rezultatas`}
+                  aria-label={tr(`Kauliuko d${preview.hitDie} rezultatas`, `d${preview.hitDie} result`)}
                   onChange={(e) => {
                     const v = Number(e.target.value);
                     setRoll(v >= 1 && v <= preview.hitDie ? v : null);
@@ -138,19 +139,19 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
             )}
           </div>
           <p className="text-sm mt-1.5">
-            {hpChoice === 'roll' && !roll ? 'Meskite kauliuką arba įrašykite rezultatą.' : <>Gausite <b>{fmt(hpGain)} GT</b> (kauliukas + IŠT modifikatorius).</>}
+            {hpChoice === 'roll' && !roll ? tr('Meskite kauliuką arba įrašykite rezultatą.', 'Roll the die or enter the result.') : <>{tr('Gausite', 'You gain')} <b>{fmt(hpGain)} {tr('GT', 'HP')}</b> ({tr('kauliukas + IŠT modifikatorius', 'die + CON modifier')}).</>}
           </p>
         </section>
 
         {preview.pbTo !== preview.pbFrom && (
-          <p className="ink-card p-2.5">Įgudimo premija (ĮP): {fmt(preview.pbFrom)} → <b>{fmt(preview.pbTo)}</b></p>
+          <p className="ink-card p-2.5">{tr('Įgudimo premija (ĮP)', 'Proficiency bonus (PB)')}: {fmt(preview.pbFrom)} → <b>{fmt(preview.pbTo)}</b></p>
         )}
 
         {preview.subclassUnlock && (
           <section>
             <label className="label mb-1.5 block" htmlFor="levelup-subclass">{L(cls.subclassLabel)}</label>
             <select id="levelup-subclass" className="field" value={subclassId} onChange={(e) => setSubclassId(e.target.value)}>
-              <option value="">— pasirinksiu vėliau —</option>
+              <option value="">— {tr('pasirinksiu vėliau', 'choose later')} —</option>
               {cls.subclasses.map((s) => <option key={s.id} value={s.id}>{L(s.name)}</option>)}
             </select>
             {subclassId && <p className="text-sm mt-1">{cls.subclasses.find((s) => s.id === subclassId)?.summary}</p>}
@@ -158,9 +159,9 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
         )}
 
         <section>
-          <div className="label mb-1.5">Naujos savybės</div>
+          <div className="label mb-1.5">{tr('Naujos savybės', 'New features')}</div>
           {preview.features.length === 0 && !subclassId ? (
-            <p className="text-sm text-bark">Šiame lygyje naujų klasės savybių nėra.</p>
+            <p className="text-sm text-bark">{tr('Šiame lygyje naujų klasės savybių nėra.', 'No new class features at this level.')}</p>
           ) : (
             <ul className="space-y-1.5">
               {preview.features.map((f, i) => (
@@ -181,7 +182,7 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
             </ul>
           )}
           {preview.hasAsi && (
-            <p className="text-sm mt-2">Savybių pagerinimą arba talentą pasirinksite po lygio kėlimo.</p>
+            <p className="text-sm mt-2">{tr('Savybių pagerinimą arba talentą pasirinksite po lygio kėlimo.', 'You will choose an Ability Score Improvement or feat after levelling up.')}</p>
           )}
         </section>
       </div>

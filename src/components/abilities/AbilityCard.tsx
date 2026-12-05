@@ -7,6 +7,7 @@ import { useStore } from '../../store/characterStore';
 import { InfoPopover } from '../ui';
 import { parseDiceString, useDiceRoll } from '../sheet/DiceRollLog';
 import { useDerived } from '../steps/shared';
+import { t } from '../../i18n';
 
 export interface CardOptions {
   /** Ability behind DC / spell attack for granted spells (racial, feat, subclass grants). */
@@ -60,7 +61,7 @@ function Rolls({ title, lines }: { title: string; lines: RollLine[] }) {
                     <button
                       type="button"
                       className="af-roll-value sheet-roll-inline font-bold"
-                      title={`Ridenti ${expr}`}
+                      title={`${t('Ridenti', 'Roll')} ${expr}`}
                       onClick={() => dice.rollExpr(l.label, expr, undefined, l.note)}
                     >
                       {l.value}
@@ -87,9 +88,9 @@ export function AbilityFacts({ r, compact = false }: { r: ResolvedAbility; compa
   return (
     <div className={`ability-facts${compact ? ' is-compact' : ''}`}>
       <dl className="af-where">
-        <div><dt>Taikinys</dt><dd>{r.target}</dd></div>
-        <div><dt>Nuotolis</dt><dd>{r.range}</dd></div>
-        <div><dt>Plotas</dt><dd>{r.area || '—'}</dd></div>
+        <div><dt>{t('Taikinys', 'Target')}</dt><dd>{r.target}</dd></div>
+        <div><dt>{t('Nuotolis', 'Range')}</dt><dd>{r.range}</dd></div>
+        <div><dt>{t('Plotas', 'Area')}</dt><dd>{r.area || '—'}</dd></div>
       </dl>
       <div className="af-effect">
         <span className="af-kinds">
@@ -98,10 +99,10 @@ export function AbilityFacts({ r, compact = false }: { r: ResolvedAbility; compa
         {r.effect && <span>{r.effect}</span>}
       </div>
       <div className="af-roll-grid">
-        <Rolls title="Jūsų metimas" lines={r.yours} />
-        <Rolls title="Taikinys meta" lines={r.theirs} />
+        <Rolls title={t('Jūsų metimas', 'Your roll')} lines={r.yours} />
+        <Rolls title={t('Taikinys meta', 'Target rolls')} lines={r.theirs} />
       </div>
-      {r.upcast && <div className="af-upcast">Naudojant aukštesnio lygio lizdą: {r.upcast}</div>}
+      {r.upcast && <div className="af-upcast">{t('Naudojant aukštesnio lygio lizdą', 'At higher levels')}: {r.upcast}</div>}
       {r.visual && <p className="af-visual">{r.visual}</p>}
     </div>
   );

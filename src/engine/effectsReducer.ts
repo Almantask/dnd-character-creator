@@ -11,7 +11,7 @@ import type {
   Ability, Character, ChoiceEffect, Class, EffectOrigin, FeatureOption, Label, ProficiencyKind, Race, ResetOn, Subclass,
 } from '../data/types';
 import { ABILITIES } from '../data/types';
-import { tl } from '../i18n';
+import { tl, t } from '../i18n';
 
 export interface PendingChoice {
   key: string;
@@ -280,7 +280,7 @@ export function reduceEffects(c: Character): Aggregate {
   // Background
   if (c.backgroundId === CUSTOM_BACKGROUND_ID) {
     const cb = c.customBackground;
-    const src = cb.title || 'Sava kilmė';
+    const src = cb.title || t('Sava kilmė', 'Custom background');
     apply(ctx, [
       { type: 'proficiencyGrant', kind: 'skill', ids: cb.skills.slice(0, 2) },
       { type: 'proficiencyGrant', kind: 'tool', ids: cb.tools.slice(0, 2) },
@@ -311,18 +311,18 @@ export function reduceEffects(c: Character): Aggregate {
     if (!slotIds.has(slotId) || c.feats.some((f) => f.slotId === slotId)) continue;
     for (const a of abilities.slice(0, 2)) {
       agg.abilityBonuses[a] += 1;
-      agg.bonusBreakdown.push({ ability: a, value: 1, source: 'Savybių pagerinimas' });
+      agg.bonusBreakdown.push({ ability: a, value: 1, source: t('Savybių pagerinimas', 'Ability Score Improvement') });
     }
   }
 
   // PHB p.125 replacements chosen by the player.
   for (const [dupKey, replacement] of Object.entries(c.replacements)) {
     const [kind] = dupKey.split(':') as [ProficiencyKind];
-    if (replacement) addProf(agg, kind, replacement, 'Pakaitinis įgudimas');
+    if (replacement) addProf(agg, kind, replacement, t('Pakaitinis įgudimas', 'Replacement proficiency'));
   }
 
   // Chosen languages (each fills a slot; native language is free).
-  for (const lang of c.languages) addProf(agg, 'language', lang, 'Kalbos');
+  for (const lang of c.languages) addProf(agg, 'language', lang, t('Kalbos', 'Languages'));
 
   return agg;
 }

@@ -10,7 +10,7 @@ import type { Ability, Character, Item, SkillId } from '../data/types';
 import { ABILITIES } from '../data/types';
 import { reduceEffects, type Aggregate } from './effectsReducer';
 import { castingBlock, getCasting, type CastingInfo } from './spellcasting';
-import { tl } from '../i18n';
+import { tl, t } from '../i18n';
 
 export const SKILLS = Object.keys(glossary.skills) as SkillId[];
 export const SKILL_ABILITY = Object.fromEntries(
@@ -25,6 +25,8 @@ export const mod = (score: number) => Math.floor((score - 10) / 2);
 export const fmt = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
 export const proficiencyBonus = (level: number) => Math.ceil(level / 4) + 1;
 
+
+const AC_FORMULA_EN: Record<string, string> = { barbarianUD: 'Unarmored Defense', monkUD: 'Unarmored Defense', draconicResilience: 'Draconic Resilience' };
 export function pointBuySpent(scores: Record<Ability, number>): number {
   return ABILITIES.reduce((sum, a) => sum + (POINT_BUY_COST[scores[a]] ?? 99), 0);
 }
@@ -146,12 +148,12 @@ export function derive(c: Character): Derived {
     const die = lvl === 1 ? hd : c.hpMode === 'rolled' && c.hpRolls[lvl - 1] ? c.hpRolls[lvl - 1] : Math.floor(hd / 2) + 1;
     hpMax += Math.max(1, die + mods.con);
   }
-  hpBreakdown.push(`1 lyg.: d${hd} maks. (${hd})`);
-  if (c.level > 1) hpBreakdown.push(`${c.level - 1} × ${c.hpMode === 'rolled' ? 'metimas' : `vidurkis ${Math.floor(hd / 2) + 1}`}`);
-  hpBreakdown.push(`IŠT ${fmt(mods.con)} × ${c.level}`);
+  hpBreakdown.push(t(`1 lyg.: d${hd} maks. (${hd})`, `Level 1: d${hd} max (${hd})`));
+  if (c.level > 1) hpBreakdown.push(`${c.level - 1} × ${c.hpMode === 'rolled' ? t('metimas', 'roll') : `${t('vidurkis', 'average')} ${Math.floor(hd / 2) + 1}`}`);
+  hpBreakdown.push(`${t('IŠT', 'CON')} ${fmt(mods.con)} × ${c.level}`);
   if (agg.hpPerLevel) {
     hpMax += agg.hpPerLevel * c.level;
-    hpBreakdown.push(`+${agg.hpPerLevel} × ${c.level} (savybės)`);
+    hpBreakdown.push(`+${agg.hpPerLevel} × ${c.level} (${t('savybės', 'features')})`);
   }
 
   // Equipment
@@ -160,27 +162,27 @@ export function derive(c: Character): Derived {
   const shield = equipped.find((x) => x.item.armor?.category === 'shield')?.item;
 
   let ac = 10 + mods.dex;
-  let acSource = 'Be šarvų (10 + VIK)';
+  let acSource = t('Be šarvų (10 + VIK)', 'Unarmored (10 + DEX)');
   if (armor) {
     const a = armor.armor!;
     const dex = a.dexCap === undefined ? mods.dex : Math.min(a.dexCap, mods.dex);
     ac = a.base + dex;
     acSource = tl(armor.name);
-    if (!hasArmorProf(agg, armor)) warnings.push(`Neįgudęs vilkėti „${tl(armor.name)}“ — JĖG ir VIK metimai su nepalankumu, burti negalima.`);
+    if (!hasArmorProf(agg, armor)) warnings.push(t(`Neįgudęs vilkėti „${tl(armor.name)}“ — JĖG ir VIK metimai su nepalankumu, burti negalima.`, `Not proficient with “${tl(armor.name)}” — STR and DEX rolls have disadvantage and you cannot cast spells.`));
   } else {
     for (const f of agg.acFormulas) {
       const value = f.base + f.abilities.reduce((s, ab) => s + mods[ab], 0);
       if (shield && !f.allowShield) continue;
       if (value > ac) {
         ac = value;
-        acSource = f.label;
+        acSource = t(f.label, AC_FORMULA_EN[f.id] ?? f.label);
       }
     }
   }
   if (shield) {
     ac += shield.armor!.base;
-    acSource += ' + skydas';
-    if (!agg.proficiencies.armor.has('shield')) warnings.push('Neįgudęs naudotis skydu.');
+    acSource += ` + ${t('skydas', 'shield')}`;
+    if (!agg.proficiencies.armor.has('shield')) warnings.push(t('Neįgudęs naudotis skydu.', 'Not proficient with shields.'));
   }
   for (const b of agg.acBonuses) if (!b.whenArmored || armor) ac += b.value;
 
@@ -194,7 +196,7 @@ export function derive(c: Character): Derived {
   }
   if (heavy && armor!.armor!.strMin && scores.str < armor!.armor!.strMin && race?.id !== 'dwarf') {
     speed -= 10;
-    warnings.push(`„${tl(armor!.name)}“ reikalauja JĖG ${armor!.armor!.strMin} — greitis −10 pėdų.`);
+    warnings.push(t(`„${tl(armor!.name)}“ reikalauja JĖG ${armor!.armor!.strMin} — greitis −10 pėdų.`, `“${tl(armor!.name)}” requires STR ${armor!.armor!.strMin} — speed −10 ft.`));
   }
 
   // Initiative
@@ -225,7 +227,7 @@ export function derive(c: Character): Derived {
   // Spellcasting
   const casting = getCasting(c, scores, pb);
   const castsSpells = (!!casting && (casting.cantrips > 0 || casting.maxSpellLevel > 0)) || agg.spellGrants.length > 0 || agg.pending.some((p) => p.effect.type === 'spellChoice');
-  if (castingBlock(c) && armor && !hasArmorProf(agg, armor)) warnings.push('Vilkint šarvus, kuriems neturite įgudimo, burti negalima.');
+  if (castingBlock(c) && armor && !hasArmorProf(agg, armor)) warnings.push(t('Vilkint šarvus, kuriems neturite įgudimo, burti negalima.', 'You cannot cast spells while wearing armor you are not proficient with.'));
 
   // Resources
   const resources = agg.resources
@@ -238,7 +240,7 @@ export function derive(c: Character): Derived {
   // Encumbrance
   const weight = c.inventory.reduce((w, e) => w + (e.itemId ? (ITEM_BY_ID[e.itemId]?.weight ?? 0) * e.qty : 0), 0);
   const capacity = scores.str * 15;
-  if (weight > capacity) warnings.push('Nešate daugiau, nei pajėgiate.');
+  if (weight > capacity) warnings.push(t('Nešate daugiau, nei pajėgiate.', 'You are carrying more than you can.'));
 
   return {
     agg,

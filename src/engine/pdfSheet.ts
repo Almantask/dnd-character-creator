@@ -484,7 +484,7 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
     c.classId = cls.id;
     const sub = bestMatch(classLevel, cls.subclasses, (s) => [s.name.lt, s.name.en]);
     if (sub) c.subclassByClass = { [cls.id]: sub.id };
-  } else if (classLevel) notes.push(`Klasė „${classLevel}“ neatpažinta.`);
+  } else if (classLevel) notes.push(tr(`Klasė „${classLevel}“ neatpažinta.`, `Class “${classLevel}” was not recognized.`));
   const levels = classLevel.match(/\d+/g)?.map(Number).filter((n) => n >= 1 && n <= 20) ?? [];
   c.level = levels.length ? levels[levels.length - 1] : 1;
 
@@ -495,7 +495,7 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
     c.raceId = race.id;
     const sub = race.subraces ? bestMatch(raceText, race.subraces, (s) => [s.name.lt, s.name.en]) : undefined;
     c.subraceId = sub?.id ?? race.subraces?.[0]?.id ?? 'standard';
-  } else if (raceText) notes.push(`Rasė „${raceText}“ neatpažinta — nustatytas žmogus.`);
+  } else if (raceText) notes.push(tr(`Rasė „${raceText}“ neatpažinta — nustatytas žmogus.`, `Race “${raceText}” was not recognized — set to human.`));
 
   // Background
   const bgText = t('Background');
@@ -530,7 +530,7 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
   if (c.backgroundId === CUSTOM_BACKGROUND_ID && left.length) {
     c.customBackground.skills = left.splice(0, 2);
   }
-  if (left.length) notes.push(`Įgūdžiai be šaltinio: ${left.map((s) => tl(glossary.skills[s])).join(', ')}.`);
+  if (left.length) notes.push(`${tr('Įgūdžiai be šaltinio', 'Skills without a source')}: ${left.map((s) => tl(glossary.skills[s])).join(', ')}.`);
 
   // Coins (electrum / platinum folded into gold)
   c.coins = {
@@ -570,7 +570,7 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
     else if (block.sc.model === 'prepared') sel.prepared = leveled;
     else sel.known = leveled;
     c.spellsByClass = { [block.cls.id]: sel };
-  } else if (found.length) notes.push('Burtai rasti, bet ši klasė burtų nenaudoja — jie praleisti.');
+  } else if (found.length) notes.push(tr('Burtai rasti, bet ši klasė burtų nenaudoja — jie praleisti.', 'Spells were found, but this class does not cast spells — they were skipped.'));
 
   // Story
   c.story.age = t('Age');
@@ -609,7 +609,7 @@ export async function readCharacterSheet(bytes: ArrayBuffer | Uint8Array): Promi
   try {
     doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
   } catch {
-    return { ok: false, error: 'Failas nėra tinkamas PDF.' };
+    return { ok: false, error: tr('Failas nėra tinkamas PDF.', 'The file is not a valid PDF.') };
   }
   const json = readAttachment(doc, ATTACHMENT_NAME);
   if (json) {
@@ -617,11 +617,11 @@ export async function readCharacterSheet(bytes: ArrayBuffer | Uint8Array): Promi
     if (r.ok) return { ok: true, character: r.character, source: 'embedded', notes: [] };
   }
   const form = doc.getForm();
-  if (form.getFields().length === 0) return { ok: false, error: 'PDF neturi pildomų laukų — tai ne veikėjo lapo forma.' };
+  if (form.getFields().length === 0) return { ok: false, error: tr('PDF neturi pildomų laukų — tai ne veikėjo lapo forma.', 'The PDF has no form fields — it is not a character sheet form.') };
   if (!form.getFieldMaybe('CharacterName') || !form.getFieldMaybe('ClassLevel')) {
-    return { ok: false, error: 'Tai ne D&D 5e veikėjo lapas (nerasti laukai „CharacterName“, „ClassLevel“).' };
+    return { ok: false, error: tr('Tai ne D&D 5e veikėjo lapas (nerasti laukai „CharacterName“, „ClassLevel“).', 'This is not a D&D 5e character sheet (fields “CharacterName” and “ClassLevel” not found).') };
   }
   const { character, notes } = characterFromFields(form);
-  if (!character.name && !character.classId) return { ok: false, error: 'Lapas tuščias — nėra ką importuoti.' };
+  if (!character.name && !character.classId) return { ok: false, error: tr('Lapas tuščias — nėra ką importuoti.', 'The sheet is empty — nothing to import.') };
   return { ok: true, character, source: 'fields', notes };
 }

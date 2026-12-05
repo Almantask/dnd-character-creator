@@ -113,50 +113,62 @@ export const AGE_MILESTONES = [
 
 export interface QuizScenario {
   id: string;
-  title: string;
-  text: string;
-  choices: { text: string; law: number; good: number }[];
+  title: { lt: string; en: string };
+  text: { lt: string; en: string };
+  choices: { text: { lt: string; en: string }; law: number; good: number }[];
 }
 
 export const ALIGNMENT_QUIZ: QuizScenario[] = [
   {
     id: 'kirtejai',
-    title: 'Ordino kirtėjai prie šventosios giraitės',
-    text: 'Auštant prie kaimo giraitės sustoja Ordino kirtėjai su kapelionu. Jie turi Vytauto antspauduotą raštą. Senasis žynys prašo tavęs padėti.',
+    title: { lt: 'Ordino kirtėjai prie šventosios giraitės', en: 'Order woodcutters at the sacred grove' },
+    text: {
+      lt: 'Auštant prie kaimo giraitės sustoja Ordino kirtėjai su kapelionu. Jie turi Vytauto antspauduotą raštą. Senasis žynys prašo tavęs padėti.',
+      en: 'At dawn, the Order’s woodcutters and their chaplain stop at the village grove. They carry a writ sealed by Vytautas. The old priest asks for your help.',
+    },
     choices: [
-      { text: 'Stoju tarp kirvio ir ąžuolo — giraitė šventa, ir aš ją ginsiu, kad ir kas parašyta rašte.', law: -1, good: 1 },
-      { text: 'Derėsiuosi su kapelionu: raštas yra raštas, bet gal jie sutiks kirsti kitur.', law: 1, good: 0 },
-      { text: 'Pasiūlysiu kirtėjams parodyti kelią — už sidabrą. Ąžuolų girioje dar daug.', law: 0, good: -1 },
+      { text: { lt: 'Stoju tarp kirvio ir ąžuolo — giraitė šventa, ir aš ją ginsiu, kad ir kas parašyta rašte.', en: 'I stand between the axe and the oak — the grove is sacred and I will defend it, whatever the writ says.' }, law: -1, good: 1 },
+      { text: { lt: 'Derėsiuosi su kapelionu: raštas yra raštas, bet gal jie sutiks kirsti kitur.', en: 'I bargain with the chaplain: a writ is a writ, but perhaps they will agree to cut elsewhere.' }, law: 1, good: 0 },
+      { text: { lt: 'Pasiūlysiu kirtėjams parodyti kelią — už sidabrą. Ąžuolų girioje dar daug.', en: 'I offer to show the woodcutters the way — for silver. There are plenty more oaks in the forest.' }, law: 0, good: -1 },
     ],
   },
   {
     id: 'pasiuntinys',
-    title: 'Salyno sutarties slaptas pasiuntinys',
-    text: 'Užeigoje pastebi Vytauto pasiuntinį, nešantį Ordinui laišką apie žemaičių pilis. Jis girtas ir vienas.',
+    title: { lt: 'Salyno sutarties slaptas pasiuntinys', en: 'The secret envoy of the Treaty of Salynas' },
+    text: {
+      lt: 'Užeigoje pastebi Vytauto pasiuntinį, nešantį Ordinui laišką apie žemaičių pilis. Jis girtas ir vienas.',
+      en: 'At an inn you spot Vytautas’s envoy carrying a letter to the Order about the Samogitian castles. He is drunk and alone.',
+    },
     choices: [
-      { text: 'Pavogsiu laišką ir nunešiu jį krašto tarybai — tegul visi žino tiesą.', law: -1, good: 1 },
-      { text: 'Nesikišiu: jis — kunigaikščio žmogus, o kunigaikščio valia yra įstatymas.', law: 1, good: 0 },
-      { text: 'Parduosiu žinią tam, kas daugiau sumokės — Ordinui ar bajorams.', law: -1, good: -1 },
+      { text: { lt: 'Pavogsiu laišką ir nunešiu jį krašto tarybai — tegul visi žino tiesą.', en: 'I steal the letter and take it to the land council — let everyone know the truth.' }, law: -1, good: 1 },
+      { text: { lt: 'Nesikišiu: jis — kunigaikščio žmogus, o kunigaikščio valia yra įstatymas.', en: 'I stay out of it: he is the duke’s man, and the duke’s will is law.' }, law: 1, good: 0 },
+      { text: { lt: 'Parduosiu žinią tam, kas daugiau sumokės — Ordinui ar bajorams.', en: 'I sell the news to whoever pays more — the Order or the nobles.' }, law: -1, good: -1 },
     ],
   },
   {
     id: 'ikaitai',
-    title: 'Bajorų vaikai įkaitais',
-    text: 'Ordino vežimas veža bajorų vaikus įkaitais į Prūsijos pilis. Sargybinių tik trys, bet sutartis sako, kad vaikai garantuoja taiką.',
+    title: { lt: 'Bajorų vaikai įkaitais', en: 'Noble children as hostages' },
+    text: {
+      lt: 'Ordino vežimas veža bajorų vaikus įkaitais į Prūsijos pilis. Sargybinių tik trys, bet sutartis sako, kad vaikai garantuoja taiką.',
+      en: 'An Order wagon carries noble children as hostages to the castles of Prussia. There are only three guards, but the treaty says the children guarantee the peace.',
+    },
     choices: [
-      { text: 'Išlaisvinsiu vaikus — jokia sutartis neverta vaikų ašarų.', law: -1, good: 1 },
-      { text: 'Lydėsiu vežimą ir prižiūrėsiu, kad su vaikais elgtųsi garbingai, kaip sutarta.', law: 1, good: 1 },
-      { text: 'Tai ne mano reikalas — tegul bajorai patys gina savo vaikus.', law: 0, good: -1 },
+      { text: { lt: 'Išlaisvinsiu vaikus — jokia sutartis neverta vaikų ašarų.', en: 'I free the children — no treaty is worth a child’s tears.' }, law: -1, good: 1 },
+      { text: { lt: 'Lydėsiu vežimą ir prižiūrėsiu, kad su vaikais elgtųsi garbingai, kaip sutarta.', en: 'I escort the wagon and make sure the children are treated honourably, as agreed.' }, law: 1, good: 1 },
+      { text: { lt: 'Tai ne mano reikalas — tegul bajorai patys gina savo vaikus.', en: 'Not my business — let the nobles protect their own children.' }, law: 0, good: -1 },
     ],
   },
   {
     id: 'gintaras',
-    title: 'Gintaro kontrabanda per Nemuną',
-    text: 'Senas draugas plukdo gintarą pro Ordino muitinę Nemune. Jam reikia, kad tą naktį nukreiptum sargybą.',
+    title: { lt: 'Gintaro kontrabanda per Nemuną', en: 'Amber smuggling across the Nemunas' },
+    text: {
+      lt: 'Senas draugas plukdo gintarą pro Ordino muitinę Nemune. Jam reikia, kad tą naktį nukreiptum sargybą.',
+      en: 'An old friend is floating amber past the Order’s toll post on the Nemunas. He needs you to distract the guards that night.',
+    },
     choices: [
-      { text: 'Padėsiu — Ordino muitas yra vagystė, o draugas yra draugas.', law: -1, good: 0 },
-      { text: 'Atsisakysiu ir įspėsiu draugą — taisyklės saugo visus, net jei jos nepatinka.', law: 1, good: 0 },
-      { text: 'Padėsiu, bet pasiimsiu trečdalį gintaro — ir pranešiu apie kitą kontrabandininką.', law: 0, good: -1 },
+      { text: { lt: 'Padėsiu — Ordino muitas yra vagystė, o draugas yra draugas.', en: 'I help — the Order’s toll is theft, and a friend is a friend.' }, law: -1, good: 0 },
+      { text: { lt: 'Atsisakysiu ir įspėsiu draugą — taisyklės saugo visus, net jei jos nepatinka.', en: 'I refuse and warn my friend — rules protect everyone, even when we dislike them.' }, law: 1, good: 0 },
+      { text: { lt: 'Padėsiu, bet pasiimsiu trečdalį gintaro — ir pranešiu apie kitą kontrabandininką.', en: 'I help, but take a third of the amber — and inform on another smuggler.' }, law: 0, good: -1 },
     ],
   },
 ];
@@ -168,40 +180,46 @@ export function alignmentFromScores(law: number, good: number): Alignment {
   return `${l}${g}` as Alignment;
 }
 
-export const NAME_CULTURES: { id: string; label: string; male: string[]; female: string[] }[] = [
+export const NAME_CULTURES: { id: string; label: string; en: string; male: string[]; female: string[] }[] = [
   {
     id: 'zemaiciu',
     label: 'Žemaičių / Lietuvių',
+    en: 'Samogitian / Lithuanian',
     male: ['Vykintas', 'Rakutis', 'Kęsgaila', 'Skirgaila', 'Daumantas', 'Butautas', 'Vaidotas', 'Mingaila', 'Gedgaudas', 'Survila', 'Tautvilas', 'Žadvydas', 'Visvilas', 'Eitvydas', 'Kintautas', 'Sudimantas', 'Vilikaila', 'Girdenis'],
     female: ['Birutė', 'Danutė', 'Aldona', 'Ona', 'Rimgailė', 'Žadvilė', 'Gailė', 'Vaidilutė', 'Jūratė', 'Mingailė', 'Daumantė', 'Kotryna', 'Eigilė', 'Skaistė', 'Vilmantė', 'Ramunė'],
   },
   {
     id: 'prusu',
     label: 'Prūsų',
+    en: 'Old Prussian',
     male: ['Herkus', 'Glapas', 'Diwanus', 'Nalubas', 'Auktumas', 'Skurdas', 'Sabinas', 'Pomenas'],
     female: ['Rasa', 'Kerdė', 'Jundė', 'Tulė', 'Siga', 'Mila'],
   },
   {
     id: 'rusenu',
     label: 'Rusėnų',
+    en: 'Ruthenian',
     male: ['Andrejus', 'Fiodoras', 'Ivanas', 'Jurijus', 'Michailas', 'Semionas', 'Dmitrijus', 'Vasilijus'],
     female: ['Julijona', 'Marija', 'Olga', 'Anastasija', 'Fedora', 'Jevdokija'],
   },
   {
     id: 'vokieciu',
     label: 'Vokiečių / Ordino',
+    en: 'German / Order',
     male: ['Konradas', 'Ulrichas', 'Heinrichas', 'Wernheris', 'Dietrichas', 'Ottonas', 'Gotfridas', 'Kunas'],
     female: ['Gertrūda', 'Adelheida', 'Mechtilda', 'Elžbieta', 'Kunigunda', 'Hedvyga'],
   },
   {
     id: 'lenku',
     label: 'Lenkų',
+    en: 'Polish',
     male: ['Zbignevas', 'Jaroslavas', 'Mikolajus', 'Spytekas', 'Dobeslavas', 'Kazimieras', 'Ščepanas'],
     female: ['Jadvyga', 'Dobroslava', 'Ščepana', 'Elžbieta', 'Ana', 'Malgožata'],
   },
   {
     id: 'totoriu',
     label: 'Totorių',
+    en: 'Tatar',
     male: ['Tochtamyšas', 'Džalaladinas', 'Kerimas', 'Bekas', 'Mustafa', 'Aslanas', 'Timuras'],
     female: ['Ajša', 'Džanika', 'Fatima', 'Gulnara', 'Ziba', 'Sauda'],
   },

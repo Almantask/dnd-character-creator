@@ -4,7 +4,7 @@ import type { Alignment } from '../../data/types';
 import { ALIGNMENT_QUIZ, alignmentFromScores } from '../../data/zemaiciai-1398';
 import { useStore } from '../../store/characterStore';
 import { Icon, Meter, Ornament, Panel, StepHeading } from '../ui';
-import { tl } from '../../i18n';
+import { tl, t } from '../../i18n';
 
 const GRID: Alignment[] = ['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE'];
 const AL = glossary.alignments as Record<Alignment, { lt: string; en: string }>;
@@ -25,26 +25,26 @@ export function Step6Alignment() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="6. Pasaulėžiūra" subtitle="Ką darytų tavo veikėjas 1398 m. rudenį?">
-        <div className="seg-group" role="group" aria-label="Pasirinkimo būdas">
-          <button type="button" className="btn btn-hud" aria-pressed={mode === 'quiz'} onClick={() => setMode('quiz')}>1398 scenarijai</button>
-          <button type="button" className="btn btn-hud" aria-pressed={mode === 'grid'} onClick={() => setMode('grid')}>Tiesioginis pasirinkimas</button>
+      <StepHeading title={t('6. Pasaulėžiūra', '6. Alignment')} subtitle={t('Ką darytų tavo veikėjas 1398 m. rudenį?', 'What would your character do in the autumn of 1398?')}>
+        <div className="seg-group" role="group" aria-label={t('Pasirinkimo būdas', 'Selection mode')}>
+          <button type="button" className="btn btn-hud" aria-pressed={mode === 'quiz'} onClick={() => setMode('quiz')}>{t('1398 scenarijai', '1398 scenarios')}</button>
+          <button type="button" className="btn btn-hud" aria-pressed={mode === 'grid'} onClick={() => setMode('grid')}>{t('Tiesioginis pasirinkimas', 'Pick directly')}</button>
         </div>
       </StepHeading>
 
       {mode === 'quiz' && !done && q && (
         <Panel
-          title={`${answers.length + 1}/${ALIGNMENT_QUIZ.length}. ${q.title}`}
+          title={`${answers.length + 1}/${ALIGNMENT_QUIZ.length}. ${tl(q.title)}`}
           aside={
             <Meter
               className="is-light w-28"
               value={(answers.length + 1) / ALIGNMENT_QUIZ.length}
-              label="Scenarijų eiga"
-              valueText={`Klausimas ${answers.length + 1} iš ${ALIGNMENT_QUIZ.length}`}
+              label={t('Scenarijų eiga', 'Scenario progress')}
+              valueText={t(`Klausimas ${answers.length + 1} iš ${ALIGNMENT_QUIZ.length}`, `Question ${answers.length + 1} of ${ALIGNMENT_QUIZ.length}`)}
             />
           }
         >
-          <p className="mb-4 text-lg leading-relaxed">{q.text}</p>
+          <p className="mb-4 text-lg leading-relaxed">{tl(q.text)}</p>
           <div className="grid gap-3 md:grid-cols-3">
             {q.choices.map((c, i) => (
               <button
@@ -53,15 +53,15 @@ export function Step6Alignment() {
                 className="inset-scroll p-4 text-left flex flex-col justify-between gap-2 hover:ring-2 hover:ring-amber"
                 onClick={() => setAnswers([...answers, i])}
               >
-                <span className="leading-snug">{c.text}</span>
-                <span className="ui text-xs font-semibold text-bark">Pasirinkti →</span>
+                <span className="leading-snug">{tl(c.text)}</span>
+                <span className="ui text-xs font-semibold text-bark">{t('Pasirinkti', 'Choose')} →</span>
               </button>
             ))}
           </div>
           {answers.length > 0 && (
             <div className="mt-4">
               <button type="button" className="btn btn-ghost" onClick={() => setAnswers(answers.slice(0, -1))}>
-                <Icon name="left" size={16} /> Ankstesnis klausimas
+                <Icon name="left" size={16} /> {t('Ankstesnis klausimas', 'Previous question')}
               </button>
             </div>
           )}
@@ -69,7 +69,7 @@ export function Step6Alignment() {
       )}
 
       {mode === 'quiz' && result && (
-        <Panel title="Tavo pasaulėžiūra">
+        <Panel title={t('Tavo pasaulėžiūra', 'Your alignment')}>
           <div className="flex items-center gap-4">
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-ink-line grid place-items-center bg-scroll text-ink shrink-0" aria-hidden="true">
               <Ornament name="saulute" size={48} />
@@ -80,15 +80,15 @@ export function Step6Alignment() {
           </div>
           <div className="flex flex-wrap gap-2 mt-4">
             <button type="button" className="btn btn-primary" onClick={() => update({ alignment: result })}>
-              <Icon name="check" size={16} /> Patvirtinti
+              <Icon name="check" size={16} /> {t('Patvirtinti', 'Confirm')}
             </button>
-            <button type="button" className="btn btn-dark" onClick={() => setAnswers([])}>Rinktis iš naujo</button>
+            <button type="button" className="btn btn-dark" onClick={() => setAnswers([])}>{t('Rinktis iš naujo', 'Start over')}</button>
           </div>
         </Panel>
       )}
 
       {mode === 'grid' && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl" role="group" aria-label="Pasaulėžiūrų lentelė">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl" role="group" aria-label={t('Pasaulėžiūrų lentelė', 'Alignment grid')}>
           {GRID.map((a) => {
             const on = draft.alignment === a;
             return (
@@ -109,7 +109,7 @@ export function Step6Alignment() {
       {draft.alignment && (
         <div className="hud-panel px-4 py-2.5 inline-flex items-center gap-2 ui text-sm text-linen" role="status">
           <span className="text-moss-light font-bold">✓</span>
-          <span>Pasirinkta pasaulėžiūra: <b className="text-parchment">{tl(AL[draft.alignment as Alignment])}</b></span>
+          <span>{t('Pasirinkta pasaulėžiūra', 'Chosen alignment')}: <b className="text-parchment">{tl(AL[draft.alignment as Alignment])}</b></span>
         </div>
       )}
     </div>

@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, type ReactNode } from 'react';
 import glossary from '../../data/glossary-lt.json';
 import type { Ability, Label, SkillId } from '../../data/types';
 import { useStore } from '../../store/characterStore';
-import { abilityShortFor, tl } from '../../i18n';
+import { abilityShortFor, tl, t } from '../../i18n';
 import { CURRENCY } from '../../data/zemaiciai-1398';
 export { Icon, HudPanel, StatBadge, Meter, Seal, GameCard, type SealState, type CardTier } from './hud';
 export { ICONS, CLASS_ICON, SCHOOL_ICON, type IconName } from './icons';
@@ -18,6 +18,12 @@ export const abilityLabel = (a: Ability) => glossary.abilities[a];
 export const abilityName = (a: Ability) => tl(glossary.abilities[a]);
 /** Ability abbreviation in the active language: JĖG / STR. */
 export const abilityShort = (a: Ability) => abilityShortFor(a, glossary.abilities[a].short);
+const SIZE_LABEL: Record<string, { lt: string; en: string }> = {
+  Small: { lt: 'Mažas', en: 'Small' }, Medium: { lt: 'Vidutinis', en: 'Medium' }, 'Small/Medium': { lt: 'Mažas / Vidutinis', en: 'Small / Medium' },
+};
+/** Creature size in the active language. */
+export const sizeLabel = (size: string) => (SIZE_LABEL[size] ? tl(SIZE_LABEL[size]) : size);
+
 /** Coin abbreviation: campaign names in LT (auks./gr./den.), GP/SP/CP in EN. */
 export const coinShort = (k: keyof typeof CURRENCY) => tl({ lt: CURRENCY[k].short, en: CURRENCY[k].en });
 export const skillLabel = (s: string) => (glossary.skills as Record<string, { lt: string; en: string }>)[s as SkillId];
@@ -69,7 +75,7 @@ export function Divider() {
 }
 
 /** "?" button with a native popover (modern-web-guidance: popover, Rule 3). */
-export function InfoPopover({ title, children, label = 'Daugiau informacijos' }: { title: string; children: ReactNode; label?: string }) {
+export function InfoPopover({ title, children, label = t('Daugiau informacijos', 'More information') }: { title: string; children: ReactNode; label?: string }) {
   const id = useId().replace(/:/g, '');
   return (
     <>
@@ -85,11 +91,11 @@ export function InfoPopover({ title, children, label = 'Daugiau informacijos' }:
       <div id={id} popover="auto" className="info-pop text-left" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3 mb-2">
           <h3 className="display text-lg leading-snug">{title}</h3>
-          <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-ghost icon-btn !min-w-9 !min-h-9 -mt-1 -mr-1" aria-label="Uždaryti">✕</button>
+          <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-ghost icon-btn !min-w-9 !min-h-9 -mt-1 -mr-1" aria-label={t('Uždaryti', 'Close')}>✕</button>
         </div>
         <div className="text-[0.95rem] leading-relaxed space-y-2">{children}</div>
         <div className="mt-4 flex justify-end">
-          <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-dark">Uždaryti</button>
+          <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-dark">{t('Uždaryti', 'Close')}</button>
         </div>
       </div>
     </>
@@ -117,7 +123,7 @@ export function Modal({ open, onClose, title, children, footer, wide }: { open: 
     >
       <div className="modal-head">
         <h2 id={headingId} className="display text-xl leading-snug">{title}</h2>
-        <button type="button" className="btn btn-ghost icon-btn" onClick={onClose} aria-label="Uždaryti">✕</button>
+        <button type="button" className="btn btn-ghost icon-btn" onClick={onClose} aria-label={t('Uždaryti', 'Close')}>✕</button>
       </div>
       <div className="modal-body">{children}</div>
       {footer && <div className="modal-foot">{footer}</div>}

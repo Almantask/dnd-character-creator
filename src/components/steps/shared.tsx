@@ -67,7 +67,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
           const from = e.from ?? ABILITIES;
           return (
             <div key={p.key}>
-              {head(`Savybių padidinimas +${e.value}${e.count > 1 ? ` (${e.count} skirtingoms savybėms)` : ''}`)}
+              {head(`${t('Savybių padidinimas', 'Ability Score Increase')} +${e.value}${e.count > 1 ? t(` (${e.count} skirtingoms savybėms)`, ` (${e.count} different abilities)`) : ''}`)}
               <ChipSelect
                 options={from}
                 selected={p.selected}
@@ -138,9 +138,9 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
           const list = SPELLS.filter((s) => s.level === e.level && (!p.spellClass || s.classes.includes(p.spellClass)) && (!e.schools || e.schools.includes(s.school)));
           return (
             <div key={p.key}>
-              {head(e.level === 0 ? t('Triukas', 'Cantrip') : `${e.level} lygio burtas`)}
+              {head(e.level === 0 ? t('Triukas', 'Cantrip') : t(`${e.level} lygio burtas`, `Level ${e.level} spell`))}
               {!p.spellClass && e.fromClass?.startsWith('$') ? (
-                <p className="text-sm italic text-bark">Pirmiausia pasirinkite klasę aukščiau.</p>
+                <p className="text-sm italic text-bark">{t('Pirmiausia pasirinkite klasę aukščiau.', 'Choose a class above first.')}</p>
               ) : (
                 <ChipSelect options={list.map((s) => s.id)} selected={p.selected} max={e.count} onChange={(v) => setChoice(p.key, v)} render={(id) => L(SPELLS.find((s) => s.id === id)!.name)} />
               )}
@@ -165,13 +165,13 @@ export function LoreBox({ archetype, note, hook }: { archetype: string; note?: s
       <div className="flex items-center gap-1"><span className="pill pill-indigo">Žemaitija 1398</span></div>
       <div className="mt-1 font-semibold text-indigo">{archetype}</div>
       {note && <div className="italic text-bark">{note}</div>}
-      {hook && <div className="mt-1"><span className="label">Kabliukas istorijai:</span> <span className="italic">{hook}</span></div>}
+      {hook && <div className="mt-1"><span className="label">{t('Kabliukas istorijai', 'Story hook')}:</span> <span className="italic">{hook}</span></div>}
     </div>
   );
 }
 
 export function NoMapping() {
-  return <p className="mt-2 text-xs italic text-bark">„Rasei ar klasei be atitikmens vietą sugalvosime kartu.“</p>;
+  return <p className="mt-2 text-xs italic text-bark">{t('„Rasei ar klasei be atitikmens vietą sugalvosime kartu.“', '“We will find a place in the setting for this together.”')}</p>;
 }
 
 export { InfoPopover };

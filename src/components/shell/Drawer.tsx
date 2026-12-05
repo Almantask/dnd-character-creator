@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { Icon } from '../ui';
+import { t } from '../../i18n';
 
 /**
  * Accessible slide-over side drawer built on native top-layer <dialog>.
@@ -50,7 +51,7 @@ export function Drawer({ open, onOpenChange, side = 'left', label, aside, childr
           ref={closeRef}
           type="button"
           className="btn btn-hud icon-btn shrink-0"
-          aria-label={`Uždaryti: ${label}`}
+          aria-label={`${t('Uždaryti', 'Close')}: ${label}`}
           onClick={() => onOpenChange(false)}
         >
           <Icon name="close" size={18} />

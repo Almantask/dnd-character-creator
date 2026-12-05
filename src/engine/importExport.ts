@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import type { Character } from '../data/types';
 import { newCharacter } from './character';
+import { t } from '../i18n';
 
 export const APP_ID = 'zemaiciai-1398-creator';
 
@@ -48,11 +49,11 @@ export function parseImport(text: string): { ok: true; character: Character } | 
   try {
     json = JSON.parse(text);
   } catch {
-    return { ok: false, error: 'Failas nėra tinkamas JSON.' };
+    return { ok: false, error: t('Failas nėra tinkamas JSON.', 'The file is not valid JSON.') };
   }
   const env = envelopeSchema.safeParse(json);
   const payload = env.success ? env.data.character : json;
-  if (!payload || typeof payload !== 'object') return { ok: false, error: 'Nerasta veikėjo duomenų.' };
+  if (!payload || typeof payload !== 'object') return { ok: false, error: t('Nerasta veikėjo duomenų.', 'No character data found.') };
   const parsed = characterSchema.safeParse(migrate(payload as Record<string, unknown>));
   if (!parsed.success) return { ok: false, error: parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; ') };
   return { ok: true, character: parsed.data as unknown as Character };

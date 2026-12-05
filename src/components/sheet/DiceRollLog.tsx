@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 import { D20Icon } from './SheetOrnaments';
+import { t } from '../../i18n';
 
 export interface RollEntry {
   id: number;
@@ -140,7 +141,7 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
       <aside
         className="sheet-roll-log sheet-no-print"
         data-minimized={minimized ? 'true' : 'false'}
-        aria-label="Kauliukų metimų žurnalas"
+        aria-label={t('Kauliukų metimų žurnalas', 'Dice roll log')}
       >
         <div className="sheet-roll-log-head">
           <button
@@ -150,7 +151,7 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
             aria-expanded={!minimized}
           >
             <D20Icon size={15} className="shrink-0" />
-            <span className="font-bold tracking-wide">Metimų žurnalas</span>
+            <span className="font-bold tracking-wide">{t('Metimų žurnalas', 'Roll log')}</span>
             {entries.length > 0 && (
               <span className="sheet-roll-log-count num">{entries.length}</span>
             )}
@@ -175,9 +176,9 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
               type="button"
               className="sheet-roll-log-clear"
               onClick={() => setEntries([])}
-              title="Išvalyti žurnalą"
+              title={t('Išvalyti žurnalą', 'Clear log')}
             >
-              Išvalyti
+              {t('Išvalyti', 'Clear')}
             </button>
           )}
         </div>
@@ -186,7 +187,7 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
           <div className="sheet-roll-log-body" role="log" aria-live="polite">
             {entries.length === 0 ? (
               <p className="sheet-roll-log-empty">
-                Spustelėkite bet kurį įgūdį, savybę, gelbėjimąsi, iniciatyvą, ataką ar burtą, kad paridentumėte kauliuką.
+                {t('Spustelėkite bet kurį įgūdį, savybę, gelbėjimąsi, iniciatyvą, ataką ar burtą, kad paridentumėte kauliuką.', 'Click any skill, ability, save, initiative, attack or spell to roll the dice.')}
               </p>
             ) : (
               <ul className="sheet-roll-log-list">

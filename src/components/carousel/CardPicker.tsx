@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { GameCard, Icon, type CardTier } from '../ui';
+import { t as tr } from '../../i18n';
 
 interface Props<T> {
   items: T[];
@@ -35,9 +36,9 @@ export function CardPicker<T>({
   getTier,
   renderAction,
   searchFields,
-  searchPlaceholder = 'Paieška (LT / EN)…',
+  searchPlaceholder = tr('Paieška…', 'Search…'),
   label,
-  emptyText = 'Nieko nerasta.',
+  emptyText = tr('Nieko nerasta.', 'Nothing found.'),
 }: Props<T>) {
   const layout = useStore((s) => s.layout);
   const setLayout = useStore((s) => s.setLayout);
@@ -88,7 +89,7 @@ export function CardPicker<T>({
     const settle = () => {
       const i = nearest();
       setCurrent((prev) => {
-        if (prev !== i) setStatus(`${i + 1} iš ${filtered.length}`);
+        if (prev !== i) setStatus(tr(`${i + 1} iš ${filtered.length}`, `${i + 1} of ${filtered.length}`));
         return i;
       });
     };
@@ -127,7 +128,7 @@ export function CardPicker<T>({
       </button>
     );
     return (
-      <div key={id} role="group" aria-roledescription="kortelė" aria-label={`${i + 1} iš ${filtered.length}: ${title}`} className="h-full">
+      <div key={id} role="group" aria-roledescription={tr('kortelė', 'card')} aria-label={`${tr(`${i + 1} iš ${filtered.length}`, `${i + 1} of ${filtered.length}`)}: ${title}`} className="h-full">
         <GameCard tier={getTier?.(item)} selected={selected} className="h-full">
           {action && <div className="card-action-slot absolute top-3 right-3 flex items-center gap-1.5">{action}</div>}
           {renderCard(item, selected, titleTrigger)}
@@ -145,23 +146,23 @@ export function CardPicker<T>({
             type="search"
             className="field !bg-parchment"
             placeholder={searchPlaceholder}
-            aria-label={`Ieškoti: ${label}`}
+            aria-label={`${tr('Ieškoti', 'Search')}: ${label}`}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
           {query && (
-            <button type="button" className="search-clear" aria-label="Išvalyti paiešką" onClick={() => setQuery('')}>
+            <button type="button" className="search-clear" aria-label={tr('Išvalyti paiešką', 'Clear search')} onClick={() => setQuery('')}>
               <Icon name="close" size={14} />
             </button>
           )}
         </div>
         <div className="ui text-sm text-linen/85 num" aria-live="polite">{filtered.length} / {items.length}</div>
-        <div className="ml-auto seg-group" role="group" aria-label="Rodymo būdas">
+        <div className="ml-auto seg-group" role="group" aria-label={tr('Rodymo būdas', 'View mode')}>
           <button type="button" className="btn btn-hud" aria-pressed={layout === 'carousel'} onClick={() => setLayout('carousel')}>
-            <Icon name="carousel" size={16} /><span>Karuselė</span>
+            <Icon name="carousel" size={16} /><span>{tr('Karuselė', 'Carousel')}</span>
           </button>
           <button type="button" className="btn btn-hud" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}>
-            <Icon name="grid" size={16} /><span>Tinklelis</span>
+            <Icon name="grid" size={16} /><span>{tr('Tinklelis', 'Grid')}</span>
           </button>
         </div>
       </div>
@@ -170,7 +171,7 @@ export function CardPicker<T>({
         <div className="hud-panel p-6 text-center space-y-2">
           <p className="text-linen/90 italic">{emptyText}</p>
           {query && (
-            <button type="button" className="btn btn-hud" onClick={() => setQuery('')}>Išvalyti paiešką</button>
+            <button type="button" className="btn btn-hud" onClick={() => setQuery('')}>{tr('Išvalyti paiešką', 'Clear search')}</button>
           )}
         </div>
       )}
@@ -178,18 +179,18 @@ export function CardPicker<T>({
       {layout === 'carousel' && filtered.length > 0 ? (
         <>
           <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="ui text-xs text-scroll">Slinkite arba naudokite rodykles</span>
+            <span className="ui text-xs text-scroll">{tr('Slinkite arba naudokite rodykles', 'Scroll or use the arrows')}</span>
             <div className="flex items-center gap-2">
-              <button type="button" className="btn btn-hud icon-btn" disabled={current <= 0} onClick={() => scrollToIndex(Math.max(0, nearest() - 1))} aria-label="Ankstesnė kortelė">
+              <button type="button" className="btn btn-hud icon-btn" disabled={current <= 0} onClick={() => scrollToIndex(Math.max(0, nearest() - 1))} aria-label={tr('Ankstesnė kortelė', 'Previous card')}>
                 <Icon name="left" size={18} />
               </button>
               <span className="ui text-xs text-linen num min-w-[3.5rem] text-center">{Math.min(current + 1, filtered.length)} / {filtered.length}</span>
-              <button type="button" className="btn btn-hud icon-btn" disabled={current >= filtered.length - 1} onClick={() => scrollToIndex(Math.min(filtered.length - 1, nearest() + 1))} aria-label="Kita kortelė">
+              <button type="button" className="btn btn-hud icon-btn" disabled={current >= filtered.length - 1} onClick={() => scrollToIndex(Math.min(filtered.length - 1, nearest() + 1))} aria-label={tr('Kita kortelė', 'Next card')}>
                 <Icon name="right" size={18} />
               </button>
             </div>
           </div>
-          <div ref={track} className="carousel-track" tabIndex={0} role="group" aria-label={`${label} — kortelės`} onKeyDown={onKeyDown}>
+          <div ref={track} className="carousel-track" tabIndex={0} role="group" aria-label={`${label} — ${tr('kortelės', 'cards')}`} onKeyDown={onKeyDown}>
             {filtered.map(card)}
           </div>
           <p className="visually-hidden" role="status" aria-live="polite">{status}</p>

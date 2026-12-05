@@ -9,7 +9,7 @@ import { Spellbook, type SpellbookTab } from '../spells/Spellbook';
 import { useDerived } from './shared';
 import { spellCard } from '../../data/abilities';
 import { AbilityLine, AbilityPopover } from '../abilities/AbilityCard';
-import { tl } from '../../i18n';
+import { tl, t } from '../../i18n';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const EMPTY: SpellSelection = { cantrips: [], known: [], spellbook: [], prepared: [] };
@@ -25,16 +25,16 @@ export function Step7Spells() {
   const tabs: SpellbookTab[] = [];
   if (info) {
     const v = validateSpells(draft, info);
-    if (info.cantrips > 0) tabs.push({ id: 'cantrips', label: 'Triukai', have: v.cantrips.have, need: v.cantrips.need });
-    if (info.known !== undefined && info.maxSpellLevel > 0 && v.known) tabs.push({ id: 'known', label: 'Žinomi', have: v.known.have, need: v.known.need });
-    if (info.spellbookSize !== undefined && v.spellbook) tabs.push({ id: 'spellbook', label: 'Burtų knyga', have: v.spellbook.have, need: v.spellbook.need });
+    if (info.cantrips > 0) tabs.push({ id: 'cantrips', label: t('Triukai', 'Cantrips'), have: v.cantrips.have, need: v.cantrips.need });
+    if (info.known !== undefined && info.maxSpellLevel > 0 && v.known) tabs.push({ id: 'known', label: t('Žinomi', 'Known'), have: v.known.have, need: v.known.need });
+    if (info.spellbookSize !== undefined && v.spellbook) tabs.push({ id: 'spellbook', label: t('Burtų knyga', 'Spellbook'), have: v.spellbook.have, need: v.spellbook.need });
     if (info.prepared !== undefined && info.maxSpellLevel > 0 && v.prepared) {
       const preparedSet = new Set(sel.prepared);
       const prepPool = preparedPool(draft, info, d.agg);
       for (let lvl = 1; lvl <= info.maxSpellLevel; lvl++) {
         tabs.push({
           id: `prepared:${lvl}`,
-          label: `Paruošti L${lvl}`,
+          label: t(`Paruošti L${lvl}`, `Prepared L${lvl}`),
           have: prepPool.filter((s) => s.level === lvl && preparedSet.has(s.id)).length,
         });
       }
@@ -71,7 +71,7 @@ export function Step7Spells() {
   if (!info) {
     return (
       <div className="space-y-5">
-        <StepHeading title="7. Burtai" subtitle="Rasės ir talentų burtai" />
+        <StepHeading title={t('7. Burtai', '7. Spells')} subtitle={t('Rasės ir talentų burtai', 'Spells from race and feats')} />
         <BonusDrawer bonus={bonus} />
       </div>
     );
@@ -95,53 +95,53 @@ export function Step7Spells() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="7. Burtai" subtitle={`${info.label}: ${info.sc.model === 'prepared' ? 'burtus ruošia kasdien' : info.sc.model === 'spellbook' ? 'burtų knyga' : info.sc.model === 'pact' ? 'sandėrio magija' : 'žinomi burtai'}`}>
+      <StepHeading title={t('7. Burtai', '7. Spells')} subtitle={`${info.label}: ${info.sc.model === 'prepared' ? t('burtus ruošia kasdien', 'prepares spells daily') : info.sc.model === 'spellbook' ? t('burtų knyga', 'spellbook') : info.sc.model === 'pact' ? t('sandėrio magija', 'pact magic') : t('žinomi burtai', 'known spells')}`}>
         <div className="ink-card px-3.5 py-2 ui text-sm flex flex-wrap gap-3 num">
-          <span>SK <b>{info.dc}</b></span>
-          <span>Ataka <b>{info.attack >= 0 ? '+' : ''}{info.attack}</b></span>
-          {info.pact ? <span>Sandėrio lizdai: <b>{info.pact.count} × {info.pact.level} lyg.</b></span> : <span>Lizdai: <b>{info.slots.map((n, i) => `${i + 1}:${n}`).join(' ')}</b></span>}
+          <span>{t('SK', 'DC')} <b>{info.dc}</b></span>
+          <span>{t('Ataka', 'Attack')} <b>{info.attack >= 0 ? '+' : ''}{info.attack}</b></span>
+          {info.pact ? <span>{t('Sandėrio lizdai', 'Pact slots')}: <b>{info.pact.count} × {t(`${info.pact.level} lyg.`, `level ${info.pact.level}`)}</b></span> : <span>{t('Lizdai', 'Slots')}: <b>{info.slots.map((n, i) => `${i + 1}:${n}`).join(' ')}</b></span>}
         </div>
       </StepHeading>
 
       <div className="flex flex-wrap gap-2">
-        <Counter have={v.cantrips.have} need={v.cantrips.need} label="Triukai" />
-        {v.known && <Counter have={v.known.have} need={v.known.need} label="Žinomi" />}
-        {v.spellbook && <Counter have={v.spellbook.have} need={v.spellbook.need} label="Knygoje" />}
-        {v.prepared && <Counter have={v.prepared.have} need={v.prepared.need} label="Paruošti" />}
-        {v.offSchool && <span className={`pill ${v.offSchool.have <= v.offSchool.allowed ? 'pill-moss' : 'pill-crimson'}`}>Ne iš {info.sc.schools!.map((s) => tl(SCHOOLS[s as SpellSchool])).join('/')}: {v.offSchool.have}/{v.offSchool.allowed}</span>}
+        <Counter have={v.cantrips.have} need={v.cantrips.need} label={t('Triukai', 'Cantrips')} />
+        {v.known && <Counter have={v.known.have} need={v.known.need} label={t('Žinomi', 'Known')} />}
+        {v.spellbook && <Counter have={v.spellbook.have} need={v.spellbook.need} label={t('Knygoje', 'In book')} />}
+        {v.prepared && <Counter have={v.prepared.have} need={v.prepared.need} label={t('Paruošti', 'Prepared')} />}
+        {v.offSchool && <span className={`pill ${v.offSchool.have <= v.offSchool.allowed ? 'pill-moss' : 'pill-crimson'}`}>{t('Ne iš', 'Not from')} {info.sc.schools!.map((s) => tl(SCHOOLS[s as SpellSchool])).join('/')}: {v.offSchool.have}/{v.offSchool.allowed}</span>}
       </div>
 
       {info.sc.model === 'prepared' && (
-        <p className="text-linen/90 italic text-sm">Galite rinktis iš viso klasės burtų sąrašo. Paruoštus burtus (lygis{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {abilityShort(info.sc.ability)}, min. 1) galėsite keisti po kiekvieno ilgo poilsio.</p>
+        <p className="text-linen/90 italic text-sm">{t('Galite rinktis iš viso klasės burtų sąrašo. Paruoštus burtus', 'You can choose from your whole class spell list. Prepared spells')} ({t('lygis', 'level')}{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {abilityShort(info.sc.ability)}, min. 1) {t('galėsite keisti po kiekvieno ilgo poilsio.', 'can be changed after each long rest.')}</p>
       )}
       {info.sc.model === 'spellbook' && (
-        <p className="text-linen/90 italic text-sm">Skirtuke „Burtų knyga“ įrašykite burtus (6 burtai 1 lygyje, +2 kiekvienam lygiui), tada skirtuke „Paruošti“ paruoškite iš knygos. [R] Ritualus iš knygos galima burti ir jų neparuošus.</p>
+        <p className="text-linen/90 italic text-sm">{t('Skirtuke „Burtų knyga“ įrašykite burtus (6 burtai 1 lygyje, +2 kiekvienam lygiui), tada skirtuke „Paruošti“ paruoškite iš knygos. [R] Ritualus iš knygos galima burti ir jų neparuošus.', 'Write spells on the “Spellbook” tab (6 spells at level 1, +2 per level), then prepare from the book on the “Prepared” tabs. [R] Rituals in your book can be cast without preparing them.')}</p>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2 items-center ink-card p-3">
         <div className="search-wrap sm:col-span-2 lg:flex-1 lg:min-w-[13rem]">
           <Icon name="search" size={16} className="search-icon" />
-          <input type="search" className="field" placeholder="Ieškoti burto (LT / EN)…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Ieškoti burto" />
+          <input type="search" className="field" placeholder={t('Ieškoti burto…', 'Search spells…')} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('Ieškoti burto', 'Search spells')} />
           {q && (
-            <button type="button" className="search-clear" aria-label="Išvalyti paiešką" onClick={() => setQ('')}>
+            <button type="button" className="search-clear" aria-label={t('Išvalyti paiešką', 'Clear search')} onClick={() => setQ('')}>
               <Icon name="close" size={14} />
             </button>
           )}
         </div>
         {activeTab !== 'cantrips' && !isPreparedTab && (
-          <select className="field lg:!w-32" value={effectiveLevel} onChange={(e) => setLevel(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label="Burto lygis">
-            <option value="all">Visi lygiai</option>
-            {Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((l) => <option key={l} value={l}>{l} lygis</option>)}
+          <select className="field lg:!w-32" value={effectiveLevel} onChange={(e) => setLevel(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label={t('Burto lygis', 'Spell level')}>
+            <option value="all">{t('Visi lygiai', 'All levels')}</option>
+            {Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((l) => <option key={l} value={l}>{t(`${l} lygis`, `Level ${l}`)}</option>)}
           </select>
         )}
-        <select className="field lg:!w-40" value={flag} onChange={(e) => setFlag(e.target.value as typeof flag)} aria-label="Ypatybės">
-          <option value="all">Visos ypatybės</option><option value="conc">Susikaupimas</option><option value="ritual">Ritualai</option>
+        <select className="field lg:!w-40" value={flag} onChange={(e) => setFlag(e.target.value as typeof flag)} aria-label={t('Ypatybės', 'Properties')}>
+          <option value="all">{t('Visos ypatybės', 'All properties')}</option><option value="conc">{t('Susikaupimas', 'Concentration')}</option><option value="ritual">{t('Ritualai', 'Rituals')}</option>
         </select>
-        <select className="field lg:!w-40" value={time} onChange={(e) => setTime(e.target.value as typeof time)} aria-label="Burimo laikas">
-          <option value="all">Bet koks laikas</option><option value="A">Veiksmas</option><option value="BA">Papildomas veiksmas</option><option value="R">Reakcija</option>
+        <select className="field lg:!w-40" value={time} onChange={(e) => setTime(e.target.value as typeof time)} aria-label={t('Burimo laikas', 'Casting time')}>
+          <option value="all">{t('Bet koks laikas', 'Any time')}</option><option value="A">{t('Veiksmas', 'Action')}</option><option value="BA">{t('Papildomas veiksmas', 'Bonus action')}</option><option value="R">{t('Reakcija', 'Reaction')}</option>
         </select>
         {hasFilters && (
-          <button type="button" className="btn btn-ghost sm:col-span-2 lg:col-span-1" onClick={clearFilters}>Išvalyti filtrus</button>
+          <button type="button" className="btn btn-ghost sm:col-span-2 lg:col-span-1" onClick={clearFilters}>{t('Išvalyti filtrus', 'Clear filters')}</button>
         )}
       </div>
 
@@ -157,13 +157,13 @@ export function Step7Spells() {
         onTab={(t) => setTab(t as Tab)}
         heading={
           isPreparedTab
-            ? <>Paruošti · L{preparedLevel} <span className="num">{current.length}/{cap}</span></>
+            ? <>{t('Paruošti', 'Prepared')} · L{preparedLevel} <span className="num">{current.length}/{cap}</span></>
             : <>{tabs.find((t) => t.id === activeTab)?.label}{typeof effectiveLevel === 'number' ? ` · L${effectiveLevel}` : ''} <span className="num">{current.length}/{cap}</span></>
         }
         emptyText={
           isPreparedTab && info.spellbookSize
-            ? (sel.spellbook.length === 0 ? 'Pirmiausia įrašykite burtų į „Burtų knyga“ skirtuką.' : 'Burtų knygoje šio lygio burtų nėra.')
-            : 'Nieko nerasta.'
+            ? (sel.spellbook.length === 0 ? t('Pirmiausia įrašykite burtų į „Burtų knyga“ skirtuką.', 'First write some spells on the “Spellbook” tab.') : t('Burtų knygoje šio lygio burtų nėra.', 'No spells of this level in your spellbook.'))
+            : t('Nieko nerasta.', 'Nothing found.')
         }
       />
 
@@ -174,15 +174,15 @@ export function Step7Spells() {
 
 function BonusDrawer({ bonus }: { bonus: ReturnType<typeof bonusSpells> }) {
   const L = useLabel();
-  if (bonus.length === 0) return <Panel title="+ Papildomi burtai"><p className="text-sm italic text-bark">Rasė, subklasė ar talentai papildomų burtų nesuteikia.</p></Panel>;
+  if (bonus.length === 0) return <Panel title={t('+ Papildomi burtai', '+ Bonus spells')}><p className="text-sm italic text-bark">{t('Rasė, subklasė ar talentai papildomų burtų nesuteikia.', 'Your race, subclass and feats grant no extra spells.')}</p></Panel>;
   return (
-    <Panel title="+ Papildomi burtai" aside={<InfoPopover title="Papildomi burtai"><p>Srities, priesaikos, rato, globėjo, rasės ir talentų burtai, kurie visada paruošti arba žinomi. Jie neįskaičiuojami į paruoštų ar žinomų burtų skaičių.</p></InfoPopover>}>
+    <Panel title={t('+ Papildomi burtai', '+ Bonus spells')} aside={<InfoPopover title={t('Papildomi burtai', 'Bonus spells')}><p>{t('Srities, priesaikos, rato, globėjo, rasės ir talentų burtai, kurie visada paruošti arba žinomi. Jie neįskaičiuojami į paruoštų ar žinomų burtų skaičių.', 'Domain, oath, circle, patron, race and feat spells that are always prepared or known. They do not count against your prepared or known spells.')}</p></InfoPopover>}>
       <ul className="grid gap-1 text-sm" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}>
         {bonus.map((b, i) => (
           <li key={`${b.id}-${i}`} className="flex gap-2 items-start">
             <div className="min-w-0 flex-1">
               <b>{b.spell ? L(b.spell.name) : b.id}</b>{' '}
-              <span className="pill pill-moss">{b.mode === 'alwaysPrepared' ? 'Visada paruoštas' : b.mode === 'innate' ? 'Įgimtas' : 'Žinomas'}</span>{' '}
+              <span className="pill pill-moss">{b.mode === 'alwaysPrepared' ? t('Visada paruoštas', 'Always prepared') : b.mode === 'innate' ? t('Įgimtas', 'Innate') : t('Žinomas', 'Known')}</span>{' '}
               <span className="text-bark italic">{b.source}</span>
               {b.spell && <div><AbilityLine source={spellCard(b.spell)} opts={{ spellAbility: b.ability }} /></div>}
             </div>

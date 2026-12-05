@@ -19,7 +19,7 @@ export function findDuplicates(agg: Aggregate, c: Character): Duplicate[] {
   const out: Duplicate[] = [];
   for (const kind of RESOLVABLE) {
     for (const [id, sources] of agg.proficiencies[kind]) {
-      const real = sources.filter((s) => s !== 'Pakaitinis įgudimas');
+      const real = sources.filter((s) => s !== 'Pakaitinis įgudimas' && s !== 'Replacement proficiency');
       if (real.length < 2) continue;
       const key = `${kind}:${id}`;
       out.push({ key, kind, id, sources: real, replacement: c.replacements[key] || undefined });

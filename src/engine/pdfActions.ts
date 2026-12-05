@@ -7,10 +7,11 @@ import fontUrl from '../assets/pdf/Inter-Regular.ttf?url';
 import type { Character } from '../data/types';
 import { downloadBlob, parseImport } from './importExport';
 import type { ExportOptions, ImportResult } from './pdfSheet';
+import { t } from '../i18n';
 
 async function fetchBytes(url: string): Promise<Uint8Array> {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`Nepavyko įkelti ${url} (${res.status}).`);
+  if (!res.ok) throw new Error(t(`Nepavyko įkelti ${url} (${res.status}).`, `Could not load ${url} (${res.status}).`));
   return new Uint8Array(await res.arrayBuffer());
 }
 

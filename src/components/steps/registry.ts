@@ -6,7 +6,7 @@ import { backgroundLabel, deityLabel } from '../../engine/character';
 import { findDuplicates } from '../../engine/proficiencies';
 import { validateSpells } from '../../engine/spellcasting';
 import { RACE_BY_ID } from '../../data/races';
-import { tl } from '../../i18n';
+import { tl, t } from '../../i18n';
 
 export interface StepDef {
   id: string;
@@ -19,68 +19,68 @@ export interface StepDef {
 }
 
 const pendingMissing = (d: Derived, origins: string[]) =>
-  d.agg.pending.filter((p) => origins.includes(p.origin) && p.selected.length < p.effect.count).map((p) => `${p.source}: pasirinkite (${p.selected.length}/${p.effect.count})`);
+  d.agg.pending.filter((p) => origins.includes(p.origin) && p.selected.length < p.effect.count).map((p) => `${p.source}: ${t('pasirinkite', 'choose')} (${p.selected.length}/${p.effect.count})`);
 
 export const STEPS: StepDef[] = [
   {
-    id: 'race', title: 'Kraštas ir rasė', short: 'Rasė', visible: () => true,
-    missing: (c, d) => [...(c.homeland ? [] : ['Pasirinkite kraštą']), ...pendingMissing(d, ['race'])],
+    id: 'race', get title() { return t('Kraštas ir rasė', 'Homeland & Race'); }, get short() { return t('Rasė', 'Race'); }, visible: () => true,
+    missing: (c, d) => [...(c.homeland ? [] : [t('Pasirinkite kraštą', 'Choose a homeland')]), ...pendingMissing(d, ['race'])],
     summary: (c) => tl(RACE_BY_ID[c.raceId]?.name),
   },
   {
-    id: 'class', title: 'Klasė ir lygis', short: 'Klasė', visible: () => true,
+    id: 'class', get title() { return t('Klasė ir lygis', 'Class & Level'); }, get short() { return t('Klasė', 'Class'); }, visible: () => true,
     missing: (c, d) => {
       const cls = CLASS_BY_ID[c.classId];
-      if (!cls) return ['Pasirinkite klasę'];
-      return [...(c.level >= cls.subclassLevel && !c.subclassByClass[cls.id] ? [`Pasirinkite ${tl(cls.subclassLabel)}`] : []), ...pendingMissing(d, ['class', 'subclass'])];
+      if (!cls) return [t('Pasirinkite klasę', 'Choose a class')];
+      return [...(c.level >= cls.subclassLevel && !c.subclassByClass[cls.id] ? [`${t('Pasirinkite', 'Choose')} ${tl(cls.subclassLabel)}`] : []), ...pendingMissing(d, ['class', 'subclass'])];
     },
     summary: (c) => (CLASS_BY_ID[c.classId] ? `${tl(CLASS_BY_ID[c.classId].name)} ${c.level}` : ''),
   },
   {
-    id: 'background', title: 'Kilmė ir kalbos', short: 'Kilmė', visible: () => true,
+    id: 'background', get title() { return t('Kilmė ir kalbos', 'Background & Languages'); }, get short() { return t('Kilmė', 'Background'); }, visible: () => true,
     missing: (c, d) => [
-      ...(c.backgroundId ? [] : ['Pasirinkite kilmę']),
+      ...(c.backgroundId ? [] : [t('Pasirinkite kilmę', 'Choose a background')]),
       ...pendingMissing(d, ['background']),
-      ...findDuplicates(d.agg, c).filter((x) => !x.replacement).map((x) => `Pakeiskite pasikartojantį: ${x.id}`),
-      ...(c.languages.length < d.agg.languageSlots ? [`Kalbos: ${c.languages.length}/${d.agg.languageSlots}`] : []),
+      ...findDuplicates(d.agg, c).filter((x) => !x.replacement).map((x) => `${t('Pakeiskite pasikartojantį', 'Replace duplicate')}: ${x.id}`),
+      ...(c.languages.length < d.agg.languageSlots ? [`${t('Kalbos', 'Languages')}: ${c.languages.length}/${d.agg.languageSlots}`] : []),
     ],
     summary: (c) => backgroundLabel(c),
   },
-  { id: 'faith', title: 'Tikėjimas', short: 'Tikėjimas', visible: () => true, missing: (c) => (c.deitySlug ? [] : ['Pasirinkite tikėjimą']), summary: (c) => deityLabel(c) },
+  { id: 'faith', get title() { return t('Tikėjimas', 'Faith'); }, get short() { return t('Tikėjimas', 'Faith'); }, visible: () => true, missing: (c) => (c.deitySlug ? [] : [t('Pasirinkite tikėjimą', 'Choose a faith')]), summary: (c) => deityLabel(c) },
   {
-    id: 'abilities', title: 'Savybės ir talentai', short: 'Savybės', visible: () => true,
+    id: 'abilities', get title() { return t('Savybės ir talentai', 'Abilities & Feats'); }, get short() { return t('Savybės', 'Abilities'); }, visible: () => true,
     missing: (c, d) => [
-      ...(c.abilityMethod === 'standardArray' || c.abilityMethod === 'roll' ? ((c.choices['scores:assign'] ?? []).length < 6 ? ['Priskirkite visas 6 reikšmes'] : []) : []),
-      ...d.agg.featSlots.filter((s) => !c.feats.some((f) => f.slotId === s.id) && (c.asiPicks[s.id]?.length ?? 0) < 2).map((s) => `${s.source}: pasirinkite`),
+      ...(c.abilityMethod === 'standardArray' || c.abilityMethod === 'roll' ? ((c.choices['scores:assign'] ?? []).length < 6 ? [t('Priskirkite visas 6 reikšmes', 'Assign all 6 scores')] : []) : []),
+      ...d.agg.featSlots.filter((s) => !c.feats.some((f) => f.slotId === s.id) && (c.asiPicks[s.id]?.length ?? 0) < 2).map((s) => `${s.source}: ${t('pasirinkite', 'choose')}`),
       ...pendingMissing(d, ['feat']),
     ],
-    summary: (_c, d) => `${d.hpMax} GT`,
+    summary: (_c, d) => `${d.hpMax} ${t('GT', 'HP')}`,
   },
   {
-    id: 'alignment', title: 'Pasaulėžiūra', short: 'Pasaulėžiūra', visible: () => true,
-    missing: (c) => (c.alignment ? [] : ['Pasirinkite pasaulėžiūrą']),
+    id: 'alignment', get title() { return t('Pasaulėžiūra', 'Alignment'); }, get short() { return t('Pasaulėžiūra', 'Alignment'); }, visible: () => true,
+    missing: (c) => (c.alignment ? [] : [t('Pasirinkite pasaulėžiūrą', 'Choose an alignment')]),
     summary: (c) => (c.alignment ? tl(glossary.alignments[c.alignment as Alignment]) : ''),
   },
   {
-    id: 'spells', title: 'Burtai', short: 'Burtai', visible: (_c, d) => d.castsSpells,
+    id: 'spells', get title() { return t('Burtai', 'Spells'); }, get short() { return t('Burtai', 'Spells'); }, visible: (_c, d) => d.castsSpells,
     missing: (c, d) => {
       if (!d.casting) return [];
       const v = validateSpells(c, d.casting);
-      return v.ok ? [] : ['Užbaikite burtų pasirinkimą'];
+      return v.ok ? [] : [t('Užbaikite burtų pasirinkimą', 'Finish choosing spells')];
     },
-    summary: (c, d) => (d.casting ? `${Object.values(c.spellsByClass[d.casting.classId] ?? {}).flat().length} burtai` : 'Bonusiniai'),
+    summary: (c, d) => (d.casting ? `${Object.values(c.spellsByClass[d.casting.classId] ?? {}).flat().length} ${t('burtai', 'spells')}` : t('Bonusiniai', 'Bonus')),
   },
   {
-    id: 'equipment', title: 'Įranga ir monetos', short: 'Įranga', visible: () => true,
-    missing: (c) => (c.inventory.length === 0 && c.coins.gp + c.coins.sp + c.coins.cp === 0 ? ['Pasirinkite įrangą arba auksinų'] : []),
-    summary: (c) => `${c.inventory.length} daikt.`,
+    id: 'equipment', get title() { return t('Įranga ir monetos', 'Equipment & Coins'); }, get short() { return t('Įranga', 'Equipment'); }, visible: () => true,
+    missing: (c) => (c.inventory.length === 0 && c.coins.gp + c.coins.sp + c.coins.cp === 0 ? [t('Pasirinkite įrangą arba auksinų', 'Choose equipment or gold')] : []),
+    summary: (c) => t(`${c.inventory.length} daikt.`, `${c.inventory.length} items`),
   },
   {
-    id: 'story', title: '1398 istorija', short: 'Istorija', visible: () => true,
-    missing: (c) => c.story.hooks.map((h, i) => (h.trim() ? '' : `${i + 1} kabliukas`)).filter(Boolean),
+    id: 'story', get title() { return t('1398 istorija', '1398 Story'); }, get short() { return t('Istorija', 'Story'); }, visible: () => true,
+    missing: (c) => c.story.hooks.map((h, i) => (h.trim() ? '' : t(`${i + 1} kabliukas`, `Hook ${i + 1}`))).filter(Boolean),
     summary: (c) => `${c.story.hooks.filter((h) => h.trim()).length}/7`,
   },
-  { id: 'name', title: 'Vardas ir eksportas', short: 'Vardas', visible: () => true, missing: (c) => (c.name.trim() ? [] : ['Įrašykite vardą']), summary: (c) => c.name },
+  { id: 'name', get title() { return t('Vardas ir eksportas', 'Name & Export'); }, get short() { return t('Vardas', 'Name'); }, visible: () => true, missing: (c) => (c.name.trim() ? [] : [t('Įrašykite vardą', 'Enter a name')]), summary: (c) => c.name },
 ];
 
 /** What still needs picking after a change (e.g. level-up): new "missing" items per creator step. */

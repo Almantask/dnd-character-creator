@@ -10,7 +10,7 @@ import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
 import { SheetPortraitFrame } from './SheetPortrait';
 import { CORE_HELP } from './statHelp';
 import { useStatTip } from './StatTip';
-import { tl } from '../../i18n';
+import { tl, t } from '../../i18n';
 
 const SIZE_LABEL: Record<string, { lt: string; en: string }> = {
   Small: { lt: 'Mažas', en: 'Small' },
@@ -37,43 +37,43 @@ export function SheetDetailsPage({ c }: { c: Character }) {
   };
 
   return (
-    <article className="sheet-page" aria-label="Veikėjo aprašymas ir istorija — 2 puslapis">
+    <article className="sheet-page" aria-label={t('Veikėjo aprašymas ir istorija — 2 puslapis', 'Character description and story — page 2')}>
       <PageCornerOrnaments />
-      <div className="sheet-page-tag">2 puslapis · Aprašymas, portretas ir istorija</div>
+      <div className="sheet-page-tag">{t('2 puslapis · Aprašymas, portretas ir istorija', 'Page 2 · Description, portrait and story')}</div>
 
       {/* ---------- Standard 5e Page 2 Header ---------- */}
       <header className="sheet-header">
         <div className="sheet-name-banner" {...tip(CORE_HELP.characterName)}>
           <div className="min-w-0 flex-1">
-            <h2 className="sheet-name-value">{c.name || 'Bevardis'}</h2>
-            <div className="sheet-meta-lbl">Veikėjo vardas</div>
+            <h2 className="sheet-name-value">{c.name || t('Bevardis', 'Nameless')}</h2>
+            <div className="sheet-meta-lbl">{t('Veikėjo vardas', 'Character name')}</div>
           </div>
         </div>
 
         <div className="sheet-meta-grid">
           <div className="sheet-meta-cell" {...tip(CORE_HELP.age)}>
             <span className="sheet-meta-val">{c.story.age || '—'}</span>
-            <span className="sheet-meta-lbl">Amžius (1398 m.)</span>
+            <span className="sheet-meta-lbl">{t('Amžius (1398 m.)', 'Age (in 1398)')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.size)}>
             <span className="sheet-meta-val">{race ? tl(SIZE_LABEL[race.size]) || race.size : '—'}</span>
-            <span className="sheet-meta-lbl">Dydis</span>
+            <span className="sheet-meta-lbl">{t('Dydis', 'Size')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.homeland)}>
             <span className="sheet-meta-val">{c.homeland || '—'}</span>
-            <span className="sheet-meta-lbl">Žemė / kraštas</span>
+            <span className="sheet-meta-lbl">{t('Žemė / kraštas', 'Land / homeland')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.homeland)}>
             <span className="sheet-meta-val">{c.village || '—'}</span>
-            <span className="sheet-meta-lbl">Kaimas / miestas</span>
+            <span className="sheet-meta-lbl">{t('Kaimas / miestas', 'Village / town')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.deity)}>
             <span className="sheet-meta-val">{deityLabel(c) || '—'}</span>
-            <span className="sheet-meta-lbl">Tikėjimas</span>
+            <span className="sheet-meta-lbl">{t('Tikėjimas', 'Faith')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.background)}>
             <span className="sheet-meta-val">{backgroundLabel(c) || raceLabel(c) || '—'}</span>
-            <span className="sheet-meta-lbl">Kilmė</span>
+            <span className="sheet-meta-lbl">{t('Kilmė', 'Background')}</span>
           </div>
         </div>
       </header>
@@ -84,13 +84,13 @@ export function SheetDetailsPage({ c }: { c: Character }) {
       <div className="sheet-p2-grid">
         {/* Left: Portrait, Faith / Allies, Local Secrets */}
         <div className="sheet-col">
-          <section className="sheet-box" aria-label="Veikėjo portretas">
+          <section className="sheet-box" aria-label={t('Veikėjo portretas', 'Character portrait')}>
             <SheetPortraitFrame c={c} />
-            <div className="sheet-caption">Veikėjo portretas</div>
+            <div className="sheet-caption">{t('Veikėjo portretas', 'Character portrait')}</div>
           </section>
 
-          <section className="sheet-box" aria-label="Tikėjimas ir sąjungininkai">
-            <div className="sheet-box-head">Tikėjimas ir ryšiai</div>
+          <section className="sheet-box" aria-label={t('Tikėjimas ir sąjungininkai', 'Faith and allies')}>
+            <div className="sheet-box-head">{t('Tikėjimas ir ryšiai', 'Faith and bonds')}</div>
             {deity ? (
               <div className="space-y-1 text-sm">
                 <div className="font-bold display text-base" style={{ color: 'var(--sh-accent)' }}>{deity.name}</div>
@@ -103,14 +103,14 @@ export function SheetDetailsPage({ c }: { c: Character }) {
                 )}
               </div>
             ) : (
-              <p className="text-sm sheet-muted italic">Tikėjimas nepasirinktas.</p>
+              <p className="text-sm sheet-muted italic">{t('Tikėjimas nepasirinktas.', 'No faith chosen.')}</p>
             )}
           </section>
 
           {c.story.secrets && (
             <details className="sheet-box sheet-no-print">
               <summary className="cursor-pointer ui text-xs font-bold uppercase tracking-wider sheet-danger-text">
-                Paslaptys (matote tik jūs — spustelėkite, kad atskleistumėte)
+                {t('Paslaptys (matote tik jūs — spustelėkite, kad atskleistumėte)', 'Secrets (only you see these — click to reveal)')}
               </summary>
               <p className="text-xs sheet-muted italic mt-1.5">{SECRET_WARNING}</p>
               <p className="text-sm whitespace-pre-wrap mt-2 pt-2" style={{ borderTop: '1px solid var(--sh-border-soft)' }}>{c.story.secrets}</p>
@@ -120,15 +120,15 @@ export function SheetDetailsPage({ c }: { c: Character }) {
 
         {/* Right: Appearance, 7 Campaign Hooks (Backstory), Anketa */}
         <div className="sheet-col">
-          <section className="sheet-box" aria-label="Išvaizda">
-            <div className="sheet-box-head">Išvaizda</div>
+          <section className="sheet-box" aria-label={t('Išvaizda', 'Appearance')}>
+            <div className="sheet-box-head">{t('Išvaizda', 'Appearance')}</div>
             <p className="text-sm whitespace-pre-wrap leading-relaxed">
-              {c.story.appearance || <span className="sheet-muted italic opacity-75">Išvaizda neaprašyta.</span>}
+              {c.story.appearance || <span className="sheet-muted italic opacity-75">{t('Išvaizda neaprašyta.', 'Appearance not described.')}</span>}
             </p>
           </section>
 
-          <section className="sheet-box" aria-label="Veikėjo istorija">
-            <div className="sheet-box-head">Veikėjo istorija (Žemaitija 1398)</div>
+          <section className="sheet-box" aria-label={t('Veikėjo istorija', 'Character story')}>
+            <div className="sheet-box-head">{t('Veikėjo istorija (Žemaitija 1398)', 'Character story (Samogitia 1398)')}</div>
             <dl className="space-y-2.5 text-sm">
               {ESSENTIALS.map((prompt, i) => (
                 <div key={i} className="pb-2 last:pb-0" style={{ borderBottom: i < ESSENTIALS.length - 1 ? '1px solid var(--sh-border-soft)' : 'none' }}>
@@ -144,13 +144,13 @@ export function SheetDetailsPage({ c }: { c: Character }) {
           <details className="sheet-box sheet-no-print">
             <summary className="cursor-pointer flex items-center justify-between gap-2">
               <span className="sheet-sublabel">
-                Žaidimo anketa (tekstas kopijavimui)
+                {t('Žaidimo anketa (tekstas kopijavimui)', 'Game questionnaire (text to copy)')}
               </span>
             </summary>
             <div className="mt-2 pt-2" style={{ borderTop: '1px solid var(--sh-border-soft)' }}>
               <div className="flex justify-end mb-2">
                 <button type="button" className="btn btn-dark !min-h-0 !py-1 !text-xs" onClick={() => void copyAnketa()}>
-                  {copied ? '✓ Nukopijuota!' : 'Kopijuoti anketą'}
+                  {copied ? t('✓ Nukopijuota!', '✓ Copied!') : t('Kopijuoti anketą', 'Copy questionnaire')}
                 </button>
               </div>
               <pre className="sheet-anketa-pre">{anketa}</pre>

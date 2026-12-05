@@ -12,11 +12,11 @@ import { featCard } from '../../data/abilities';
 import { AbilityCard, AbilityLine } from '../abilities/AbilityCard';
 import { t } from '../../i18n';
 
-const METHODS: [AbilityMethod, string, string][] = [
-  ['pointBuy', 'Taškų pirkimas', '27 tšk. biudžetas'],
-  ['standardArray', 'Standartinis rinkinys', '15, 14, 13, 12, 10, 8'],
-  ['roll', '4d6 metimas', 'Mažiausias kauliukas atmetamas'],
-  ['manual', 'Rankinis įvedimas', 'Bet kokios reikšmės nuo 1 iki 20'],
+const METHODS: () => [AbilityMethod, string, string][] = () => [
+  ['pointBuy', t('Taškų pirkimas', 'Point buy'), t('27 tšk. biudžetas', '27-point budget')],
+  ['standardArray', t('Standartinis rinkinys', 'Standard array'), '15, 14, 13, 12, 10, 8'],
+  ['roll', t('4d6 metimas', 'Roll 4d6'), t('Mažiausias kauliukas atmetamas', 'Drop the lowest die')],
+  ['manual', t('Rankinis įvedimas', 'Manual entry'), t('Bet kokios reikšmės nuo 1 iki 20', 'Any values from 1 to 20')],
 ];
 
 /** Priority order of abilities for one-click class recommendation. */
@@ -32,9 +32,9 @@ export function featPrereqMet(f: Feat, d: Derived, raceId: string): string | nul
   const p = f.prereq;
   if (!p) return null;
   if (p.ability && !p.ability.abilities.some((a) => d.scores[a] >= p.ability!.min)) return `${p.ability.abilities.map((a) => abilityShort(a)).join(' arba ')} ≥ ${p.ability.min}`;
-  if (p.spellcasting && !d.casting && d.agg.spellGrants.length === 0) return 'Reikia mokėti burti';
-  if (p.armor && !d.agg.proficiencies.armor.has(p.armor)) return `Reikia ${p.armor === 'light' ? 'lengvųjų' : p.armor === 'medium' ? 'vidutinių' : 'sunkiųjų'} šarvų įgudimo`;
-  if (p.races && !p.races.includes(raceId)) return 'Netinka šiai rasei';
+  if (p.spellcasting && !d.casting && d.agg.spellGrants.length === 0) return t('Reikia mokėti burti', 'Requires spellcasting');
+  if (p.armor && !d.agg.proficiencies.armor.has(p.armor)) return t(`Reikia ${p.armor === 'light' ? 'lengvųjų' : p.armor === 'medium' ? 'vidutinių' : 'sunkiųjų'} šarvų įgudimo`, `Requires ${p.armor} armor proficiency`);
+  if (p.races && !p.races.includes(raceId)) return t('Netinka šiai rasei', 'Not available to this race');
   return null;
 }
 
@@ -80,8 +80,8 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Galimos reikšmės — spustelėkite, kad priskirtumėte">
-          <span className="label mr-1">Reikšmės:</span>
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t('Galimos reikšmės — spustelėkite, kad priskirtumėte', 'Available scores — click to assign')}>
+          <span className="label mr-1">{t('Reikšmės', 'Scores')}:</span>
           {pool.map((v, i) => {
             const key = String(i);
             const owner = usedByIdx.get(key);
@@ -93,7 +93,7 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
                 className={`chip num ${isPicked ? '!bg-amber !text-timber !border-ink-line' : ''}`}
                 aria-pressed={isPicked}
                 onClick={() => setPickedIdx(isPicked ? null : key)}
-                title={owner ? `Priskirta: ${abilityName(owner)}` : 'Spustelėkite, tada pasirinkite savybę apačioje'}
+                title={owner ? `${t('Priskirta', 'Assigned')}: ${abilityName(owner)}` : t('Spustelėkite, tada pasirinkite savybę apačioje', 'Click, then pick an ability below')}
               >
                 <b>{v}</b>
                 {owner && <span className="text-xs opacity-80">· {abilityShort(owner)}</span>}
@@ -102,22 +102,22 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
           })}
         </div>
         <div className="flex flex-wrap gap-2">
-          <button type="button" className="btn btn-dark" onClick={autoAssign}>Paskirstyti pagal klasę</button>
+          <button type="button" className="btn btn-dark" onClick={autoAssign}>{t('Paskirstyti pagal klasę', 'Assign for my class')}</button>
           {assigned.length > 0 && (
-            <button type="button" className="btn btn-ghost" onClick={() => { setPickedIdx(null); commitMap({}); }}>Išvalyti</button>
+            <button type="button" className="btn btn-ghost" onClick={() => { setPickedIdx(null); commitMap({}); }}>{t('Išvalyti', 'Clear')}</button>
           )}
         </div>
       </div>
 
       {pickedIdx !== null && (
         <p className="ui text-xs font-semibold text-indigo" role="status">
-          Pasirinkta reikšmė {pool[Number(pickedIdx)]} — spustelėkite bet kurią savybę apačioje, kad ją priskirtumėte.
+          {t(`Pasirinkta reikšmė ${pool[Number(pickedIdx)]} — spustelėkite bet kurią savybę apačioje, kad ją priskirtumėte.`, `Score ${pool[Number(pickedIdx)]} selected — click any ability below to assign it.`)}
         </p>
       )}
 
       {unassignedCount > 0 && (
         <p className="ui text-xs text-bark bg-scroll/80 border border-amber/60 rounded-lg px-3 py-1.5" role="status">
-          Dar nepriskirta reikšmių: <b className="num">{unassignedCount} iš 6</b>. Kol reikšmė nepriskirta, savybė laikoma lygia 8.
+          {t('Dar nepriskirta reikšmių', 'Scores not yet assigned')}: <b className="num">{unassignedCount} {t('iš', 'of')} 6</b>. {t('Kol reikšmė nepriskirta, savybė laikoma lygia 8.', 'Until assigned, an ability counts as 8.')}
         </p>
       )}
 
@@ -134,14 +134,14 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
               <div className="flex items-center justify-center gap-1 label">
                 <Icon name={a} size={14} className="text-bark shrink-0" />
                 <span>{abilityName(a)}</span>
-                {isPrimary && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
+                {isPrimary && <span className="text-amber" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
               </div>
               <select
                 className="field text-center num font-semibold"
                 value={map[a] ?? ''}
                 onClick={(e) => e.stopPropagation()}
                 onChange={(e) => set(a, e.target.value)}
-                aria-label={`Pradinė reikšmė: ${abilityName(a)}`}
+                aria-label={`${t('Pradinė reikšmė', 'Base score')}: ${abilityName(a)}`}
               >
                 <option value="">—</option>
                 {pool.map((v, i) => {
@@ -191,11 +191,11 @@ export function Step5Abilities() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="5. Savybės ir talentai" subtitle="Savybių reikšmės, gyvybės ir talentai" />
+      <StepHeading title={t('5. Savybės ir talentai', '5. Abilities & Feats')} subtitle={t('Savybių reikšmės, gyvybės ir talentai', 'Ability scores, hit points and feats')} />
 
-      <Panel title="Savybių generavimo būdas">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4" role="group" aria-label="Generavimo būdas">
-          {METHODS.map(([m, label, hint]) => {
+      <Panel title={t('Savybių generavimo būdas', 'Ability score method')}>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4" role="group" aria-label={t('Generavimo būdas', 'Generation method')}>
+          {METHODS().map(([m, label, hint]) => {
             const on = draft.abilityMethod === m;
             return (
               <button
@@ -216,18 +216,18 @@ export function Step5Abilities() {
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className={`pill num ${spent === POINT_BUY_BUDGET ? 'pill-moss' : spent > POINT_BUY_BUDGET ? 'pill-crimson' : 'pill-amber'}`}>
-                Išleista {spent}/{POINT_BUY_BUDGET} tšk.{remaining > 0 ? ` · liko ${remaining}` : ''}
+                {t(`Išleista ${spent}/${POINT_BUY_BUDGET} tšk.`, `Spent ${spent}/${POINT_BUY_BUDGET} pts`)}{remaining > 0 ? t(` · liko ${remaining}`, ` · ${remaining} left`) : ''}
               </span>
               <Meter
                 className="is-light flex-1 min-w-[8rem]"
                 value={spent / POINT_BUY_BUDGET}
-                label="Taškų pirkimo biudžetas"
-                valueText={`Išleista ${spent} iš ${POINT_BUY_BUDGET} taškų`}
+                label={t('Taškų pirkimo biudžetas', 'Point-buy budget')}
+                valueText={t(`Išleista ${spent} iš ${POINT_BUY_BUDGET} taškų`, `Spent ${spent} of ${POINT_BUY_BUDGET} points`)}
               />
               <div className="flex gap-2">
-                <button type="button" className="btn btn-dark" onClick={applyRecommendedPointBuy}>Paskirstyti pagal klasę</button>
+                <button type="button" className="btn btn-dark" onClick={applyRecommendedPointBuy}>{t('Paskirstyti pagal klasę', 'Assign for my class')}</button>
                 {spent > 0 && (
-                  <button type="button" className="btn btn-ghost" onClick={() => update({ baseScores: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 } })}>Išvalyti</button>
+                  <button type="button" className="btn btn-ghost" onClick={() => update({ baseScores: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 } })}>{t('Išvalyti', 'Clear')}</button>
                 )}
               </div>
             </div>
@@ -243,15 +243,15 @@ export function Step5Abilities() {
                     <div className="flex items-center justify-center gap-1 label">
                       <Icon name={a} size={14} className="text-bark shrink-0" />
                       <span>{abilityName(a)}</span>
-                      {isPrimary && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
+                      {isPrimary && <span className="text-amber" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
                     </div>
                     <div className="flex items-center justify-center gap-1.5">
-                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`Mažinti ${abilityName(a)}`} disabled={v <= 8} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v - 1 } })}>−</button>
+                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`${t('Mažinti', 'Decrease')} ${abilityName(a)}`} disabled={v <= 8} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v - 1 } })}>−</button>
                       <span className="display text-2xl num w-8 text-center">{v}</span>
-                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`Didinti ${abilityName(a)}`} disabled={!canInc} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v + 1 } })}>+</button>
+                      <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`${t('Didinti', 'Increase')} ${abilityName(a)}`} disabled={!canInc} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v + 1 } })}>+</button>
                     </div>
                     <div className="ui text-xs text-bark num">
-                      {v < 15 ? `kaina ${POINT_BUY_COST[v]} · +1: ${nextCost} tšk.` : `maks. (${POINT_BUY_COST[v]} tšk.)`}
+                      {v < 15 ? t(`kaina ${POINT_BUY_COST[v]} · +1: ${nextCost} tšk.`, `cost ${POINT_BUY_COST[v]} · +1: ${nextCost} pts`) : t(`maks. (${POINT_BUY_COST[v]} tšk.)`, `max (${POINT_BUY_COST[v]} pts)`)}
                     </div>
                   </div>
                 );
@@ -266,19 +266,19 @@ export function Step5Abilities() {
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <button type="button" className="btn btn-primary" onClick={() => update((c) => ({ rolledPool: Array.from({ length: 6 }, () => roll4d6DropLowest()).sort((a, b) => b - a), choices: { ...c.choices, 'scores:assign': [] }, baseScores: { str: 8, dex: 8, con: 8, int: 8, wis: 8, cha: 8 } }))}>
-                🎲 Mesti 6 × 4d6
+                🎲 {t('Mesti 6 × 4d6', 'Roll 6 × 4d6')}
               </button>
               {draft.rolledPool.length > 0 && (
                 <span className="ui text-sm">
-                  Rezultatai: <b className="num">{draft.rolledPool.join(', ')}</b>{' '}
-                  <span className="text-bark text-xs">(suma {draft.rolledPool.reduce((s, n) => s + n, 0)})</span>
+                  {t('Rezultatai', 'Results')}: <b className="num">{draft.rolledPool.join(', ')}</b>{' '}
+                  <span className="text-bark text-xs">({t('suma', 'total')} {draft.rolledPool.reduce((s, n) => s + n, 0)})</span>
                 </span>
               )}
             </div>
             {draft.rolledPool.length > 0 ? (
               <AssignFromPool pool={draft.rolledPool} primary={primary} />
             ) : (
-              <p className="text-sm italic text-bark">Paspauskite „Mesti 6 × 4d6“, kad sugeneruotumėte šešias reikšmes ir priskirtumėte jas savybėms.</p>
+              <p className="text-sm italic text-bark">{t('Paspauskite „Mesti 6 × 4d6“, kad sugeneruotumėte šešias reikšmes ir priskirtumėte jas savybėms.', 'Press “Roll 6 × 4d6” to generate six scores and assign them to abilities.')}</p>
             )}
           </div>
         )}
@@ -290,14 +290,14 @@ export function Step5Abilities() {
                 <span className="flex items-center justify-center gap-1 label">
                   <Icon name={a} size={14} className="text-bark shrink-0" />
                   <span>{abilityName(a)}</span>
-                  {primary.includes(a) && <span className="text-amber" title="Pagrindinė klasės savybė">★</span>}
+                  {primary.includes(a) && <span className="text-amber" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
                 </span>
                 <input
                   type="number"
                   min={1}
                   max={20}
                   className="field text-center num font-semibold"
-                  aria-label={`Pradinė reikšmė: ${abilityName(a)}`}
+                  aria-label={`${t('Pradinė reikšmė', 'Base score')}: ${abilityName(a)}`}
                   value={draft.baseScores[a]}
                   onChange={(e) => update({ baseScores: { ...draft.baseScores, [a]: Math.max(1, Math.min(20, Number(e.target.value) || 1)) } })}
                 />
@@ -307,7 +307,7 @@ export function Step5Abilities() {
         )}
       </Panel>
 
-      <Panel title="Galutinės savybės">
+      <Panel title={t('Galutinės savybės', 'Final ability scores')}>
         {/* Mobile card list (< 640px): zero column collisions or overflow */}
         <ul className="sm:hidden grid grid-cols-1 gap-2">
           {ABILITIES.map((a) => {
@@ -319,14 +319,14 @@ export function Step5Abilities() {
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 font-semibold ui text-sm">
                     <span>{abilityName(a)}</span>
-                    {isPrimary && <span className="pill pill-amber">★ pagr.</span>}
+                    {isPrimary && <span className="pill pill-amber">★ {t('pagr.', 'prim.')}</span>}
                   </div>
                   <div className="ui text-xs text-bark mt-0.5 num">
-                    Pradinė: {unassigned ? '— (8)' : draft.baseScores[a]}
+                    {t('Pradinė', 'Base')}: {unassigned ? '— (8)' : draft.baseScores[a]}
                     {parts.length > 0 && <span className="text-moss"> · {parts.map((p) => `${fmt(p.value)} ${p.source}`).join(', ')}</span>}
                   </div>
                   <div className="ui text-xs text-bark mt-0.5 num">
-                    Gelbėjimasis: <b className="text-ink">{fmt(d.saves[a].bonus)}</b>{d.saves[a].proficient && <span className="text-moss font-bold"> ● įgudęs</span>}
+                    {t('Gelbėjimasis', 'Save')}: <b className="text-ink">{fmt(d.saves[a].bonus)}</b>{d.saves[a].proficient && <span className="text-moss font-bold"> ● {t('įgudęs', 'proficient')}</span>}
                   </div>
                 </div>
                 <div className="text-right shrink-0">
@@ -343,12 +343,12 @@ export function Step5Abilities() {
           <table className="w-full ui text-sm border-collapse">
             <thead>
               <tr className="text-left text-bark border-b border-ink-line/25">
-                <th className="py-2 pr-3">Savybė</th>
-                <th className="py-2 px-2 text-right">Pradinė</th>
-                <th className="py-2 px-3">Premijos</th>
-                <th className="py-2 px-2 text-right">Galutinė</th>
+                <th className="py-2 pr-3">{t('Savybė', 'Ability')}</th>
+                <th className="py-2 px-2 text-right">{t('Pradinė', 'Base')}</th>
+                <th className="py-2 px-3">{t('Premijos', 'Bonuses')}</th>
+                <th className="py-2 px-2 text-right">{t('Galutinė', 'Final')}</th>
                 <th className="py-2 px-2 text-right">Mod.</th>
-                <th className="py-2 pl-2 text-right">Gelbėjimasis</th>
+                <th className="py-2 pl-2 text-right">{t('Gelbėjimasis', 'Save')}</th>
               </tr>
             </thead>
             <tbody>
@@ -361,7 +361,7 @@ export function Step5Abilities() {
                     <td className="py-2 pr-3 font-semibold">
                       <span className="inline-flex items-center gap-1.5">
                         <span>{abilityName(a)}</span>
-                        {isPrimary && <span className="pill pill-amber" title="Pagrindinė klasės savybė">★ pagrindinė</span>}
+                        {isPrimary && <span className="pill pill-amber" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★ {t('pagrindinė', 'primary')}</span>}
                       </span>
                     </td>
                     <td className={`py-2 px-2 text-right num ${unassigned ? 'text-bark italic' : ''}`}>
@@ -372,7 +372,7 @@ export function Step5Abilities() {
                     <td className="py-2 px-2 text-right font-bold num">{fmt(mod(d.scores[a]))}</td>
                     <td className="py-2 pl-2 text-right num whitespace-nowrap">
                       {fmt(d.saves[a].bonus)}
-                      {d.saves[a].proficient && <span className="text-moss ml-1" title="Įgudęs gelbėjimosi metimas" aria-label="įgudęs">●</span>}
+                      {d.saves[a].proficient && <span className="text-moss ml-1" title={t('Įgudęs gelbėjimosi metimas', 'Proficient saving throw')} aria-label={t('įgudęs', 'proficient')}>●</span>}
                     </td>
                   </tr>
                 );
@@ -381,42 +381,42 @@ export function Step5Abilities() {
           </table>
         </div>
         <p className="ui text-xs text-bark mt-3 flex flex-wrap gap-x-4 gap-y-1">
-          <span><b className="text-amber">★</b> Pagrindinė klasės savybė</span>
-          <span><b className="text-moss">●</b> Įgudęs gelbėjimosi metimas (+{d.pb} ĮP)</span>
+          <span><b className="text-amber">★</b> {t('Pagrindinė klasės savybė', 'Primary class ability')}</span>
+          <span><b className="text-moss">●</b> {t(`Įgudęs gelbėjimosi metimas (+${d.pb} ĮP)`, `Proficient saving throw (+${d.pb} PB)`)}</span>
         </p>
       </Panel>
 
       <Panel title={t('Gyvybės', 'Hit Points')} aside={<span className="display text-2xl num">{d.hpMax} {t('GT', 'HP')}</span>}>
         <div className="flex flex-wrap gap-2 mb-3">
           <button type="button" className="chip" aria-pressed={draft.hpMode === 'average'} onClick={() => update({ hpMode: 'average' })}>
-            Fiksuotas vidurkis{avgHpPerLevel ? ` (+${avgHpPerLevel}/lyg.)` : ''}
+            {t('Fiksuotas vidurkis', 'Fixed average')}{avgHpPerLevel ? t(` (+${avgHpPerLevel}/lyg.)`, ` (+${avgHpPerLevel}/lvl)`) : ''}
           </button>
           <button type="button" className="chip" aria-pressed={draft.hpMode === 'rolled'} onClick={() => update({ hpMode: 'rolled' })}>
-            Mesti kiekvienam lygiui
+            {t('Mesti kiekvienam lygiui', 'Roll each level')}
           </button>
         </div>
         {draft.hpMode === 'rolled' && draft.level > 1 && cls && (
           <div className="flex flex-wrap gap-2 items-center mb-3">
             {Array.from({ length: draft.level - 1 }, (_, i) => i + 1).map((i) => (
-              <label key={i} className="ui text-xs flex items-center gap-1">Lyg. {i + 1}
+              <label key={i} className="ui text-xs flex items-center gap-1">{t('Lyg.', 'Lvl')} {i + 1}
                 <input type="number" min={1} max={cls.hitDie} className="field !w-16 num text-center" value={draft.hpRolls[i] ?? ''} onChange={(e) => {
                   const rolls = [...draft.hpRolls]; rolls[i] = Math.max(1, Math.min(cls.hitDie, Number(e.target.value) || 1)); update({ hpRolls: rolls });
                 }} />
               </label>
             ))}
-            <button type="button" className="btn btn-dark" onClick={() => update({ hpRolls: [0, ...Array.from({ length: draft.level - 1 }, () => 1 + Math.floor(Math.random() * cls.hitDie))] })}>🎲 Mesti d{cls.hitDie}</button>
+            <button type="button" className="btn btn-dark" onClick={() => update({ hpRolls: [0, ...Array.from({ length: draft.level - 1 }, () => 1 + Math.floor(Math.random() * cls.hitDie))] })}>🎲 {t('Mesti', 'Roll')} d{cls.hitDie}</button>
           </div>
         )}
         <p className="text-sm text-bark">{d.hpBreakdown.join(' · ')}</p>
       </Panel>
 
       {d.agg.featSlots.length > 0 && (
-        <Panel title="Talentai ir savybių pagerinimai" aside={<InfoPopover title={t('Talentai', 'Feats')}><p>Pasiekę savybių pagerinimo lygį (4, 8, 12, 16, 19; kariui dar 6 ir 14, plėšikui — 10), galite vieną savybę padidinti +2, dvi savybes — po +1 arba pasirinkti talentą. Žmogaus variantas ir Sava giminė talentą gauna jau 1 lygyje.</p></InfoPopover>}>
+        <Panel title={t('Talentai ir savybių pagerinimai', 'Feats and Ability Score Improvements')} aside={<InfoPopover title={t('Talentai', 'Feats')}><p>{t('Pasiekę savybių pagerinimo lygį (4, 8, 12, 16, 19; kariui dar 6 ir 14, plėšikui — 10), galite vieną savybę padidinti +2, dvi savybes — po +1 arba pasirinkti talentą. Žmogaus variantas ir Sava giminė talentą gauna jau 1 lygyje.', 'At an Ability Score Improvement level (4, 8, 12, 16, 19; fighters also 6 and 14, rogues 10) you can raise one ability by +2, two abilities by +1, or take a feat. Variant Human and Custom Lineage get a feat at level 1.')}</p></InfoPopover>}>
           <div className="search-wrap max-w-xs mb-3">
             <Icon name="search" size={16} className="search-icon" />
-            <input type="search" className="field" placeholder="Ieškoti talento (LT / EN)…" value={featQuery} onChange={(e) => setFeatQuery(e.target.value)} aria-label="Ieškoti talento" />
+            <input type="search" className="field" placeholder={t('Ieškoti talento…', 'Search feats…')} value={featQuery} onChange={(e) => setFeatQuery(e.target.value)} aria-label={t('Ieškoti talento', 'Search feats')} />
             {featQuery && (
-              <button type="button" className="search-clear" aria-label="Išvalyti paiešką" onClick={() => setFeatQuery('')}>
+              <button type="button" className="search-clear" aria-label={t('Išvalyti paiešką', 'Clear search')} onClick={() => setFeatQuery('')}>
                 <Icon name="close" size={14} />
               </button>
             )}
@@ -434,20 +434,20 @@ export function Step5Abilities() {
                   <div className="font-bold mb-2">{slot.source}</div>
                   {!raceSlot && (
                     <div className="flex flex-wrap gap-2 mb-2">
-                      <button type="button" className="chip" aria-pressed={mode === 'asi'} onClick={() => setAsi(asi ?? [])}>Savybių pagerinimas</button>
-                      <button type="button" className="chip" aria-pressed={mode === 'feat'} onClick={() => setFeat(featPick?.featId ?? '')}>Talentas</button>
+                      <button type="button" className="chip" aria-pressed={mode === 'asi'} onClick={() => setAsi(asi ?? [])}>{t('Savybių pagerinimas', 'Ability Score Improvement')}</button>
+                      <button type="button" className="chip" aria-pressed={mode === 'feat'} onClick={() => setFeat(featPick?.featId ?? '')}>{t('Talentas', 'Feat')}</button>
                     </div>
                   )}
                   {mode === 'asi' && (
                     <div className="flex flex-wrap gap-2 items-center">
                       {[0, 1].map((i) => (
-                        <select key={i} className="field !w-48" value={asi?.[i] ?? ''} aria-label={`Pagerinimas ${i + 1}`}
+                        <select key={i} className="field !w-48" value={asi?.[i] ?? ''} aria-label={`${t('Pagerinimas', 'Improvement')} ${i + 1}`}
                           onChange={(e) => { const next = [...(asi ?? [])]; next[i] = e.target.value as Ability; setAsi(next.filter(Boolean)); }}>
                           <option value="">— +1 —</option>
                           {ABILITIES.map((a) => <option key={a} value={a} disabled={d.scores[a] >= 20 && asi?.[i] !== a}>{abilityName(a)} ({d.scores[a]})</option>)}
                         </select>
                       ))}
-                      <span className="text-xs text-bark">Dukart ta pati savybė = +2</span>
+                      <span className="text-xs text-bark">{t('Dukart ta pati savybė = +2', 'Same ability twice = +2')}</span>
                     </div>
                   )}
                   {mode === 'feat' && (
@@ -460,10 +460,10 @@ export function Step5Abilities() {
                           <button key={f.id} type="button" aria-pressed={on} disabled={(!!blocked || taken) && !on} onClick={() => setFeat(on ? '' : f.id)}
                             className={`ink-card text-left p-2.5 cursor-pointer ${on ? 'is-selected' : ''} ${(blocked || taken) && !on ? 'opacity-50' : ''}`}>
                             <div className="flex justify-between gap-1"><b>{on ? '✓ ' : ''}{L(f.name)}</b><SourcePill source={f.source} /></div>
-                            {f.halfFeat && <span className="pill pill-moss mt-1">Pusinis +1</span>}
+                            {f.halfFeat && <span className="pill pill-moss mt-1">{t('Pusinis +1', 'Half feat +1')}</span>}
                             <div className="mt-1"><AbilityLine source={featCard(f)} /></div>
                             <div className="text-sm mt-1">{f.summary}</div>
-                            {blocked && <div className="text-xs text-crimson mt-1">Reikalavimas: {blocked}</div>}
+                            {blocked && <div className="text-xs text-crimson mt-1">{t('Reikalavimas', 'Prerequisite')}: {blocked}</div>}
                           </button>
                         );
                       })}

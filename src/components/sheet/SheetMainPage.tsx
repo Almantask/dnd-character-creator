@@ -11,7 +11,7 @@ import { RACE_BY_ID } from '../../data/races';
 import type { Ability, Alignment, Character, Item, SkillId } from '../../data/types';
 import { ABILITIES } from '../../data/types';
 import { NATIVE_LANGUAGE, SECRET_LANGUAGES, languageName } from '../../data/zemaiciai-1398';
-import { getLang, tl } from '../../i18n';
+import { getLang, tl, t } from '../../i18n';
 import { fmt, SKILL_ABILITY, SKILLS, type Attack, type Derived } from '../../engine/calculator';
 import { backgroundLabel, classLabel, deityLabel, raceLabel } from '../../engine/character';
 import { activeSubclass } from '../../engine/effectsReducer';
@@ -24,8 +24,8 @@ import { usePortraitUpload } from './SheetPortrait';
 import { useDiceRoll } from './DiceRollLog';
 import { useStatTip } from './StatTip';
 
-const REST: Record<string, string> = { short: 'trumpas poilsis', long: 'ilgas poilsis', dawn: 'aušra' };
-const DMG_LT: Record<string, string> = { slashing: 'kert.', piercing: 'durt.', bludgeoning: 'smūg.' };
+const REST: Record<string, { lt: string; en: string }> = { short: { lt: 'trumpas poilsis', en: 'short rest' }, long: { lt: 'ilgas poilsis', en: 'long rest' }, dawn: { lt: 'aušra', en: 'dawn' } };
+const DMG_LT: Record<string, { lt: string; en: string }> = { slashing: { lt: 'kert.', en: 'slash.' }, piercing: { lt: 'durt.', en: 'pierc.' }, bludgeoning: { lt: 'smūg.', en: 'bludg.' } };
 const SPEED_MODE_LT: Record<string, string> = { climb: 'lipimas', swim: 'plaukimas', fly: 'skrydis' };
 
 /** Editable numeric HP field supporting direct typing alongside +/- stepper buttons. */
@@ -104,19 +104,19 @@ function SkillRow({ skillId, bonus, proficient, expertise, pb }: {
   const labelLt = tl(skillLabel(skillId));
   const state = expertise ? 'expertise' : proficient ? 'proficient' : 'none';
   const dot = expertise ? '◆' : proficient ? '●' : '○';
-  const dotTitle = expertise ? 'Meistriškumas (×2 ĮP)' : proficient ? 'Įgudęs' : 'Neįgudęs';
+  const dotTitle = expertise ? t('Meistriškumas (×2 ĮP)', 'Expertise (×2 PB)') : proficient ? t('Įgudęs', 'Proficient') : t('Neįgudęs', 'Not proficient');
   const profDetail = expertise
-    ? `Meistriškumas (+${pb * 2} ĮP) · Metimas: d20 ${fmt(bonus)}`
+    ? t(`Meistriškumas (+${pb * 2} ĮP) · Metimas: d20 ${fmt(bonus)}`, `Expertise (+${pb * 2} PB) · Roll: d20 ${fmt(bonus)}`)
     : proficient
-      ? `Įgudęs (+${pb} ĮP) · Metimas: d20 ${fmt(bonus)}`
-      : `Neįgudęs · Metimas: d20 ${fmt(bonus)}`;
+      ? t(`Įgudęs (+${pb} ĮP) · Metimas: d20 ${fmt(bonus)}`, `Proficient (+${pb} PB) · Roll: d20 ${fmt(bonus)}`)
+      : t(`Neįgudęs · Metimas: d20 ${fmt(bonus)}`, `Not proficient · Roll: d20 ${fmt(bonus)}`);
 
   return (
     <li>
       <button
         type="button"
         className="sheet-check-row sheet-rollable w-full text-left"
-        onClick={() => dice?.rollD20(`${labelLt} (${abilityShortLbl})`, bonus, 'Įgūdis')}
+        onClick={() => dice?.rollD20(`${labelLt} (${abilityShortLbl})`, bonus, t('Įgūdis', 'Skill'))}
         {...tip({ ...SKILL_HELP[skillId], detail: profDetail })}
       >
         <span className="sheet-prof-dot" data-state={state} aria-label={dotTitle}>{dot}</span>
@@ -135,16 +135,16 @@ function AttackTableRow({ attack, item, unarmedBonus }: { attack?: Attack; item?
   const dice = useDiceRoll();
   const source = item ? weaponCard(item) : weaponCard('unarmed');
   const resolved = useAbility(source, item ? { weapon: item } : undefined);
-  const name = attack ? attack.name : 'Smūgis be ginklo';
+  const name = attack ? attack.name : t('Smūgis be ginklo', 'Unarmed strike');
   const atkNum = attack ? attack.bonus : unarmedBonus;
   const bonus = atkNum !== undefined ? fmt(atkNum) : '—';
-  const dmgTypeLt = attack ? (DMG_LT[attack.type] ?? attack.type) : undefined;
+  const dmgTypeLt = attack ? (DMG_LT[attack.type] ? tl(DMG_LT[attack.type]) : attack.type) : undefined;
   const dmgText = attack
     ? `${attack.damage} ${dmgTypeLt}`
-    : (resolved?.yours[1]?.value ?? '1 + JĖG');
+    : (resolved?.yours[1]?.value ?? t('1 + JĖG', '1 + STR'));
 
   const rollAttack = () => {
-    if (atkNum !== undefined) dice?.rollD20(name, atkNum, 'Ataka');
+    if (atkNum !== undefined) dice?.rollD20(name, atkNum, t('Ataka', 'Attack'));
   };
 
   return (
@@ -153,7 +153,7 @@ function AttackTableRow({ attack, item, unarmedBonus }: { attack?: Attack; item?
       {...tip({
         title: `${name} — ataka`,
         body: CORE_HELP.attacks.body,
-        detail: `Atakos metimas: d20 ${bonus} prieš taikinio ŠK · Pataikius žala: ${dmgText}${attack?.range ? ` · Nuotolis: ${attack.range} pėd.` : ''}`,
+        detail: t(`Atakos metimas: d20 ${bonus} prieš taikinio ŠK · Pataikius žala: ${dmgText}${attack?.range ? ` · Nuotolis: ${attack.range} pėd.` : ''}`, `Attack roll: d20 ${bonus} vs target AC · On hit: ${dmgText}${attack?.range ? ` · Range: ${attack.range} ft.` : ''}`),
       })}
     >
       <summary className="sheet-rollable" onClick={rollAttack}>
@@ -164,7 +164,7 @@ function AttackTableRow({ attack, item, unarmedBonus }: { attack?: Attack; item?
         <button
           type="button"
           className="sheet-atk-cell sheet-roll-inline text-center num"
-          title="Ridenti atakos metimą"
+          title={t('Ridenti atakos metimą', 'Roll attack')}
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -177,12 +177,12 @@ function AttackTableRow({ attack, item, unarmedBonus }: { attack?: Attack; item?
           <button
             type="button"
             className="sheet-atk-cell sheet-roll-inline text-left"
-            title="Ridenti žalą"
+            title={t('Ridenti žalą', 'Roll damage')}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
               const expr = attack?.damage ?? resolved?.yours[1]?.roll;
-              if (expr) dice?.rollExpr(name, expr, 'Žala', dmgTypeLt ?? resolved?.yours[1]?.note);
+              if (expr) dice?.rollExpr(name, expr, t('Žala', 'Damage'), dmgTypeLt ?? resolved?.yours[1]?.note);
             }}
           >
             {dmgText}
@@ -258,7 +258,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
   const speedMeters = Math.round(d.speed * 0.3 * 10) / 10;
 
   return (
-    <article className="sheet-page" aria-label="Veikėjo lapas — 1 puslapis">
+    <article className="sheet-page" aria-label={t('Veikėjo lapas — 1 puslapis', 'Character sheet — page 1')}>
       <PageCornerOrnaments />
 
       {/* ---------- Standard 5e Header Banner ---------- */}
@@ -271,41 +271,41 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             onClick={(e) => { e.stopPropagation(); portrait.pick(); }}
             {...portrait.dropProps}
             disabled={portrait.busy}
-            aria-label={c.portrait ? 'Keisti portretą' : 'Įkelti portretą'}
-            title={c.portrait ? 'Keisti portretą' : 'Įkelti portretą'}
+            aria-label={c.portrait ? t('Keisti portretą', 'Change portrait') : t('Įkelti portretą', 'Upload portrait')}
+            title={c.portrait ? t('Keisti portretą', 'Change portrait') : t('Įkelti portretą', 'Upload portrait')}
           >
             {c.portrait ? <img src={c.portrait} alt="" /> : classIcon ? <Icon name={classIcon} size={30} /> : <Ornament name="perkunas" size={30} />}
           </button>
           <div className="min-w-0 flex-1">
-            <h1 className="sheet-name-value">{c.name || 'Bevardis'}</h1>
-            <div className="sheet-meta-lbl">Veikėjo vardas</div>
+            <h1 className="sheet-name-value">{c.name || t('Bevardis', 'Nameless')}</h1>
+            <div className="sheet-meta-lbl">{t('Veikėjo vardas', 'Character name')}</div>
           </div>
         </div>
 
         <div className="sheet-meta-grid">
           <div className="sheet-meta-cell" {...tip(CORE_HELP.classLevel)}>
             <span className="sheet-meta-val">{classAndLevel || '—'}</span>
-            <span className="sheet-meta-lbl">Klasė ir lygis</span>
+            <span className="sheet-meta-lbl">{t('Klasė ir lygis', 'Class & level')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.background)}>
             <span className="sheet-meta-val">{backgroundLabel(c) || '—'}</span>
-            <span className="sheet-meta-lbl">Kilmė</span>
+            <span className="sheet-meta-lbl">{t('Kilmė', 'Background')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.homeland)}>
             <span className="sheet-meta-val">{homeland || '—'}</span>
-            <span className="sheet-meta-lbl">Kraštas / kaimas</span>
+            <span className="sheet-meta-lbl">{t('Kraštas / kaimas', 'Homeland / village')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.race)}>
             <span className="sheet-meta-val">{raceLabel(c) || '—'}</span>
-            <span className="sheet-meta-lbl">Rasė</span>
+            <span className="sheet-meta-lbl">{t('Rasė', 'Race')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.alignment)}>
             <span className="sheet-meta-val">{c.alignment ? tl(glossary.alignments[c.alignment as Alignment]) : '—'}</span>
-            <span className="sheet-meta-lbl">Pasaulėžiūra</span>
+            <span className="sheet-meta-lbl">{t('Pasaulėžiūra', 'Alignment')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.deity)}>
             <span className="sheet-meta-val">{deityLabel(c) || '—'}</span>
-            <span className="sheet-meta-lbl">Tikėjimas</span>
+            <span className="sheet-meta-lbl">{t('Tikėjimas', 'Faith')}</span>
           </div>
         </div>
       </header>
@@ -318,19 +318,19 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
         <div className="sheet-col sheet-col-left">
           <div className="sheet-stats-split">
             {/* Left vertical rail of 6 classic D&D Ability Score boxes */}
-            <div className="sheet-abilities-rail" aria-label="Pagrindinės savybės">
+            <div className="sheet-abilities-rail" aria-label={t('Pagrindinės savybės', 'Ability scores')}>
               {ABILITIES.map((a: Ability) => {
                 const lbl = { name: abilityName(a), short: abilityShort(a) };
                 const bonusParts = d.agg.bonusBreakdown
                   .filter((b) => b.ability === a)
                   .map((b) => `${fmt(b.value)} (${b.source})`);
-                const detail = `Pradinė reikšmė ${d.base[a]}${bonusParts.length ? ` · ${bonusParts.join(', ')}` : ''} = ${d.scores[a]} (modifikatorius ${fmt(d.mods[a])})`;
+                const detail = `${t('Pradinė reikšmė', 'Base score')} ${d.base[a]}${bonusParts.length ? ` · ${bonusParts.join(', ')}` : ''} = ${d.scores[a]} (${t('modifikatorius', 'modifier')} ${fmt(d.mods[a])})`;
                 return (
                   <button
                     key={a}
                     type="button"
                     className="sheet-ability-card sheet-rollable"
-                    onClick={() => dice?.rollD20(`${lbl.name} (${lbl.short})`, d.mods[a], 'Savybė')}
+                    onClick={() => dice?.rollD20(`${lbl.name} (${lbl.short})`, d.mods[a], t('Savybė', 'Ability'))}
                     {...tip({ ...ABILITY_HELP[a], detail })}
                   >
                     <div className="sheet-ability-top">
@@ -353,31 +353,31 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 onClick={() => setInspired((v) => !v)}
                 {...tip({
                   ...CORE_HELP.inspiration,
-                  detail: inspired ? 'Įkvėpimą turite — panaudoję spustelėkite dar kartą.' : 'Gavę įkvėpimą spustelėkite — bus uždėtas antspaudas.',
+                  detail: inspired ? t('Įkvėpimą turite — panaudoję spustelėkite dar kartą.', 'You have inspiration — click again once you use it.') : t('Gavę įkvėpimą spustelėkite — bus uždėtas antspaudas.', 'Click when you gain inspiration — a seal is stamped.'),
                 })}
               >
                 <span className="sheet-badge-box" aria-hidden="true">
                   <WaxSealIcon active={inspired} />
                 </span>
-                <span className="sheet-badge-label">Įkvėpimas</span>
+                <span className="sheet-badge-label">{t('Įkvėpimas', 'Inspiration')}</span>
               </button>
 
               <div
                 className="sheet-badge-bar"
                 {...tip({
                   ...CORE_HELP.proficiencyBonus,
-                  detail: `${c.level} lygio premija: ${fmt(d.pb)}`,
+                  detail: t(`${c.level} lygio premija: ${fmt(d.pb)}`, `Level ${c.level} bonus: ${fmt(d.pb)}`),
                 })}
               >
                 <span className="sheet-badge-box num">{fmt(d.pb)}</span>
                 <span className="sheet-badge-label flex items-center justify-between gap-1">
-                  <span>Įgudimo premija</span>
+                  <span>{t('Įgudimo premija', 'Proficiency bonus')}</span>
                   <D20Icon size={15} className="opacity-65 shrink-0" />
                 </span>
               </div>
 
               {/* Saving Throws */}
-              <section className="sheet-box" aria-label="Gelbėjimosi metimai">
+              <section className="sheet-box" aria-label={t('Gelbėjimosi metimai', 'Saving throws')}>
                 <ul className="sheet-check-list">
                   {ABILITIES.map((a) => {
                     const prof = d.saves[a].proficient;
@@ -387,13 +387,13 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                         <button
                           type="button"
                           className="sheet-check-row sheet-rollable w-full text-left"
-                          onClick={() => dice?.rollD20(saveLbl, d.saves[a].bonus, 'Gelbėjimasis')}
+                          onClick={() => dice?.rollD20(saveLbl, d.saves[a].bonus, t('Gelbėjimasis', 'Save'))}
                           {...tip({
                             ...SAVE_HELP[a],
-                            detail: `${prof ? `Įgudęs (${fmt(d.mods[a])} + ${d.pb} ĮP)` : `Neįgudęs (${fmt(d.mods[a])})`} · Metimas: d20 ${fmt(d.saves[a].bonus)}`,
+                            detail: `${prof ? t(`Įgudęs (${fmt(d.mods[a])} + ${d.pb} ĮP)`, `Proficient (${fmt(d.mods[a])} + ${d.pb} PB)`) : t(`Neįgudęs (${fmt(d.mods[a])})`, `Not proficient (${fmt(d.mods[a])})`)} · ${t('Metimas', 'Roll')}: d20 ${fmt(d.saves[a].bonus)}`,
                           })}
                         >
-                          <span className="sheet-prof-dot" data-state={prof ? 'proficient' : 'none'} aria-label={prof ? 'Įgudęs' : 'Neįgudęs'}>
+                          <span className="sheet-prof-dot" data-state={prof ? 'proficient' : 'none'} aria-label={prof ? t('Įgudęs', 'Proficient') : t('Neįgudęs', 'Not proficient')}>
                             {prof ? '●' : '○'}
                           </span>
                           <span className="sheet-bonus-line">{fmt(d.saves[a].bonus)}</span>
@@ -403,11 +403,11 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                     );
                   })}
                 </ul>
-                <div className="sheet-caption" {...tip(CORE_HELP.savingThrows)}>Gelbėjimosi metimai</div>
+                <div className="sheet-caption" {...tip(CORE_HELP.savingThrows)}>{t('Gelbėjimosi metimai', 'Saving throws')}</div>
               </section>
 
               {/* Skills */}
-              <section className="sheet-box" aria-label="Įgūdžiai">
+              <section className="sheet-box" aria-label={t('Įgūdžiai', 'Skills')}>
                 <ul className="sheet-check-list">
                   {SKILLS.map((s) => (
                     <SkillRow
@@ -422,11 +422,11 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 </ul>
                 {d.agg.jackOfAllTrades && (
                   <p className="ui text-[0.65rem] sheet-muted mt-1.5 text-center">
-                    Devynių amatų meistras: +{Math.floor(d.pb / 2)} įgūdžiams, kuriuose neįgudęs
+                    {t(`Devynių amatų meistras: +${Math.floor(d.pb / 2)} įgūdžiams, kuriuose neįgudęs`, `Jack of All Trades: +${Math.floor(d.pb / 2)} to skills you are not proficient in`)}
                   </p>
                 )}
                 <div className="sheet-caption" {...tip(CORE_HELP.skills)}>
-                  Įgūdžiai <span className="font-normal opacity-75 normal-case ui">(spustelėkite)</span>
+                  {t('Įgūdžiai', 'Skills')} <span className="font-normal opacity-75 normal-case ui">({t('spustelėkite', 'click')})</span>
                 </div>
               </section>
             </div>
@@ -438,13 +438,13 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
               className="sheet-passive-bar"
               {...tip({
                 ...CORE_HELP.passivePerception,
-                detail: `10 + Pastabumas (${fmt(d.skills.perception.bonus)}) = ${d.passive.perception}`,
+                detail: `10 + ${t('Pastabumas', 'Perception')} (${fmt(d.skills.perception.bonus)}) = ${d.passive.perception}`,
               })}
             >
               <span className="sheet-passive-val num">{d.passive.perception}</span>
               <span className="sheet-passive-lbl">
                 <Icon name="perception" size={14} className="shrink-0 opacity-75" />
-                <span>Pasyvus pastabumas (IŠM)</span>
+                <span>{t('Pasyvus pastabumas (IŠM)', 'Passive Perception (WIS)')}</span>
               </span>
             </div>
             <div className="flex flex-wrap gap-1.5 justify-center">
@@ -452,57 +452,57 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 className="sheet-chip num"
                 {...tip({
                   ...CORE_HELP.passiveInvestigation,
-                  detail: `10 + Tyrinėjimas (${fmt(d.skills.investigation.bonus)}) = ${d.passive.investigation}`,
+                  detail: `10 + ${t('Tyrinėjimas', 'Investigation')} (${fmt(d.skills.investigation.bonus)}) = ${d.passive.investigation}`,
                 })}
               >
-                Pas. tyrinėjimas: <b>{d.passive.investigation}</b>
+                {t('Pas. tyrinėjimas', 'Pass. Investigation')}: <b>{d.passive.investigation}</b>
               </span>
               <span
                 className="sheet-chip num"
                 {...tip({
                   ...CORE_HELP.passiveInsight,
-                  detail: `10 + Įžvalgumas (${fmt(d.skills.insight.bonus)}) = ${d.passive.insight}`,
+                  detail: `10 + ${t('Įžvalgumas', 'Insight')} (${fmt(d.skills.insight.bonus)}) = ${d.passive.insight}`,
                 })}
               >
-                Pas. įžvalgumas: <b>{d.passive.insight}</b>
+                {t('Pas. įžvalgumas', 'Pass. Insight')}: <b>{d.passive.insight}</b>
               </span>
               {d.agg.darkvision > 0 && (
                 <span
                   className="sheet-chip num"
                   {...tip({
                     ...CORE_HELP.darkvision,
-                    detail: `Nuotolis: ${d.agg.darkvision} pėd. (≈ ${Math.round(d.agg.darkvision * 0.3)} m)`,
+                    detail: t(`Nuotolis: ${d.agg.darkvision} pėd. (≈ ${Math.round(d.agg.darkvision * 0.3)} m)`, `Range: ${d.agg.darkvision} ft. (≈ ${Math.round(d.agg.darkvision * 0.3)} m)`),
                   })}
                 >
-                  Tamsoregė: <b>{d.agg.darkvision} pėd.</b>
+                  {t('Tamsoregė', 'Darkvision')}: <b>{d.agg.darkvision} {t('pėd.', 'ft.')}</b>
                 </span>
               )}
             </div>
           </div>
 
           {/* Other Proficiencies & Languages */}
-          <section className="sheet-box" aria-label="Kiti įgudimai ir kalbos" {...tip(CORE_HELP.proficiencies)}>
-            <div className="sheet-box-head">Kiti įgudimai ir kalbos</div>
+          <section className="sheet-box" aria-label={t('Kiti įgudimai ir kalbos', 'Other proficiencies & languages')} {...tip(CORE_HELP.proficiencies)}>
+            <div className="sheet-box-head">{t('Kiti įgudimai ir kalbos', 'Other proficiencies & languages')}</div>
             <dl className="space-y-1.5 text-sm">
               <div>
-                <dt className="sheet-sublabel">Kalbos</dt>
+                <dt className="sheet-sublabel">{t('Kalbos', 'Languages')}</dt>
                 <dd>{languages.join(', ')}</dd>
               </div>
               <div>
-                <dt className="sheet-sublabel">Šarvai</dt>
+                <dt className="sheet-sublabel">{t('Šarvai', 'Armor')}</dt>
                 <dd>{armorProfs.length ? armorProfs.join(', ') : '—'}</dd>
               </div>
               <div>
-                <dt className="sheet-sublabel">Ginklai</dt>
+                <dt className="sheet-sublabel">{t('Ginklai', 'Weapons')}</dt>
                 <dd>{weaponProfs.length ? weaponProfs.join(', ') : '—'}</dd>
               </div>
               <div>
-                <dt className="sheet-sublabel">Įrankiai</dt>
+                <dt className="sheet-sublabel">{t('Įrankiai', 'Tools')}</dt>
                 <dd>{toolProfs.length ? toolProfs.join(', ') : '—'}</dd>
               </div>
               {d.agg.notes.length > 0 && (
                 <div>
-                  <dt className="sheet-sublabel">Pastabos</dt>
+                  <dt className="sheet-sublabel">{t('Pastabos', 'Notes')}</dt>
                   <dd className="space-y-0.5">
                     {d.agg.notes.map((n, i) => (
                       <div key={i} className="text-xs">{L(n.text)} <span className="sheet-muted">({n.source})</span></div>
@@ -524,50 +524,50 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 className="flex flex-col items-center"
                 {...tip({
                   ...CORE_HELP.ac,
-                  detail: `Šaltinis: ${d.acSource} = ${d.ac}${d.stealthDisadvantage ? ' · Nepalankumas Sėlinimui' : ''}`,
+                  detail: `${t('Šaltinis', 'Source')}: ${d.acSource} = ${d.ac}${d.stealthDisadvantage ? t(' · Nepalankumas Sėlinimui', ' · Stealth disadvantage') : ''}`,
                 })}
               >
                 <AcShieldFrame>
                   <div className="sheet-combat-num num">{d.ac}</div>
-                  <div className="sheet-caption !pt-1 !mt-0">Šarvų klasė</div>
+                  <div className="sheet-caption !pt-1 !mt-0">{t('Šarvų klasė', 'Armor Class')}</div>
                 </AcShieldFrame>
                 <div className="ui text-[0.6rem] sheet-muted leading-tight mt-1 text-center line-clamp-1 max-w-full">
                   {d.acSource}
                 </div>
                 {d.stealthDisadvantage && (
-                  <div className="ui text-[0.58rem] sheet-danger-text font-semibold leading-tight text-center">Sėlin. nepalank.</div>
+                  <div className="ui text-[0.58rem] sheet-danger-text font-semibold leading-tight text-center">{t('Sėlin. nepalank.', 'Stealth disadv.')}</div>
                 )}
               </div>
 
               <button
                 type="button"
                 className="sheet-combat-stat sheet-rollable"
-                onClick={() => dice?.rollD20('Iniciatyva', d.initiative, 'Kova')}
+                onClick={() => dice?.rollD20(t('Iniciatyva', 'Initiative'), d.initiative, t('Kova', 'Combat'))}
                 {...tip({
                   ...CORE_HELP.initiative,
-                  detail: `Metimas kovos pradžioje: d20 ${fmt(d.initiative)}`,
+                  detail: t(`Metimas kovos pradžioje: d20 ${fmt(d.initiative)}`, `Rolled at the start of combat: d20 ${fmt(d.initiative)}`),
                 })}
               >
                 <Icon name="initiative" size={14} className="sheet-combat-icon" />
                 <div className="sheet-combat-num num">{fmt(d.initiative)}</div>
-                <div className="sheet-caption">Iniciatyva</div>
+                <div className="sheet-caption">{t('Iniciatyva', 'Initiative')}</div>
               </button>
 
               <div
                 className="sheet-combat-stat"
                 {...tip({
                   ...CORE_HELP.speed,
-                  detail: `${d.speed} pėd. ≈ ${String(speedMeters).replace('.', ',')} m (${Math.floor(d.speed / 5)} langel. per ėjimą)`,
+                  detail: t(`${d.speed} pėd. ≈ ${String(speedMeters).replace('.', ',')} m (${Math.floor(d.speed / 5)} langel. per ėjimą)`, `${d.speed} ft. ≈ ${speedMeters} m (${Math.floor(d.speed / 5)} squares per turn)`),
                 })}
               >
                 <Icon name="speed" size={14} className="sheet-combat-icon" />
-                <div className="sheet-combat-num num">{d.speed}<span className="text-xs font-normal ml-0.5">pėd.</span></div>
+                <div className="sheet-combat-num num">{d.speed}<span className="text-xs font-normal ml-0.5">{t('pėd.', 'ft.')}</span></div>
                 {d.agg.otherSpeeds.length > 0 && (
                   <div className="ui text-[0.6rem] sheet-muted leading-tight mt-0.5">
                     {d.agg.otherSpeeds.map((s) => `${SPEED_MODE_LT[s.mode] ?? s.mode} ${s.value === 'walk' ? d.speed : s.value}`).join(', ')}
                   </div>
                 )}
-                <div className="sheet-caption">Greitis</div>
+                <div className="sheet-caption">{t('Greitis', 'Speed')}</div>
               </div>
             </div>
 
@@ -583,7 +583,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 >
                   <span className="inline-flex items-center gap-1.5">
                     <Icon name="hp" size={14} className="sheet-danger-text shrink-0" />
-                    <span>Maksimalios gyvybės: <b className="num" style={{ color: 'var(--sh-ink)' }}>{d.hpMax}</b></span>
+                    <span>{t('Maksimalios gyvybės', 'Max HP')}: <b className="num" style={{ color: 'var(--sh-ink)' }}>{d.hpMax}</b></span>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     {hpCurrent !== d.hpMax && (
@@ -592,10 +592,10 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                         className="sheet-link text-[0.68rem] sheet-no-print"
                         onClick={() => setHpCurrent(d.hpMax)}
                       >
-                        Atstatyti
+                        {t('Atstatyti', 'Reset')}
                       </button>
                     )}
-                    <InfoPopover title="Gyvybių skaičiavimas" label="Gyvybių skaičiavimas">
+                    <InfoPopover title={t('Gyvybių skaičiavimas', 'HP calculation')} label={t('Gyvybių skaičiavimas', 'HP calculation')}>
                       <ul className="list-disc pl-4 space-y-1">
                         {d.hpBreakdown.map((line, i) => <li key={i}>{line}</li>)}
                       </ul>
@@ -604,32 +604,32 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 </div>
                 <div {...tip({ ...CORE_HELP.hpCurrent, detail: `Dabar: ${hpCurrent} / ${d.hpMax} GT` })}>
                   <div className="sheet-hp-controls">
-                    <button type="button" className="sheet-step-btn sheet-no-print" aria-label="Sumažinti gyvybes" onClick={() => setHpCurrent((v) => Math.max(0, v - 1))}>−</button>
+                    <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t('Sumažinti gyvybes', 'Decrease HP')} onClick={() => setHpCurrent((v) => Math.max(0, v - 1))}>−</button>
                     <HpNumberInput
                       value={hpCurrent}
                       max={d.hpMax}
                       onChange={setHpCurrent}
-                      ariaLabel="Dabartinės gyvybės"
+                      ariaLabel={t('Dabartinės gyvybės', 'Current HP')}
                       className={`sheet-hp-input sheet-hp-current num ${hpCurrent === 0 ? 'sheet-danger-text' : ''}`}
                     />
-                    <button type="button" className="sheet-step-btn sheet-no-print" aria-label="Padidinti gyvybes" onClick={() => setHpCurrent((v) => Math.min(d.hpMax, v + 1))}>+</button>
+                    <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t('Padidinti gyvybes', 'Increase HP')} onClick={() => setHpCurrent((v) => Math.min(d.hpMax, v + 1))}>+</button>
                   </div>
-                  <div className="sheet-caption">Dabartinės gyvybės</div>
+                  <div className="sheet-caption">{t('Dabartinės gyvybės', 'Current HP')}</div>
                 </div>
               </div>
 
               <div className="sheet-hp-box" {...tip(CORE_HELP.hpTemp)}>
                 <div className="sheet-hp-controls !py-1">
-                  <button type="button" className="sheet-step-btn sheet-no-print" aria-label="Sumažinti laikinas gyvybes" onClick={() => setHpTemp((v) => Math.max(0, v - 1))}>−</button>
+                  <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t('Sumažinti laikinas gyvybes', 'Decrease temporary HP')} onClick={() => setHpTemp((v) => Math.max(0, v - 1))}>−</button>
                   <HpNumberInput
                     value={hpTemp}
                     onChange={setHpTemp}
-                    ariaLabel="Laikinos gyvybės"
+                    ariaLabel={t('Laikinos gyvybės', 'Temporary HP')}
                     className="sheet-hp-input sheet-hp-temp-val num"
                   />
-                  <button type="button" className="sheet-step-btn sheet-no-print" aria-label="Padidinti laikinas gyvybes" onClick={() => setHpTemp((v) => v + 1)}>+</button>
+                  <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t('Padidinti laikinas gyvybes', 'Increase temporary HP')} onClick={() => setHpTemp((v) => v + 1)}>+</button>
                 </div>
-                <div className="sheet-caption">Laikinos gyvybės</div>
+                <div className="sheet-caption">{t('Laikinos gyvybės', 'Temporary HP')}</div>
               </div>
             </div>
 
@@ -639,25 +639,25 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 className="sheet-box !p-2"
                 {...tip({
                   ...CORE_HELP.hitDice,
-                  detail: `Vienas kauliukas atkuria: 1d${hd} ${fmt(d.mods.con)} GT (liko ${c.level - usedHd} iš ${c.level})`,
+                  detail: t(`Vienas kauliukas atkuria: 1d${hd} ${fmt(d.mods.con)} GT (liko ${c.level - usedHd} iš ${c.level})`, `One die restores 1d${hd} ${fmt(d.mods.con)} HP (${c.level - usedHd} of ${c.level} left)`),
                 })}
               >
                 <div className="ui text-[0.68rem] sheet-muted flex justify-between pb-1 mb-1.5" style={{ borderBottom: '1px solid var(--sh-border-soft)' }}>
-                  <span>Iš viso</span>
+                  <span>{t('Iš viso', 'Total')}</span>
                   <b className="num" style={{ color: 'var(--sh-ink)' }}>{c.level}d{hd}</b>
                 </div>
                 <div className="flex flex-col items-center justify-center flex-1 gap-1">
                   <button
                     type="button"
                     className="display text-lg font-bold num inline-flex items-center gap-1.5 sheet-roll-inline"
-                    title="Ridenti gyvybės kauliuką (1d + IŠT)"
-                    onClick={() => dice?.rollExpr(`1d${hd} ${fmt(d.mods.con)}`, `1d${hd}${fmt(d.mods.con)}`, 'Gyvybės kauliukas')}
+                    title={t('Ridenti gyvybės kauliuką (1d + IŠT)', 'Roll a hit die (1d + CON)')}
+                    onClick={() => dice?.rollExpr(`1d${hd} ${fmt(d.mods.con)}`, `1d${hd}${fmt(d.mods.con)}`, t('Gyvybės kauliukas', 'Hit die'))}
                   >
                     <HitDieIcon die={hd} size={17} />
                     <span>{c.level - usedHd}d{hd}</span>
                   </button>
                   {c.level <= 12 && (
-                    <div className="sheet-pip-group justify-center sheet-no-print" role="group" aria-label="Panaudoti gyvybės kauliukai">
+                    <div className="sheet-pip-group justify-center sheet-no-print" role="group" aria-label={t('Panaudoti gyvybės kauliukai', 'Used hit dice')}>
                       {Array.from({ length: c.level }, (_, i) => (
                         <button
                           key={i}
@@ -671,14 +671,14 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                     </div>
                   )}
                 </div>
-                <div className="sheet-caption">Gyvybės kauliukai</div>
+                <div className="sheet-caption">{t('Gyvybės kauliukai', 'Hit dice')}</div>
               </div>
 
               <div className="sheet-box !p-2" {...tip(CORE_HELP.deathSaves)}>
                 <div className="space-y-1.5 my-auto">
                   <div className="sheet-death-row">
-                    <span>Sėkmės</span>
-                    <div className="sheet-pip-group" role="group" aria-label="Mirties metimų sėkmės">
+                    <span>{t('Sėkmės', 'Successes')}</span>
+                    <div className="sheet-pip-group" role="group" aria-label={t('Mirties metimų sėkmės', 'Death save successes')}>
                       {[0, 1, 2].map((i) => (
                         <button
                           key={i}
@@ -686,15 +686,15 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                           className="sheet-pip"
                           data-tone="success"
                           aria-pressed={i < deathSucc}
-                          aria-label={`Sėkmė ${i + 1}`}
+                          aria-label={`${t('Sėkmė', 'Success')} ${i + 1}`}
                           onClick={() => setDeathSucc(toggleCount(deathSucc, i))}
                         />
                       ))}
                     </div>
                   </div>
                   <div className="sheet-death-row">
-                    <span>Nesėkmės</span>
-                    <div className="sheet-pip-group" role="group" aria-label="Mirties metimų nesėkmės">
+                    <span>{t('Nesėkmės', 'Failures')}</span>
+                    <div className="sheet-pip-group" role="group" aria-label={t('Mirties metimų nesėkmės', 'Death save failures')}>
                       {[0, 1, 2].map((i) => (
                         <button
                           key={i}
@@ -702,7 +702,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                           className="sheet-pip"
                           data-tone="fail"
                           aria-pressed={i < deathFail}
-                          aria-label={`Nesėkmė ${i + 1}`}
+                          aria-label={`${t('Nesėkmė', 'Failure')} ${i + 1}`}
                           onClick={() => setDeathFail(toggleCount(deathFail, i))}
                         />
                       ))}
@@ -712,25 +712,25 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 <button
                   type="button"
                   className="sheet-caption sheet-roll-inline w-full"
-                  title="Ridenti mirties gelbėjimosi metimą (d20)"
-                  onClick={() => dice?.rollD20('Mirties gelbėjimosi metimas', 0, 'Mirties metimas', '10+ sėkmė')}
+                  title={t('Ridenti mirties gelbėjimosi metimą (d20)', 'Roll a death saving throw (d20)')}
+                  onClick={() => dice?.rollD20(t('Mirties gelbėjimosi metimas', 'Death saving throw'), 0, t('Mirties metimas', 'Death save'), t('10+ sėkmė', '10+ success'))}
                 >
-                  Mirties metimai
+                  {t('Mirties metimai', 'Death saves')}
                 </button>
               </div>
             </div>
           </div>
 
           {/* Attacks & Spellcasting */}
-          <section className="sheet-box" aria-label="Atakos ir burtai">
+          <section className="sheet-box" aria-label={t('Atakos ir burtai', 'Attacks & spellcasting')}>
             <div className="sheet-box-head" {...tip(CORE_HELP.attacks)}>
               <Icon name="fighter" size={14} />
-              <span>Atakos ir burtai</span>
+              <span>{t('Atakos ir burtai', 'Attacks & spellcasting')}</span>
             </div>
             <div className="sheet-atk-header">
-              <span>Pavadinimas</span>
-              <span className="text-center">Ataka</span>
-              <span>Žala / tipas</span>
+              <span>{t('Pavadinimas', 'Name')}</span>
+              <span className="text-center">{t('Ataka', 'Attack')}</span>
+              <span>{t('Žala / tipas', 'Damage / type')}</span>
             </div>
             <div>
               {d.attacks.map((at, i) => (
@@ -743,28 +743,28 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
               <div
                 className="sheet-caster-strip"
                 {...tip({
-                  title: `${d.casting.label} — burtų santrauka`,
-                  body: 'SK — sudėtingumo klasė, kurią priešas turi pasiekti gelbėjimosi metimu; ataka — premija, pridedama prie burtų atakos metimo (d20 + premija).',
-                  detail: `Gelbėjimosi SK ${d.casting.dc} · Burtų ataka d20 ${fmt(d.casting.attack)}`,
+                  title: `${d.casting.label} — ${t('burtų santrauka', 'spellcasting summary')}`,
+                  body: t('SK — sudėtingumo klasė, kurią priešas turi pasiekti gelbėjimosi metimu; ataka — premija, pridedama prie burtų atakos metimo (d20 + premija).', 'DC — the difficulty class a foe must meet with a saving throw; attack — the bonus added to spell attack rolls (d20 + bonus).'),
+                  detail: t(`Gelbėjimosi SK ${d.casting.dc} · Burtų ataka d20 ${fmt(d.casting.attack)}`, `Save DC ${d.casting.dc} · Spell attack d20 ${fmt(d.casting.attack)}`),
                 })}
               >
                 <div>
                   <span className="font-bold uppercase tracking-wide" style={{ color: 'var(--sh-accent)' }}>{d.casting.label}</span>
                   <span className="ml-2 num">
-                    SK <b>{d.casting.dc}</b> ·{' '}
+                    {t('SK', 'DC')} <b>{d.casting.dc}</b> ·{' '}
                     <button
                       type="button"
                       className="sheet-roll-inline"
-                      title="Ridenti burtų ataką"
-                      onClick={() => dice?.rollD20(d.casting!.label, d.casting!.attack, 'Burtų ataka')}
+                      title={t('Ridenti burtų ataką', 'Roll a spell attack')}
+                      onClick={() => dice?.rollD20(d.casting!.label, d.casting!.attack, t('Burtų ataka', 'Spell attack'))}
                     >
-                      Ataka <b>{fmt(d.casting.attack)}</b>
+                      {t('Ataka', 'Attack')} <b>{fmt(d.casting.attack)}</b>
                     </button>
                   </span>
                 </div>
                 {onOpenSpells && (
                   <button type="button" className="sheet-link sheet-no-print" onClick={onOpenSpells}>
-                    Burtų lapas →
+                    {t('Burtų lapas', 'Spell sheet')} →
                   </button>
                 )}
               </div>
@@ -772,7 +772,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
 
             {d.resources.length > 0 && (
               <div className="mt-3 pt-2" style={{ borderTop: '1px solid var(--sh-border-soft)' }} {...tip(CORE_HELP.resources)}>
-                <div className="sheet-sublabel mb-1.5">Ištekliai</div>
+                <div className="sheet-sublabel mb-1.5">{t('Ištekliai', 'Resources')}</div>
                 <ul className="space-y-1.5 text-sm">
                   {d.resources.map((r) => {
                     const spent = spentRes[r.id] ?? 0;
@@ -781,7 +781,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                         <span>
                           <b>{r.label}</b>
                           {r.die && <span className="ui text-xs sheet-muted ml-1">({r.die})</span>}
-                          <span className="ui text-[0.7rem] sheet-muted ml-1.5">/ {REST[r.resetsOn] ?? r.resetsOn}</span>
+                          <span className="ui text-[0.7rem] sheet-muted ml-1.5">/ {REST[r.resetsOn] ? tl(REST[r.resetsOn]) : r.resetsOn}</span>
                         </span>
                         {r.max <= 10 ? (
                           <span className="sheet-pip-group" role="group" aria-label={r.label}>
@@ -808,19 +808,19 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
           </section>
 
           {/* Equipment & Coins */}
-          <section className="sheet-box" aria-label="Įranga ir monetos">
-            <div className="sheet-box-head" {...tip(CORE_HELP.equipment)}>Įranga</div>
+          <section className="sheet-box" aria-label={t('Įranga ir monetos', 'Equipment & coins')}>
+            <div className="sheet-box-head" {...tip(CORE_HELP.equipment)}>{t('Įranga', 'Equipment')}</div>
             <div className="sheet-equip-grid">
-              <div className="sheet-coins" aria-label="Monetos">
-                <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsGp, detail: `Turima: ${c.coins.gp} auks.` })}>
+              <div className="sheet-coins" aria-label={t('Monetos', 'Coins')}>
+                <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsGp, detail: `${t('Turima', 'Held')}: ${c.coins.gp} ${coinShort('gp')}` })}>
                   <span className="sheet-coin-code">{coinShort('gp')}</span>
                   <span className="sheet-coin-amt num">{c.coins.gp}</span>
                 </div>
-                <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsSp, detail: `Turima: ${c.coins.sp} gr.` })}>
+                <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsSp, detail: `${t('Turima', 'Held')}: ${c.coins.sp} ${coinShort('sp')}` })}>
                   <span className="sheet-coin-code">{coinShort('sp')}</span>
                   <span className="sheet-coin-amt num">{c.coins.sp}</span>
                 </div>
-                <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsCp, detail: `Turima: ${c.coins.cp} den.` })}>
+                <div className="sheet-coin-pill" {...tip({ ...CORE_HELP.coinsCp, detail: `${t('Turima', 'Held')}: ${c.coins.cp} ${coinShort('cp')}` })}>
                   <span className="sheet-coin-code">{coinShort('cp')}</span>
                   <span className="sheet-coin-amt num">{c.coins.cp}</span>
                 </div>
@@ -835,9 +835,9 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                       return (
                         <li key={entry.uid} className="sheet-inv-row">
                           <span className="min-w-0">
-                            {entry.equipped && <span className="font-bold mr-1" style={{ color: 'var(--sh-success)' }} title="Užsidėta / rankoje">✓</span>}
+                            {entry.equipped && <span className="font-bold mr-1" style={{ color: 'var(--sh-success)' }} title={t('Užsidėta / rankoje', 'Equipped / in hand')}>✓</span>}
                             <span className={entry.equipped ? 'font-semibold' : ''}>{label}</span>
-                            {entry.twoHanded && <span className="ui text-[0.65rem] sheet-muted ml-1">(2 rank.)</span>}
+                            {entry.twoHanded && <span className="ui text-[0.65rem] sheet-muted ml-1">{t('(2 rank.)', '(2-handed)')}</span>}
                             {entry.notes && <span className="text-xs sheet-muted italic ml-1">— {entry.notes}</span>}
                           </span>
                           {entry.qty > 1 && <span className="ui text-xs sheet-muted shrink-0 num">×{entry.qty}</span>}
@@ -846,7 +846,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                     })}
                   </ul>
                 ) : (
-                  <p className="text-sm sheet-muted italic">Įranga nepasirinkta.</p>
+                  <p className="text-sm sheet-muted italic">{t('Įranga nepasirinkta.', 'No equipment chosen.')}</p>
                 )}
 
                 <div
@@ -854,11 +854,11 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                   style={{ borderTop: '1px solid var(--sh-border-soft)' }}
                   {...tip({
                     ...CORE_HELP.carryWeight,
-                    detail: `JĖG ${d.scores.str} × 15 = ${d.carry.capacity} sv. (dabar nešate ${Math.round(d.carry.weight * 10) / 10} sv.)`,
+                    detail: t(`JĖG ${d.scores.str} × 15 = ${d.carry.capacity} sv. (dabar nešate ${Math.round(d.carry.weight * 10) / 10} sv.)`, `STR ${d.scores.str} × 15 = ${d.carry.capacity} lb. (now carrying ${Math.round(d.carry.weight * 10) / 10} lb.)`),
                   })}
                 >
-                  <span>Nešamas svoris</span>
-                  <span>{Math.round(d.carry.weight * 10) / 10} / {d.carry.capacity} sv.</span>
+                  <span>{t('Nešamas svoris', 'Carried weight')}</span>
+                  <span>{Math.round(d.carry.weight * 10) / 10} / {d.carry.capacity} {t('sv.', 'lb.')}</span>
                 </div>
               </div>
             </div>
@@ -868,38 +868,38 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
         {/* ================= COLUMN 3: Personality Traits, Ideals, Bonds, Flaws & Features/Traits ================= */}
         <div className="sheet-col sheet-col-right">
           {/* Official 5e 4-box Personality Well */}
-          <div className="sheet-well" aria-label="Asmenybė">
+          <div className="sheet-well" aria-label={t('Asmenybė', 'Personality')}>
             <div className="sheet-trait-card" {...tip(CORE_HELP.personality)}>
               <div className="sheet-trait-text">{c.story.personality || <span className="sheet-muted italic opacity-65">—</span>}</div>
-              <div className="sheet-caption">Asmenybės bruožai</div>
+              <div className="sheet-caption">{t('Asmenybės bruožai', 'Personality traits')}</div>
             </div>
             <div className="sheet-trait-card" {...tip(CORE_HELP.ideals)}>
               <div className="sheet-trait-text">{c.story.wants || <span className="sheet-muted italic opacity-65">—</span>}</div>
-              <div className="sheet-caption">Idealai (ko nori)</div>
+              <div className="sheet-caption">{t('Idealai (ko nori)', 'Ideals (wants)')}</div>
             </div>
             <div className="sheet-trait-card" {...tip(CORE_HELP.bonds)}>
               <div className="sheet-trait-text">{bonds || <span className="sheet-muted italic opacity-65">—</span>}</div>
-              <div className="sheet-caption">Ryšiai</div>
+              <div className="sheet-caption">{t('Ryšiai', 'Bonds')}</div>
             </div>
             <div className="sheet-trait-card" {...tip(CORE_HELP.flaws)}>
               <div className="sheet-trait-text">{c.story.fears || <span className="sheet-muted italic opacity-65">—</span>}</div>
-              <div className="sheet-caption">Trūkumai ir baimės</div>
+              <div className="sheet-caption">{t('Trūkumai ir baimės', 'Flaws and fears')}</div>
             </div>
           </div>
 
           {/* Features & Traits */}
-          <section className="sheet-box" aria-label="Savybės ir gebėjimai">
+          <section className="sheet-box" aria-label={t('Savybės ir gebėjimai', 'Features & traits')}>
             <div className="sheet-box-head" {...tip(CORE_HELP.features)}>
               <Icon name="pb" size={14} />
-              <span>Savybės ir gebėjimai</span>
+              <span>{t('Savybės ir gebėjimai', 'Features & traits')}</span>
             </div>
             <p className="ui text-[0.7rem] sheet-muted mb-2 sheet-no-print">
-              Spustelėkite gebėjimą ir pamatysite taikinį, nuotolį, savo ir taikinio metimus.
+              {t('Spustelėkite gebėjimą ir pamatysite taikinį, nuotolį, savo ir taikinio metimus.', 'Click a feature to see its target, range, and your and the target’s rolls.')}
             </p>
 
             {cls && features.length > 0 && (
               <div className="mb-2.5">
-                <div className="sheet-sublabel mb-1">Klasės savybės</div>
+                <div className="sheet-sublabel mb-1">{t('Klasės savybės', 'Class features')}</div>
                 <ul className="text-sm">
                   {features.map(({ f, sub: s }, i) => (
                     <li key={i}>
@@ -914,7 +914,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
 
             {featureChoices.length > 0 && (
               <div className="mb-2.5">
-                <div className="sheet-sublabel mb-1">Pasirinktos ypatybės</div>
+                <div className="sheet-sublabel mb-1">{t('Pasirinktos ypatybės', 'Chosen options')}</div>
                 <ul className="text-sm">
                   {featureChoices.flatMap((p) => {
                     if (p.effect.type !== 'featureChoice') return [];
@@ -937,7 +937,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
 
             {feats.length > 0 && (
               <div className="mb-2.5">
-                <div className="sheet-sublabel mb-1">Talentai</div>
+                <div className="sheet-sublabel mb-1">{t('Talentai', 'Feats')}</div>
                 <ul className="text-sm">
                   {feats.map((f, i) => (
                     <li key={`${f.id}-${i}`}>
@@ -952,7 +952,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
 
             {race && traits.length > 0 && (
               <div className="mb-2.5">
-                <div className="sheet-sublabel mb-1">Rasės savybės</div>
+                <div className="sheet-sublabel mb-1">{t('Rasės savybės', 'Racial traits')}</div>
                 <ul className="text-sm">
                   {traits.map((t) => (
                     <li key={t.name.en}>
@@ -967,7 +967,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
 
             {bg && (
               <div>
-                <div className="sheet-sublabel mb-1">Kilmės savybė</div>
+                <div className="sheet-sublabel mb-1">{t('Kilmės savybė', 'Background feature')}</div>
                 <ul className="text-sm">
                   <li>
                     <AbilityRow title={L(bg.feature)} source={backgroundCard(bg)}>

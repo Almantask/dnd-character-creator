@@ -5,6 +5,7 @@ import { PdfExportButton } from './PdfExportButton';
 import { useStore } from '../../store/characterStore';
 import { useImport } from '../layout/TimberHeader';
 import { Modal, Ornament, StepHeading } from '../ui';
+import { t } from '../../i18n';
 
 export function Gallery() {
   const saved = useStore((s) => s.saved);
@@ -18,10 +19,10 @@ export function Gallery() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="Mano veikėjai" subtitle="Veikėjai saugomi tik šioje naršyklėje. Atsarginę kopiją pasidarykite eksportuodami PDF — jį vėliau galima vėl importuoti.">
+      <StepHeading title={t('Mano veikėjai', 'My characters')} subtitle={t('Veikėjai saugomi tik šioje naršyklėje. Atsarginę kopiją pasidarykite eksportuodami PDF — jį vėliau galima vėl importuoti.', 'Characters are stored only in this browser. Make a backup by exporting a PDF — you can import it again later.')}>
         <div className="flex gap-2">
-          <button type="button" className="btn btn-primary" onClick={() => { reset(); setView('creator'); }}>+ Naujas veikėjas</button>
-          <button type="button" className="btn btn-dark" onClick={imp.open} disabled={imp.busy}>{imp.busy ? 'Skaitoma…' : 'Importuoti PDF'}</button>
+          <button type="button" className="btn btn-primary" onClick={() => { reset(); setView('creator'); }}>+ {t('Naujas veikėjas', 'New character')}</button>
+          <button type="button" className="btn btn-dark" onClick={imp.open} disabled={imp.busy}>{imp.busy ? t('Skaitoma…', 'Reading…') : t('Importuoti PDF', 'Import PDF')}</button>
         </div>
       </StepHeading>
       {imp.ui}
@@ -31,12 +32,12 @@ export function Gallery() {
             <Ornament name="saulute" size={36} />
           </div>
           <div className="space-y-1">
-            <h2 className="display text-xl text-parchment">Herojų salė dar tuščia</h2>
-            <p className="text-sm text-scroll">Sukurkite pirmąjį Žemaitijos 1398 veikėją arba importuokite anksčiau išsaugotą PDF lapą.</p>
+            <h2 className="display text-xl text-parchment">{t('Herojų salė dar tuščia', 'The hall of heroes is still empty')}</h2>
+            <p className="text-sm text-scroll">{t('Sukurkite pirmąjį Žemaitijos 1398 veikėją arba importuokite anksčiau išsaugotą PDF lapą.', 'Create your first Samogitia 1398 character or import a previously saved PDF sheet.')}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5 pt-1">
-            <button type="button" className="btn btn-primary" onClick={() => { reset(); setView('creator'); }}>+ Kurti pirmą veikėją</button>
-            <button type="button" className="btn btn-hud" onClick={imp.open} disabled={imp.busy}>{imp.busy ? 'Skaitoma…' : 'Importuoti PDF'}</button>
+            <button type="button" className="btn btn-primary" onClick={() => { reset(); setView('creator'); }}>+ {t('Kurti pirmą veikėją', 'Create your first character')}</button>
+            <button type="button" className="btn btn-hud" onClick={imp.open} disabled={imp.busy}>{imp.busy ? t('Skaitoma…', 'Reading…') : t('Importuoti PDF', 'Import PDF')}</button>
           </div>
         </div>
       )}
@@ -52,27 +53,27 @@ export function Gallery() {
                 </div>
               )}
               <div className="min-w-0">
-                <div className="display text-xl leading-tight truncate">{c.name || 'Bevardis'}</div>
+                <div className="display text-xl leading-tight truncate">{c.name || t('Bevardis', 'Nameless')}</div>
                 <div className="text-sm text-bark truncate">{[raceLabel(c).split(' (')[0], classLabel(c).split(' (')[0]].filter(Boolean).join(' · ')}</div>
-                <div className="text-xs text-bark mt-0.5 num">Atnaujinta {new Date(c.updatedAt).toLocaleDateString('lt-LT')}</div>
+                <div className="text-xs text-bark mt-0.5 num">{t('Atnaujinta', 'Updated')} {new Date(c.updatedAt).toLocaleDateString(t('lt-LT', 'en-GB'))}</div>
               </div>
             </div>
             <div className="flex flex-wrap gap-1.5 mt-auto pt-1 border-t border-ink-line/15">
-              <button type="button" className="btn btn-primary !min-h-[2.25rem] !py-1" onClick={() => setView('sheet', c.id)}>Lapas</button>
-              <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => editSaved(c.id)}>Redaguoti</button>
-              <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => duplicate(c.id)}>Kopijuoti</button>
+              <button type="button" className="btn btn-primary !min-h-[2.25rem] !py-1" onClick={() => setView('sheet', c.id)}>{t('Lapas', 'Sheet')}</button>
+              <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => editSaved(c.id)}>{t('Redaguoti', 'Edit')}</button>
+              <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => duplicate(c.id)}>{t('Kopijuoti', 'Duplicate')}</button>
               <PdfExportButton c={c} className="btn btn-dark !min-h-[2.25rem] !py-1" label="PDF" />
-              <button type="button" className="btn btn-ghost !min-h-[2.25rem] !py-1 text-crimson" onClick={() => setToDelete(c)}>Ištrinti</button>
+              <button type="button" className="btn btn-ghost !min-h-[2.25rem] !py-1 text-crimson" onClick={() => setToDelete(c)}>{t('Ištrinti', 'Delete')}</button>
             </div>
           </li>
         ))}
       </ul>
-      <Modal open={!!toDelete} onClose={() => setToDelete(null)} title="Ištrinti veikėją?"
+      <Modal open={!!toDelete} onClose={() => setToDelete(null)} title={t('Ištrinti veikėją?', 'Delete character?')}
         footer={<>
-          <button type="button" className="btn btn-dark" autoFocus onClick={() => setToDelete(null)}>Atšaukti</button>
-          <button type="button" className="btn btn-primary !bg-crimson !text-parchment" onClick={() => { remove(toDelete!.id); setToDelete(null); }}>Ištrinti negrįžtamai</button>
+          <button type="button" className="btn btn-dark" autoFocus onClick={() => setToDelete(null)}>{t('Atšaukti', 'Cancel')}</button>
+          <button type="button" className="btn btn-primary !bg-crimson !text-parchment" onClick={() => { remove(toDelete!.id); setToDelete(null); }}>{t('Ištrinti negrįžtamai', 'Delete permanently')}</button>
         </>}>
-        <p>„{toDelete?.name || 'Bevardis'}“ bus pašalintas iš šios naršyklės. Šio veiksmo atšaukti negalėsite — jei norite veikėją išsaugoti, pirma eksportuokite PDF.</p>
+        <p>{t(`„${toDelete?.name || 'Bevardis'}“ bus pašalintas iš šios naršyklės. Šio veiksmo atšaukti negalėsite — jei norite veikėją išsaugoti, pirma eksportuokite PDF.`, `“${toDelete?.name || 'Nameless'}” will be removed from this browser. This cannot be undone — export a PDF first if you want to keep the character.`)}</p>
       </Modal>
     </div>
   );

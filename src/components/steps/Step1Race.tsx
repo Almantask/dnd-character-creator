@@ -5,16 +5,16 @@ import { HOMELANDS, SETTING_BRIEF } from '../../data/zemaiciai-1398';
 import { usesFlexibleAsi } from '../../engine/effectsReducer';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
-import { InfoPopover, Panel, SourcePill, StepHeading, useLabel } from '../ui';
+import { InfoPopover, Panel, SourcePill, StepHeading, abilityShort, sizeLabel, useLabel } from '../ui';
 import { ChoiceList, LoreBox, NoMapping } from './shared';
 import { traitCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
+import { t } from '../../i18n';
 
-const ABBR: Record<string, string> = { str: 'JĖG', dex: 'VIK', con: 'IŠT', int: 'INT', wis: 'IŠM', cha: 'CHA' };
 
 function asiSummary(r: Race): string {
-  const parts = r.effects.filter((e) => e.type === 'statBonus').map((e) => (e.type === 'statBonus' ? `${ABBR[e.ability]} +${e.value}` : ''));
-  return parts.length ? parts.join(', ') : 'Kintamos';
+  const parts = r.effects.filter((e) => e.type === 'statBonus').map((e) => (e.type === 'statBonus' ? `${abilityShort(e.ability)} +${e.value}` : ''));
+  return parts.length ? parts.join(', ') : t('Kintamos', 'Variable');
 }
 
 export function Step1Race() {
@@ -30,10 +30,10 @@ export function Step1Race() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title="1. Kraštas ir rasė" subtitle="Iš kur tavo veikėjas ir kokio jis kraujo?" />
+      <StepHeading title={t('1. Kraštas ir rasė', '1. Homeland & Race')} subtitle={t('Iš kur tavo veikėjas ir kokio jis kraujo?', 'Where is your character from, and what blood runs in their veins?')} />
 
-      <Panel title="Iš kur — žemė, kaimas" aside={
-        <InfoPopover title="1398 m. ruduo — po Salyno sutarties"><p>{SETTING_BRIEF}</p></InfoPopover>
+      <Panel title={t('Iš kur — žemė, kaimas', 'Homeland — land, village')} aside={
+        <InfoPopover title={t('1398 m. ruduo — po Salyno sutarties', 'Autumn 1398 — after the Treaty of Salynas')}><p>{SETTING_BRIEF}</p></InfoPopover>
       }>
         {HOMELANDS.map((g) => (
           <div key={g.group} className="mb-3">
@@ -46,24 +46,24 @@ export function Step1Race() {
           </div>
         ))}
         <label className="block mt-2">
-          <span className="label">Kaimas ar vieta (laisvas tekstas)</span>
-          <input className="field mt-1" value={draft.village} onChange={(e) => update({ village: e.target.value })} placeholder="pvz. Varniai, Šventosios upės slėnis…" />
+          <span className="label">{t('Kaimas ar vieta (laisvas tekstas)', 'Village or place (free text)')}</span>
+          <input className="field mt-1" value={draft.village} onChange={(e) => update({ village: e.target.value })} placeholder={t('pvz. Varniai, Šventosios upės slėnis…', 'e.g. Varniai, the Šventoji river valley…')} />
         </label>
         <details className="mt-3 text-sm">
-          <summary className="cursor-pointer label">1398 m. ruduo — po Salyno sutarties</summary>
+          <summary className="cursor-pointer label">{t('1398 m. ruduo — po Salyno sutarties', 'Autumn 1398 — after the Treaty of Salynas')}</summary>
           <p className="mt-2 leading-relaxed">{SETTING_BRIEF}</p>
         </details>
       </Panel>
 
       <CardPicker
-        label="Rasės"
+        label={t('Rasės', 'Races')}
         items={races}
         getId={(r) => r.id}
         getTitle={(r) => L(r.name)}
         getTier={(r) => (r.isDefault || r.lore ? 'gold' : r.mpmm ? 'indigo' : r.source === 'PHB' ? 'bronze' : 'silver')}
         selectedId={draft.raceId}
         searchFields={fields}
-        searchPlaceholder="Ieškoti rasės (pvz. žmogus, elfas, dwarf)…"
+        searchPlaceholder={t('Ieškoti rasės (pvz. žmogus, elfas)…', 'Search races (e.g. human, elf)…')}
         onSelect={(id) => {
           const r = RACES.find((x) => x.id === id)!;
           update({ raceId: id, subraceId: r.subraces?.[0]?.id ?? '' });
@@ -79,15 +79,15 @@ export function Step1Race() {
               <h3 className="display text-xl leading-tight">{titleTrigger}</h3>
             </div>
             <div className="flex flex-wrap gap-1.5 mt-2">
-              {selected && <span className="pill pill-amber">✓ Pasirinkta</span>}
-              {r.isDefault && <span className="pill pill-moss">Numatytoji</span>}
+              {selected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
+              {r.isDefault && <span className="pill pill-moss">{t('Numatytoji', 'Default')}</span>}
               <SourcePill source={r.source} />
               {r.mpmm && <span className="pill pill-indigo">Legacy / MPMM</span>}
             </div>
             <dl className="ui text-sm mt-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
-              <dt className="text-bark">Savybės</dt><dd className="font-medium">{asiSummary(r)}</dd>
-              <dt className="text-bark">Greitis</dt><dd className="num font-medium">{r.speed} pėd.</dd>
-              <dt className="text-bark">Dydis</dt><dd className="font-medium">{r.size}</dd>
+              <dt className="text-bark">{t('Savybės', 'Abilities')}</dt><dd className="font-medium">{asiSummary(r)}</dd>
+              <dt className="text-bark">{t('Greitis', 'Speed')}</dt><dd className="num font-medium">{r.speed} {t('pėd.', 'ft.')}</dd>
+              <dt className="text-bark">{t('Dydis', 'Size')}</dt><dd className="font-medium">{sizeLabel(r.size)}</dd>
             </dl>
             <div className="mt-auto pt-2">
               {r.lore ? <LoreBox archetype={r.lore.archetype} note={r.lore.note} /> : <NoMapping />}
@@ -97,10 +97,10 @@ export function Step1Race() {
       />
 
       {race && (
-        <Panel title={`${L(race.name)} — pasirinkimai`}>
+        <Panel title={`${L(race.name)} — ${t('pasirinkimai', 'choices')}`}>
           {race.subraces && (
             <div className="mb-4">
-              <div className="label mb-1">Porasė / variantas</div>
+              <div className="label mb-1">{t('Porasė / variantas', 'Subrace / variant')}</div>
               <div className="flex flex-wrap gap-2">
                 {race.subraces.map((s) => (
                   <button key={s.id} type="button" className="chip" aria-pressed={draft.subraceId === s.id} onClick={() => update({ subraceId: s.id })}>{L(s.name)}</button>
@@ -110,7 +110,7 @@ export function Step1Race() {
           )}
 
           <div className="mb-4">
-            <div className="label mb-1">Rasės savybės</div>
+            <div className="label mb-1">{t('Rasės savybės', 'Racial traits')}</div>
             <ul className="text-sm">
               {[
                 ...(race.mpmm && draft.raceRuleset === 'mpmm' ? race.mpmm.traits : race.traits),
@@ -125,7 +125,7 @@ export function Step1Race() {
 
           {race.mpmm && (
             <div className="mb-4">
-              <div className="label mb-1">Taisyklių versija</div>
+              <div className="label mb-1">{t('Taisyklių versija', 'Rules version')}</div>
               <div className="flex gap-2">
                 <button type="button" className="chip" aria-pressed={draft.raceRuleset === 'legacy'} onClick={() => update({ raceRuleset: 'legacy' })}>2014 Legacy ({race.source})</button>
                 <button type="button" className="chip" aria-pressed={draft.raceRuleset === 'mpmm'} onClick={() => update({ raceRuleset: 'mpmm' })}>MPMM</button>
@@ -136,21 +136,21 @@ export function Step1Race() {
           {race.id !== 'customLineage' && rules.customizingOrigin && !(race.mpmm && draft.raceRuleset === 'mpmm') && (
             <div className="mb-4">
               <div className="label mb-1 flex items-center gap-2">
-                Savybių didinimo režimas
+                {t('Savybių didinimo režimas', 'Ability increase mode')}
                 <InfoPopover title="Tasha's Customizing Your Origin">
-                  <p>Rasės fiksuotus savybių padidinimus galima perkelti į bet kurias savybes: +2 ir +1 arba tris kartus +1.</p>
+                  <p>{t('Rasės fiksuotus savybių padidinimus galima perkelti į bet kurias savybes: +2 ir +1 arba tris kartus +1.', 'Your race’s fixed ability increases can be moved to any abilities: +2 and +1, or +1 three times.')}</p>
                 </InfoPopover>
               </div>
               <div className="flex gap-2">
-                <button type="button" className="chip" aria-pressed={draft.asiMode === 'standard'} onClick={() => update({ asiMode: 'standard' })}>Klasikinis 2014 ({asiSummary(race)})</button>
-                <button type="button" className="chip" aria-pressed={draft.asiMode === 'tasha'} onClick={() => update({ asiMode: 'tasha' })}>Tasha: laisvas paskirstymas</button>
+                <button type="button" className="chip" aria-pressed={draft.asiMode === 'standard'} onClick={() => update({ asiMode: 'standard' })}>{t('Klasikinis 2014', 'Classic 2014')} ({asiSummary(race)})</button>
+                <button type="button" className="chip" aria-pressed={draft.asiMode === 'tasha'} onClick={() => update({ asiMode: 'tasha' })}>{t('Tasha: laisvas paskirstymas', 'Tasha: free assignment')}</button>
               </div>
             </div>
           )}
 
           {usesFlexibleAsi(draft, race) && (
             <div className="mb-4">
-              <div className="label mb-1">Paskirstymas</div>
+              <div className="label mb-1">{t('Paskirstymas', 'Distribution')}</div>
               <div className="flex gap-2">
                 {['2-1', '1-1-1'].map((p) => (
                   <button key={p} type="button" className="chip" aria-pressed={(draft.choices['race:asiPattern']?.[0] ?? '2-1') === p}
