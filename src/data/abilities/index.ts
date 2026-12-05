@@ -13,6 +13,10 @@ import { SPELL_CARDS } from './spells';
 import { TRAIT_CARDS } from './traits';
 import type { AbilityInfo } from './types';
 import { WEAPON_CARDS } from './weapons';
+import { localizeDeep } from '../localize';
+import { getLang, t } from '../../i18n';
+
+for (const table of [BACKGROUND_CARDS, FEAT_CARDS, FEATURE_CARDS, OPTION_CARDS, SKILL_CARDS, SPELL_CARDS, TRAIT_CARDS, WEAPON_CARDS]) localizeDeep(table);
 
 export { ABILITY_KIND_LABEL, type AbilityInfo, type AbilityKind } from './types';
 export { BACKGROUND_CARDS, FEAT_CARDS, FEATURE_CARDS, OPTION_CARDS, SKILL_CARDS, SPELL_CARDS, TRAIT_CARDS, WEAPON_CARDS };
@@ -68,26 +72,30 @@ const PROP_LT: Record<string, string> = {
 };
 const DMG_LT: Record<string, string> = { slashing: 'kertamoji', piercing: 'durtinė', bludgeoning: 'smūginė' };
 
-/** "20/60" feet → "6/18 m (20/60 pėdų)". */
+/** "20/60" feet → "6/18 m (20/60 pėdų)" in LT, "20/60 ft." in EN. */
 function feetRange(r: string): string {
+  if (getLang() === 'en') return `${r} ft.`;
   const m = r.split('/').map((x) => Math.round((Number(x) * 0.3) * 10) / 10);
   return `${m.join('/').replace(/\./g, ',')} m (${r} pėdų)`;
 }
 
 export function weaponRange(item: Item): string {
   const w = item.weapon;
-  if (!w) return '1,5 m (5 pėdos)';
-  const melee = w.properties.includes('reach') ? '3 m (10 pėdų)' : '1,5 m (5 pėdos)';
+  const near = t('1,5 m (5 pėdos)', '5 ft.');
+  if (!w) return near;
+  const melee = w.properties.includes('reach') ? t('3 m (10 pėdų)', '10 ft.') : near;
   if (w.ranged) return w.range ? feetRange(w.range) : melee;
-  return w.range ? `${melee}; metus ${feetRange(w.range)}` : melee;
+  return w.range ? `${melee}; ${t('metus', 'thrown')} ${feetRange(w.range)}` : melee;
 }
 
 export function weaponSummary(item: Item): string {
   const w = item.weapon;
   if (!w) return '';
-  const props = w.properties.map((p) => PROP_LT[p] ?? p);
-  const versatile = w.versatile ? ` (abiem rankom ${w.versatile})` : '';
-  return `${w.damage} ${DMG_LT[w.damageType]} žala${versatile}.${props.length ? ` Savybės: ${props.join(', ')}.` : ''}`;
+  const en = getLang() === 'en';
+  const props = w.properties.map((p) => (en ? p : PROP_LT[p] ?? p));
+  const versatile = w.versatile ? ` (${t('abiem rankom', 'two-handed')} ${w.versatile})` : '';
+  const dmg = en ? `${w.damage} ${w.damageType} damage` : `${w.damage} ${DMG_LT[w.damageType]} žala`;
+  return `${dmg}${versatile}.${props.length ? ` ${t('Savybės', 'Properties')}: ${props.join(', ')}.` : ''}`;
 }
 
 export function weaponCard(item: Item | 'unarmed'): CardSource | undefined {

@@ -4,7 +4,7 @@ import { classLabel, raceLabel } from '../../engine/character';
 import { PdfExportButton } from './PdfExportButton';
 import { useStore } from '../../store/characterStore';
 import { useImport } from '../layout/TimberHeader';
-import { Modal, Ornament, StepHeading } from '../ui';
+import { Icon, Modal, Ornament, StepHeading } from '../ui';
 import { t } from '../../i18n';
 
 export function Gallery() {
@@ -61,9 +61,9 @@ export function Gallery() {
             <div className="flex flex-wrap gap-1.5 mt-auto pt-1 border-t border-ink-line/15">
               <button type="button" className="btn btn-primary !min-h-[2.25rem] !py-1" onClick={() => setView('sheet', c.id)}>{t('Lapas', 'Sheet')}</button>
               <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => editSaved(c.id)}>{t('Redaguoti', 'Edit')}</button>
-              <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => duplicate(c.id)}>{t('Kopijuoti', 'Duplicate')}</button>
+              <button type="button" className="btn btn-dark icon-btn !min-h-[2.25rem] !py-1 !px-2.5" onClick={() => duplicate(c.id)} aria-label={t('Kopijuoti', 'Duplicate')} title={t('Kopijuoti', 'Duplicate')}><Icon name="copy" size={18} /></button>
               <PdfExportButton c={c} className="btn btn-dark !min-h-[2.25rem] !py-1" label="PDF" />
-              <button type="button" className="btn btn-ghost !min-h-[2.25rem] !py-1 text-crimson" onClick={() => setToDelete(c)}>{t('Ištrinti', 'Delete')}</button>
+              <button type="button" className="btn btn-ghost icon-btn !min-h-[2.25rem] !py-1 !px-2.5 text-crimson" onClick={() => setToDelete(c)} aria-label={t('Ištrinti', 'Delete')} title={t('Ištrinti', 'Delete')}><Icon name="trash" size={18} /></button>
             </div>
           </li>
         ))}

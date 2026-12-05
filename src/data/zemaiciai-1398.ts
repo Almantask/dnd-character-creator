@@ -4,9 +4,23 @@
  * `npm run sync` from ../dnd-zemaiciai-2. Everything authored here is creator-specific.
  */
 import generated from './zemaiciai-1398.generated.json';
+import { localizeDeep } from './localize';
 import type { Alignment } from './types';
 
-export const CAMPAIGN = generated;
+/** Displayed campaign text follows the active language (shop aliases stay Lithuanian: they are 1398 names). */
+/** English asides in the synced LT text ("Kilmė (background)") — dropped so LT stays Lithuanian-only. */
+const LT_ASIDES = / \((background|quirks)\)/g;
+(function stripAsides(o: unknown) {
+  if (!o || typeof o !== 'object') return;
+  const rec = o as Record<string, unknown>;
+  for (const k of Object.keys(rec)) {
+    const v = rec[k];
+    if (typeof v === 'string') { const clean = v.replace(LT_ASIDES, ''); if (clean !== v) rec[k] = clean; }
+    else stripAsides(v);
+  }
+})(generated);
+
+export const CAMPAIGN = localizeDeep(generated);
 
 export const SECRET_WARNING = 'Veikėjo paslapčių čia nerašykite – jas papasakokite man atskirai.';
 
@@ -47,7 +61,7 @@ const CAMPAIGN_LANGUAGE_EN: Record<string, string> = {
   'Vokiečių': 'German', 'Lotynų': 'Latin', 'Rusėnų': 'Ruthenian', 'Lenkų': 'Polish', 'Prūsų': 'Old Prussian',
 };
 
-export const LANGUAGE_POOL: LanguageOption[] = [
+export const LANGUAGE_POOL: LanguageOption[] = localizeDeep([
   ...CAMPAIGN.languages.map((l: { name: string; note?: string }) => ({ id: l.name.toLowerCase(), name: l.name, en: CAMPAIGN_LANGUAGE_EN[l.name] ?? l.name, note: l.note })),
   { id: 'kursiu', name: 'Kuršių / Latgalių', en: 'Curonian / Latgalian' },
   { id: 'totoriu', name: 'Totorių', en: 'Tatar', note: 'Tochtamyšo raiteliai, Trakų totoriai' },
@@ -67,7 +81,7 @@ export const LANGUAGE_POOL: LanguageOption[] = [
   { id: 'abyssal', name: 'Bedugnės', en: 'Abyssal', fantasy: true },
   { id: 'deepSpeech', name: 'Gelmių', en: 'Deep Speech', fantasy: true },
   { id: 'undercommon', name: 'Požemių', en: 'Undercommon', fantasy: true },
-];
+]);
 
 /** Class secret tongues, re-flavoured for 1398. */
 export const SECRET_LANGUAGES: Record<string, { lt: string; en: string }> = {
@@ -103,13 +117,13 @@ export const CURRENCY = {
 } as const;
 
 /** Key years for the age helper. */
-export const AGE_MILESTONES = [
+export const AGE_MILESTONES = localizeDeep([
   { year: 1382, label: 'Kęstučio mirtis Krėvoje' },
   { year: 1387, label: 'Aukštaitijos ir Vilniaus krikštas' },
   { year: 1389, label: 'Medininkų pergalė' },
   { year: 1392, label: 'Astravos sutartis' },
   { year: 1398, label: 'Salyno sutartis' },
-];
+]);
 
 export interface QuizScenario {
   id: string;

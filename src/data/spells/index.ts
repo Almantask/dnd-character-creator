@@ -1,4 +1,5 @@
 import type { CastingTime, SourceCode, Spell, SpellSchool } from '../types';
+import { localizeDeep } from '../localize';
 
 /**
  * Compact spell rows:
@@ -160,7 +161,7 @@ spikeGrowth|Dygliai|Spike Growth|2|trs|A|150 pėd.|V,S,M|10 min|c|dr|PHB|Dygliuo
 spiritualWeapon|Dvasinis ginklas|Spiritual Weapon|2|evo|BA|60 pėd.|V,S|1 min|-|c|PHB|Sklandantis ginklas, 1d8 + modifikatorius.
 suggestion|Įteigimas|Suggestion|2|enc|A|30 pėd.|V,M|8 val|c|bskw|PHB|Taikinys vykdo pagrįstą pasiūlymą.
 wardingBond|Sergėjimo ryšys|Warding Bond|2|abj|A|Prisilietimas|V,S,M|1 val|-|ca|PHB|+1 ŠK ir gelbėjimuisi, dalijatės žala.
-web|Voratinklis|Web|2|con|A|60 pėd.|V,S,M|1 h|c|swa|PHB|Lipnus voratinklis sukausto.
+web|Voratinklis|Web|2|con|A|60 pėd.|V,S,M|1 val|c|swa|PHB|Lipnus voratinklis sukausto.
 zoneOfTruth|Tiesos zona|Zone of Truth|2|enc|A|60 pėd.|V,S|10 min|-|bcp|PHB|Zonoje neįmanoma tyčia meluoti.
 dragonsBreath|Slibino kvapas|Dragon's Breath|2|trs|BA|Prisilietimas|V,S,M|1 min|c|sw|XGtE|Taikinys spjaudo 3d6 stichijos žala.
 mindSpike|Minčių dygis|Mind Spike|2|div|A|60 pėd.|S|1 val|c|skw|XGtE|3d8 psichinė žala ir seka taikinį.
@@ -281,6 +282,8 @@ export const SPELLS: Spell[] = ROWS.trim().split('\n').map((line) => {
     summary,
   };
 });
+
+localizeDeep(SPELLS);
 
 export const SPELL_BY_ID: Record<string, Spell> = Object.fromEntries(SPELLS.map((s) => [s.id, s]));
 

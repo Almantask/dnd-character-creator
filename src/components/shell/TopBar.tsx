@@ -97,9 +97,6 @@ export function TopBar() {
         {view === 'creator' && <LegendMeter />}
 
         <nav className="ml-auto flex items-center gap-1 sm:gap-2 shrink-0" aria-label={t('Pagrindinis meniu', 'Main menu')}>
-          <button type="button" className="btn btn-hud max-sm:!min-w-[2.5rem] max-sm:!min-h-[2.5rem] max-sm:!px-2" aria-current={view === 'creator' ? 'page' : undefined} aria-label={t('Kūrimas', 'Create')} title={t('Veikėjo kūrimas', 'Character creation')} onClick={() => goView('creator')}>
-            <Icon name="forge" size={18} /><span className="max-sm:hidden">{t('Kūrimas', 'Create')}</span>
-          </button>
           <button type="button" className="btn btn-hud max-sm:!min-w-[2.5rem] max-sm:!min-h-[2.5rem] max-sm:!px-2" aria-current={view !== 'creator' ? 'page' : undefined} aria-label={t('Herojai', 'Heroes')} title={t('Mano veikėjai', 'My characters')} onClick={() => goView('gallery')}>
             <Icon name="hero" size={18} /><span className="max-sm:hidden">{t('Herojai', 'Heroes')}</span>
           </button>

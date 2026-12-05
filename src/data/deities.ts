@@ -1,5 +1,6 @@
 import type { Deity } from './types';
 import synced from './baltic-gods.json';
+import { localizeDeep } from './localize';
 
 const EXTRA: Deity[] = [
   {
@@ -35,7 +36,7 @@ const EXTRA: Deity[] = [
 ];
 
 export const DEITY_COUNTS = synced.counts as Record<string, number>;
-export const DEITIES: Deity[] = [...(synced.entries as Deity[]), ...EXTRA];
+export const DEITIES: Deity[] = [...(synced.entries as Deity[]), ...localizeDeep(EXTRA)];
 export const DEITY_BY_SLUG: Record<string, Deity> = Object.fromEntries(DEITIES.map((d) => [d.slug, d]));
 
 export const ROLE_LABELS: Record<Deity['role'], { lt: string; en: string; hint: { lt: string; en: string } }> = {

@@ -23,6 +23,7 @@ import { ABILITY_HELP, CORE_HELP, SAVE_HELP, SKILL_HELP } from './statHelp';
 import { usePortraitUpload } from './SheetPortrait';
 import { useDiceRoll } from './DiceRollLog';
 import { useStatTip } from './StatTip';
+import { ct } from '../../data/localize';
 
 const REST: Record<string, { lt: string; en: string }> = { short: { lt: 'trumpas poilsis', en: 'short rest' }, long: { lt: 'ilgas poilsis', en: 'long rest' }, dawn: { lt: 'aušra', en: 'dawn' } };
 const DMG_LT: Record<string, { lt: string; en: string }> = { slashing: { lt: 'kert.', en: 'slash.' }, piercing: { lt: 'durt.', en: 'pierc.' }, bludgeoning: { lt: 'smūg.', en: 'bludg.' } };
@@ -251,7 +252,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
   const weaponProfs = [...d.agg.proficiencies.weapon.keys()].map(profLabel);
   const toolProfs = [...d.agg.proficiencies.tool.keys()].map(profLabel);
 
-  const homeland = [c.homeland, c.village].filter(Boolean).join(', ');
+  const homeland = [c.homeland && ct(c.homeland), c.village].filter(Boolean).join(', ');
   const bonds = [c.story.hooks[3], c.story.hooks[4]].filter(Boolean).join('\n');
   const classAndLevel = cls ? `${classLabel(c)} · ${c.level} lyg.` : `${c.level} lyg.`;
   const encumbered = d.carry.weight > d.carry.capacity;

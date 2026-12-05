@@ -160,9 +160,9 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                             onMouseEnter={() => setHoverId(s.id)} onFocus={() => setHoverId(s.id)}>
                             <span className="spell-seal" aria-hidden="true">
                               <Icon name={SCHOOL_ICON[s.school]} size={34} strokeWidth={1.5} />
-                              <span className="spell-level">{s.level === 0 ? 'T' : s.level}</span>
+                              <span className="spell-level">{s.level === 0 ? t('T', '0') : s.level}</span>
                               {(s.concentration || s.ritual) && (
-                                <span className="spell-flags">{s.concentration && <span title={t('Susikaupimas', 'Concentration')}>S</span>}{s.ritual && <span title={t('Ritualas', 'Ritual')}>R</span>}</span>
+                                <span className="spell-flags">{s.concentration && <span title={t('Susikaupimas', 'Concentration')}>{t('S', 'C')}</span>}{s.ritual && <span title={t('Ritualas', 'Ritual')}>R</span>}</span>
                               )}
                               {on && <span className="spell-check"><Icon name="check" size={14} strokeWidth={3} /></span>}
                             </span>
@@ -215,7 +215,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
           ) : (
             <div className="space-y-1.5">
               <p className="italic text-bark text-sm">{t('Užveskite pelę, fokusuokite arba bakstelėkite burtą, kad pamatytumėte jo aprašymą ir metimus. Puslapius verskite apatiniais kampais arba ← →.', 'Hover, focus or tap a spell to see its description and rolls. Turn pages with the bottom corners or ← →.')}</p>
-              <p className="ui text-xs text-bark"><b>Žymėjimai:</b> <b>T</b> — {t('Triukas', 'Cantrip')} · <b>S</b> — {t('Susikaupimas', 'Concentration')} · <b>R</b> — {t('Ritualas', 'Ritual')}</p>
+              <p className="ui text-xs text-bark"><b>{t('Žymėjimai', 'Legend')}:</b> <b>{t('T', '0')}</b> — {t('Triukas', 'Cantrip')} · <b>{t('S', 'C')}</b> — {t('Susikaupimas', 'Concentration')} · <b>R</b> — {t('Ritualas', 'Ritual')}</p>
             </div>
           )}
         </div>

@@ -10,6 +10,17 @@ export type Lang = 'lt' | 'en';
 let current: Lang = 'lt';
 
 export const getLang = (): Lang => current;
+
+/** Runs `fn` with another language active (no DOM side effects), e.g. to read the Lithuanian source text. */
+export function withLang<T>(lang: Lang, fn: () => T): T {
+  const prev = current;
+  current = lang;
+  try {
+    return fn();
+  } finally {
+    current = prev;
+  }
+}
 export const setCurrentLang = (lang: Lang) => {
   current = lang;
   if (typeof document !== 'undefined') {

@@ -10,6 +10,7 @@ import { ChoiceList, LoreBox, NoMapping } from './shared';
 import { traitCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
 import { t } from '../../i18n';
+import { ct } from '../../data/localize';
 
 
 function asiSummary(r: Race): string {
@@ -33,14 +34,14 @@ export function Step1Race() {
       <StepHeading title={t('1. Kraštas ir rasė', '1. Homeland & Race')} subtitle={t('Iš kur tavo veikėjas ir kokio jis kraujo?', 'Where is your character from, and what blood runs in their veins?')} />
 
       <Panel title={t('Iš kur — žemė, kaimas', 'Homeland — land, village')} aside={
-        <InfoPopover title={t('1398 m. ruduo — po Salyno sutarties', 'Autumn 1398 — after the Treaty of Salynas')}><p>{SETTING_BRIEF}</p></InfoPopover>
+        <InfoPopover title={t('1398 m. ruduo — po Salyno sutarties', 'Autumn 1398 — after the Treaty of Salynas')}><p>{ct(SETTING_BRIEF)}</p></InfoPopover>
       }>
         {HOMELANDS.map((g) => (
           <div key={g.group} className="mb-3">
-            <div className="label mb-1">{g.group}</div>
+            <div className="label mb-1">{ct(g.group)}</div>
             <div className="flex flex-wrap gap-2">
               {g.items.map((h) => (
-                <button key={h} type="button" className="chip" aria-pressed={draft.homeland === h} onClick={() => update({ homeland: draft.homeland === h ? '' : h })}>{h}</button>
+                <button key={h} type="button" className="chip" aria-pressed={draft.homeland === h} onClick={() => update({ homeland: draft.homeland === h ? '' : h })}>{ct(h)}</button>
               ))}
             </div>
           </div>
@@ -51,7 +52,7 @@ export function Step1Race() {
         </label>
         <details className="mt-3 text-sm">
           <summary className="cursor-pointer label">{t('1398 m. ruduo — po Salyno sutarties', 'Autumn 1398 — after the Treaty of Salynas')}</summary>
-          <p className="mt-2 leading-relaxed">{SETTING_BRIEF}</p>
+          <p className="mt-2 leading-relaxed">{ct(SETTING_BRIEF)}</p>
         </details>
       </Panel>
 

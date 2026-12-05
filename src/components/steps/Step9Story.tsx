@@ -4,6 +4,7 @@ import { AGE_MILESTONES, CAMPAIGN, SECRET_WARNING } from '../../data/zemaiciai-1
 import { useStore } from '../../store/characterStore';
 import { Icon, Panel, StepHeading } from '../ui';
 import { t } from '../../i18n';
+import { ct } from '../../data/localize';
 
 const REQS = CAMPAIGN.requirements as { number: number; title: string; description: string }[];
 const FIELDS = (CAMPAIGN.questionnaire as { essentialsFields: string[] }).essentialsFields;
@@ -40,7 +41,7 @@ export function Step9Story() {
 
       <div className="ink-card p-4 !border-crimson border-l-8">
         <p className="display text-lg text-crimson">{t('Svarbu', 'Important')}</p>
-        <p className="font-semibold">„{SECRET_WARNING}“</p>
+        <p className="font-semibold">{t('„', '“')}{ct(SECRET_WARNING)}{t('“', '”')}</p>
         <p className="text-sm text-bark mt-1">{t('Asmeninėms paslaptims naudokite atskirą laukelį apačioje — jis niekada nepatenka į „Kopijuoti anketą“.', 'Use the separate field at the bottom for personal secrets — it never goes into “Copy questionnaire”.')}</p>
       </div>
 

@@ -11,6 +11,7 @@ import { SheetPortraitFrame } from './SheetPortrait';
 import { CORE_HELP } from './statHelp';
 import { useStatTip } from './StatTip';
 import { tl, t } from '../../i18n';
+import { ct } from '../../data/localize';
 
 const SIZE_LABEL: Record<string, { lt: string; en: string }> = {
   Small: { lt: 'Mažas', en: 'Small' },
@@ -60,7 +61,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
             <span className="sheet-meta-lbl">{t('Dydis', 'Size')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.homeland)}>
-            <span className="sheet-meta-val">{c.homeland || '—'}</span>
+            <span className="sheet-meta-val">{c.homeland ? ct(c.homeland) : '—'}</span>
             <span className="sheet-meta-lbl">{t('Žemė / kraštas', 'Land / homeland')}</span>
           </div>
           <div className="sheet-meta-cell" {...tip(CORE_HELP.homeland)}>
@@ -112,7 +113,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
               <summary className="cursor-pointer ui text-xs font-bold uppercase tracking-wider sheet-danger-text">
                 {t('Paslaptys (matote tik jūs — spustelėkite, kad atskleistumėte)', 'Secrets (only you see these — click to reveal)')}
               </summary>
-              <p className="text-xs sheet-muted italic mt-1.5">{SECRET_WARNING}</p>
+              <p className="text-xs sheet-muted italic mt-1.5">{ct(SECRET_WARNING)}</p>
               <p className="text-sm whitespace-pre-wrap mt-2 pt-2" style={{ borderTop: '1px solid var(--sh-border-soft)' }}>{c.story.secrets}</p>
             </details>
           )}

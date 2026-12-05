@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import glossary from '../../data/glossary-lt.json';
 import type { Alignment } from '../../data/types';
 import { ALIGNMENT_QUIZ, alignmentFromScores } from '../../data/zemaiciai-1398';
@@ -22,6 +22,10 @@ export function Step6Alignment() {
       )
     : null;
   const q = ALIGNMENT_QUIZ[answers.length];
+  // The quiz result is applied as soon as the last answer is in.
+  useEffect(() => {
+    if (result && draft.alignment !== result) update({ alignment: result });
+  }, [result]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="space-y-5">
@@ -79,9 +83,6 @@ export function Step6Alignment() {
             </div>
           </div>
           <div className="flex flex-wrap gap-2 mt-4">
-            <button type="button" className="btn btn-primary" onClick={() => update({ alignment: result })}>
-              <Icon name="check" size={16} /> {t('Patvirtinti', 'Confirm')}
-            </button>
             <button type="button" className="btn btn-dark" onClick={() => setAnswers([])}>{t('Rinktis iš naujo', 'Start over')}</button>
           </div>
         </Panel>

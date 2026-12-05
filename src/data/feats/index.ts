@@ -1,4 +1,5 @@
 import type { Ability, ChoiceEffect, Feat, FeatPrereq } from '../types';
+import { localizeDeep } from '../localize';
 
 const plus = (id: string, from: Ability[], grantsSave = false): ChoiceEffect => ({ type: 'statChoice', id, count: 1, value: 1, from, grantsSave });
 const ft = (id: string, lt: string, en: string, summary: string, effects: ChoiceEffect[] = [], prereq?: FeatPrereq, source: Feat['source'] = 'PHB'): Feat => ({
@@ -71,5 +72,7 @@ export const FEATS: Feat[] = [
     { type: 'languageSlots', count: 1 }, { type: 'expertiseChoice', id: 'prodigyExpertise', count: 1 },
   ], { races: ['human', 'halfElf', 'halfOrc'] }, 'XGtE'),
 ];
+
+localizeDeep(FEATS);
 
 export const FEAT_BY_ID: Record<string, Feat> = Object.fromEntries(FEATS.map((f) => [f.id, f]));

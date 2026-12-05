@@ -5,38 +5,34 @@
 import { CAMPAIGN } from '../data/zemaiciai-1398';
 import type { Character } from '../data/types';
 import { backgroundLabel, classLabel, deityLabel, raceLabel } from './character';
+import { ct } from '../data/localize';
+import { withLang } from '../i18n';
 
 export function formatAnketa(c: Character): string {
-  const homeland = [c.homeland, c.village].filter(Boolean).join(', ');
-  const basic: Record<string, string> = {
-    Vardas: c.name,
-    'Rasė': raceLabel(c),
-    'Klasė (subklasė)': classLabel(c),
-    Lygis: String(c.level),
-    'Kilmė (background)': backgroundLabel(c),
-    'Iš kur (žemė, kaimas)': homeland,
-    'Amžius (1398 m.)': c.story.age,
-    'Tikėjimas': deityLabel(c),
-  };
-  const appearance: Record<string, string> = {
-    'Išvaizda:': c.story.appearance,
-    'Būdas, įpročiai:': c.story.personality,
-    'Ko nori:': c.story.wants,
-    'Ko bijo:': c.story.fears,
-  };
-  const q = CAMPAIGN.questionnaire as { basicFields: { label: string }[]; essentialsFields: string[]; appearanceFields: string[] };
+  const homeland = [c.homeland && ct(c.homeland), c.village].filter(Boolean).join(', ');
+  // Values in the active language, in the template's field order.
+  const basic = [c.name, raceLabel(c), classLabel(c), String(c.level), backgroundLabel(c), homeland, c.story.age, deityLabel(c)];
+  const appearance = [c.story.appearance, c.story.personality, c.story.wants, c.story.fears];
+  // The template is matched in Lithuanian (its canonical form), then every label is shown in the active language.
+  const { q, text } = withLang('lt', () => ({
+    q: { ...(CAMPAIGN.questionnaire as { basicFields: { label: string }[]; essentialsFields: string[]; appearanceFields: string[] }) },
+    text: CAMPAIGN.questionnairePlainText as string,
+  }));
+  const basicLabels = withLang('lt', () => q.basicFields.map((f) => f.label));
+  const essentials = withLang('lt', () => [...q.essentialsFields]);
+  const appearanceLabels = withLang('lt', () => [...q.appearanceFields]);
 
   // Walk the verbatim template line by line so headings and spacing match exactly.
-  return (CAMPAIGN.questionnairePlainText as string)
+  return text
     .split('\n')
     .map((line) => {
-      const basicField = q.basicFields.find((f) => line.startsWith(`- ${f.label}:`));
-      if (basicField) return `- ${basicField.label}: ${basic[basicField.label] ?? ''}`.trimEnd();
-      const hookIdx = q.essentialsFields.findIndex((f) => line.startsWith(f));
-      if (hookIdx >= 0) return `${q.essentialsFields[hookIdx]} ${c.story.hooks[hookIdx] ?? ''}`.trimEnd();
-      const appField = q.appearanceFields.find((f) => line.startsWith(`- ${f}`));
-      if (appField) return `- ${appField} ${appearance[appField] ?? ''}`.trimEnd();
-      return line;
+      const bi = basicLabels.findIndex((l) => line.startsWith(`- ${l}:`));
+      if (bi >= 0) return `- ${ct(basicLabels[bi])}: ${basic[bi] ?? ''}`.trimEnd();
+      const hi = essentials.findIndex((f) => line.startsWith(f));
+      if (hi >= 0) return `${ct(essentials[hi])} ${c.story.hooks[hi] ?? ''}`.trimEnd();
+      const ai = appearanceLabels.findIndex((f) => line.startsWith(`- ${f}`));
+      if (ai >= 0) return `- ${ct(appearanceLabels[ai])} ${appearance[ai] ?? ''}`.trimEnd();
+      return ct(line);
     })
     .join('\n');
 }

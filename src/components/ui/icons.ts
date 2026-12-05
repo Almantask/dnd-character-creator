@@ -60,6 +60,8 @@ export const ICONS = {
   grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   carousel: 'M6 5h12v14H6zM2 8h2v8H2zM20 8h2v8h-2z',
   upload: 'M12 16V4M7 9l5-5l5 5M4 20h16',
+  trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
 } as const;
 
 export type IconName = keyof typeof ICONS;

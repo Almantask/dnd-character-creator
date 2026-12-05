@@ -1,5 +1,6 @@
 import type { Background, SkillId } from '../types';
 import { CAMPAIGN } from '../zemaiciai-1398';
+import { localizeDeep } from '../localize';
 
 const INSTRUMENTS = ['kankles', 'birbyne', 'skuduciai', 'drum', 'horn', 'musicalInstrument'];
 const GAMING = ['diceSet', 'cardSet', 'gamingSet'];
@@ -91,6 +92,8 @@ for (const row of CAMPAIGN.backgrounds as { background5e: string; inSamogitia: s
   const b = BACKGROUNDS.find((x) => x.name.en.replace(/\s*\(.*\)\s*$/, '') === key);
   if (b) b.lore = { archetype: row.inSamogitia, hook: row.storyHook };
 }
+
+localizeDeep(BACKGROUNDS);
 
 export const BACKGROUND_BY_ID: Record<string, Background> = Object.fromEntries(BACKGROUNDS.map((b) => [b.id, b]));
 export const ARTISAN_TOOLS = ARTISAN;

@@ -1,5 +1,6 @@
 import type { Ability, ChoiceEffect, Race, Trait } from '../types';
 import { CAMPAIGN, RACE_LORE_KEYS } from '../zemaiciai-1398';
+import { localizeDeep } from '../localize';
 
 const t = (lt: string, en: string, summary: string): Trait => ({ name: { lt, en }, summary });
 const bonus = (ability: Ability, value: number): ChoiceEffect => ({ type: 'statBonus', ability, value });
@@ -197,5 +198,7 @@ for (const row of CAMPAIGN.races as { race5e: string; inCampaign: string; note: 
     if (race) race.lore = { archetype: row.inCampaign, note: row.note };
   }
 }
+
+localizeDeep(RACES);
 
 export const RACE_BY_ID: Record<string, Race> = Object.fromEntries(RACES.map((r) => [r.id, r]));

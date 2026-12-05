@@ -10,6 +10,7 @@ import { Modal, Panel, StepHeading } from '../ui';
 import { STEPS } from './registry';
 import { useDerived } from './shared';
 import { tl, t } from '../../i18n';
+import { ct } from '../../data/localize';
 
 export function Step10Name() {
   const draft = useStore((s) => s.draft);
@@ -67,7 +68,7 @@ export function Step10Name() {
       <Panel title={t('Santrauka', 'Summary')}>
         <div className="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">
           <div><span className="label">{t('Pasaulėžiūra', 'Alignment')}:</span> {draft.alignment ? tl(glossary.alignments[draft.alignment as Alignment]) : '—'}</div>
-          <div><span className="label">{t('Iš kur', 'From')}:</span> {[draft.homeland, draft.village].filter(Boolean).join(', ') || '—'}</div>
+          <div><span className="label">{t('Iš kur', 'From')}:</span> {[draft.homeland && ct(draft.homeland), draft.village].filter(Boolean).join(', ') || '—'}</div>
           <div><span className="label">{t('GT / ŠK / Greitis', 'HP / AC / Speed')}:</span> {d.hpMax} / {d.ac} / {d.speed} {t('pėd.', 'ft.')}</div>
           <div><span className="label">{t('Iniciatyva / ĮP', 'Initiative / PB')}:</span> {d.initiative >= 0 ? '+' : ''}{d.initiative} / +{d.pb}</div>
         </div>

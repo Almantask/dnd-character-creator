@@ -29,7 +29,8 @@ import { autoEquip, backgroundLabel, bracket, deityLabel, newCharacter, uid } fr
 import { activeSubclass, reduceEffects } from './effectsReducer';
 import { exportEnvelope, parseImport } from './importExport';
 import { castingBlock, spellRows } from './spellcasting';
-import { abilityShortFor, getLang, t as tr, tl } from '../i18n';
+import { abilityShortFor, getLang, t as tr, tl, withLang } from '../i18n';
+import { ct } from '../data/localize';
 
 export { spellRows };
 
@@ -140,7 +141,10 @@ function headerRace(c: Character): string {
 const headerBackground = (c: Character) =>
   c.backgroundId === CUSTOM_BACKGROUND_ID ? backgroundLabel(c) : tl(BACKGROUND_BY_ID[c.backgroundId]?.name);
 const essentials = (CAMPAIGN.questionnaire as { essentialsFields: string[] }).essentialsFields;
-const REST: Record<string, string> = { short: 'trump. poilsis', long: 'ilgas poilsis', dawn: 'aušra' };
+/** Each essentials label in both languages, so a sheet exported in either imports back. */
+const essentialsBoth = essentials.map((_, i) => [withLang('lt', () => essentials[i]), withLang('en', () => essentials[i])]);
+const REST: Record<string, [string, string]> = { short: ['trump. poilsis', 'short rest'], long: ['ilgas poilsis', 'long rest'], dawn: ['aušra', 'dawn'] };
+const restLabel = (k: string) => (REST[k] ? tr(...REST[k]) : k);
 
 // ---------------------------------------------------------------------------
 // Export
@@ -171,7 +175,7 @@ function featureLines(c: Character, d: Derived): { page1: string[]; page2: strin
   }
   const bg = c.backgroundId === CUSTOM_BACKGROUND_ID ? BACKGROUND_BY_ID[c.customBackground.featureFrom] : BACKGROUND_BY_ID[c.backgroundId];
   if (bg) page1.push(`• ${bracket(bg.feature)} (${tr('kilmė', 'background')})`);
-  for (const r of d.resources) page1.push(`• ${r.label}: ${r.max}${r.die ? ` × ${r.die}` : ''} / ${REST[r.resetsOn] ?? r.resetsOn}`);
+  for (const r of d.resources) page1.push(`• ${r.label}: ${r.max}${r.die ? ` × ${r.die}` : ''} / ${restLabel(r.resetsOn)}`);
 
   const race = RACE_BY_ID[c.raceId];
   if (race) {
@@ -185,7 +189,7 @@ function featureLines(c: Character, d: Derived): { page1: string[]; page2: strin
     page2.push('', tr('TALENTAI', 'FEATS'));
     page2.push(...feats.map((f) => `• ${bracket(f.name)}: ${f.summary}`));
   }
-  if (bg) page2.push('', `KILMĖ: ${bracket(bg.feature)}`, bg.feature.summary);
+  if (bg) page2.push('', `${tr('KILMĖ', 'BACKGROUND')}: ${bracket(bg.feature)}`, bg.feature.summary);
   return { page1, page2 };
 }
 
@@ -193,18 +197,18 @@ function proficiencyText(d: Derived): string {
   const list = (kind: 'armor' | 'weapon' | 'tool') => [...d.agg.proficiencies[kind].keys()].map((id) => tl(anyLabel(id))).join(', ');
   const langs = [tl(NATIVE_LANGUAGE), ...[...d.agg.proficiencies.language.keys()].map((id) => languageName(id, getLang()))];
   return [
-    `Kalbos: ${langs.join(', ')}`,
-    `Šarvai: ${list('armor') || '—'}`,
-    `Ginklai: ${list('weapon') || '—'}`,
-    `Įrankiai: ${list('tool') || '—'}`,
+    `${tr('Kalbos', 'Languages')}: ${langs.join(', ')}`,
+    `${tr('Šarvai', 'Armor')}: ${list('armor') || '—'}`,
+    `${tr('Ginklai', 'Weapons')}: ${list('weapon') || '—'}`,
+    `${tr('Įrankiai', 'Tools')}: ${list('tool') || '—'}`,
   ].join('\n');
 }
 
 function backstoryText(c: Character, includeSecrets: boolean): string {
   const parts: string[] = [];
-  if (c.story.appearance) parts.push(`Išvaizda: ${c.story.appearance}`);
+  if (c.story.appearance) parts.push(`${tr('Išvaizda', 'Appearance')}: ${c.story.appearance}`);
   essentials.forEach((label, i) => { if (c.story.hooks[i]) parts.push(`${label} ${c.story.hooks[i]}`); });
-  if (includeSecrets && c.story.secrets) parts.push(`Paslaptys: ${c.story.secrets}`);
+  if (includeSecrets && c.story.secrets) parts.push(`${tr('Paslaptys', 'Secrets')}: ${c.story.secrets}`);
   return parts.join('\n\n');
 }
 
@@ -335,9 +339,9 @@ export async function fillCharacterSheet(
   text('CharacterName 2', c.name);
   text('Age', c.story.age);
   const allies: string[] = [];
-  if (deityLabel(c)) allies.push(`Tikėjimas: ${deityLabel(c)}`);
-  const homeland = [c.homeland, c.village].filter(Boolean).join(', ');
-  if (homeland) allies.push(`Iš kur: ${homeland}`);
+  if (deityLabel(c)) allies.push(`${tr('Tikėjimas', 'Faith')}: ${deityLabel(c)}`);
+  const homeland = [c.homeland && ct(c.homeland), c.village].filter(Boolean).join(', ');
+  if (homeland) allies.push(`${tr('Iš kur', 'From')}: ${homeland}`);
   text('Allies', allies.join('\n'));
   text('Backstory', backstoryText(c, includeSecrets));
   text('Feat+Traits', features.page2.join('\n'));
@@ -352,7 +356,7 @@ export async function fillCharacterSheet(
   // Page 3 — spells
   if (d.casting || d.castsSpells) {
     const casting = d.casting;
-    text('Spellcasting Class 2', casting?.label ?? 'Įgimti burtai', 14);
+    text('Spellcasting Class 2', casting?.label ?? tr('Įgimti burtai', 'Innate spells'), 14);
     if (casting) {
       text('SpellcastingAbility 2', ABILITY_SHORT(casting.sc.ability));
       text('SpellSaveDC  2', casting.dc);
@@ -374,10 +378,10 @@ export async function fillCharacterSheet(
   const backup = includeSecrets ? c : { ...c, story: { ...c.story, secrets: '' } };
   await doc.attach(new TextEncoder().encode(JSON.stringify(exportEnvelope(backup), null, 2)), ATTACHMENT_NAME, {
     mimeType: 'application/json',
-    description: 'Žemaitija 1398 veikėjo duomenys (importui)',
+    description: tr('Žemaitija 1398 veikėjo duomenys (importui)', 'Žemaitija 1398 character data (for import)'),
   });
-  doc.setTitle(c.name ? `${c.name} — veikėjo lapas` : 'Veikėjo lapas');
-  doc.setCreator('Žemaitija 1398 · Veikėjo kūrimas');
+  doc.setTitle(c.name ? `${c.name} — ${tr('veikėjo lapas', 'character sheet')}` : tr('Veikėjo lapas', 'Character sheet'));
+  doc.setCreator(tr('Žemaitija 1398 · Veikėjo kūrimas', 'Žemaitija 1398 · Character creation'));
   return doc.save({ updateFieldAppearances: false });
 }
 
@@ -580,16 +584,17 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
   const bonds = t('Bonds');
   if (bonds) c.story.hooks[4] = bonds;
   const looks = [['Ūgis', 'Height'], ['Svoris', 'Weight'], ['Akys', 'Eyes'], ['Oda', 'Skin'], ['Plaukai', 'Hair']]
-    .map(([lt, f]) => (t(f) ? `${lt}: ${t(f)}` : ''))
+    .map(([lt, f]) => (t(f) ? `${getLang() === 'en' ? f : lt}: ${t(f)}` : ''))
     .filter(Boolean);
   const unlabeled: string[] = [];
   for (const para of t('Backstory').split(/\n\s*\n/)) {
     const p = para.trim();
     if (!p) continue;
-    const hook = essentials.findIndex((label) => p.startsWith(label));
-    if (hook >= 0) c.story.hooks[hook] = p.slice(essentials[hook].length).trim();
-    else if (p.startsWith('Išvaizda:')) looks.unshift(p.slice(9).trim());
-    else if (p.startsWith('Paslaptys:')) c.story.secrets = p.slice(10).trim();
+    const hook = essentialsBoth.findIndex((labels) => labels.some((label) => p.startsWith(label)));
+    const prefix = (re: RegExp) => p.match(re)?.[0];
+    if (hook >= 0) c.story.hooks[hook] = p.slice(essentialsBoth[hook].find((label) => p.startsWith(label))!.length).trim();
+    else if (prefix(/^(Išvaizda|Appearance):/)) looks.unshift(p.slice(prefix(/^(Išvaizda|Appearance):/)!.length).trim());
+    else if (prefix(/^(Paslaptys|Secrets):/)) c.story.secrets = p.slice(prefix(/^(Paslaptys|Secrets):/)!.length).trim();
     else unlabeled.push(p);
   }
   if (unlabeled.length) c.story.hooks[0] = [c.story.hooks[0], ...unlabeled].filter(Boolean).join('\n\n');
@@ -597,7 +602,7 @@ function characterFromFields(form: PDFForm): { character: Character; notes: stri
   const allies = t('Allies');
   const deity = bestMatch(allies, DEITIES, (dd) => [dd.name]);
   if (deity) c.deitySlug = deity.slug;
-  const from = allies.match(/Iš kur:\s*(.+)/)?.[1]?.split(',').map((s) => s.trim());
+  const from = allies.match(/(?:Iš kur|From):\s*(.+)/)?.[1]?.split(',').map((s) => s.trim());
   if (from) [c.homeland = '', c.village = ''] = from;
 
   return { character: c, notes };

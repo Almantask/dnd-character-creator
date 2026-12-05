@@ -1,5 +1,6 @@
 import type { Item, SourceCode } from '../types';
 import { CAMPAIGN } from '../zemaiciai-1398';
+import { localizeDeep } from '../localize';
 
 type Cost = Item['cost'];
 const gp = (amount: number): Cost => ({ amount, unit: 'gp' });
@@ -178,6 +179,8 @@ for (const item of ITEMS) {
   const alias = aliasByTerm.get(norm(item.name.en));
   if (alias) item.alias1398 = alias;
 }
+
+localizeDeep(ITEMS);
 
 export const ITEM_BY_ID: Record<string, Item> = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
 

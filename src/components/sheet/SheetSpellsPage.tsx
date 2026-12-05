@@ -234,7 +234,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                                 </span>
                               )}
                               {schoolIcon && <Icon name={schoolIcon} size={13} className="sheet-muted shrink-0" />}
-                              {row.spell.concentration && <span className="pill pill-lantern" title={t('Susikaupimas', 'Concentration')}>S</span>}
+                              {row.spell.concentration && <span className="pill pill-lantern" title={t('Susikaupimas', 'Concentration')}>{t('S', 'C')}</span>}
                               {row.spell.ritual && <span className="pill pill-indigo" title={t('Ritualas', 'Ritual')}>R</span>}
                               {row.source && <span className="pill pill-moss">{row.source}</span>}
                             </span>
