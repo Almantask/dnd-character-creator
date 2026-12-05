@@ -1,5 +1,5 @@
 import { flushSync } from 'react-dom';
-import { STEPS } from '../components/steps/registry';
+import { navigableSteps } from '../components/steps/registry';
 import { useDerived } from '../components/steps/shared';
 import { useStore, type View } from '../store/characterStore';
 
@@ -28,9 +28,12 @@ export function useStepNav() {
   const step = useStore((s) => s.step);
   const setStep = useStore((s) => s.setStep);
   const draft = useStore((s) => s.draft);
+  const levelUpSteps = useStore((s) => s.levelUpSteps);
+  const levelUpBaseline = useStore((s) => s.levelUpBaseline);
   const d = useDerived();
-  const visible = STEPS.map((s, i) => ({ s, i })).filter(({ s }) => s.visible(draft, d)).map(({ i }) => i);
-  const pos = visible.indexOf(step);
+  const nav = navigableSteps(draft, d, levelUpSteps, levelUpBaseline);
+  const nextTarget = nav.find((i) => i > step);
+  const prevTarget = [...nav].reverse().find((i) => i < step);
 
   const goTo = (target: number) => {
     if (target === step) return;
@@ -38,10 +41,10 @@ export function useStepNav() {
   };
   return {
     goTo,
-    canBack: pos > 0,
-    canNext: pos >= 0 && pos < visible.length - 1,
-    back: () => pos > 0 && goTo(visible[pos - 1]),
-    next: () => pos >= 0 && pos < visible.length - 1 && goTo(visible[pos + 1]),
+    canBack: prevTarget !== undefined,
+    canNext: nextTarget !== undefined,
+    back: () => prevTarget !== undefined && goTo(prevTarget),
+    next: () => nextTarget !== undefined && goTo(nextTarget),
   };
 }
 

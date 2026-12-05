@@ -27,6 +27,9 @@ interface State {
   view: View;
   sheetId: string;
   hydrated: boolean;
+  /** Active level-up step indices; when set, Next/Back only visits changed steps. */
+  levelUpSteps: number[] | null;
+  levelUpBaseline: Character | null;
   update: (patch: Partial<Character> | ((c: Character) => Partial<Character>)) => void;
   setChoice: (key: string, values: string[]) => void;
   setStep: (step: number) => void;
@@ -35,7 +38,7 @@ interface State {
   setLayout: (layout: 'carousel' | 'grid') => void;
   setView: (view: View, sheetId?: string) => void;
   saveDraft: () => string;
-  editSaved: (id: string, step?: number) => void;
+  editSaved: (id: string, step?: number, levelUp?: { steps: number[]; baseline: Character }) => void;
   /** Replace a saved character in place (level-up, undo); keeps an open draft of it in step. */
   replaceSaved: (c: Character) => void;
   duplicate: (id: string) => void;
@@ -56,6 +59,8 @@ export const useStore = create<State>()(
       view: 'creator',
       sheetId: '',
       hydrated: false,
+      levelUpSteps: null,
+      levelUpBaseline: null,
       update: (patch) =>
         setState((s) => {
           const p = typeof patch === 'function' ? patch(s.draft) : patch;
@@ -66,17 +71,35 @@ export const useStore = create<State>()(
       setRules: (patch) => setState((s) => ({ rules: { ...s.rules, ...patch } })),
       setLang: (lang) => setState({ lang }),
       setLayout: (layout) => setState({ layout }),
-      setView: (view, sheetId = '') => setState({ view, sheetId }),
+      setView: (view, sheetId = '') =>
+        setState(() => ({
+          view,
+          sheetId,
+          ...(view !== 'creator' ? { levelUpSteps: null, levelUpBaseline: null } : {}),
+        })),
       saveDraft: () => {
         const { draft, saved } = getState();
         const stamped = { ...draft, updatedAt: new Date().toISOString() };
         const exists = saved.some((c) => c.id === draft.id);
-        setState({ saved: exists ? saved.map((c) => (c.id === draft.id ? stamped : c)) : [stamped, ...saved], draft: stamped });
+        setState({
+          saved: exists ? saved.map((c) => (c.id === draft.id ? stamped : c)) : [stamped, ...saved],
+          draft: stamped,
+          levelUpSteps: null,
+          levelUpBaseline: null,
+        });
         return draft.id;
       },
-      editSaved: (id, step = 0) => {
+      editSaved: (id, step = 0, levelUp) => {
         const c = getState().saved.find((x) => x.id === id);
-        if (c) setState({ draft: structuredClone(c), step, view: 'creator' });
+        if (c) {
+          setState({
+            draft: structuredClone(c),
+            step,
+            view: 'creator',
+            levelUpSteps: levelUp?.steps.length ? levelUp.steps : null,
+            levelUpBaseline: levelUp ? structuredClone(levelUp.baseline) : null,
+          });
+        }
       },
       replaceSaved: (c) =>
         setState((s) => ({
@@ -95,7 +118,7 @@ export const useStore = create<State>()(
         const incoming = mode === 'copy' ? { ...c, id: uid() } : c;
         setState((s) => ({ saved: [incoming, ...s.saved.filter((x) => x.id !== incoming.id)] }));
       },
-      reset: () => setState({ draft: newCharacter(), step: 0 }),
+      reset: () => setState({ draft: newCharacter(), step: 0, levelUpSteps: null, levelUpBaseline: null }),
     }),
     {
       name: 'zemaiciai-1398-creator',

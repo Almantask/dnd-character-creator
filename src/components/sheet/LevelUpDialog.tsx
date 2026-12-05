@@ -4,22 +4,10 @@ import type { Character } from '../../data/types';
 import { derive } from '../../engine/calculator';
 import { applyLevelUp, levelUpPreview } from '../../engine/levelUp';
 import { useStore } from '../../store/characterStore';
-import { STEPS } from '../steps/registry';
+import { newRequirements } from '../steps/registry';
 import { Modal, useLabel } from '../ui';
 
 const fmt = (n: number) => (n >= 0 ? `+${n}` : `${n}`);
-
-/** What still needs picking after the level-up: new "missing" items per creator step. */
-function newRequirements(before: Character, after: Character) {
-  const db = derive(before);
-  const da = derive(after);
-  return STEPS.map((s, index) => {
-    if (!s.visible(after, da)) return null;
-    const old = new Set(s.visible(before, db) ? s.missing(before, db) : []);
-    const items = s.missing(after, da).filter((m) => !old.has(m));
-    return items.length ? { index, title: s.title, items } : null;
-  }).filter((x): x is { index: number; title: string; items: string[] } => x !== null);
-}
 
 export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolean; onClose: () => void }) {
   const replaceSaved = useStore((s) => s.replaceSaved);
@@ -86,12 +74,16 @@ export function LevelUpDialog({ c, open, onClose }: { c: Character; open: boolea
                     {t.items.map((m) => <li key={m}>{m}</li>)}
                   </ul>
                 </div>
-                <button type="button" className="btn btn-dark !text-sm" onClick={() => editSaved(c.id, t.index)}>
+                <button
+                  type="button"
+                  className="btn btn-dark !text-sm"
+                  onClick={() => editSaved(c.id, t.index, { steps: todo.map((x) => x.index), baseline: prev })}
+                >
                   Pasirinkti vedlyje →
                 </button>
               </div>
             ))}
-            <p className="text-xs text-bark">Pakeitę ką nors vedlyje, išsaugokite veikėją — tada lapas atsinaujins.</p>
+            <p className="text-xs text-bark">Vedlys parodys tik pasikeitusius žingsnius — pabaigę išsaugokite, ir lapas atsinaujins.</p>
           </div>
         )}
       </Modal>

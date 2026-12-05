@@ -31,13 +31,17 @@ interface Props {
   /** Running head on the right page, e.g. "Paruošti 3/5". */
   heading: ReactNode;
   emptyText: string;
+  /** Unlocked spell levels to split by (e.g. L1..Lmax for prepared spells). */
+  levelTabs?: { level: number; count: number }[];
+  activeLevel?: number | 'all';
+  onLevel?: (l: number | 'all') => void;
 }
 
 /**
  * Open-spellbook spell picker: leather cover, two parchment pages with six spell seals each,
  * school bookmarks on the fore-edge, dog-ear corners to turn pages and a description strip at the bottom.
  */
-export function Spellbook({ spells, selected, full, onToggle, school, onSchool, tabs, activeTab, onTab, heading, emptyText }: Props) {
+export function Spellbook({ spells, selected, full, onToggle, school, onSchool, tabs, activeTab, onTab, heading, emptyText, levelTabs, activeLevel = 'all', onLevel }: Props) {
   const lang = useStore((s) => s.lang);
   const wrapRef = useRef<HTMLDivElement>(null);
   const spreadRef = useRef<HTMLDivElement>(null);
@@ -115,6 +119,19 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
       </div>
 
       <div className="spellbook">
+        {levelTabs && levelTabs.length > 0 && onLevel && (
+          <div className="spellbook-levels" role="group" aria-label="Burtų lygiai">
+            <button type="button" className="spellbook-level-btn" aria-pressed={activeLevel === 'all'} onClick={() => onLevel('all')}>
+              Visi
+            </button>
+            {levelTabs.map((lt) => (
+              <button key={lt.level} type="button" className="spellbook-level-btn" aria-pressed={activeLevel === lt.level} onClick={() => onLevel(lt.level)}>
+                <span>L{lt.level}</span>
+                {lt.count > 0 && <span className="spellbook-level-count">{lt.count}</span>}
+              </button>
+            ))}
+          </div>
+        )}
         <div className="spellbook-marks" role="group" aria-label="Burtų mokykla">
           <button type="button" className="spellbook-mark" data-school="all" aria-pressed={school === 'all'} onClick={() => onSchool('all')} title={`Visos mokyklos (${spells.length})`}>
             <Icon name="book" size={18} />

@@ -32,6 +32,8 @@ import { averageDice, evalDice, formatDice, hasDice, type DicePool } from './dic
 export interface RollLine {
   label: string;
   value: string;
+  /** Exact dice expression to roll (e.g. "2d10" for "2d10 ugnies"), omitted for flat numbers/placeholders. */
+  roll?: string;
   note?: string;
 }
 
@@ -155,16 +157,20 @@ export function resolveAbility(
         attacked = true;
         if (arg === 'weapon') {
           const a = pickAttack(ctx);
+          const v = a ? `d20 ${fmt(a.bonus)}` : 'd20 + ginklo premija';
           yours.push(a
-            ? { label: `Ginklo ataka — ${a.name}`, value: `d20 ${fmt(a.bonus)}`, note: a.proficient ? 'prieš taikinio ŠK' : 'prieš taikinio ŠK; neįgudęs — be ĮP' }
-            : { label: 'Ginklo ataka', value: 'd20 + ginklo premija', note: 'paimkite ginklą į rankas, kad matytumėte tikslų skaičių' });
+            ? { label: `Ginklo ataka — ${a.name}`, value: v, roll: v, note: a.proficient ? 'prieš taikinio ŠK' : 'prieš taikinio ŠK; neįgudęs — be ĮP' }
+            : { label: 'Ginklo ataka', value: v, note: 'paimkite ginklą į rankas, kad matytumėte tikslų skaičių' });
         } else if (arg === 'unarmed') {
-          yours.push({ label: 'Smūgis be ginklo', value: `d20 ${fmt(ctx.d.pb + ctx.d.mods.str)}`, note: 'prieš taikinio ŠK' });
+          const v = `d20 ${fmt(ctx.d.pb + ctx.d.mods.str)}`;
+          yours.push({ label: 'Smūgis be ginklo', value: v, roll: v, note: 'prieš taikinio ŠK' });
         } else if (arg === 'martial') {
-          yours.push({ label: 'Kovos menų smūgis', value: `d20 ${fmt(ctx.d.pb + Math.max(ctx.d.mods.str, ctx.d.mods.dex))}`, note: 'prieš taikinio ŠK' });
+          const v = `d20 ${fmt(ctx.d.pb + Math.max(ctx.d.mods.str, ctx.d.mods.dex))}`;
+          yours.push({ label: 'Kovos menų smūgis', value: v, roll: v, note: 'prieš taikinio ŠK' });
         } else {
           const atk = spell ? ctx.d.pb + ctx.d.mods[spell] : ctx.d.pb;
-          yours.push({ label: 'Burto ataka', value: `d20 ${fmt(atk)}`, note: 'prieš taikinio ŠK' });
+          const v = `d20 ${fmt(atk)}`;
+          yours.push({ label: 'Burto ataka', value: v, roll: v, note: 'prieš taikinio ŠK' });
         }
         break;
       }
@@ -175,12 +181,17 @@ export function resolveAbility(
           const a = pickAttack(ctx);
           const p = a ? evalOr(a.damage) : undefined;
           const t = a ? DAMAGE_LT[a.type] ?? a.type : 'ginklo tipo';
-          yours.push(p ? { label, value: `${formatDice(p)} ${t}`, note: poolText(p).note } : { label, value: 'ginklo žala', note: 'paimkite ginklą į rankas' });
+          yours.push(p
+            ? { label, value: `${formatDice(p)} ${t}`, roll: hasDice(p) ? formatDice(p) : undefined, note: poolText(p).note }
+            : { label, value: 'ginklo žala', note: 'paimkite ginklą į rankas' });
           break;
         }
         const p = evalOr(arg);
         const t = DAMAGE_LT[type] ?? type;
-        if (p) yours.push({ label, value: `${poolText(p).value} ${t}`.trim(), note: poolText(p).note });
+        if (p) {
+          const pt = poolText(p);
+          yours.push({ label, value: `${pt.value} ${t}`.trim(), roll: hasDice(p) ? formatDice(p) : undefined, note: pt.note });
+        }
         break;
       }
       case 'heal':
@@ -191,12 +202,13 @@ export function resolveAbility(
         if (!p) break;
         const label = tail.join(':') || (kind === 'heal' ? 'Gydymas' : kind === 'thp' ? 'Laikinos gyvybės' : kind === 'bonus' ? 'Priedas' : 'Reikšmė');
         const t = poolText(p);
-        yours.push({ label, value: kind === 'bonus' ? `+${t.value}` : t.value, note: t.note });
+        yours.push({ label, value: kind === 'bonus' ? `+${t.value}` : t.value, roll: hasDice(p) ? formatDice(p) : undefined, note: t.note });
         break;
       }
       case 'check': {
         const c = checkFor(arg, ctx);
-        yours.push({ label: tail.join(':') || `${c.label} patikrinimas`, value: `d20 ${fmt(c.bonus)}` });
+        const v = `d20 ${fmt(c.bonus)}`;
+        yours.push({ label: tail.join(':') || `${c.label} patikrinimas`, value: v, roll: v });
         break;
       }
       case 'selfsave': {
@@ -205,14 +217,16 @@ export function resolveAbility(
           yours.push({ label: 'Jūsų gelbėjimosi metimai', value: 'd20 + atitinkama premija', note });
         } else {
           const s = ctx.d.saves[arg as Ability];
-          yours.push({ label: `Jūsų ${ABILITY_SHORT(arg as Ability)} gelbėjimasis`, value: `d20 ${fmt(s.bonus)}`, note });
+          const v = `d20 ${fmt(s.bonus)}`;
+          yours.push({ label: `Jūsų ${ABILITY_SHORT(arg as Ability)} gelbėjimasis`, value: v, roll: v, note });
         }
         break;
       }
       case 'contest': {
         const [mine, other = ''] = arg.split('/');
         const c = checkFor(mine, ctx);
-        yours.push({ label: `${c.label} patikrinimas`, value: `d20 ${fmt(c.bonus)}`, note: 'priešpriešinis patikrinimas' });
+        const v = `d20 ${fmt(c.bonus)}`;
+        yours.push({ label: `${c.label} patikrinimas`, value: v, roll: v, note: 'priešpriešinis patikrinimas' });
         theirs.push({ label: 'Taikinys priešinasi', value: other.split(',').map(checkName).join(' arba '), note: 'laimi didesnis rezultatas; lygiosios — nieko nepasikeičia' });
         break;
       }

@@ -172,7 +172,7 @@ function AttackTableRow({ attack, item, unarmedBonus }: { attack?: Attack; item?
         >
           {bonus}
         </button>
-        {attack?.damage ? (
+        {(attack?.damage ?? resolved?.yours[1]?.roll) ? (
           <button
             type="button"
             className="sheet-atk-cell sheet-roll-inline text-left"
@@ -180,7 +180,8 @@ function AttackTableRow({ attack, item, unarmedBonus }: { attack?: Attack; item?
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              dice?.rollExpr(name, attack.damage, 'Žala', dmgTypeLt);
+              const expr = attack?.damage ?? resolved?.yours[1]?.roll;
+              if (expr) dice?.rollExpr(name, expr, 'Žala', dmgTypeLt ?? resolved?.yours[1]?.note);
             }}
           >
             {dmgText}

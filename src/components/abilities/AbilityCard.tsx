@@ -48,7 +48,8 @@ function Rolls({ title, lines }: { title: string; lines: RollLine[] }) {
       <div className="af-label">{title}</div>
       <ul>
         {lines.map((l, i) => {
-          const canRoll = dice && l.value !== '—' && parseDiceString(l.value) !== null;
+          const expr = l.roll ?? (l.value !== '—' && parseDiceString(l.value) !== null ? l.value : undefined);
+          const canRoll = !!(dice && expr);
           return (
             <li key={i}>
               <span className="af-roll-label">{l.label}</span>
@@ -59,8 +60,8 @@ function Rolls({ title, lines }: { title: string; lines: RollLine[] }) {
                     <button
                       type="button"
                       className="af-roll-value sheet-roll-inline font-bold"
-                      title={`Ridenti ${l.value}`}
-                      onClick={() => dice.rollExpr(l.label, l.value, undefined, l.note)}
+                      title={`Ridenti ${expr}`}
+                      onClick={() => dice.rollExpr(l.label, expr, undefined, l.note)}
                     >
                       {l.value}
                     </button>

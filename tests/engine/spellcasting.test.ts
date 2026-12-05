@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { derive } from '../../src/engine/calculator';
-import { casterLevel, slotsFor, validateSpells } from '../../src/engine/spellcasting';
+import { casterLevel, preparedPool, slotsFor, validateSpells } from '../../src/engine/spellcasting';
 import { make } from '../helpers';
 
 const scores = { str: 8, dex: 14, con: 14, int: 15, wis: 15, cha: 15 };
@@ -79,5 +79,22 @@ describe('casting models', () => {
   it('racial spells activate a non-caster (High Elf cantrip)', () => {
     const d = derive(make({ raceId: 'elf', subraceId: 'high', classId: 'fighter' }));
     expect(d.castsSpells).toBe(true);
+  });
+
+  it('preparedPool returns spellbook spells for wizards and excludes always-prepared domain spells for clerics', () => {
+    const wiz = make({
+      classId: 'wizard', level: 1,
+      spellsByClass: { wizard: { cantrips: [], known: [], spellbook: ['shield', 'magicMissile'], prepared: [] } },
+    });
+    const wizPool = preparedPool(wiz, derive(wiz).casting!, derive(wiz).agg);
+    expect(wizPool.map((s) => s.id).sort()).toEqual(['magicMissile', 'shield']);
+
+    const cleric = make({ classId: 'cleric', level: 1, subclassByClass: { cleric: 'light' } });
+    const dc = derive(cleric);
+    const clericPool = preparedPool(cleric, dc.casting!, dc.agg);
+    expect(clericPool.length).toBeGreaterThan(0);
+    expect(clericPool.every((s) => s.level === 1)).toBe(true);
+    // Light domain always-prepared spells (burningHands, faerieFire) are excluded from the selectable pool
+    expect(clericPool.some((s) => s.id === 'burningHands')).toBe(false);
   });
 });

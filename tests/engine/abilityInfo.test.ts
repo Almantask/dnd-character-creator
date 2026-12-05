@@ -31,8 +31,8 @@ const wizard = (level: number) => {
 describe('resolveAbility', () => {
   it('fire bolt uses the spell attack and scales its dice with level', () => {
     const r = resolveAbility(SPELL_CARDS.fireBolt, wizard(5), { range: '120 ft' });
-    expect(r.yours[0]).toMatchObject({ label: 'Burto ataka', value: 'd20 +6' });
-    expect(r.yours[1].value).toBe('2d10 ugnies');
+    expect(r.yours[0]).toMatchObject({ label: 'Burto ataka', value: 'd20 +6', roll: 'd20 +6' });
+    expect(r.yours[1]).toMatchObject({ value: '2d10 ugnies', roll: '2d10' });
     expect(r.theirs[0].label).toBe('Taikinys nemeta');
     expect(r.range).toBe('120 ft');
   });

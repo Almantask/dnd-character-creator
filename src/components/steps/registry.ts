@@ -1,7 +1,7 @@
 import glossary from '../../data/glossary-lt.json';
 import { CLASS_BY_ID } from '../../data/classes';
 import type { Alignment, Character } from '../../data/types';
-import type { Derived } from '../../engine/calculator';
+import { derive, type Derived } from '../../engine/calculator';
 import { backgroundLabel, deityLabel } from '../../engine/character';
 import { findDuplicates } from '../../engine/proficiencies';
 import { validateSpells } from '../../engine/spellcasting';
@@ -81,3 +81,36 @@ export const STEPS: StepDef[] = [
   },
   { id: 'name', title: 'Vardas ir eksportas', short: 'Vardas', visible: () => true, missing: (c) => (c.name.trim() ? [] : ['Įrašykite vardą']), summary: (c) => c.name },
 ];
+
+/** What still needs picking after a change (e.g. level-up): new "missing" items per creator step. */
+export function newRequirements(before: Character, after: Character) {
+  const db = derive(before);
+  const da = derive(after);
+  return STEPS.map((s, index) => {
+    if (!s.visible(after, da)) return null;
+    const old = new Set(s.visible(before, db) ? s.missing(before, db) : []);
+    const items = s.missing(after, da).filter((m) => !old.has(m));
+    return items.length ? { index, title: s.title, items } : null;
+  }).filter((x): x is { index: number; title: string; items: string[] } => x !== null);
+}
+
+/**
+ * Step indices to traverse with Back/Next.
+ * During level-up, only steps that were flagged or gained new requirements are visited,
+ * so unchanged steps are skipped and the final required step offers Save directly.
+ */
+export function navigableSteps(
+  draft: Character,
+  d: Derived,
+  levelUpSteps: number[] | null,
+  levelUpBaseline: Character | null,
+): number[] {
+  const visible = STEPS.map((s, i) => ({ s, i })).filter(({ s }) => s.visible(draft, d)).map(({ i }) => i);
+  if (!levelUpSteps) return visible;
+  const keep = new Set(levelUpSteps);
+  if (levelUpBaseline) {
+    for (const req of newRequirements(levelUpBaseline, draft)) keep.add(req.index);
+  }
+  const filtered = visible.filter((i) => keep.has(i));
+  return filtered.length > 0 ? filtered : visible;
+}

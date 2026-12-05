@@ -77,7 +77,7 @@ export function InfoPopover({ title, children, label = 'Daugiau informacijos' }:
 }
 
 /** Native modal dialog (modern-web-guidance: dialog Rule 1). Opened with showModal(), closes on Esc / backdrop. */
-export function Modal({ open, onClose, title, children, footer }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode }) {
+export function Modal({ open, onClose, title, children, footer, wide }: { open: boolean; onClose: () => void; title: string; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
   const headingId = useId();
   useEffect(() => {
@@ -89,7 +89,7 @@ export function Modal({ open, onClose, title, children, footer }: { open: boolea
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={wide ? 'modal !w-[min(64rem,96vw)] !max-w-[min(64rem,96vw)] !max-h-[92dvh]' : 'modal'}
       aria-labelledby={headingId}
       onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}

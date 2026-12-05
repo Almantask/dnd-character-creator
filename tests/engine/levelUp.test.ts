@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { navigableSteps, newRequirements } from '../../src/components/steps/registry';
 import { derive } from '../../src/engine/calculator';
 import { applyLevelUp, canLevelUp, levelUpPreview } from '../../src/engine/levelUp';
 import { make } from '../helpers';
@@ -63,5 +64,44 @@ describe('applyLevelUp()', () => {
     expect(next.hpMode).toBe('average');
     expect(next.subclassByClass.fighter).toBe('champion');
     expect(applyLevelUp(c, { subclassId: 'nope' }).subclassByClass.fighter).toBeUndefined();
+  });
+});
+
+describe('level-up step navigation', () => {
+  it('returns all visible steps outside level-up mode', () => {
+    const c = make({ classId: 'fighter', level: 2 });
+    const d = derive(c);
+    expect(navigableSteps(c, d, null, null)).toEqual([0, 1, 2, 3, 4, 5, 7, 8, 9]);
+  });
+
+  it('restricts navigation to only the changed level-up steps', () => {
+    const before = make({
+      classId: 'wizard',
+      level: 3,
+      subclassByClass: { wizard: 'evocation' },
+      baseScores: scores,
+      spellsByClass: {
+        wizard: {
+          cantrips: ['fireBolt', 'mageHand', 'prestidigitation'],
+          known: [],
+          spellbook: ['shield', 'magicMissile', 'mageArmor', 'detectMagic', 'findFamiliar', 'sleep', 'mistyStep', 'web', 'holdPerson', 'mirrorImage'],
+          prepared: ['shield', 'magicMissile'],
+        },
+      },
+    });
+    const after = applyLevelUp(before);
+    const reqs = newRequirements(before, after).map((r) => r.index);
+    expect(reqs).toEqual([4, 6]);
+    expect(navigableSteps(after, derive(after), reqs, before)).toEqual([4, 6]);
+  });
+
+  it('adds newly unlocked steps dynamically (e.g. picking Eldritch Knight unlocks Spells)', () => {
+    const before = make({ classId: 'fighter', level: 2, baseScores: scores });
+    const after = applyLevelUp(before);
+    const reqs = newRequirements(before, after).map((r) => r.index);
+    expect(reqs).toEqual([1]);
+
+    const withSubclass = { ...after, subclassByClass: { fighter: 'eldritchKnight' } };
+    expect(navigableSteps(withSubclass, derive(withSubclass), reqs, before)).toEqual([1, 6]);
   });
 });

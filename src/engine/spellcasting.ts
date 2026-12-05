@@ -146,6 +146,17 @@ export function bonusSpells(agg: Aggregate) {
   return agg.spellGrants.flatMap((g) => g.spells.map((id) => ({ id, spell: SPELL_BY_ID[id], mode: g.mode, source: g.source, ability: g.ability })));
 }
 
+/** Leveled spells a prepared/spellbook caster may prepare (excludes always-prepared bonus spells). */
+export function preparedPool(c: Character, info: CastingInfo, agg: Aggregate): Spell[] {
+  const leveled = selectableSpells(info, 'leveled');
+  if (info.spellbookSize !== undefined) {
+    const book = new Set(c.spellsByClass[info.classId]?.spellbook ?? []);
+    return leveled.filter((s) => book.has(s.id));
+  }
+  const alwaysIds = new Set(bonusSpells(agg).filter((b) => b.mode === 'alwaysPrepared').map((b) => b.id));
+  return leveled.filter((s) => !alwaysIds.has(s.id));
+}
+
 /** Does this character cast spells at all (class, subclass, race or feat)? */
 export function hasSpells(c: Character, agg: Aggregate): boolean {
   return !!castingBlock(c) || agg.spellGrants.length > 0 || agg.pending.some((p) => p.effect.type === 'spellChoice');

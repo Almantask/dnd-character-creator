@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import glossary from '../../data/glossary-lt.json';
 import type { Spell, SpellSchool, SpellSelection } from '../../data/types';
-import { bonusSpells, selectableSpells, validateSpells } from '../../engine/spellcasting';
+import { bonusSpells, preparedPool, selectableSpells, validateSpells } from '../../engine/spellcasting';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { Counter, Icon, InfoPopover, Panel, StepHeading, useLabel } from '../ui';
@@ -38,20 +38,19 @@ export function Step7Spells() {
   const [time, setTime] = useState<'all' | 'A' | 'BA' | 'R'>('all');
 
   const bonus = bonusSpells(d.agg);
-  const alwaysIds = new Set(bonus.filter((b) => b.mode === 'alwaysPrepared').map((b) => b.id));
 
   const pool: Spell[] = useMemo(() => {
     if (!info || !activeTab) return [];
     if (activeTab === 'cantrips') return selectableSpells(info, 'cantrip');
-    const leveled = selectableSpells(info, 'leveled');
-    if (activeTab === 'prepared' && info.spellbookSize !== undefined) return leveled.filter((s) => sel.spellbook.includes(s.id));
-    if (activeTab === 'prepared') return leveled.filter((s) => !alwaysIds.has(s.id));
-    return leveled;
+    if (activeTab === 'prepared') return preparedPool(draft, info, d.agg);
+    return selectableSpells(info, 'leveled');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [info?.classId, info?.maxSpellLevel, activeTab, sel.spellbook.join()]);
 
+  const effectiveLevel = !info || activeTab === 'cantrips' || (typeof level === 'number' && level > info.maxSpellLevel) ? 'all' : level;
+
   const filtered = searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary])
-    .filter((s) => level === 'all' || s.level === level)
+    .filter((s) => effectiveLevel === 'all' || s.level === effectiveLevel)
     .filter((s) => flag === 'all' || (flag === 'conc' ? s.concentration : s.ritual))
     .filter((s) => time === 'all' || s.castingTime === time)
     .sort((a, b) => a.level - b.level || a.name.lt.localeCompare(b.name.lt, 'lt'));
@@ -78,8 +77,15 @@ export function Step7Spells() {
     update((c) => ({ spellsByClass: { ...c.spellsByClass, [info.classId]: next } }));
   };
 
-  const hasFilters = q !== '' || level !== 'all' || school !== 'all' || flag !== 'all' || time !== 'all';
+  const hasFilters = q !== '' || effectiveLevel !== 'all' || school !== 'all' || flag !== 'all' || time !== 'all';
   const clearFilters = () => { setQ(''); setLevel('all'); setSchool('all'); setFlag('all'); setTime('all'); };
+  const preparedSet = new Set(sel.prepared);
+  const levelTabs = activeTab === 'prepared' && info.maxSpellLevel > 0
+    ? Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((lvl) => ({
+        level: lvl,
+        count: pool.filter((s) => s.level === lvl && preparedSet.has(s.id)).length,
+      }))
+    : undefined;
 
   return (
     <div className="space-y-5">
@@ -117,7 +123,7 @@ export function Step7Spells() {
           )}
         </div>
         {activeTab !== 'cantrips' && (
-          <select className="field lg:!w-32" value={level} onChange={(e) => setLevel(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label="Burto lygis">
+          <select className="field lg:!w-32" value={effectiveLevel} onChange={(e) => setLevel(e.target.value === 'all' ? 'all' : Number(e.target.value))} aria-label="Burto lygis">
             <option value="all">Visi lygiai</option>
             {Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((l) => <option key={l} value={l}>{l} lygis</option>)}
           </select>
@@ -143,7 +149,10 @@ export function Step7Spells() {
         tabs={tabs}
         activeTab={activeTab!}
         onTab={(t) => setTab(t as Tab)}
-        heading={<>{tabs.find((t) => t.id === activeTab)?.label} <span className="num">{current.length}/{cap}</span></>}
+        levelTabs={levelTabs}
+        activeLevel={effectiveLevel}
+        onLevel={setLevel}
+        heading={<>{tabs.find((t) => t.id === activeTab)?.label}{typeof effectiveLevel === 'number' ? ` · L${effectiveLevel}` : ''} <span className="num">{current.length}/{cap}</span></>}
         emptyText={activeTab === 'prepared' && info.spellbookSize ? 'Pirmiausia įrašykite burtų į „Burtų knyga“ skirtuką.' : 'Nieko nerasta.'}
       />
 

@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { spellCard } from '../../data/abilities';
-import type { Ability, Character, Spell } from '../../data/types';
+import type { Ability, Character, Spell, SpellSchool, SpellSelection } from '../../data/types';
 import { fmt, type Derived } from '../../engine/calculator';
-import { bonusSpells, spellRows } from '../../engine/spellcasting';
+import { searchBy } from '../../engine/search';
+import { bonusSpells, preparedPool, spellRows, type CastingInfo } from '../../engine/spellcasting';
+import { useStore } from '../../store/characterStore';
 import { AbilityRow } from '../abilities/AbilityCard';
-import { Icon, SCHOOL_ICON, abilityLabel, useLabel } from '../ui';
+import { Spellbook } from '../spells/Spellbook';
+import { Counter, Icon, Modal, SCHOOL_ICON, abilityLabel, useLabel } from '../ui';
 import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
 import { CORE_HELP } from './statHelp';
 import { useDiceRoll } from './DiceRollLog';
@@ -30,6 +33,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
   const dice = useDiceRoll();
   const [spentSlots, setSpentSlots] = useState<Record<number, number>>({});
   const [spentPact, setSpentPact] = useState(0);
+  const [editPreparedOpen, setEditPreparedOpen] = useState(false);
 
   const toggleCount = (current: number, index: number) => (index + 1 === current ? index : index + 1);
 
@@ -55,6 +59,8 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
 
   const casting = d.casting;
   const pact = casting?.pact;
+  const canEditPrepared = !!(casting && casting.prepared !== undefined && casting.maxSpellLevel > 0);
+  const preparedCount = casting ? (c.spellsByClass[casting.classId]?.prepared.length ?? 0) : 0;
 
   const slotsForLevel = (lvl: number): number => {
     if (lvl === 0) return 0;
@@ -83,6 +89,15 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
             <div className="sheet-meta-lbl">
               Burtų klasė {casting ? `· ${MODEL_LT[casting.sc.model] ?? ''}` : ''}
             </div>
+            {canEditPrepared && (
+              <button
+                type="button"
+                className="btn btn-dark !min-h-[1.9rem] !py-1 !px-2.5 !text-xs sheet-no-print mt-2"
+                onClick={() => setEditPreparedOpen(true)}
+              >
+                Keisti paruoštus ({preparedCount}/{casting!.prepared})
+              </button>
+            )}
           </div>
         </div>
 
@@ -240,6 +255,121 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
           );
         })}
       </div>
+
+      {canEditPrepared && casting && editPreparedOpen && (
+        <PreparedSpellsModal
+          c={c}
+          d={d}
+          casting={casting}
+          open
+          onClose={() => setEditPreparedOpen(false)}
+        />
+      )}
     </article>
+  );
+}
+
+const EMPTY_SEL: SpellSelection = { cantrips: [], known: [], spellbook: [], prepared: [] };
+
+function PreparedSpellsModal({ c, d, casting, open, onClose }: {
+  c: Character;
+  d: Derived;
+  casting: CastingInfo;
+  open: boolean;
+  onClose: () => void;
+}) {
+  const replaceSaved = useStore((s) => s.replaceSaved);
+  const sel = c.spellsByClass[casting.classId] ?? EMPTY_SEL;
+  const [draftPrepared, setDraftPrepared] = useState<string[]>(sel.prepared);
+  const [q, setQ] = useState('');
+  const [level, setLevel] = useState<number | 'all'>('all');
+  const [school, setSchool] = useState<SpellSchool | 'all'>('all');
+
+  const pool = useMemo(() => preparedPool(c, casting, d.agg), [c, casting, d.agg]);
+  const cap = casting.prepared ?? 0;
+  const effectiveLevel = typeof level === 'number' && level > casting.maxSpellLevel ? 'all' : level;
+
+  const filtered = useMemo(
+    () =>
+      searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary])
+        .filter((s) => effectiveLevel === 'all' || s.level === effectiveLevel)
+        .sort((a, b) => a.level - b.level || a.name.lt.localeCompare(b.name.lt, 'lt')),
+    [pool, q, effectiveLevel],
+  );
+
+  const selectedSet = new Set(draftPrepared);
+  const levelTabs = Array.from({ length: casting.maxSpellLevel }, (_, i) => i + 1).map((lvl) => ({
+    level: lvl,
+    count: pool.filter((s) => s.level === lvl && selectedSet.has(s.id)).length,
+  }));
+
+  const toggle = (id: string) => {
+    const on = draftPrepared.includes(id);
+    if (!on && draftPrepared.length >= cap) return;
+    setDraftPrepared(on ? draftPrepared.filter((x) => x !== id) : [...draftPrepared, id]);
+  };
+
+  const save = () => {
+    const nextSel: SpellSelection = { ...sel, prepared: draftPrepared };
+    replaceSaved({
+      ...c,
+      spellsByClass: { ...c.spellsByClass, [casting.classId]: nextSel },
+      updatedAt: new Date().toISOString(),
+    });
+    onClose();
+  };
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      wide
+      title={`Paruošti burtai · ${casting.label}`}
+      footer={
+        <>
+          <button type="button" className="btn btn-ghost" onClick={onClose}>Atšaukti</button>
+          <button type="button" className="btn btn-primary" onClick={save}>Išsaugoti</button>
+        </>
+      }
+    >
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Counter have={draftPrepared.length} need={cap} label="Paruošti" />
+          <div className="search-wrap flex-1 min-w-[12rem] max-w-sm">
+            <Icon name="search" size={16} className="search-icon" />
+            <input
+              type="search"
+              className="field"
+              placeholder="Ieškoti burto (LT / EN)…"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              aria-label="Ieškoti burto"
+            />
+            {q && (
+              <button type="button" className="search-clear" aria-label="Išvalyti paiešką" onClick={() => setQ('')}>
+                <Icon name="close" size={14} />
+              </button>
+            )}
+          </div>
+        </div>
+
+        <Spellbook
+          spells={filtered}
+          selected={draftPrepared}
+          full={draftPrepared.length >= cap}
+          onToggle={toggle}
+          school={school}
+          onSchool={setSchool}
+          tabs={[{ id: 'prepared', label: 'Paruošti', have: draftPrepared.length, need: cap }]}
+          activeTab="prepared"
+          onTab={() => {}}
+          levelTabs={levelTabs}
+          activeLevel={effectiveLevel}
+          onLevel={setLevel}
+          heading={<>Paruošti{typeof effectiveLevel === 'number' ? ` · L${effectiveLevel}` : ''} <span className="num">{draftPrepared.length}/{cap}</span></>}
+          emptyText={casting.spellbookSize ? 'Burtų knygoje nėra burtų.' : 'Nieko nerasta.'}
+        />
+      </div>
+    </Modal>
   );
 }
