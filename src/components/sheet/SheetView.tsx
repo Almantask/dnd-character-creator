@@ -53,7 +53,7 @@ function SheetViewInner({ c, d }: { c: Character; d: Derived }) {
       <StatTipProvider>
         <DiceRollProvider hp={{ heal: play.heal, tempHp: play.tempHp, damage: play.damage }}>
           <div className="space-y-4">
-        {/* ---------- HUD Toolbar (hidden when printing) ---------- */}
+        {/* ---------- HUD Toolbar ---------- */}
         <HudPanel as="div" className="sheet-toolbar">
           <div className="sheet-toolbar-row">
             <button type="button" className={`${small} btn-hud`} onClick={() => setView('gallery')}>
@@ -81,9 +81,6 @@ function SheetViewInner({ c, d }: { c: Character; d: Derived }) {
                 {t('Redaguoti', 'Edit')}
               </button>
               <PdfExportButton c={c} className={`${small} btn-dark`} label={`⬇ PDF`} secretsToggle />
-              <button type="button" className={`${small} btn-hud`} onClick={() => window.print()}>
-                {t('Spausdinti', 'Print')}
-              </button>
             </div>
           </div>
         </HudPanel>
