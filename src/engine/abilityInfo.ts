@@ -234,7 +234,7 @@ export function resolveAbility(
           const p = a ? evalOr(a.damage) : undefined;
           const ty = a ? damageName(a.type) : damageName('weapon');
           yours.push(p
-            ? { label, value: `${formatDice(p)} ${ty}`, roll: hasDice(p) ? formatDice(p) : undefined, note: poolText(p).note }
+            ? { label, value: `${formatDice(p)} ${ty}`, roll: formatDice(p), note: poolText(p).note }
             : { label, value: t('ginklo žala', 'weapon damage'), note: t('paimkite ginklą į rankas', 'equip a weapon') });
           break;
         }
@@ -243,7 +243,8 @@ export function resolveAbility(
         if (p) {
           const pt = poolText(p);
           pools.push({ idx: yours.length, pool: p, suffix: ty });
-          yours.push({ label, value: `${pt.value} ${ty}`.trim(), roll: hasDice(p) ? formatDice(p) : undefined, note: pt.note });
+          // Flat damage (an unarmed strike's 1) is rollable too, so it lands in the roll log.
+          yours.push({ label, value: `${pt.value} ${ty}`.trim(), roll: formatDice(p), note: pt.note });
         }
         break;
       }
@@ -328,7 +329,7 @@ export function resolveAbility(
           yours[lp.idx] = {
             ...line,
             value: `${pt.value} ${lp.suffix}`.trim(),
-            roll: hasDice(merged) ? formatDice(merged) : undefined,
+            roll: hasDice(merged) || line.roll ? formatDice(merged) : undefined,
             note: [pt.note, t(`${ctx.castLevel} lygio lizdu`, `at slot level ${ctx.castLevel}`)].filter(Boolean).join(' · '),
           };
         }

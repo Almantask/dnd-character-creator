@@ -52,7 +52,8 @@ function Rolls({ title, lines }: { title: string; lines: RollLine[] }) {
       <div className="af-label">{title}</div>
       <ul>
         {lines.map((l, i) => {
-          const expr = l.roll ?? (l.value !== '—' && parseDiceString(l.value) !== null ? l.value : undefined);
+          // Plain numbers (DC 13, 1 beam) are values, not rolls: only dice strings become roll buttons.
+          const expr = l.roll ?? (l.value !== '—' && /\dd\d/.test(l.value) && parseDiceString(l.value) !== null ? l.value : undefined);
           const canRoll = !!(dice && expr);
           return (
             <li key={i}>

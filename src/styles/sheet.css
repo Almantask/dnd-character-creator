@@ -7,8 +7,8 @@
   .sheet-toolbar {
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    padding: 0.7rem 0.9rem;
+    gap: 0.4rem;
+    padding: 0.45rem 0.6rem;
   }
 
   .sheet-toolbar-row {
@@ -16,12 +16,13 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.65rem;
+    gap: 0.4rem;
   }
 
-  .sheet-page-tabs {
+  .sheet-toolbar-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.35rem;
   }
 
@@ -280,10 +281,10 @@
     background: var(--sh-well-bg);
     border: 1.5px solid var(--sh-border);
     border-radius: calc(var(--sh-radius) + 2px);
-    padding: 0.6rem;
+    padding: 0.45rem;
     display: flex;
     flex-direction: column;
-    gap: 0.55rem;
+    gap: 0.35rem;
     box-shadow: inset 0 1px 4px rgb(0 0 0 / 0.12);
   }
 
@@ -328,7 +329,7 @@
     text-align: center;
     line-height: 1.15;
     margin-top: auto;
-    padding-top: 0.35rem;
+    padding-top: 0.25rem;
   }
 
   .sheet-sublabel {
@@ -598,7 +599,7 @@
   .sheet-combat-trio {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
+    gap: 0.35rem;
     align-items: stretch;
   }
 
@@ -608,8 +609,8 @@
     display: grid;
     place-items: center;
     width: 100%;
-    min-height: 5.8rem;
-    padding: 0.7rem 0.9rem 1.15rem;
+    min-height: 4.6rem;
+    padding: 0.5rem 0.8rem 0.9rem;
   }
 
   .sheet-ac-svg {
@@ -647,7 +648,7 @@
     background: var(--sh-card-bg);
     border: 1.5px solid var(--sh-border);
     border-radius: var(--sh-radius);
-    padding: 0.5rem 0.35rem 0.42rem;
+    padding: 0.3rem 0.3rem 0.28rem;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -664,25 +665,27 @@
 
   .sheet-combat-num {
     font-family: var(--font-display);
-    font-size: 1.6rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    line-height: 1.08;
+    line-height: 1.05;
     color: var(--sh-ink);
   }
 
   /* Hit Points stack */
   .sheet-hp-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 0.35rem;
   }
 
   .sheet-hp-box {
     background: var(--sh-card-bg);
     border: 1.5px solid var(--sh-border);
     border-radius: var(--sh-radius);
-    padding: 0.48rem 0.65rem;
+    padding: 0.3rem 0.5rem;
     box-shadow: var(--sh-box-shadow);
+    display: flex;
+    flex-direction: column;
   }
 
   .sheet-hp-max-row {
@@ -691,9 +694,9 @@
     justify-content: space-between;
     gap: 0.4rem;
     font-family: var(--font-ui);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     color: var(--sh-muted);
-    padding-bottom: 0.28rem;
+    padding-bottom: 0.18rem;
     border-bottom: 1px solid var(--sh-border-soft);
   }
 
@@ -701,13 +704,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.65rem;
-    padding: 0.38rem 0 0.1rem;
+    gap: 0.4rem;
+    padding: 0.2rem 0 0;
   }
 
   .sheet-step-btn {
-    width: 1.78rem;
-    height: 1.78rem;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: var(--sh-radius);
     border: 1.5px solid var(--sh-border);
     background: var(--sh-badge-bg);
@@ -747,9 +750,9 @@
 
   .sheet-hp-current {
     font-family: var(--font-display);
-    font-size: 1.85rem;
+    font-size: 1.55rem;
     font-weight: 700;
-    width: 3.6rem;
+    width: 3.2rem;
     text-align: center;
     line-height: 1;
     color: var(--sh-ink);
@@ -757,9 +760,9 @@
 
   .sheet-hp-temp-val {
     font-family: var(--font-display);
-    font-size: 1.28rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    width: 3rem;
+    width: 2.6rem;
     text-align: center;
     line-height: 1;
     color: var(--sh-ink);
@@ -773,18 +776,31 @@
   .sheet-vital-pair {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem;
+    gap: 0.35rem;
   }
 
-  .sheet-death-row {
-    display: flex;
+  .sheet-death-grid {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.3rem;
+    gap: 0.3rem 0.5rem;
+    margin: auto 0;
     font-family: var(--font-ui);
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 600;
     color: var(--sh-muted);
+  }
+
+  .sheet-death-grid .sheet-pip-group {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+  }
+
+  .sheet-pip.is-dot {
+    width: 0.62rem;
+    height: 0.62rem;
+    border-width: 1.25px;
   }
 
   .sheet-pip-group {
@@ -795,8 +811,8 @@
   }
 
   .sheet-pip {
-    width: 0.95rem;
-    height: 0.95rem;
+    width: 0.8rem;
+    height: 0.8rem;
     border-radius: 999px;
     border: 1.5px solid var(--sh-border);
     background: var(--sh-page-bg);
@@ -844,7 +860,7 @@
 
   .sheet-atk-row {
     border-bottom: 1px dashed var(--sh-border-soft);
-    padding: 0.2rem 0;
+    padding: 0.05rem 0;
   }
 
   .sheet-atk-row > summary {
@@ -854,7 +870,7 @@
     grid-template-columns: minmax(0, 1.5fr) 3.1rem minmax(0, 1.05fr);
     gap: 0.3rem;
     align-items: center;
-    padding: 0.2rem 0.25rem;
+    padding: 0.15rem 0.25rem;
     border-radius: 4px;
     font-size: 0.85rem;
   }
@@ -1502,15 +1518,17 @@
     gap: 0.3rem;
   }
   .sheet-hp-delta-input {
-    flex: 1 1 4rem;
-    min-width: 4rem;
-    min-height: 2.25rem;
+    flex: 1 1 3.5rem;
+    min-width: 3.5rem;
+    min-height: 1.9rem;
+    padding-top: 0.15rem;
+    padding-bottom: 0.15rem;
     text-align: center;
     font-weight: 700;
   }
   .sheet-hp-delta-btn {
-    min-height: 2.25rem !important;
-    padding: 0.2rem 0.55rem !important;
+    min-height: 1.9rem !important;
+    padding: 0.1rem 0.5rem !important;
     font-size: 0.78rem !important;
   }
 
@@ -1518,7 +1536,7 @@
   .sheet-rest-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   /* ---------- Touch screens: tap targets of at least ~40px ---------- */
@@ -1531,6 +1549,10 @@
     .sheet-pip {
       width: 1.6rem;
       height: 1.6rem;
+    }
+    .sheet-pip.is-dot {
+      width: 1.35rem;
+      height: 1.35rem;
     }
     .sheet-pip-group {
       gap: 0.45rem;

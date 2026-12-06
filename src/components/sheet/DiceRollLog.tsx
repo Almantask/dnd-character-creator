@@ -96,7 +96,8 @@ export function parseDiceString(raw: string): ParsedDice | null {
     }
   }
 
-  if (matchedLen !== cleaned.length || terms.length === 0) return null;
+  // Flat damage ("1" for an unarmed strike) is still a valid roll, just with no dice.
+  if (matchedLen !== cleaned.length || matchedLen === 0) return null;
   return { terms, flat };
 }
 
@@ -166,8 +167,8 @@ export function DiceRollProvider({ children, hp }: { children: ReactNode; hp?: H
       }
     }
 
-    const formula = `${formulaParts.join('')}${fmtMod(parsed.flat)}`;
-    const breakdown = `${breakdownParts.join('')}${fmtMod(parsed.flat)}`;
+    const formula = formulaParts.length ? `${formulaParts.join('')}${fmtMod(parsed.flat)}` : String(parsed.flat);
+    const breakdown = breakdownParts.length ? `${breakdownParts.join('')}${fmtMod(parsed.flat)}` : String(parsed.flat);
     pushEntry({ label, category, formula, breakdown, total, nat, note, apply: opts?.apply });
     return total;
   }, [pushEntry]);

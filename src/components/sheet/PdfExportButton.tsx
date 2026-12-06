@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { Character } from '../../data/types';
 import { downloadCharacterPdf, pdfFileName } from '../../engine/pdfActions';
-import { downloadBlob, exportEnvelope } from '../../engine/importExport';
 import { t } from '../../i18n';
 
 /** Fills the official 5e sheet and downloads it; the PDF also carries the data for re-import. */
@@ -46,22 +45,5 @@ export function PdfExportButton({ c, className = 'btn btn-dark', label = `⬇ ${
       )}
       {error && <span role="alert" className="text-sm text-crimson">{t('PDF nepavyko', 'PDF failed')}: {error}</span>}
     </span>
-  );
-}
-
-/** Plain JSON backup (re-importable from the gallery), for players who want a file besides the PDF. */
-export function JsonBackupButton({ c, className = 'btn btn-hud' }: { c: Character; className?: string }) {
-  return (
-    <button
-      type="button"
-      className={className}
-      title={t('Atsarginė veikėjo kopija JSON formatu (galima importuoti)', 'Character backup as JSON (can be imported)')}
-      onClick={() => {
-        const backup = { ...c, story: { ...c.story, secrets: '' } };
-        downloadBlob(pdfFileName(c).replace(/\.pdf$/, '.json'), new Blob([JSON.stringify(exportEnvelope(backup), null, 2)], { type: 'application/json' }));
-      }}
-    >
-      {t('JSON kopija', 'JSON backup')}
-    </button>
   );
 }

@@ -671,20 +671,20 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             {/* Hit Dice & Death Saves */}
             <div className="sheet-vital-pair">
               <div
-                className="sheet-box !p-2"
+                className="sheet-box !p-1.5"
                 {...tip({
                   ...CORE_HELP.hitDice,
                   detail: t(`Vienas kauliukas atkuria: 1d${hd} ${fmt(d.mods.con)} GT (liko ${c.level - usedHd} iš ${c.level})`, `One die restores 1d${hd} ${fmt(d.mods.con)} HP (${c.level - usedHd} of ${c.level} left)`),
                 })}
               >
-                <div className="ui text-[0.68rem] sheet-muted flex justify-between pb-1 mb-1.5" style={{ borderBottom: '1px solid var(--sh-border-soft)' }}>
+                <div className="ui text-[0.66rem] sheet-muted flex justify-between pb-0.5 mb-1" style={{ borderBottom: '1px solid var(--sh-border-soft)' }}>
                   <span>{t('Iš viso', 'Total')}</span>
                   <b className="num" style={{ color: 'var(--sh-ink)' }}>{c.level}d{hd}</b>
                 </div>
                 <div className="flex flex-col items-center justify-center flex-1 gap-1">
                   <button
                     type="button"
-                    className="display text-lg font-bold num inline-flex items-center gap-1.5 sheet-roll-inline"
+                    className="display text-base font-bold num inline-flex items-center gap-1.5 sheet-roll-inline"
                     title={t('Panaudoti gyvybės kauliuką: mesti 1d + IŠT ir pridėti prie GT', 'Spend a hit die: roll 1d + CON and add it to HP')}
                     disabled={usedHd >= c.level}
                     onClick={() => {
@@ -716,39 +716,35 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 <div className="sheet-caption">{t('Gyvybės kauliukai', 'Hit dice')}</div>
               </div>
 
-              <div className="sheet-box !p-2" {...tip(CORE_HELP.deathSaves)}>
-                <div className="space-y-1.5 my-auto">
-                  <div className="sheet-death-row">
-                    <span>{t('Sėkmės', 'Successes')}</span>
-                    <div className="sheet-pip-group" role="group" aria-label={t('Mirties metimų sėkmės', 'Death save successes')}>
-                      {[0, 1, 2].map((i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          className="sheet-pip"
-                          data-tone="success"
-                          aria-pressed={i < deathSucc}
-                          aria-label={`${t('Sėkmė', 'Success')} ${i + 1}`}
-                          onClick={() => play.set({ deathSucc: toggleCount(deathSucc, i) })}
-                        />
-                      ))}
-                    </div>
+              <div className="sheet-box !p-1.5 flex flex-col" {...tip(CORE_HELP.deathSaves)}>
+                <div className="sheet-death-grid">
+                  <span>{t('Sėkmės', 'Successes')}</span>
+                  <div className="sheet-pip-group" role="group" aria-label={t('Mirties metimų sėkmės', 'Death save successes')}>
+                    {[0, 1, 2].map((i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        className="sheet-pip is-dot"
+                        data-tone="success"
+                        aria-pressed={i < deathSucc}
+                        aria-label={`${t('Sėkmė', 'Success')} ${i + 1}`}
+                        onClick={() => play.set({ deathSucc: toggleCount(deathSucc, i) })}
+                      />
+                    ))}
                   </div>
-                  <div className="sheet-death-row">
-                    <span>{t('Nesėkmės', 'Failures')}</span>
-                    <div className="sheet-pip-group" role="group" aria-label={t('Mirties metimų nesėkmės', 'Death save failures')}>
-                      {[0, 1, 2].map((i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          className="sheet-pip"
-                          data-tone="fail"
-                          aria-pressed={i < deathFail}
-                          aria-label={`${t('Nesėkmė', 'Failure')} ${i + 1}`}
-                          onClick={() => play.set({ deathFail: toggleCount(deathFail, i) })}
-                        />
-                      ))}
-                    </div>
+                  <span>{t('Nesėkmės', 'Failures')}</span>
+                  <div className="sheet-pip-group" role="group" aria-label={t('Mirties metimų nesėkmės', 'Death save failures')}>
+                    {[0, 1, 2].map((i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        className="sheet-pip is-dot"
+                        data-tone="fail"
+                        aria-pressed={i < deathFail}
+                        aria-label={`${t('Nesėkmė', 'Failure')} ${i + 1}`}
+                        onClick={() => play.set({ deathFail: toggleCount(deathFail, i) })}
+                      />
+                    ))}
                   </div>
                 </div>
                 <button
