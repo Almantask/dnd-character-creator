@@ -36,11 +36,16 @@ Skill Versatility|passive|Tu pats||||Įgudimas dviem pasirinktais įgūdžiais.|
 Relentless Endurance|def|Tu pats||||Nukritus iki 0 gyvybių (ne iškart mirštant) lieki su 1; kartą per ilgą poilsį.|Kritęs vėl atsistoji, šluostydamas kraują nuo burnos.
 Savage Attacks|dmg|Kritiškai pataikytas|Ginklo||val:1:Papildomas ginklo žalos kauliukas kritiniam|Kritinio smūgio metu dar vienas ginklo žalos kauliukas.|Kirtis toks žiaurus, kad net sąjungininkai susiraukia.
 Hellish Resistance|def|Tu pats||||Atsparumas ugnies žalai.|Liepsnos tik apšildo tavo odą.
-Infernal Legacy|dmg,util|1 padaras|18 m (60 pėdų)||dc:8+pb+cha; dmg:2d10:fire:Hellish Rebuke (nuo 3 lygio); save:dex:half|Thaumaturgy; nuo 3 lygio Hellish Rebuke, nuo 5 lygio Darkness (kartą per ilgą poilsį).|Akys sužiba žarijomis, o skriaudėją apgaubia pragaro liepsna.
+Infernal Legacy|dmg,util|1 padaras|18 m (60 pėdų)||dc:8+pb+cha; dmg:3d10:fire:Pragariškas atkirtis (nuo 3 lygio); save:dex:half|Stebuklai; nuo 3 lygio Pragariškas atkirtis (2 lygio), nuo 5 lygio Tamsa (kartą per ilgą poilsį).|Akys sužiba žarijomis, o skriaudėją apgaubia pragaro liepsna.
 Stone's Endurance|def|Tu pats|||val:1d12+con:Sumažinta žala|Reakcija sumažina gautą žalą; kartą per trumpą ar ilgą poilsį.|Smūgis atsimuša lyg į uolą.
 Powerful Build|passive|Tu pats||||Nešant, stumiant ir keliant laikomas vienu dydžiu didesniu.|Pakeli vežimą, kurio nepajudina du arkliai.
 Mountain Born|def|Tu pats||||Atsparumas šalčiui; aukštis tau nekenkia.|Kalnų šaltis tau — kaip pavasario vėjas.
 Firbolg Magic|util|Tu pats||||Detect Magic ir Disguise Self kartą per trumpą poilsį (IŠM).|Paliečiai medį, ir magija aplink sušvinta.
 Hidden Step|util|Tu pats||||Papildomu veiksmu tampi nematomas iki kito ėjimo pradžios ar kol atakuoji; kartą per trumpą poilsį.|Žengi žingsnį — ir ištirpsti ore kaip rūkas.
 Speech of Beast and Leaf|social|Žvėrys ir augalai|||contest:persuasion/insight|Žvėrys ir augalai supranta, ką nori pasakyti; pranašumas CHA patikrinimams juos įtikinant.|Ąžuolas sušnara atsakydamas, o kiškis klausosi pastatęs ausis.
+Skill|passive|Tu pats||||=|Ką kiti mokosi metus, tau sekasi iš prigimties.
+Feat|passive|Tu pats||||=|Ypatingas talentas, išskiriantis tave iš minios.
+Keen Senses|sense|Tu pats||||=|Girdi lapo šlamesį ir matai judesį tolimame krūme.
+Elf Weapon Training|passive|Tu pats||||=|Kardas ir lankas tavo rankose — tarsi šeimos paveldas.
+Extra Language|social|Tu pats||||=|Dar viena kalba — dar vienos durys į svetimą pasaulį.
 `);

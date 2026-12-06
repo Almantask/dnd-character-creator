@@ -13,7 +13,7 @@ bladeWard|Ašmenų sergėjimas|Blade Ward|0|abj|A|Tu pats|V,S|1 raundas|-|bskw|P
 chillTouch|Šalta ranka|Chill Touch|0|nec|A|120 pėd.|V,S|1 raundas|-|skw|PHB|1d8 nekrozinė žala; taikinys negali gydytis.
 dancingLights|Klajojančios šviesos|Dancing Lights|0|evo|A|120 pėd.|V,S,M|1 min|c|bswa|PHB|Iki keturių sklandančių šviesų.
 druidcraft|Žynio menas|Druidcraft|0|trs|A|30 pėd.|V,S|Akimirka|-|d|PHB|Smulkūs gamtos stebuklai: orai, žiedai, kvapai.
-eldritchBlast|Mistinis spindulys|Eldritch Blast|0|evo|A|120 pėd.|V,S|Akimirka|-|k|PHB|1d10 jėgos žala; daugiau spindulių su lygiu.
+eldritchBlast|Mistinis spindulys|Eldritch Blast|0|evo|A|120 pėd.|V,S|Akimirka|-|k|PHB|1d10 magiškos jėgos žala; daugiau spindulių su lygiu.
 fireBolt|Ugnies strėlė|Fire Bolt|0|evo|A|120 pėd.|V,S|Akimirka|-|swa|PHB|1d10 ugnies žala; uždega daiktus.
 friends|Draugai|Friends|0|enc|A|Tu pats|S,M|1 min|c|bskw|PHB|Pranašumas CHA patikrinimams prieš vieną padarą.
 guidance|Vedimas|Guidance|0|div|A|Prisilietimas|V,S|1 min|c|cda|PHB|+1d4 vienam savybės patikrinimui.
@@ -36,7 +36,7 @@ thornWhip|Erškėčių botagas|Thorn Whip|0|trs|A|30 pėd.|V,S,M|Akimirka|-|da|P
 trueStrike|Tikras smūgis|True Strike|0|div|A|30 pėd.|S|1 raundas|c|bskw|PHB|Pranašumas kitai atakai prieš taikinį.
 viciousMockery|Įžeidi pašaipa|Vicious Mockery|0|enc|A|60 pėd.|V|Akimirka|-|b|PHB|1d4 psichinė žala ir nepalankumas atakai.
 tollTheDead|Mirties varpas|Toll the Dead|0|nec|A|60 pėd.|V,S,M|Akimirka|-|ckw|XGtE|1d8 arba 1d12 nekrozinė žala sužeistam.
-wordOfRadiance|Spindinčiai žodis|Word of Radiance|0|evo|A|5 pėd.|V,M|Akimirka|-|c|XGtE|1d6 spinduliavimo žala aplinkiniams priešams.
+wordOfRadiance|Spindesio žodis|Word of Radiance|0|evo|A|5 pėd.|V,M|Akimirka|-|c|XGtE|1d6 spinduliavimo žala aplinkiniams priešams.
 frostbite|Nušalimas|Frostbite|0|evo|A|60 pėd.|V,S|Akimirka|-|dskwa|XGtE|1d6 šalčio žala ir nepalankumas ginklo atakai.
 magicStone|Magiški akmenys|Magic Stone|0|trs|BA|Prisilietimas|V,S|1 min|-|dka|XGtE|Trys akmenukai, 1d6 + burtų modifikatorius.
 thunderclap|Griaustinio plojimas|Thunderclap|0|evo|A|5 pėd.|S|Akimirka|-|bdskwa|XGtE|1d6 griaustinio žala visiems aplink.
@@ -46,7 +46,7 @@ alarm|Sargybos ženklas|Alarm|1|abj|min|30 pėd.|V,S,M|8 val|r|rwa|PHB|Įspėja 
 animalFriendship|Draugystė su žvėrimi|Animal Friendship|1|enc|A|30 pėd.|V,S,M|24 val|-|bdr|PHB|Žvėris tampa draugiškas.
 armorOfAgathys|Agatio šarvai|Armor of Agathys|1|abj|A|Tu pats|V,S,M|1 val|-|k|PHB|5 laikinų gyvybių ir 5 šalčio žala puolančiam.
 armsOfHadar|Hadaro rankos|Arms of Hadar|1|con|A|Tu pats (10 pėd.)|V,S|Akimirka|-|k|PHB|2d6 nekrozinė žala aplink, priešai netenka reakcijų.
-bane|Prakeiksmas|Bane|1|enc|A|30 pėd.|V,S,M|1 min|c|bc|PHB|Iki trijų taikinių −1d4 atakoms ir gelbėjimuisi.
+bane|Pražūtis|Bane|1|enc|A|30 pėd.|V,S,M|1 min|c|bc|PHB|Iki trijų taikinių −1d4 atakoms ir gelbėjimuisi.
 bless|Palaima|Bless|1|enc|A|30 pėd.|V,S,M|1 min|c|cp|PHB|Iki trijų sąjungininkų +1d4 atakoms ir gelbėjimuisi.
 burningHands|Degančios rankos|Burning Hands|1|evo|A|Tu pats (15 pėd. kūgis)|V,S|Akimirka|-|sw|PHB|3d6 ugnies žala kūgyje.
 charmPerson|Apžavėti žmogų|Charm Person|1|enc|A|30 pėd.|V,S|1 val|-|bdskw|PHB|Humanoidas tampa draugiškas.
@@ -65,7 +65,7 @@ dissonantWhispers|Disonanso šnabždesiai|Dissonant Whispers|1|enc|A|60 pėd.|V|
 divineFavor|Dievų malonė|Divine Favor|1|evo|BA|Tu pats|V,S|1 min|c|p|PHB|+1d4 spinduliavimo žala ginklo atakoms.
 ensnaringStrike|Sukaustantis smūgis|Ensnaring Strike|1|con|BA|Tu pats|V|1 min|c|r|PHB|Vijokliai sukausto taikinį.
 entangle|Vijokliai|Entangle|1|con|A|90 pėd.|V,S|1 min|c|d|PHB|Augalai sukausto zonoje.
-expeditiousRetreat|Skubus atsitraukimas|Expeditious Retreat|1|trs|BA|Tu pats|V,S|10 min|c|skwa|PHB|Dash kaip papildomas veiksmas.
+expeditiousRetreat|Skubus atsitraukimas|Expeditious Retreat|1|trs|BA|Tu pats|V,S|10 min|c|skwa|PHB|Bėgimas (Dash) papildomu veiksmu.
 faerieFire|Laumių ugnis|Faerie Fire|1|evo|A|60 pėd.|V|1 min|c|bda|PHB|Švytintys taikiniai — pranašumas juos atakuoti.
 falseLife|Netikra gyvybė|False Life|1|nec|A|Tu pats|V,S,M|1 val|-|swa|PHB|1d4 + 4 laikinos gyvybės.
 featherFall|Plunksnos kritimas|Feather Fall|1|trs|R|60 pėd.|V,M|1 min|-|bswa|PHB|Lėtas kritimas iki penkiems padarams.
@@ -73,7 +73,7 @@ findFamiliar|Pažįstamo iššaukimas|Find Familiar|1|con|hr|10 pėd.|V,S,M|Akim
 fogCloud|Rūko debesis|Fog Cloud|1|con|A|120 pėd.|V,S|1 val|c|drsw|PHB|20 pėdų spindulio tirštas rūkas.
 goodberry|Gerauogės|Goodberry|1|trs|A|Prisilietimas|V,S,M|Akimirka|-|dr|PHB|Dešimt uogų, kiekviena gydo 1 ir maitina.
 grease|Tepalas|Grease|1|con|A|60 pėd.|V,S,M|1 min|-|wa|PHB|Slidi zona — padarai parkrenta.
-guidingBolt|Vedantis žaibas|Guiding Bolt|1|evo|A|120 pėd.|V,S|1 raundas|-|c|PHB|4d6 spinduliavimo žala, pranašumas kitai atakai.
+guidingBolt|Vedantysis spindulys|Guiding Bolt|1|evo|A|120 pėd.|V,S|1 raundas|-|c|PHB|4d6 spinduliavimo žala, pranašumas kitai atakai.
 hailOfThorns|Erškėčių kruša|Hail of Thorns|1|con|BA|Tu pats|V|1 min|c|r|PHB|Kita strėlė išsprogsta erškėčiais (1d10).
 healingWord|Gydantis žodis|Healing Word|1|evo|BA|60 pėd.|V|Akimirka|-|bcda|PHB|Gydo 1d4 + burtų modifikatorius iš toli.
 hellishRebuke|Pragariškas atkirtis|Hellish Rebuke|1|evo|R|60 pėd.|V,S|Akimirka|-|k|PHB|Reakcija: 2d10 ugnies žala užpuolikui.
@@ -90,7 +90,7 @@ magicMissile|Magiškos strėlės|Magic Missile|1|evo|A|120 pėd.|V,S|Akimirka|-|
 protectionFromEvilAndGood|Apsauga nuo blogio ir gėrio|Protection from Evil and Good|1|abj|A|Prisilietimas|V,S,M|10 min|c|cpkw|PHB|Apsaugo nuo velnių, numirėlių, laumių ir kt.
 purifyFoodAndDrink|Maisto apvalymas|Purify Food and Drink|1|trs|A|10 pėd.|V,S|Akimirka|r|cdpa|PHB|Išvalo nuodus ir ligas iš maisto.
 rayOfSickness|Ligos spindulys|Ray of Sickness|1|nec|A|60 pėd.|V,S|Akimirka|-|sw|PHB|2d8 nuodų žala ir apnuodijimas.
-sanctuary|Šventovė|Sanctuary|1|abj|BA|30 pėd.|V,S,M|1 min|-|ca|PHB|Priešai turi išsigelbėti, kad galėtų pulti taikinį.
+sanctuary|Šventovė|Sanctuary|1|abj|BA|30 pėd.|V,S,M|1 min|-|ca|PHB|Priešai turi sėkmingai atlikti IŠM gelbėjimosi metimą, kad galėtų pulti taikinį.
 searingSmite|Svilinantis smūgis|Searing Smite|1|evo|BA|Tu pats|V|1 min|c|p|PHB|Smūgis uždega taikinį (1d6 ugnies).
 shield|Skydas|Shield|1|abj|R|Tu pats|V,S|1 raundas|-|swa|PHB|Reakcija: +5 ŠK iki kito ėjimo.
 shieldOfFaith|Tikėjimo skydas|Shield of Faith|1|abj|BA|60 pėd.|V,S,M|10 min|c|cp|PHB|+2 ŠK taikiniui.
@@ -112,7 +112,7 @@ aid|Pagalba|Aid|2|abj|A|30 pėd.|V,S,M|8 val|-|cpa|PHB|Trims sąjungininkams +5 
 alterSelf|Savęs pakeitimas|Alter Self|2|trs|A|Tu pats|V,S|1 val|c|sw|PHB|Žiaunos, nagai ar kita išvaizda.
 animalMessenger|Žvėris pasiuntinys|Animal Messenger|2|enc|A|30 pėd.|V,S,M|24 val|r|bdr|PHB|Mažas žvėris nuneša žinią.
 arcaneLock|Mistinė spyna|Arcane Lock|2|abj|A|Prisilietimas|V,S,M|Kol išsklaidoma|-|wa|PHB|Užrakina duris ar skrynią.
-augury|Būrimas|Augury|2|div|min|Tu pats|V,S,M|Akimirka|r|c|PHB|Ženklas: gerai, blogai, abu ar niekas.
+augury|Ženklų būrimas|Augury|2|div|min|Tu pats|V,S,M|Akimirka|r|c|PHB|Ženklas: gerai, blogai, abu ar niekas.
 barkskin|Žievės oda|Barkskin|2|trs|A|Prisilietimas|V,S,M|1 val|c|dr|PHB|AC ne mažesnis nei 16.
 blindnessDeafness|Aklumas / kurtumas|Blindness/Deafness|2|nec|A|30 pėd.|V|1 min|-|bcsw|PHB|Taikinys apanka arba apkursta.
 blur|Išsiliejimas|Blur|2|ill|A|Tu pats|V|1 min|c|swa|PHB|Atakos prieš tave su nepalankumu.
@@ -237,7 +237,7 @@ stoneShape|Akmens formavimas|Stone Shape|4|trs|A|Prisilietimas|V,S,M|Akimirka|-|
 stoneskin|Akmens oda|Stoneskin|4|abj|A|Prisilietimas|V,S,M|1 val|c|drswa|PHB|Atsparumas nemagiškai fizinei žalai.
 wallOfFire|Ugnies siena|Wall of Fire|4|evo|A|120 pėd.|V,S,M|1 min|c|dsw|PHB|Ugnies siena, 5d8 žala.
 antilifeShell|Antigyvybės kiautas|Antilife Shell|5|abj|A|Tu pats (10 pėd.)|V,S|1 val|c|d|PHB|Gyvi padarai negali priartėti.
-banishingSmite|Ištremiantis smūgis|Banishing Smite|5|abj|BA|Tu pats|V|1 min|c|pa|PHB|+5d10 jėgos žala, gali ištremti.
+banishingSmite|Ištremiantis smūgis|Banishing Smite|5|abj|BA|Tu pats|V|1 min|c|pa|PHB|+5d10 magiškos jėgos žala, gali ištremti.
 cloudkill|Mirties debesis|Cloudkill|5|con|A|120 pėd.|V,S|10 min|c|sw|PHB|Nuodų debesis, 5d8 žala.
 commune|Bendrystė|Commune|5|div|min|Tu pats|V,S,M|1 min|r|cp|PHB|Trys taip/ne klausimai dievybei.
 coneOfCold|Šalčio kūgis|Cone of Cold|5|evo|A|Tu pats (60 pėd. kūgis)|V,S,M|Akimirka|-|sw|PHB|8d8 šalčio žala kūgyje.

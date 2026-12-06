@@ -7,6 +7,12 @@ import { spellCard } from '../../data/abilities';
 import { AbilityFacts, useAbility } from '../abilities/AbilityCard';
 import { t, tl } from '../../i18n';
 
+/** Cantrips whose dice do not grow with level. */
+const FLAT_CANTRIPS = new Set(['guidance', 'resistance', 'magicStone']);
+/** Damage cantrips list their level-1 dice; say that the dice grow. */
+export const cantripScaling = (s: Spell): string =>
+  s.level === 0 && !FLAT_CANTRIPS.has(s.id) && /\dd\d/.test(s.summary) ? t(' Kauliukų daugėja 5, 11 ir 17 lygyje.', ' More dice at levels 5, 11 and 17.') : '';
+
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const SCHOOL_ORDER: SpellSchool[] = ['abj', 'con', 'div', 'enc', 'evo', 'ill', 'nec', 'trs'];
 const TIME_LABELS: Record<string, { lt: string; en: string }> = {
@@ -123,8 +129,8 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
         <div className="spellbook-marks" role="group" aria-label={t('Burtų mokykla', 'School of magic')}>
           <button type="button" className="spellbook-mark" data-school="all" aria-pressed={school === 'all'} onClick={() => onSchool('all')} title={`${t('Visos mokyklos', 'All schools')} (${spells.length})`}>
             <Icon name="book" size={18} />
-            <span className="spellbook-mark-label">Visos ({spells.length})</span>
-            <span className="visually-hidden">Visos mokyklos ({spells.length})</span>
+            <span className="spellbook-mark-label">{t('Visos', 'All')} ({spells.length})</span>
+            <span className="visually-hidden">{t('Visos mokyklos', 'All schools')} ({spells.length})</span>
           </button>
           {SCHOOL_ORDER.map((k) => {
             const n = counts.get(k) ?? 0;
@@ -169,7 +175,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                             <span className="spell-name">{name(s)}</span>
                             <span className="spell-meta">{s.level === 0 ? t('Triukas', 'Cantrip') : t(`${s.level} lyg.`, `Lvl ${s.level}`)} · {timeLabel(s.castingTime)}</span>
                             <span className="visually-hidden">
-                              {tl(SCHOOLS[s.school], lang)}. {s.concentration ? t('Susikaupimas. ', 'Concentration. ') : ''}{s.ritual ? t('Ritualas. ', 'Ritual. ') : ''}{s.range}, {s.duration}. {s.summary}
+                              {tl(SCHOOLS[s.school], lang)}. {s.concentration ? t('Susikaupimas. ', 'Concentration. ') : ''}{s.ritual ? t('Ritualas. ', 'Ritual. ') : ''}{s.range}, {s.duration}. {s.summary}{cantripScaling(s)}
                             </span>
                           </button>
                         </li>
@@ -204,13 +210,13 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                 <b className="display">{name(detail)}</b>
                 <span className="pill pill-indigo">{tl(SCHOOLS[detail.school], lang)}</span>
                 <span className="pill pill-lantern">{detail.level === 0 ? t('Triukas', 'Cantrip') : t(`${detail.level} lyg.`, `Level ${detail.level}`)}</span>
-                {detail.concentration && <span className="pill pill-amber">[S] {t('Susikaupimas', 'Concentration')}</span>}
+                {detail.concentration && <span className="pill pill-amber" title={t('Reikia susikaupimo', 'Requires concentration')}>{t('Susikaupimas', 'Concentration')}</span>}
                 {detail.ritual && <span className="pill pill-moss">[R] {t('Ritualas', 'Ritual')}</span>}
                 <SourcePill source={detail.source} />
               </div>
               <SpellFacts spell={detail} />
               <div className="ui text-xs text-bark mt-1">{timeLabel(detail.castingTime)} · {detail.range} · {detail.components} · {detail.duration}</div>
-              <p className="text-sm mt-1">{detail.summary}</p>
+              <p className="text-sm mt-1">{detail.summary}{cantripScaling(detail)}</p>
             </>
           ) : (
             <div className="space-y-1.5">

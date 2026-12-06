@@ -1463,6 +1463,24 @@
     color: #2b180e;
   }
 
+  .sheet-roll-log-apply {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    min-height: 2rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    border: 1px solid rgb(47 87 36 / 0.5);
+    color: #2f5724;
+    background: rgb(47 87 36 / 0.08);
+    cursor: pointer;
+  }
+
+  .sheet-roll-log-apply:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
   .sheet-roll-log-total[data-nat="crit"] {
     background: rgb(47 87 36 / 0.16);
     border-color: #2f5724;
@@ -1475,34 +1493,136 @@
     color: #8c1d24;
   }
 
+
+  /* ---------- Quick damage / healing entry ---------- */
+  .sheet-hp-delta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.3rem;
+  }
+  .sheet-hp-delta-input {
+    flex: 1 1 4rem;
+    min-width: 4rem;
+    min-height: 2.25rem;
+    text-align: center;
+    font-weight: 700;
+  }
+  .sheet-hp-delta-btn {
+    min-height: 2.25rem !important;
+    padding: 0.2rem 0.55rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  /* ---------- Rest buttons ---------- */
+  .sheet-rest-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* ---------- Touch screens: tap targets of at least ~40px ---------- */
+  @media (pointer: coarse) {
+    .sheet-step-btn {
+      width: 2.6rem;
+      height: 2.6rem;
+      font-size: 1.15rem;
+    }
+    .sheet-pip {
+      width: 1.6rem;
+      height: 1.6rem;
+    }
+    .sheet-pip-group {
+      gap: 0.45rem;
+    }
+    .sheet-check-row {
+      padding: 0.55rem 0;
+      align-items: center;
+    }
+    .sheet-roll-inline {
+      min-height: 2.5rem;
+    }
+    .sheet-hp-delta-input,
+    .sheet-hp-delta-btn {
+      min-height: 2.75rem !important;
+    }
+  }
+
   /* ========================================================================
    * Print Stylesheet (preserves 3-column 5e layout)
    * ======================================================================== */
   @media print {
+    @page {
+      size: A4;
+      margin: 8mm;
+    }
+    html {
+      /* rem-based sheet shrinks ~25% so most pages fit one A4 sheet. */
+      font-size: 12px;
+    }
     body {
       background: #fff !important;
       color: #000 !important;
     }
     .world,
     .top-bar,
+    .skip-link,
     .sheet-toolbar,
-    .sheet-no-print {
+    .sheet-no-print,
+    .sheet-page-tag,
+    .sheet-stat-tooltip,
+    .sheet-roll-log,
+    dialog {
       display: none !important;
     }
     .shell-body,
     .shell-body.is-narrow {
       max-width: none !important;
       padding: 0 !important;
+      margin: 0 !important;
+    }
+    .sheet-scope {
+      gap: 0 !important;
     }
     .sheet-page {
       box-shadow: none !important;
       border-width: 1.5px !important;
-      break-after: page;
-      page-break-after: always;
+      /* Hidden overflow would clip the part of a long page that flows onto the next sheet. */
+      overflow: visible !important;
+      padding: 0.6rem !important;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
-    .sheet-page:last-of-type {
-      break-after: auto;
-      page-break-after: auto;
+    /* Each page sits in its own wrapper, so break before every printed page except the first. */
+    .sheet-scope > div:not([hidden]) ~ div:not([hidden]) .sheet-page {
+      break-before: page;
+    }
+    /* Corner ornaments would land in the middle of a page that runs onto a second sheet. */
+    .sheet-corners {
+      display: none !important;
+    }
+    /* Never cut a box, card or row in half. */
+    .sheet-header,
+    .sheet-box,
+    .sheet-well,
+    .sheet-trait-card,
+    .sheet-badge-box,
+    .sheet-combat-stat,
+    .sheet-hp-box,
+    .sheet-check-row,
+    .sheet-spell-level-bar,
+    .ability-row,
+    .sheet-page li {
+      break-inside: avoid;
+    }
+    .sheet-box-head,
+    .sheet-sublabel,
+    .sheet-spell-level-bar {
+      break-after: avoid;
+    }
+    /* Denser save/skill rows: on paper there is no finger to aim. */
+    .sheet-check-row {
+      padding-block: 2px !important;
     }
     .sheet-p1-grid {
       grid-template-columns: 1.08fr 1fr 0.98fr !important;
@@ -1514,4 +1634,5 @@
       grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
   }
+
 }

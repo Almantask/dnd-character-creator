@@ -12,11 +12,30 @@ export interface RollEntry {
   nat?: 'crit' | 'fumble';
   note?: string;
   time: string;
+  /** Healing / temp-HP / damage rolls can be applied to the sheet's HP. */
+  apply?: 'heal' | 'thp' | 'damage';
+  applied?: boolean;
+  /** A log line without a roll (e.g. a spent spell slot). */
+  info?: boolean;
+}
+
+export interface RollOptions {
+  apply?: 'heal' | 'thp' | 'damage';
 }
 
 interface DiceRollContextValue {
   rollD20: (label: string, modifier: number, category?: string, note?: string) => void;
-  rollExpr: (label: string, expr: string, category?: string, note?: string) => boolean;
+  /** Rolls a dice expression; returns the total, or null when the expression is not rollable. */
+  rollExpr: (label: string, expr: string, category?: string, note?: string, opts?: RollOptions) => number | null;
+  /** Adds a plain line to the log (no dice). */
+  note: (label: string, text: string) => void;
+}
+
+/** HP hooks the sheet registers so roll-log entries can heal / hurt the character. */
+export interface HpActions {
+  heal: (n: number) => void;
+  tempHp: (n: number) => void;
+  damage: (n: number) => void;
 }
 
 const DiceRollCtx = createContext<DiceRollContextValue | null>(null);
@@ -34,7 +53,7 @@ function fmtMod(n: number): string {
 
 function formatTime(): string {
   const d = new Date();
-  return d.toLocaleTimeString('lt-LT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 }
 
 interface ParsedDice {
@@ -81,9 +100,30 @@ export function parseDiceString(raw: string): ParsedDice | null {
   return { terms, flat };
 }
 
-export function DiceRollProvider({ children }: { children: ReactNode }) {
+export function DiceRollProvider({ children, hp }: { children: ReactNode; hp?: HpActions }) {
   const [entries, setEntries] = useState<RollEntry[]>([]);
-  const [minimized, setMinimized] = useState(false);
+  // Collapsed by default on phones so the log never hides the sheet; remembered per device.
+  const [minimized, setMinimizedState] = useState<boolean>(() => {
+    try {
+      const stored = localStorage.getItem('zc:rolllog:min');
+      if (stored !== null) return stored === '1';
+    } catch { /* private mode */ }
+    return typeof window !== 'undefined' && window.matchMedia?.('(max-width: 640px)').matches;
+  });
+  const setMinimized = (fn: (m: boolean) => boolean) =>
+    setMinimizedState((m) => {
+      const next = fn(m);
+      try { localStorage.setItem('zc:rolllog:min', next ? '1' : '0'); } catch { /* ignore */ }
+      return next;
+    });
+  const applyEntry = (e: RollEntry) => {
+    if (!hp || !e.apply || e.applied) return;
+    const n = Math.max(0, e.total);
+    if (e.apply === 'heal') hp.heal(n);
+    else if (e.apply === 'thp') hp.tempHp(n);
+    else hp.damage(n);
+    setEntries((prev) => prev.map((x) => (x.id === e.id ? { ...x, applied: true } : x)));
+  };
 
   const pushEntry = useCallback((entry: Omit<RollEntry, 'id' | 'time'>) => {
     setEntries((prev) => [
@@ -101,9 +141,9 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
     pushEntry({ label, category, formula, breakdown, total, nat, note });
   }, [pushEntry]);
 
-  const rollExpr = useCallback((label: string, expr: string, category?: string, note?: string): boolean => {
+  const rollExpr = useCallback((label: string, expr: string, category?: string, note?: string, opts?: RollOptions): number | null => {
     const parsed = parseDiceString(expr);
-    if (!parsed) return false;
+    if (!parsed) return null;
 
     let total = parsed.flat;
     const formulaParts: string[] = [];
@@ -128,14 +168,18 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
 
     const formula = `${formulaParts.join('')}${fmtMod(parsed.flat)}`;
     const breakdown = `${breakdownParts.join('')}${fmtMod(parsed.flat)}`;
-    pushEntry({ label, category, formula, breakdown, total, nat, note });
-    return true;
+    pushEntry({ label, category, formula, breakdown, total, nat, note, apply: opts?.apply });
+    return total;
+  }, [pushEntry]);
+
+  const note = useCallback((label: string, text: string) => {
+    pushEntry({ label, category: undefined, formula: text, breakdown: '', total: 0, info: true });
   }, [pushEntry]);
 
   const latest = entries[0];
 
   return (
-    <DiceRollCtx.Provider value={{ rollD20, rollExpr }}>
+    <DiceRollCtx.Provider value={{ rollD20, rollExpr, note }}>
       {children}
 
       <aside
@@ -162,7 +206,7 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
                   className="num"
                   data-nat={latest.nat}
                 >
-                  {latest.total}
+                  {latest.info ? '✓' : latest.total}
                 </b>
               </span>
             )}
@@ -187,7 +231,7 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
           <div className="sheet-roll-log-body" role="log" aria-live="polite">
             {entries.length === 0 ? (
               <p className="sheet-roll-log-empty">
-                {t('Spustelėkite bet kurį įgūdį, savybę, gelbėjimąsi, iniciatyvą, ataką ar burtą, kad paridentumėte kauliuką.', 'Click any skill, ability, save, initiative, attack or spell to roll the dice.')}
+                {t('Spustelėkite bet kurį įgūdį, gebėjimą, gelbėjimosi metimą, iniciatyvą, ataką ar burtą, kad mestumėte kauliuką.', 'Click any skill, ability, save, initiative, attack or spell to roll the dice.')}
               </p>
             ) : (
               <ul className="sheet-roll-log-list">
@@ -200,8 +244,12 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
                       </div>
                       <div className="sheet-roll-log-meta num">
                         <span>{e.formula}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{e.breakdown}</span>
+                        {e.breakdown && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>{e.breakdown}</span>
+                          </>
+                        )}
                         {e.note && (
                           <>
                             <span aria-hidden="true">·</span>
@@ -210,8 +258,24 @@ export function DiceRollProvider({ children }: { children: ReactNode }) {
                         )}
                       </div>
                     </div>
+                    {hp && e.apply && (
+                      <button
+                        type="button"
+                        className="sheet-roll-log-apply"
+                        disabled={e.applied}
+                        onClick={() => applyEntry(e)}
+                      >
+                        {e.applied
+                          ? t('Pritaikyta ✓', 'Applied ✓')
+                          : e.apply === 'heal'
+                            ? t('+ prie GT', '+ to HP')
+                            : e.apply === 'thp'
+                              ? t('+ laik. GT', '+ temp HP')
+                              : t('− iš GT', '− from HP')}
+                      </button>
+                    )}
                     <div className="sheet-roll-log-total num" data-nat={e.nat}>
-                      {e.total}
+                      {e.info ? '✓' : e.total}
                     </div>
                   </li>
                 ))}

@@ -52,8 +52,12 @@ export function Gallery() {
                   <Ornament name="perkunas" size={34} />
                 </div>
               )}
-              <div className="min-w-0">
-                <div className="display text-xl leading-tight truncate">{c.name || t('Bevardis', 'Nameless')}</div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1">
+                  <div className="display text-xl leading-tight truncate min-w-0 flex-1">{c.name || t('Bevardis', 'Nameless')}</div>
+                  <button type="button" className="btn btn-ghost icon-btn !min-h-[2rem] !py-1 !px-1.5 shrink-0" onClick={() => duplicate(c.id)} aria-label={t('Kopijuoti', 'Duplicate')} title={t('Kopijuoti', 'Duplicate')}><Icon name="copy" size={16} /></button>
+                  <button type="button" className="btn btn-ghost icon-btn !min-h-[2rem] !py-1 !px-1.5 shrink-0 text-crimson" onClick={() => setToDelete(c)} aria-label={t('Ištrinti', 'Delete')} title={t('Ištrinti', 'Delete')}><Icon name="trash" size={16} /></button>
+                </div>
                 <div className="text-sm text-bark truncate">{[raceLabel(c).split(' (')[0], classLabel(c).split(' (')[0]].filter(Boolean).join(' · ')}</div>
                 <div className="text-xs text-bark mt-0.5 num">{t('Atnaujinta', 'Updated')} {new Date(c.updatedAt).toLocaleDateString(t('lt-LT', 'en-GB'))}</div>
               </div>
@@ -61,9 +65,7 @@ export function Gallery() {
             <div className="flex flex-wrap gap-1.5 mt-auto pt-1 border-t border-ink-line/15">
               <button type="button" className="btn btn-primary !min-h-[2.25rem] !py-1" onClick={() => setView('sheet', c.id)}>{t('Lapas', 'Sheet')}</button>
               <button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" onClick={() => editSaved(c.id)}>{t('Redaguoti', 'Edit')}</button>
-              <button type="button" className="btn btn-dark icon-btn !min-h-[2.25rem] !py-1 !px-2.5" onClick={() => duplicate(c.id)} aria-label={t('Kopijuoti', 'Duplicate')} title={t('Kopijuoti', 'Duplicate')}><Icon name="copy" size={18} /></button>
               <PdfExportButton c={c} className="btn btn-dark !min-h-[2.25rem] !py-1" label="PDF" />
-              <button type="button" className="btn btn-ghost icon-btn !min-h-[2.25rem] !py-1 !px-2.5 text-crimson" onClick={() => setToDelete(c)} aria-label={t('Ištrinti', 'Delete')} title={t('Ištrinti', 'Delete')}><Icon name="trash" size={18} /></button>
             </div>
           </li>
         ))}
@@ -71,9 +73,15 @@ export function Gallery() {
       <Modal open={!!toDelete} onClose={() => setToDelete(null)} title={t('Ištrinti veikėją?', 'Delete character?')}
         footer={<>
           <button type="button" className="btn btn-dark" autoFocus onClick={() => setToDelete(null)}>{t('Atšaukti', 'Cancel')}</button>
-          <button type="button" className="btn btn-primary !bg-crimson !text-parchment" onClick={() => { remove(toDelete!.id); setToDelete(null); }}>{t('Ištrinti negrįžtamai', 'Delete permanently')}</button>
+          <button type="button" className="btn btn-danger" onClick={() => { if (toDelete) remove(toDelete.id); setToDelete(null); }}>{t('Ištrinti negrįžtamai', 'Delete permanently')}</button>
         </>}>
-        <p>{t(`„${toDelete?.name || 'Bevardis'}“ bus pašalintas iš šios naršyklės. Šio veiksmo atšaukti negalėsite — jei norite veikėją išsaugoti, pirma eksportuokite PDF.`, `“${toDelete?.name || 'Nameless'}” will be removed from this browser. This cannot be undone — export a PDF first if you want to keep the character.`)}</p>
+        <div className="space-y-3">
+          <p role="alert" className="flex items-start gap-2 rounded-md border border-crimson/50 bg-crimson/10 px-3 py-2 font-semibold text-crimson">
+            <span aria-hidden="true">⚠</span>
+            <span>{t('Šis veiksmas neatšaukiamas.', 'This action cannot be undone.')}</span>
+          </p>
+          <p>{t(`„${toDelete?.name || 'Bevardis'}“ bus visam laikui pašalintas iš šios naršyklės. Jei norite veikėją išsaugoti, pirma eksportuokite PDF.`, `“${toDelete?.name || 'Nameless'}” will be permanently removed from this browser. Export a PDF first if you want to keep the character.`)}</p>
+        </div>
       </Modal>
     </div>
   );

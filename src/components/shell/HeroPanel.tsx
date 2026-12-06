@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { CLASS_BY_ID } from '../../data/classes';
 import { RACE_BY_ID } from '../../data/races';
 import type { Ability } from '../../data/types';
@@ -15,22 +16,46 @@ export function HeroStats() {
   const d = useDerived();
   return (
     <>
-      <StatBadge icon="hp" label={t('GT', 'HP')} title={t('Gyvybės taškai', 'Hit Points')} value={d.hpMax} numeric={d.hpMax} />
-      <StatBadge icon="ac" label={t('ŠK', 'AC')} title={t('Šarvų klasė', 'Armor Class')} value={d.ac} numeric={d.ac} />
-      <StatBadge icon="initiative" label={t('Inic.', 'Init.')} title={t('Iniciatyva', 'Initiative')} value={fmt(d.initiative)} numeric={d.initiative} />
-      <StatBadge icon="speed" label={t('Greitis', 'Speed')} title={t('Greitis, pėdomis', 'Speed, in feet')} value={<>{d.speed}<span className="text-xs text-scroll"> {t('pėd.', 'ft.')}</span></>} numeric={d.speed} />
-      <StatBadge icon="pb" label={t('ĮP', 'PB')} title={t('Įgudimo premija', 'Proficiency Bonus')} value={fmt(d.pb)} numeric={d.pb} />
-      <StatBadge icon="perception" label={t('Pas. past.', 'Pass. Perc.')} title={t('Pasyvus pastabumas', 'Passive Perception')} value={d.passive.perception} numeric={d.passive.perception} />
+      <StatBadge icon="hp" label={t('GT', 'HP')} title={t('Gyvybės taškai — kiek žalos atlaikote, kol krentate', 'Hit points — how much damage you can take before you fall')} value={d.hpMax} numeric={d.hpMax} />
+      <StatBadge icon="ac" label={t('ŠK', 'AC')} title={t('Šarvų klasė — kiek sunku jus pataikyti', 'Armor class — how hard you are to hit')} value={d.ac} numeric={d.ac} />
+      <StatBadge icon="initiative" label={t('Inic.', 'Init.')} title={t('Iniciatyva — premija, kai mūšio pradžioje metama, kas eina pirmas', 'Initiative — bonus when rolling who acts first in a fight')} value={fmt(d.initiative)} numeric={d.initiative} />
+      <StatBadge icon="speed" label={t('Greitis', 'Speed')} title={t('Greitis — kiek pėdų nueinate per ėjimą', 'Speed — how many feet you move per turn')} value={<>{d.speed}<span className="text-xs text-scroll"> {t('pėd.', 'ft.')}</span></>} numeric={d.speed} />
+      <StatBadge icon="pb" label={t('ĮP', 'PB')} title={t('Įgudimo premija — pridedama prie visko, ką mokate (ginklai, įgūdžiai, burtai)', 'Proficiency bonus — added to everything you are trained in (weapons, skills, spells)')} value={fmt(d.pb)} numeric={d.pb} />
+      <StatBadge icon="perception" label={t('Pas. past.', 'Pass. Perc.')} title={t('Pasyvus pastabumas — ką pastebite net neieškodami', 'Passive perception — what you notice without looking')} value={d.passive.perception} numeric={d.passive.perception} />
     </>
   );
 }
 
-/** Compact stat strip for widths where the hero rail is hidden. */
+const HUD_MIN_KEY = 'zc:hud:min';
+
+/** Compact stat strip for widths where the hero rail is hidden. On phones it starts folded to one line. */
 export function HudStrip({ className = '' }: { className?: string }) {
+  const d = useDerived();
+  const [min, setMin] = useState(() => {
+    const saved = localStorage.getItem(HUD_MIN_KEY);
+    return saved !== null ? saved === '1' : window.matchMedia('(max-width: 640px)').matches;
+  });
+  const toggle = () => {
+    localStorage.setItem(HUD_MIN_KEY, min ? '0' : '1');
+    setMin(!min);
+  };
+  if (min) {
+    return (
+      <button type="button" className={`hud-panel hud-strip-min ${className}`} onClick={toggle} aria-expanded={false} aria-label={t('Rodyti veikėjo rodiklius', 'Show character stats')}>
+        <span className="num">{t('GT', 'HP')} <b>{d.hpMax}</b> · {t('ŠK', 'AC')} <b>{d.ac}</b> · {t('Inic.', 'Init.')} <b>{fmt(d.initiative)}</b> · {t('ĮP', 'PB')} <b>{fmt(d.pb)}</b></span>
+        <Icon name="down" size={16} />
+      </button>
+    );
+  }
   return (
-    <dl className={`hud-panel hud-strip ${className}`} aria-label={t('Veikėjo rodikliai', 'Character stats')}>
-      <HeroStats />
-    </dl>
+    <div className={`relative ${className}`}>
+      <dl className="hud-panel hud-strip" aria-label={t('Veikėjo rodikliai', 'Character stats')}>
+        <HeroStats />
+      </dl>
+      <button type="button" className="hud-strip-fold" onClick={toggle} aria-expanded aria-label={t('Suskleisti rodiklius', 'Collapse stats')}>
+        <Icon name="up" size={14} />
+      </button>
+    </div>
   );
 }
 

@@ -35,7 +35,7 @@ export function ActionBar({ onOpenQuest, onOpenHero, questOpen, heroOpen }: {
             ? <span className="text-moss-light font-semibold">✓ {t('Žingsnis baigtas', 'Step complete')}</span>
             : missing.length > 0 && (
               <span className="text-gold-bright" title={missing.join(' · ')}>
-                {t('Liko', 'Left')}: {missing[0]}{missing.length > 1 ? ` (+${missing.length - 1})` : ''}
+                {t('Dar reikia', 'Still to do')}: {missing[0]}{missing.length > 1 ? ` (+${missing.length - 1})` : ''}
               </span>
             )}
         </p>

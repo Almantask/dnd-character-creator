@@ -286,7 +286,7 @@ export const CORE_HELP = {
     get body() { return t('Silpnybės, baimės ar ydos, kurios kuria dramatiškas situacijas ir už kurias galima gauti įkvėpimą.', 'Weaknesses, fears or vices that create dramatic situations and can earn inspiration.'); },
   },
   features: {
-    get title() { return t('Savybės ir gebėjimai', 'Features and traits'); },
+    get title() { return t('Ypatybės ir bruožai', 'Features and traits'); },
     get body() { return t('Ypatingos klasės, subklasės, rasės, kilmės ir talentų galios. Spustelėk bet kurią eilutę, kad pamatytum tikslius šio veikėjo metimus ir poveikį.', 'Special powers from class, subclass, race, background and feats. Click any row to see this character\'s exact rolls and effects.'); },
   },
   age: {

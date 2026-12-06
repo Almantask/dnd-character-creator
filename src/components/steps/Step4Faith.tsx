@@ -6,7 +6,7 @@ import { activeSubclass } from '../../engine/effectsReducer';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
 import { Ornament, ORNAMENTS, Panel, StepHeading } from '../ui';
-import { tl, t } from '../../i18n';
+import { getLang, tl, t } from '../../i18n';
 
 const MOTIF_ORNAMENT: Record<string, keyof typeof ORNAMENTS> = {
   thunder: 'perkunas', sun: 'saulute', fire: 'ugnis', creature: 'zaltys', water: 'zaltys', moon: 'saulute', fate: 'juosta', earth: 'saulute', person: 'perkunas',
@@ -111,11 +111,12 @@ export function Step4Faith() {
           <p className="italic text-bark">{tl(selected.epithet)}</p>
           <p className="mt-2">{tl(selected.summary)}</p>
           {selected.altNames && <p className="text-sm mt-2"><span className="label">{t('Kiti vardai', 'Other names')}:</span> {selected.altNames}</p>}
-          {selected.keywords.length > 0 && <p className="text-sm mt-1"><span className="label">{t('Sritys ir simboliai', 'Domains and symbols')}:</span> {selected.keywords.join(', ')}</p>}
+          {/* Keywords exist only in English in the source data, so they are shown in English mode only. */}
+          {getLang() === 'en' && selected.keywords.length > 0 && <p className="text-sm mt-1"><span className="label">{t('Sritys ir simboliai', 'Domains and symbols')}:</span> {selected.keywords.join(', ')}</p>}
           {selected.url && <a className="inline-block mt-3 text-indigo underline" href={selected.url} target="_blank" rel="noreferrer">{t('Plačiau baltic-gods.lt', 'More on baltic-gods.lt')} →</a>}
           {matchingSubs.length > 0 && (
             <div className="mt-3 inset-scroll p-3">
-              <div className="label mb-1">{t('Šiam dievui tinka', 'Suits this god')} ({tl(cls!.name)}):</div>
+              <div className="label mb-1">{t('Šiai dievybei tinka', 'Suits this deity')} ({tl(cls!.name)}):</div>
               <div className="flex flex-wrap gap-2">
                 {matchingSubs.map((s) => (
                   <button key={s.id} type="button" className="chip" aria-pressed={draft.subclassByClass[cls!.id] === s.id}

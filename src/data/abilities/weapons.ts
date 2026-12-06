@@ -6,7 +6,7 @@ import { parseAbilityRows } from './types';
  * key | kinds | target | range | area | roll | effect | visual
  */
 export const WEAPON_CARDS = parseAbilityRows(`
-unarmed|dmg|1 padaras|1,5 m (5 pėdos)||atk:unarmed; dmg:1+str:bludgeoning|Smūgis kumščiu, alkūne ar kaktu: 1 + JĖG smūginės žalos.|Kumštis į žandikaulį — trumpai ir aiškiai.
+unarmed|dmg|1 padaras|1,5 m (5 pėdos)||atk:unarmed; dmg:max(1,1+str):bludgeoning|Smūgis kumščiu, alkūne ar kaktu: 1 + JĖG smūginės žalos.|Kumštis į žandikaulį — trumpai ir aiškiai.
 club|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Paprastas ąžuolinis vėzdas, nugludintas delnų.
 dagger|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Trumpas ašmuo, kuris blyksteli ir dingsta — rankoje ar ore.
 greatclub|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Sunki kuoka, galinti sutraiškyti šalmą kartu su galva.

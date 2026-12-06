@@ -3,15 +3,16 @@ import { spellCard } from '../../data/abilities';
 import type { Ability, Character, Spell, SpellSchool, SpellSelection } from '../../data/types';
 import { fmt, type Derived } from '../../engine/calculator';
 import { searchBy } from '../../engine/search';
-import { bonusSpells, preparedPool, spellRows, type CastingInfo } from '../../engine/spellcasting';
+import { bonusSpells, preparedPool, selectableSpells, spellRows, type CastingInfo } from '../../engine/spellcasting';
 import { useStore } from '../../store/characterStore';
 import { AbilityRow } from '../abilities/AbilityCard';
-import { Spellbook, type SpellbookTab } from '../spells/Spellbook';
+import { cantripScaling, Spellbook, type SpellbookTab } from '../spells/Spellbook';
 import { Counter, Icon, Modal, SCHOOL_ICON, abilityName, abilityShort, useLabel } from '../ui';
 import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
 import { CORE_HELP } from './statHelp';
 import { useDiceRoll } from './DiceRollLog';
 import { useStatTip } from './StatTip';
+import { usePlay } from './usePlay';
 import { t, tl } from '../../i18n';
 
 const MODEL_LT: Record<string, { lt: string; en: string }> = {
@@ -26,15 +27,18 @@ interface DisplaySpell {
   prepared: boolean;
   source?: string;
   spellAbility?: Ability;
+  castLevel?: number;
 }
 
 export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
   const L = useLabel();
   const tip = useStatTip();
   const dice = useDiceRoll();
-  const [spentSlots, setSpentSlots] = useState<Record<number, number>>({});
-  const [spentPact, setSpentPact] = useState(0);
+  const play = usePlay(c, d);
+  const { spentSlots, spentPact } = play;
+  const setSpentPact = (n: number) => play.set({ spentPact: n });
   const [editPreparedOpen, setEditPreparedOpen] = useState(false);
+  const [copyOpen, setCopyOpen] = useState(false);
 
   const toggleCount = (current: number, index: number) => (index + 1 === current ? index : index + 1);
 
@@ -43,7 +47,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
   const grantedMap = new Map(
     bonusSpells(d.agg)
       .filter((b) => b.spell)
-      .map((b) => [b.id, { source: b.source, ability: b.ability }]),
+      .map((b) => [b.id, { source: b.source, ability: b.ability, castLevel: b.castLevel }]),
   );
 
   const levels: DisplaySpell[][] = baseRows.map((rows) =>
@@ -54,6 +58,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
         prepared: r.prepared,
         source: grant?.source,
         spellAbility: grant?.ability,
+        castLevel: grant?.castLevel,
       };
     }),
   );
@@ -97,6 +102,15 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                 onClick={() => setEditPreparedOpen(true)}
               >
                 {t('Keisti paruoštus', 'Change prepared')} ({preparedCount}/{casting!.prepared})
+              </button>
+            )}
+            {casting?.spellbookSize !== undefined && (
+              <button
+                type="button"
+                className="btn btn-hud !min-h-[1.9rem] !py-1 !px-2.5 !text-xs sheet-no-print mt-2 ml-2"
+                onClick={() => setCopyOpen(true)}
+              >
+                {t('Įrašyti rastą burtą', 'Copy a found spell')}
               </button>
             )}
           </div>
@@ -204,7 +218,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                             className="sheet-pip is-square"
                             aria-pressed={i < spent}
                             aria-label={t(`${lvl} lygio lizdas ${i + 1}`, `Level ${lvl} slot ${i + 1}`)}
-                            onClick={() => setSpentSlots((prev) => ({ ...prev, [lvl]: toggleCount(spent, i) }))}
+                            onClick={() => play.set({ spentSlots: { ...spentSlots, [lvl]: toggleCount(spent, i) } })}
                           />
                         ))}
                       </span>
@@ -240,10 +254,25 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                             </span>
                           }
                           source={spellCard(row.spell)}
-                          opts={row.spellAbility ? { spellAbility: row.spellAbility } : undefined}
+                          opts={{
+                            spellAbility: row.spellAbility,
+                            spellLevel: row.spell.level,
+                            // Pact magic always casts at the pact slot level; innate grants may have a fixed level.
+                            castLevel: row.castLevel ?? (pact && row.spell.level > 0 && !row.source ? Math.max(pact.level, row.spell.level) : undefined),
+                          }}
                         >
                           <p className="ui text-xs sheet-muted">{row.spell.range} · {row.spell.components} · {row.spell.duration}</p>
-                          <p>{row.spell.summary}</p>
+                          {lvl > 0 && (
+                            <CastButtons
+                              level={lvl}
+                              ritual={row.spell.ritual}
+                              slotsLeft={play.slotsLeft}
+                              onCast={(slot) => {
+                                if (play.useSlot(slot)) dice?.note(L(row.spell.name), t(`Panaudotas ${slot} lygio lizdas`, `Used a level ${slot} slot`));
+                              }}
+                            />
+                          )}
+                          <p>{row.spell.summary}{cantripScaling(row.spell)}</p>
                         </AbilityRow>
                       </li>
                     );
@@ -257,6 +286,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
         })}
       </div>
 
+      {casting?.spellbookSize !== undefined && copyOpen && <CopySpellModal c={c} casting={casting} onClose={() => setCopyOpen(false)} />}
       {canEditPrepared && casting && editPreparedOpen && (
         <PreparedSpellsModal
           c={c}
@@ -270,7 +300,81 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
   );
 }
 
+/** "Cast" buttons: one per slot level that can hold this spell and still has a slot left. */
+function CastButtons({ level, ritual, slotsLeft, onCast }: {
+  level: number;
+  ritual: boolean;
+  slotsLeft: (lvl: number) => number;
+  onCast: (slot: number) => void;
+}) {
+  const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9].filter((l) => l >= level && slotsLeft(l) > 0);
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 my-1.5 sheet-no-print">
+      <span className="ui text-xs font-semibold">{t('Burti:', 'Cast:')}</span>
+      {levels.length === 0 && <span className="ui text-xs sheet-muted">{t('nėra laisvų lizdų', 'no slots left')}</span>}
+      {levels.map((l) => (
+        <button key={l} type="button" className="btn btn-dark !min-h-[2.2rem] !py-0.5 !px-2 !text-xs" onClick={() => onCast(l)}>
+          {l === level ? t(`${l} lyg. lizdu`, `Level ${l} slot`) : t(`${l} lyg. (sustiprintas)`, `Level ${l} (upcast)`)}
+          <span className="sheet-muted ml-1 num">({slotsLeft(l)})</span>
+        </button>
+      ))}
+      {ritual && <span className="ui text-xs sheet-muted">{t('arba kaip ritualą (+10 min., be lizdo)', 'or as a ritual (+10 min, no slot)')}</span>}
+    </div>
+  );
+}
+
 const EMPTY_SEL: SpellSelection = { cantrips: [], known: [], spellbook: [], prepared: [] };
+
+/** Copy a spell found on a scroll or in another book into a wizard's spellbook (beyond the level-up allowance). */
+function CopySpellModal({ c, casting, onClose }: { c: Character; casting: CastingInfo; onClose: () => void }) {
+  const replaceSaved = useStore((s) => s.replaceSaved);
+  const [pick, setPick] = useState('');
+  const sel = c.spellsByClass[casting.classId] ?? EMPTY_SEL;
+  const have = new Set([...sel.spellbook, ...(c.extraSpellbook ?? [])]);
+  const options = selectableSpells(casting, 'leveled').filter((s) => !have.has(s.id)).sort((a, b) => a.level - b.level || tl(a.name).localeCompare(tl(b.name)));
+  const extra = c.extraSpellbook ?? [];
+  const spell = options.find((s) => s.id === pick);
+  const save = (ids: string[]) => replaceSaved({ ...c, extraSpellbook: ids, updatedAt: new Date().toISOString() });
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={t('Įrašyti burtą į knygą', 'Copy a spell into the spellbook')}
+      footer={
+        <>
+          <button type="button" className="btn btn-ghost" onClick={onClose}>{t('Uždaryti', 'Close')}</button>
+          <button type="button" className="btn btn-primary" disabled={!pick} onClick={() => { save([...extra, pick]); setPick(''); }}>{t('Įrašyti', 'Copy')}</button>
+        </>
+      }
+    >
+      <div className="space-y-3">
+        <p className="text-sm">{t('Rastą ritinį ar kito burtininko knygą galite persirašyti: kiekvienas burto lygis kainuoja 2 valandas ir 50 aukso.', 'You can copy a found scroll or another wizard’s book: each spell level costs 2 hours and 50 gp.')}</p>
+        <label className="label block" htmlFor="copy-spell">{t('Burtas', 'Spell')}</label>
+        <select id="copy-spell" className="field" value={pick} onChange={(e) => setPick(e.target.value)}>
+          <option value="">— {t('pasirinkite', 'choose')} —</option>
+          {options.map((s) => <option key={s.id} value={s.id}>{tl(s.name)} ({t(`${s.level} lyg.`, `level ${s.level}`)})</option>)}
+        </select>
+        {spell && <p className="text-sm">{spell.summary} · <b>{t(`Kaina: ${spell.level * 50} aukso, ${spell.level * 2} val.`, `Cost: ${spell.level * 50} gp, ${spell.level * 2} h.`)}</b></p>}
+        {extra.length > 0 && (
+          <div>
+            <div className="label mb-1">{t('Jau įrašyti papildomai', 'Already copied')}</div>
+            <ul className="flex flex-wrap gap-1.5">
+              {extra.map((id) => {
+                const sp = selectableSpells(casting, 'leveled').find((s) => s.id === id);
+                return (
+                  <li key={id} className="pill pill-lantern">
+                    {sp ? tl(sp.name) : id}{' '}
+                    <button type="button" aria-label={t('Išbraukti', 'Remove')} onClick={() => save(extra.filter((x) => x !== id))}>×</button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
+    </Modal>
+  );
+}
 
 function PreparedSpellsModal({ c, d, casting, open, onClose }: {
   c: Character;

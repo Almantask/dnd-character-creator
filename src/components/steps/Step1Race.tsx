@@ -83,7 +83,7 @@ export function Step1Race() {
               {selected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
               {r.isDefault && <span className="pill pill-moss">{t('Numatytoji', 'Default')}</span>}
               <SourcePill source={r.source} />
-              {r.mpmm && <span className="pill pill-indigo">Legacy / MPMM</span>}
+              {r.mpmm && <span className="pill pill-indigo">{t('Senoji versija / MPMM', 'Legacy / MPMM')}</span>}
             </div>
             <dl className="ui text-sm mt-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
               <dt className="text-bark">{t('Savybės', 'Abilities')}</dt><dd className="font-medium">{asiSummary(r)}</dd>
@@ -111,7 +111,7 @@ export function Step1Race() {
           )}
 
           <div className="mb-4">
-            <div className="label mb-1">{t('Rasės savybės', 'Racial traits')}</div>
+            <div className="label mb-1">{t('Rasės bruožai', 'Racial traits')}</div>
             <ul className="text-sm">
               {[
                 ...(race.mpmm && draft.raceRuleset === 'mpmm' ? race.mpmm.traits : race.traits),
@@ -138,7 +138,7 @@ export function Step1Race() {
             <div className="mb-4">
               <div className="label mb-1 flex items-center gap-2">
                 {t('Savybių didinimo režimas', 'Ability increase mode')}
-                <InfoPopover title="Tasha's Customizing Your Origin">
+                <InfoPopover title={t('Kilmės pritaikymas (Tasha)', "Tasha's Customizing Your Origin")}>
                   <p>{t('Rasės fiksuotus savybių padidinimus galima perkelti į bet kurias savybes: +2 ir +1 arba tris kartus +1.', 'Your race’s fixed ability increases can be moved to any abilities: +2 and +1, or +1 three times.')}</p>
                 </InfoPopover>
               </div>

@@ -144,14 +144,14 @@ export function validateSpells(c: Character, info: CastingInfo): SpellValidation
 
 /** Spells from race, feats and subclasses (always prepared / innate) — excluded from caps. */
 export function bonusSpells(agg: Aggregate) {
-  return agg.spellGrants.flatMap((g) => g.spells.map((id) => ({ id, spell: SPELL_BY_ID[id], mode: g.mode, source: g.source, ability: g.ability })));
+  return agg.spellGrants.flatMap((g) => g.spells.map((id) => ({ id, spell: SPELL_BY_ID[id], mode: g.mode, source: g.source, ability: g.ability, castLevel: g.castLevel })));
 }
 
 /** Leveled spells a prepared/spellbook caster may prepare (excludes always-prepared bonus spells). */
 export function preparedPool(c: Character, info: CastingInfo, agg: Aggregate): Spell[] {
   const leveled = selectableSpells(info, 'leveled');
   if (info.spellbookSize !== undefined) {
-    const book = new Set(c.spellsByClass[info.classId]?.spellbook ?? []);
+    const book = new Set([...(c.spellsByClass[info.classId]?.spellbook ?? []), ...(c.extraSpellbook ?? [])]);
     return leveled.filter((s) => book.has(s.id));
   }
   const alwaysIds = new Set(bonusSpells(agg).filter((b) => b.mode === 'alwaysPrepared').map((b) => b.id));
@@ -186,6 +186,7 @@ export function spellRows(c: Character, d: { casting?: CastingInfo; agg: Aggrega
     if (block.sc.model === 'spellbook') {
       sel.prepared.forEach((id) => add(id, true));
       sel.spellbook.forEach((id) => add(id, false));
+      (c.extraSpellbook ?? []).forEach((id) => add(id, false));
     } else if (block.sc.model === 'prepared') {
       sel.prepared.forEach((id) => add(id, true));
     } else {

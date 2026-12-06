@@ -26,6 +26,7 @@ import glossary from '../data/glossary-lt.json';
 import { ABILITY_KIND_LABEL, type AbilityInfo, type AbilityKind } from '../data/abilities/types';
 import type { Ability, Item, SkillId } from '../data/types';
 import { ABILITIES } from '../data/types';
+import { ITEM_BY_ID } from '../data/equipment';
 import { fmt, weaponAttack, type Attack, type Derived } from './calculator';
 import { averageDice, evalDice, formatDice, hasDice, type DicePool } from './diceExpr';
 import { abilityShortFor, t, tl } from '../i18n';
@@ -36,6 +37,8 @@ export interface RollLine {
   /** Exact dice expression to roll (e.g. "2d10" for "2d10 ugnies"), omitted for flat numbers/placeholders. */
   roll?: string;
   note?: string;
+  /** Healing / temp HP lines can be applied to the sheet's HP from the roll log. */
+  apply?: 'heal' | 'thp';
 }
 
 export interface ResolvedAbility {
@@ -58,12 +61,16 @@ export interface AbilityContext {
   spellAbility?: Ability;
   /** Weapon cards: attack with this weapon instead of the first equipped one. */
   weapon?: Item;
+  /** Spell cards: the spell's own level (for Disciple of Life and upcasting). */
+  spellLevel?: number;
+  /** Spell cards: the slot level it is cast at (pact slots, racial "as a 2nd-level spell"). */
+  castLevel?: number;
 }
 
 const DAMAGE_NAMES: Record<string, { lt: string; en: string }> = {
   fire: { lt: 'ugnies', en: 'fire' }, cold: { lt: 'šalčio', en: 'cold' }, lightning: { lt: 'žaibo', en: 'lightning' },
   thunder: { lt: 'griaustinio', en: 'thunder' }, acid: { lt: 'rūgšties', en: 'acid' }, poison: { lt: 'nuodų', en: 'poison' },
-  necrotic: { lt: 'nekrozinė', en: 'necrotic' }, radiant: { lt: 'spinduliavimo', en: 'radiant' }, force: { lt: 'jėgos', en: 'force' },
+  necrotic: { lt: 'nekrozinė', en: 'necrotic' }, radiant: { lt: 'spinduliavimo', en: 'radiant' }, force: { lt: 'magiškos jėgos', en: 'force' },
   psychic: { lt: 'psichinė', en: 'psychic' }, slashing: { lt: 'kertamoji', en: 'slashing' }, piercing: { lt: 'durtinė', en: 'piercing' },
   bludgeoning: { lt: 'smūginė', en: 'bludgeoning' }, var: { lt: 'pasirinkto tipo', en: 'of a chosen type' },
   weapon: { lt: 'ginklo tipo', en: 'weapon type' }, breath: { lt: 'protėvio stichijos', en: 'ancestral element' },
@@ -104,6 +111,8 @@ export function abilityVars(ctx: AbilityContext): Record<string, number> {
     breath: step(level, [[1, 2], [6, 3], [11, 4], [16, 5]]),
     /** Song of Rest die. */
     sr: step(level, [[1, 6], [9, 8], [13, 10], [17, 12]]),
+    /** Agonizing Blast: + CHA to each Eldritch Blast beam. */
+    agon: d.agg.perks?.has('agonizingBlast') ? d.mods.cha : 0,
     ...Object.fromEntries(ABILITIES.map((a) => [`s_${a}`, d.scores[a]])),
   };
 }
@@ -127,14 +136,40 @@ function checkFor(id: string, ctx: AbilityContext): { label: string; bonus: numb
 const checkName = (id: string) =>
   id in SKILLS ? tl(SKILLS[id as SkillId]) : (ABILITIES as string[]).includes(id) ? tl(glossary.abilities[id as Ability]) : id === 'mod' ? t('burtų savybė', 'spellcasting ability') : id;
 
-/** The attack the card refers to: its own weapon, else the first equipped one. */
-function pickAttack(ctx: AbilityContext): Attack | undefined {
+const POLEARMS = new Set(['glaive', 'halberd', 'quarterstaff', 'spear', 'pike']);
+/** Which equipped weapons a card means: `atk:weapon/melee`, `/ranged`, `/crossbow`, `/heavy`, `/polearm`, `/light`. */
+function weaponMatches(item: Item | undefined, filter: string): boolean {
+  const w = item?.weapon;
+  if (!w) return false;
+  switch (filter) {
+    case 'melee': return !w.ranged;
+    case 'ranged': return w.ranged;
+    case 'crossbow': return item!.id.toLowerCase().includes('crossbow');
+    case 'heavy': return w.properties.includes('heavy') && !w.ranged;
+    case 'polearm': return POLEARMS.has(item!.id);
+    case 'light': return w.properties.includes('light') && !w.ranged;
+    default: return true;
+  }
+}
+
+/** The attack the card refers to: its own weapon, else the first equipped one that fits the card. */
+function pickAttack(ctx: AbilityContext, filter = ''): Attack | undefined {
   if (ctx.weapon?.weapon) {
     const equipped = ctx.d.attacks.find((a) => a.itemId === ctx.weapon!.id);
     return equipped ?? weaponAttack(ctx.weapon, ctx.d);
   }
-  return ctx.d.attacks[0];
+  if (!filter) return ctx.d.attacks[0];
+  return ctx.d.attacks.find((a) => weaponMatches(ITEM_BY_ID[a.itemId], filter));
 }
+
+const FILTER_HINT: Record<string, { lt: string; en: string }> = {
+  melee: { lt: 'artimos kovos ginklą', en: 'a melee weapon' },
+  ranged: { lt: 'nuotolinį ginklą', en: 'a ranged weapon' },
+  crossbow: { lt: 'arbaletą', en: 'a crossbow' },
+  heavy: { lt: 'sunkųjį artimos kovos ginklą', en: 'a heavy melee weapon' },
+  polearm: { lt: 'ietį, alebardą, glevę ar lazdą', en: 'a glaive, halberd, pike, quarterstaff or spear' },
+  light: { lt: 'lengvą artimos kovos ginklą', en: 'a light melee weapon' },
+};
 
 export function resolveAbility(
   info: AbilityInfo,
@@ -148,6 +183,10 @@ export function resolveAbility(
   const theirs: RollLine[] = [];
   let attacked = false;
   let upcast: string | undefined;
+  /** Damage/heal/temp-HP pools, so `up:` can fold higher-slot dice into them. */
+  const pools: { idx: number; pool: DicePool; suffix: string }[] = [];
+  const extraLevels = ctx.spellLevel && ctx.castLevel ? Math.max(0, ctx.castLevel - ctx.spellLevel) : 0;
+  const lifeBonus = ctx.spellLevel && ctx.spellLevel > 0 && ctx.d.agg.perks?.has('discipleOfLife') ? 2 + (ctx.castLevel ?? ctx.spellLevel) : 0;
 
   const evalOr = (expr: string): DicePool | undefined => {
     try {
@@ -157,6 +196,8 @@ export function resolveAbility(
     }
   };
 
+  /** Weapon filter of the card's `atk:weapon/<filter>`, reused by `dmg:weapon`. */
+  let weaponFilter = '';
   for (const raw of info.roll.split(';').map((s) => s.trim()).filter(Boolean)) {
     const [kind, ...rest] = raw.split(':');
     const arg = rest[0] ?? '';
@@ -164,12 +205,14 @@ export function resolveAbility(
     switch (kind) {
       case 'atk': {
         attacked = true;
-        if (arg === 'weapon') {
-          const a = pickAttack(ctx);
+        if (arg === 'weapon' || arg.startsWith('weapon/')) {
+          weaponFilter = arg.split('/')[1] ?? '';
+          const a = pickAttack(ctx, weaponFilter);
           const v = a ? `d20 ${fmt(a.bonus)}` : t('d20 + ginklo premija', 'd20 + weapon bonus');
+          const hint = FILTER_HINT[weaponFilter];
           yours.push(a
             ? { label: `${t('Ginklo ataka', 'Weapon attack')} — ${a.name}`, value: v, roll: v, note: a.proficient ? t('prieš taikinio ŠK', 'vs. target AC') : t('prieš taikinio ŠK; neįgudęs — be ĮP', 'vs. target AC; not proficient — no PB') }
-            : { label: t('Ginklo ataka', 'Weapon attack'), value: v, note: t('paimkite ginklą į rankas, kad matytumėte tikslų skaičių', 'equip a weapon to see the exact number') });
+            : { label: t('Ginklo ataka', 'Weapon attack'), value: v, note: hint ? t(`paimkite į rankas ${hint.lt}, kad matytumėte tikslų skaičių`, `equip ${hint.en} to see the exact number`) : t('paimkite ginklą į rankas, kad matytumėte tikslų skaičių', 'equip a weapon to see the exact number') });
         } else if (arg === 'unarmed') {
           const v = `d20 ${fmt(ctx.d.pb + ctx.d.mods.str)}`;
           yours.push({ label: t('Smūgis be ginklo', 'Unarmed strike'), value: v, roll: v, note: t('prieš taikinio ŠK', 'vs. target AC') });
@@ -187,7 +230,7 @@ export function resolveAbility(
         const type = tail[0] ?? '';
         const label = tail.slice(1).join(':') || t('Žala', 'Damage');
         if (arg === 'weapon') {
-          const a = pickAttack(ctx);
+          const a = pickAttack(ctx, weaponFilter);
           const p = a ? evalOr(a.damage) : undefined;
           const ty = a ? damageName(a.type) : damageName('weapon');
           yours.push(p
@@ -199,6 +242,7 @@ export function resolveAbility(
         const ty = damageName(type);
         if (p) {
           const pt = poolText(p);
+          pools.push({ idx: yours.length, pool: p, suffix: ty });
           yours.push({ label, value: `${pt.value} ${ty}`.trim(), roll: hasDice(p) ? formatDice(p) : undefined, note: pt.note });
         }
         break;
@@ -207,11 +251,19 @@ export function resolveAbility(
       case 'thp':
       case 'bonus':
       case 'val': {
-        const p = evalOr(arg);
+        let p = evalOr(arg);
         if (!p) break;
+        if (kind === 'heal' && lifeBonus) p = { dice: p.dice, flat: p.flat + lifeBonus };
         const label = tail.join(':') || (kind === 'heal' ? t('Gydymas', 'Healing') : kind === 'thp' ? t('Laikinos gyvybės', 'Temporary hit points') : kind === 'bonus' ? t('Priedas', 'Bonus') : t('Reikšmė', 'Value'));
         const pt = poolText(p);
-        yours.push({ label, value: kind === 'bonus' ? `+${pt.value}` : pt.value, roll: hasDice(p) ? formatDice(p) : undefined, note: pt.note });
+        if (kind === 'heal' || kind === 'thp') pools.push({ idx: yours.length, pool: p, suffix: '' });
+        yours.push({
+          label,
+          value: kind === 'bonus' ? `+${pt.value}` : pt.value,
+          roll: hasDice(p) ? formatDice(p) : undefined,
+          note: pt.note,
+          ...(kind === 'heal' ? { apply: 'heal' as const } : kind === 'thp' ? { apply: 'thp' as const } : {}),
+        });
         break;
       }
       case 'check': {
@@ -223,11 +275,11 @@ export function resolveAbility(
       case 'selfsave': {
         const note = tail.join(':') || undefined;
         if (arg === 'any') {
-          yours.push({ label: t('Jūsų gelbėjimosi metimai', 'Your saving throws'), value: t('d20 + atitinkama premija', 'd20 + matching bonus'), note });
+          yours.push({ label: t('Tavo gelbėjimosi metimai', 'Your saving throws'), value: t('d20 + atitinkama premija', 'd20 + matching bonus'), note });
         } else {
           const s = ctx.d.saves[arg as Ability];
           const v = `d20 ${fmt(s.bonus)}`;
-          yours.push({ label: t(`Jūsų ${ABILITY_SHORT(arg as Ability)} gelbėjimasis`, `Your ${ABILITY_SHORT(arg as Ability)} save`), value: v, roll: v, note });
+          yours.push({ label: t(`Tavo ${ABILITY_SHORT(arg as Ability)} gelbėjimasis`, `Your ${ABILITY_SHORT(arg as Ability)} save`), value: v, roll: v, note });
         }
         break;
       }
@@ -257,14 +309,29 @@ export function resolveAbility(
         theirs.push({ label: `${checkName(arg)} ${t('patikrinimas', 'check')}`, value: dc !== undefined ? `${t('SK', 'DC')} ${dc}` : t('SK', 'DC'), note: tail.join(':') || t('pavykus perpranta ar pastebi', 'on success sees through or notices it') });
         break;
       case 'passive':
-        theirs.push({ label: t('Taikinio pasyvusis rodiklis', "Target's passive score"), value: checkName(arg), note: tail.join(':') || t('jūsų rezultatas turi jį viršyti', 'your result must beat it') });
+        theirs.push({ label: t('Taikinio pasyvusis rodiklis', "Target's passive score"), value: checkName(arg), note: tail.join(':') || t('tavo rezultatas turi jį viršyti', 'your result must beat it') });
         break;
       case 'their':
-        theirs.push({ label: t('Taikinys', 'Target'), value: [arg, ...tail].join(':') });
+        theirs.push({ label: t('Taikiniui', 'On the target'), value: [arg, ...tail].join(':') });
         break;
       case 'up': {
         const p = evalOr(arg);
-        if (p) upcast = t(`+${formatDice(p)} už kiekvieną aukštesnį lizdo lygį`, `+${formatDice(p)} per slot level above`);
+        if (!p) break;
+        upcast = t(`+${formatDice(p)} už kiekvieną aukštesnį lizdo lygį`, `+${formatDice(p)} per slot level above`);
+        // Cast from a higher slot: fold the extra dice into every damage/heal line of the card.
+        for (const lp of extraLevels ? pools : []) {
+          const dice = new Map(lp.pool.dice);
+          p.dice.forEach((n, sides) => dice.set(sides, (dice.get(sides) ?? 0) + n * extraLevels));
+          const merged: DicePool = { dice, flat: lp.pool.flat + p.flat * extraLevels };
+          const pt = poolText(merged);
+          const line = yours[lp.idx];
+          yours[lp.idx] = {
+            ...line,
+            value: `${pt.value} ${lp.suffix}`.trim(),
+            roll: hasDice(merged) ? formatDice(merged) : undefined,
+            note: [pt.note, t(`${ctx.castLevel} lygio lizdu`, `at slot level ${ctx.castLevel}`)].filter(Boolean).join(' · '),
+          };
+        }
         break;
       }
     }
@@ -273,7 +340,7 @@ export function resolveAbility(
   if (yours.length === 0) yours.push({ label: t('Metimo nereikia', 'No roll needed'), value: '—' });
   if (theirs.length === 0) {
     theirs.push(attacked
-      ? { label: t('Taikinys nemeta', 'Target does not roll'), value: '—', note: t('jūsų atakos metimas lyginamas su jo ŠK', 'your attack roll is compared to its AC') }
+      ? { label: t('Taikinys nemeta', 'Target does not roll'), value: '—', note: t('tavo atakos metimas lyginamas su jo ŠK', 'your attack roll is compared to its AC') }
       : { label: t('Taikinys nemeta', 'Target does not roll'), value: '—' });
   }
 

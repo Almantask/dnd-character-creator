@@ -15,11 +15,16 @@ export function withViewTransition(update: () => void, type?: 'forward' | 'backw
   const doc = document as ViewTransitionDoc;
   const sync = () => flushSync(update);
   if (!doc.startViewTransition) { sync(); return; }
+  // A transition skipped by a quick second click rejects its promises with AbortError: that is expected, not an error.
+  const quiet = (vt: unknown) => {
+    const t = vt as { ready?: Promise<unknown>; finished?: Promise<unknown>; updateCallbackDone?: Promise<unknown> } | undefined;
+    [t?.ready, t?.finished, t?.updateCallbackDone].forEach((p) => p?.catch(() => {}));
+  };
   try {
-    doc.startViewTransition({ update: sync, types: type ? [type] : [] });
+    quiet(doc.startViewTransition({ update: sync, types: type ? [type] : [] }));
   } catch {
     // Browsers with View Transitions but without transition types only accept a callback.
-    doc.startViewTransition(sync);
+    quiet(doc.startViewTransition(sync));
   }
 }
 

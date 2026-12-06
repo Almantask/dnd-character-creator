@@ -4,13 +4,13 @@
  */
 import glossary from '../data/glossary-lt.json';
 import { CLASS_BY_ID } from '../data/classes';
-import { ITEM_BY_ID } from '../data/equipment';
+import { ITEM_BY_ID, itemLabel } from '../data/equipment';
 import { RACE_BY_ID } from '../data/races';
 import type { Ability, Character, Item, SkillId } from '../data/types';
 import { ABILITIES } from '../data/types';
 import { reduceEffects, type Aggregate } from './effectsReducer';
 import { castingBlock, getCasting, type CastingInfo } from './spellcasting';
-import { tl, t } from '../i18n';
+import { getLang, tl, t } from '../i18n';
 
 export const SKILLS = Object.keys(glossary.skills) as SkillId[];
 export const SKILL_ABILITY = Object.fromEntries(
@@ -60,6 +60,19 @@ export interface Attack {
   type: string;
   range?: string;
   proficient: boolean;
+}
+
+const DAMAGE_TYPE: Record<string, { lt: string; en: string; ltShort: string; enShort: string }> = {
+  slashing: { lt: 'kertamoji', en: 'slashing', ltShort: 'kert.', enShort: 'slash.' },
+  piercing: { lt: 'durtinė', en: 'piercing', ltShort: 'durt.', enShort: 'pierc.' },
+  bludgeoning: { lt: 'smūginė', en: 'bludgeoning', ltShort: 'smūg.', enShort: 'bludg.' },
+};
+
+/** Weapon damage type in the active language ("durtinė" / "piercing"); `short` for narrow cells. */
+export function damageTypeLabel(type: string, short = false): string {
+  const d = DAMAGE_TYPE[type];
+  if (!d) return type;
+  return getLang() === 'en' ? (short ? d.enShort : d.en) : short ? d.ltShort : d.lt;
 }
 
 export interface Derived {
@@ -120,7 +133,7 @@ export function weaponAttack(
   const die = opts.twoHanded && w.versatile ? w.versatile : w.damage;
   return {
     itemId: item.id,
-    name: item.alias1398 ?? tl(item.name),
+    name: itemLabel(item),
     bonus,
     damage: `${die}${dmgBonus ? fmt(dmgBonus) : ''}`,
     type: w.damageType,
@@ -221,6 +234,8 @@ export function derive(c: Character): Derived {
 
   // Attacks
   const weapons = equipped.filter((x) => x.item.weapon);
+  const twoHanded = shield && weapons.find((x) => x.item.weapon!.properties.includes('two-handed'));
+  if (twoHanded) warnings.push(t(`„${tl(twoHanded.item.name)}“ laikomas abiem rankomis — kol jį naudojate, skydo ŠK premija negalioja.`, `“${tl(twoHanded.item.name)}” needs both hands — while you use it, the shield's AC bonus does not apply.`));
   const attacks: Attack[] = weapons.map(({ item, entry }) =>
     weaponAttack(item, { agg, mods, pb }, { twoHanded: entry.twoHanded, onlyWeapon: weapons.length === 1 }));
 

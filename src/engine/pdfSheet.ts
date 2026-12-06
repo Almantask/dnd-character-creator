@@ -17,14 +17,16 @@ import glossary from '../data/glossary-lt.json';
 import { BACKGROUND_BY_ID, BACKGROUNDS, CUSTOM_BACKGROUND_ID } from '../data/backgrounds';
 import { CLASS_BY_ID, CLASSES } from '../data/classes';
 import { DEITIES } from '../data/deities';
-import { ITEM_BY_ID, ITEMS } from '../data/equipment';
+import { ITEM_BY_ID, ITEMS, itemLabel as itemName } from '../data/equipment';
 import { FEAT_BY_ID } from '../data/feats';
 import { RACE_BY_ID, RACES } from '../data/races';
 import { SPELLS } from '../data/spells';
 import type { Ability, Alignment, Character, InventoryEntry, Label, SkillId, Spell } from '../data/types';
 import { ABILITIES } from '../data/types';
 import { CAMPAIGN, NATIVE_LANGUAGE, languageName } from '../data/zemaiciai-1398';
-import { derive, fmt, SKILLS, type Derived } from './calculator';
+import { damageTypeLabel, derive, fmt, SKILLS, type Derived } from './calculator';
+import { spellCard } from '../data/abilities';
+import { resolveAbility } from './abilityInfo';
 import { autoEquip, backgroundLabel, bracket, deityLabel, newCharacter, uid } from './character';
 import { activeSubclass, reduceEffects } from './effectsReducer';
 import { exportEnvelope, parseImport } from './importExport';
@@ -119,8 +121,9 @@ const anyLabel = (id: string): Label =>
   ?? (glossary.weaponCategories as Record<string, Label>)[id] ?? ITEM_BY_ID[id]?.name ?? { lt: id, en: id };
 const itemLabel = (e: InventoryEntry) => {
   const item = e.itemId ? ITEM_BY_ID[e.itemId] : undefined;
-  if (!item) return e.name ?? '?';
-  return item.alias1398 && getLang() === 'lt' ? item.alias1398 : bracket(item.name);
+  // A kit's own label (the sage's "letter from a dead colleague") wins over the generic item name.
+  if (e.name) return ct(e.name);
+  return item ? itemName(item) : '?';
 };
 const spellLabel = (s: Spell) => bracket(s.name);
 
@@ -161,21 +164,46 @@ function featureLines(c: Character, d: Derived): { page1: string[]; page2: strin
   const page1: string[] = [];
   const page2: string[] = [];
   const cls = CLASS_BY_ID[c.classId];
-  if (cls) {
-    const names = new Set<string>();
-    for (const f of cls.features.filter((f) => f.level <= c.level)) names.add(bracket(f.name));
-    const sub = activeSubclass(c, cls);
-    if (sub) for (const f of sub.features.filter((f) => f.level <= c.level)) names.add(`${bracket(f.name)} — ${tl(sub.name)}`);
-    page1.push(...[...names].map((n) => `• ${n}`));
-  }
+  // Chosen options ("Kovos stilius: Gynyba") replace the bare feature line ("Kovos stilius").
+  const choiceLines = new Map<string, string>();
   for (const p of d.agg.pending) {
     if (p.effect.type !== 'featureChoice' || !p.selected.length) continue;
     const opts = p.effect.options;
-    page1.push(`• ${tl(p.effect.label)}: ${p.selected.map((id) => tl(opts.find((o) => o.id === id)?.name) || id).join(', ')}`);
+    const label = tl(p.effect.label);
+    const prev = choiceLines.get(label);
+    const picked = p.selected.map((id) => tl(opts.find((o) => o.id === id)?.name) || id).join(', ');
+    choiceLines.set(label, prev ? `${prev}, ${picked}` : picked);
   }
+  // Resources ("Antrasis kvėpavimas: 1 / trump. poilsis") are folded into the feature line of the same name.
+  const usesFor = new Map(d.resources.map((r) => [r.label, `${r.max}${r.die ? ` × ${r.die}` : ''} / ${restLabel(r.resetsOn)}`]));
+  const used = new Set<string>();
+  const summaries: string[] = [];
+  const line = (name: string, suffix = '') => {
+    if (used.has(name)) return;
+    used.add(name);
+    const choice = choiceLines.get(name);
+    const uses = usesFor.get(name);
+    page1.push(`• ${name}${suffix}${choice ? `: ${choice}` : ''}${uses ? ` (${uses})` : ''}`);
+  };
+  if (cls) {
+    const sub = activeSubclass(c, cls);
+    const all = [
+      ...cls.features.filter((f) => f.level <= c.level).map((f) => ({ f, sub: false })),
+      ...(sub?.features ?? []).filter((f) => f.level <= c.level).map((f) => ({ f, sub: true })),
+    ].sort((a, b) => a.f.level - b.f.level);
+    for (const { f, sub: isSub } of all) {
+      // ASI slots are shown as the improvements/feats actually taken, not as a bare heading.
+      if (f.effects?.some((e) => e.type === 'featSlot')) continue;
+      const name = bracket(f.name);
+      line(name, isSub && sub ? ` — ${tl(sub.name)}` : '');
+      if (f.summary && !summaries.some((x) => x.startsWith(`• ${name}:`))) summaries.push(`• ${name}: ${f.summary}`);
+    }
+  }
+  for (const [label, picked] of choiceLines) if (!used.has(label)) { used.add(label); page1.push(`• ${label}: ${picked}`); }
   const bg = c.backgroundId === CUSTOM_BACKGROUND_ID ? BACKGROUND_BY_ID[c.customBackground.featureFrom] : BACKGROUND_BY_ID[c.backgroundId];
   if (bg) page1.push(`• ${bracket(bg.feature)} (${tr('kilmė', 'background')})`);
-  for (const r of d.resources) page1.push(`• ${r.label}: ${r.max}${r.die ? ` × ${r.die}` : ''} / ${restLabel(r.resetsOn)}`);
+  for (const r of d.resources) if (!used.has(r.label)) page1.push(`• ${r.label}: ${usesFor.get(r.label)}`);
+  if (summaries.length) page2.push(tr('KLASĖS YPATYBĖS', 'CLASS FEATURES'), ...summaries, '');
 
   const race = RACE_BY_ID[c.raceId];
   if (race) {
@@ -210,6 +238,26 @@ function backstoryText(c: Character, includeSecrets: boolean): string {
   essentials.forEach((label, i) => { if (c.story.hooks[i]) parts.push(`${label} ${c.story.hooks[i]}`); });
   if (includeSecrets && c.story.secrets) parts.push(`${tr('Paslaptys', 'Secrets')}: ${c.story.secrets}`);
   return parts.join('\n\n');
+}
+
+/** Cantrips that attack or force a save for damage, as attack-table rows. */
+function cantripAttacks(c: Character, d: Derived): { name: string; bonus: string; damage: string }[] {
+  const out: { name: string; bonus: string; damage: string }[] = [];
+  for (const row of spellRows(c, d)[0] ?? []) {
+    const card = spellCard(row.spell);
+    if (!card || !/\bdmg:/.test(card.info.roll)) continue;
+    const r = resolveAbility(card.info, { d, level: c.level, spellLevel: 0 }, card.fallback);
+    const dmg = r.yours.find((l) => /\d/.test(l.value) && l.roll);
+    if (!dmg) continue;
+    const atk = r.yours.find((l) => l.value.startsWith('d20'));
+    const save = r.theirs.find((l) => l.value.includes(tr('SK', 'DC')));
+    out.push({
+      name: spellLabel(row.spell),
+      bonus: atk ? atk.value.replace('d20 ', '') : save ? `${save.value} ${save.label.split(' ')[0]}` : '—',
+      damage: dmg.value,
+    });
+  }
+  return out;
 }
 
 /** Largest size (≤ 9pt) at which word-wrapped `text` fits the box. */
@@ -307,17 +355,30 @@ export async function fillCharacterSheet(
   text('Initiative', fmt(d.initiative));
   text('Speed', d.speed);
   text('HPMax', d.hpMax);
-  text('HPCurrent', d.hpMax);
+  text('HPCurrent', Math.min(d.hpMax, c.play?.hp ?? d.hpMax));
+  if (c.play?.temp) text('HPTemp', c.play.temp);
   text('HDTotal', `${c.level}d${hd}`);
   text('HD', `d${hd}`);
-  d.attacks.slice(0, 3).forEach((at, i) => {
+  // Weapon attacks first, then attack cantrips (Fire Bolt, Eldritch Blast…), three rows on the form.
+  const rows: { name: string; bonus: string; damage: string }[] = d.attacks.map((at) => ({
+    name: ITEM_BY_ID[at.itemId] ? itemName(ITEM_BY_ID[at.itemId]) : at.name,
+    bonus: fmt(at.bonus),
+    damage: `${at.damage} ${damageTypeLabel(at.type, true)}`,
+  }));
+  rows.push(...cantripAttacks(c, d));
+  rows.slice(0, 3).forEach((r, i) => {
     const [n, b, dmg] = WEAPON_FIELDS[i];
-    text(n, (ITEM_BY_ID[at.itemId] ? tl(ITEM_BY_ID[at.itemId].name) : at.name), 9);
-    text(b, fmt(at.bonus));
-    text(dmg, `${at.damage} ${at.type}`, 9);
+    text(n, r.name, 9);
+    text(b, r.bonus);
+    text(dmg, r.damage, 9);
   });
-  const attackNotes = d.attacks.slice(3).map((at) => `${at.name}: ${fmt(at.bonus)}, ${at.damage} ${at.type}`);
-  if (d.casting) attackNotes.push(`Burtai (${d.casting.label}): SK ${d.casting.dc}, ataka ${fmt(d.casting.attack)}`);
+  const attackNotes = rows.slice(3).map((r) => `${r.name}: ${r.bonus}, ${r.damage}`);
+  if (d.casting) {
+    attackNotes.push(tr(
+      `Burtai (${d.casting.label}): gelbėjimosi SK ${d.casting.dc}, burtų ataka ${fmt(d.casting.attack)}`,
+      `Spellcasting (${d.casting.label}): save DC ${d.casting.dc}, spell attack ${fmt(d.casting.attack)}`,
+    ));
+  }
   text('AttacksSpellcasting', attackNotes.join('\n'));
 
   // Personality (campaign questionnaire → sheet boxes)
@@ -373,6 +434,16 @@ export async function fillCharacterSheet(
   }
 
   form.updateFieldAppearances(font);
+
+  // Characters without any magic get no empty spell page (its fields go with it).
+  if (!(d.casting || d.castsSpells) && doc.getPageCount() >= 3) {
+    const spellPage = doc.getPage(2);
+    const onPage = form.getFields().filter((f) => f.acroField.getWidgets().every((w) => w.P() === spellPage.ref));
+    try {
+      for (const field of onPage) form.removeField(field);
+      doc.removePage(2);
+    } catch { /* keep the page rather than fail the export */ }
+  }
 
   // Lossless backup for re-import (secrets only when asked for).
   const backup = includeSecrets ? c : { ...c, story: { ...c.story, secrets: '' } };

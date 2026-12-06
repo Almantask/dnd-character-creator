@@ -31,10 +31,10 @@ Relentless Rage|def|Tu pats|||selfsave:con:SK 10, kaskart +5 iki poilsio — pav
 Persistent Rage|buff|Tu pats||||=|Įniršis nebeslopsta — dega, kol pats nusprendi jį užgesinti.
 Indomitable Might|buff|Tu pats|||val:s_str:Mažiausias JĖG patikrinimo rezultatas|=|Tavo jėga tokia, kad kauliuko nesėkmė jai neturi reikšmės.
 Primal Champion|passive|Tu pats||||=|Tavo kūnas pasiekia pirmapradę tobulybę — lyg pats Perkūnas būtų jį iškalęs.
-Frenzy|dmg|1 padaras|5 pėd.||atk:weapon; dmg:weapon|Įniršio metu kiekvieną ėjimą papildomu veiksmu viena artimos kovos ataka; pasibaigus — 1 išsekimo lygis.|Puoli lyg pasiutęs vilkas — kerti vėl ir vėl, nejausdamas nei skausmo, nei nuovargio.
+Frenzy|dmg|1 padaras|5 pėd.||atk:weapon/melee; dmg:weapon|Įniršio metu kiekvieną ėjimą papildomu veiksmu viena artimos kovos ataka; pasibaigus — 1 išsekimo lygis.|Puoli lyg pasiutęs vilkas — kerti vėl ir vėl, nejausdamas nei skausmo, nei nuovargio.
 Mindless Rage|def|Tu pats||||Įniršio metu negali būti apžavėtas ar išgąsdintas.|Įniršyje protas tampa siaura raudona liepsna — joks kerėjimas jos nepasiekia.
 Intimidating Presence|cc|1 padaras|30 pėd.||dc:8+pb+cha; save:wis:Pavykus — 24 val. atsparus šiam efektui|Veiksmu išgąsdini iki tavo kito ėjimo pabaigos; gali pratęsti kitais ėjimais.|Tavo žvilgsnis ir riaumojimas tokie baisūs, kad priešas atsitraukia drebėdamas.
-Retaliation|dmg|Tave sužeidęs padaras|5 pėd.||atk:weapon; dmg:weapon|Reakcija: kai priešas iš 5 pėd. tave sužeidžia — atakuoji jį.|Smūgis dar nespėja nuskambėti, o tu jau atkerti atgal.
+Retaliation|dmg|Tave sužeidęs padaras|5 pėd.||atk:weapon/melee; dmg:weapon|Reakcija: kai priešas iš 5 pėd. tave sužeidžia — atakuoji jį.|Smūgis dar nespėja nuskambėti, o tu jau atkerti atgal.
 Spirit Seeker|sense,social|Tu pats||||=|Kuždi totemo dvasiai, ir girios žvėrys atsiliepia.
 Totem Spirit|buff|Tu pats||||Totemo dvasia suteikia galią įniršio metu (žr. pasirinkimą).|Ant pečių užsimeti žvėries kailį, o įniršyje aplink tave šmėžuoja dvasios siluetas.
 Aspect of the Beast|util|Tu pats||||Antra totemo dovana: lokio jėga nešti, erelio regėjimas ar vilko sekimas.|Tavo pojūčiai paaštrėja kaip žvėries — jauti, girdi ir matai lyg vilkas.
@@ -150,9 +150,9 @@ Empty Body|def|Tu pats||||Už 4 ki — 1 min nematomas ir atsparus visai žalai 
 Perfect Self|buff|Tu pats||||Pradėjus kovą be ki, atgauni 4 ki taškus.|Tobula ramybė: kiekviena kova prasideda nuo gilaus, švaraus įkvėpimo.
 Open Hand Technique|cc|Flurry of Blows pataikytas padaras|5 pėd.||dc:8+pb+wis; save:dex:Parvertimas — pavykus nepargriūna; save:str:Nustūmimas 15 pėd. — pavykus nenustumiamas|Kiekvienam Flurry of Blows pataikymui: parverti, nustumi arba atimi reakcijas.|Delnas smogia į krūtinę — priešas skrieja atgal kaip lapas vėjyje.
 Wholeness of Body|heal|Tu pats|||heal:3*lvl|Veiksmu, kartą per ilgą poilsį.|Sėdi ramiai, ir žaizdos pačios užsiveria nuo vidinės šviesos.
-Tranquility|def|Tu pats|||dc:8+pb+wis; save:wis:Puolantis tave turi išsigelbėti — kitaip renkasi kitą taikinį|Po ilgo poilsio tave saugo Sanctuary, kol pats nepuoli.|Aplink tave tvyro tokia ramybė, kad priešai dvejoja kelti ginklą.
+Tranquility|def|Tu pats|||dc:8+pb+wis; save:wis:Puolantis tave turi išsigelbėti — kitaip renkasi kitą taikinį|Po ilgo poilsio tave saugo Šventovė, kol pats nepuoli.|Aplink tave tvyro tokia ramybė, kad priešai dvejoja kelti ginklą.
 Quivering Palm|dmg|Pataikytas padaras|5 pėd.||dc:8+pb+wis; save:con:Pavykus — 10d10 nekrozinė žala, nepavykus krenta iki 0 gyvybių; dmg:10d10:necrotic:Pavykus gelbėjimuisi|Už 3 ki pataikius sukeli virpesius; vėliau veiksmu juos paleidi.|Lengvas delno prisilietimas — ir po kelių dienų priešo širdis tiesiog sustoja.
-Shadow Arts|util|Tu pats||||Už 2 ki: Darkness, Darkvision, Pass without Trace ar Silence; Minor Illusion triukas.|Šešėliai susirenka aplink tave ir paklūsta kaip šunys.
+Shadow Arts|util|Tu pats||||Už 2 ki: Tamsa, Tamsoregė, Be pėdsakų ar Tyla; Maža iliuzija (triukas).|Šešėliai susirenka aplink tave ir paklūsta kaip šunys.
 Shadow Step|move|Tu pats|60 pėd.|||Papildomu veiksmu iš šešėlio į šešėlį; pranašumas kitai artimos kovos atakai.|Įžengi į šešėlį ir išlendi iš kito — tiesiai priešui už nugaros.
 Cloak of Shadows|def|Tu pats||||Tamsoje veiksmu tampi nematomas.|Tamsa apsigaubia tave kaip apsiaustas — tu tiesiog išnyksti.
 Opportunist|dmg|Padaras šalia|5 pėd.||atk:martial; dmg:1d(ma)+max(str, dex):bludgeoning|Reakcija: kai kitas pataiko padarą šalia tavęs — tu jį atakuoji.|Pastebėjęs atsivėrusį plyšį, smogi akimirksniu.
@@ -279,4 +279,58 @@ Arcane Armor|def|Tu pats||||Šarvai tampa magiški, be JĖG reikalavimo, tarnauj
 Eldritch Cannon|dmg,def|Priešai ar sąjungininkai prie patrankos|60 pėd.||dc:8+pb+int; save:dex:Liepsnosvaidis — pavykus perpus žalos; dmg:2d8:fire:Liepsnosvaidis (15 pėd. kūgis); atk; dmg:2d8:force:Jėgos balista; thp:1d8+int:Apsauga (10 pėd. aplink)|Papildomu veiksmu valdai mistinę patranką.|Ant trikojo sužioruoja mažytė patranka, iš kurios vamzdžio rūksta mėlyni dūmai.
 Battle Ready|dmg|1 padaras|Ginklo||atk:weapon|Magiškais ginklais atakuoji INT vietoj JĖG ar VIK.|Tavo protas valdo ginklą tiksliau nei raumenys.
 Steel Defender|summon,def|Plieninis gynėjas|||atk; dmg:1d8+pb:force:Gynėjo smūgis|Mechaninis palydovas kovoja, reakcija trukdo priešo atakoms, gydo save.|Šalia tavęs girgždėdamas žingsniuoja plieninis šuo švytinčiomis akimis.
+Abjuration Savant|util|Tu pats||||=|Aplink tave sužimba ir užgęsta melsvi apsauginiai ženklai.
+Arcane Ward|def|Tu pats||||=|Aplink tave sužimba ir užgęsta melsvi apsauginiai ženklai.
+Projected Ward|def|Tu pats||||=|Aplink tave sužimba ir užgęsta melsvi apsauginiai ženklai.
+Improved Abjuration|util|Tu pats||||=|Aplink tave sužimba ir užgęsta melsvi apsauginiai ženklai.
+Spell Resistance|def|Tu pats||||=|Aplink tave sužimba ir užgęsta melsvi apsauginiai ženklai.
+Conjuration Savant|util|Tu pats||||=|Oras sutirštėja, ir iš niekur atsiranda tai, ko reikia.
+Minor Conjuration|util|Tu pats||||=|Oras sutirštėja, ir iš niekur atsiranda tai, ko reikia.
+Benign Transposition|move|Tu pats||||=|Oras sutirštėja, ir iš niekur atsiranda tai, ko reikia.
+Focused Conjuration|util|Tu pats||||=|Oras sutirštėja, ir iš niekur atsiranda tai, ko reikia.
+Durable Summons|util|Tu pats||||=|Oras sutirštėja, ir iš niekur atsiranda tai, ko reikia.
+Divination Savant|util|Tu pats||||=|Laimos siūlai trumpam tampa matomi tavo akims.
+Portent|buff|Tu pats||||=|Laimos siūlai trumpam tampa matomi tavo akims.
+Expert Divination|util|Tu pats||||=|Laimos siūlai trumpam tampa matomi tavo akims.
+The Third Eye|util|Tu pats||||=|Laimos siūlai trumpam tampa matomi tavo akims.
+Greater Portent|buff|Tu pats||||=|Laimos siūlai trumpam tampa matomi tavo akims.
+Enchantment Savant|util|Tu pats||||=|Tavo balsas tampa šiltas ir neatsispiriamas.
+Hypnotic Gaze|cc|Tu pats||||=|Tavo balsas tampa šiltas ir neatsispiriamas.
+Instinctive Charm|def|Tu pats||||=|Tavo balsas tampa šiltas ir neatsispiriamas.
+Split Enchantment|util|Tu pats||||=|Tavo balsas tampa šiltas ir neatsispiriamas.
+Alter Memories|util|Tu pats||||=|Tavo balsas tampa šiltas ir neatsispiriamas.
+Evocation Savant|util|Tu pats||||=|Delnuose sutvinksta gryna stichijų jėga.
+Sculpt Spells|util|Tu pats||||=|Delnuose sutvinksta gryna stichijų jėga.
+Potent Cantrip|dmg|Tu pats||||=|Delnuose sutvinksta gryna stichijų jėga.
+Empowered Evocation|dmg|Tu pats||||=|Delnuose sutvinksta gryna stichijų jėga.
+Overchannel|dmg|Tu pats||||=|Delnuose sutvinksta gryna stichijų jėga.
+Illusion Savant|util|Tu pats||||=|Tikrovė sumirga, ir niekas nebežino, kas tikra.
+Improved Minor Illusion|util|Tu pats||||=|Tikrovė sumirga, ir niekas nebežino, kas tikra.
+Malleable Illusions|util|Tu pats||||=|Tikrovė sumirga, ir niekas nebežino, kas tikra.
+Illusory Self|def|Tu pats||||=|Tikrovė sumirga, ir niekas nebežino, kas tikra.
+Illusory Reality|util|Tu pats||||=|Tikrovė sumirga, ir niekas nebežino, kas tikra.
+Necromancy Savant|util|Tu pats||||=|Pajunti šaltą Giltinės alsavimą ir moki juo naudotis.
+Grim Harvest|util|Tu pats||||=|Pajunti šaltą Giltinės alsavimą ir moki juo naudotis.
+Undead Thralls|util|Tu pats||||=|Pajunti šaltą Giltinės alsavimą ir moki juo naudotis.
+Inured to Undeath|def|Tu pats||||=|Pajunti šaltą Giltinės alsavimą ir moki juo naudotis.
+Command Undead|cc|Tu pats||||=|Pajunti šaltą Giltinės alsavimą ir moki juo naudotis.
+Transmutation Savant|util|Tu pats||||=|Medžiaga po tavo pirštais minkštėja ir keičia pavidalą.
+Minor Alchemy|util|Tu pats||||=|Medžiaga po tavo pirštais minkštėja ir keičia pavidalą.
+Transmuter's Stone|util|Tu pats||||=|Medžiaga po tavo pirštais minkštėja ir keičia pavidalą.
+Shapechanger|util|Tu pats||||=|Medžiaga po tavo pirštais minkštėja ir keičia pavidalą.
+Master Transmuter|util|Tu pats||||=|Medžiaga po tavo pirštais minkštėja ir keičia pavidalą.
+Training in War and Song|util|Tu pats||||=|Kardas sukasi kaip šokio partneris, o burtai skamba su kiekvienu žingsniu.
+Bladesong|buff|Tu pats||||=|Kardas sukasi kaip šokio partneris, o burtai skamba su kiekvienu žingsniu.
+Song of Defense|def|Tu pats||||=|Kardas sukasi kaip šokio partneris, o burtai skamba su kiekvienu žingsniu.
+Song of Victory|dmg|Tu pats||||=|Kardas sukasi kaip šokio partneris, o burtai skamba su kiekvienu žingsniu.
+Wizardly Quill|util|Tu pats||||=|Plunksna rašo pati, o knygos puslapiai šnibžda atsakymus.
+Awakened Spellbook|util|Tu pats||||=|Plunksna rašo pati, o knygos puslapiai šnibžda atsakymus.
+Manifest Mind|util|Tu pats||||=|Plunksna rašo pati, o knygos puslapiai šnibžda atsakymus.
+Master Scrivener|util|Tu pats||||=|Plunksna rašo pati, o knygos puslapiai šnibžda atsakymus.
+One with the Word|def|Tu pats||||=|Plunksna rašo pati, o knygos puslapiai šnibžda atsakymus.
+Arcane Deflection|def|Tu pats||||=|Magija tampa skydu ir kardu tuo pačiu metu.
+Tactical Wit|buff|Tu pats||||=|Magija tampa skydu ir kardu tuo pačiu metu.
+Power Surge|dmg|Tu pats||||=|Magija tampa skydu ir kardu tuo pačiu metu.
+Durable Magic|def|Tu pats||||=|Magija tampa skydu ir kardu tuo pačiu metu.
+Deflecting Shroud|dmg|Tu pats||||=|Magija tampa skydu ir kardu tuo pačiu metu.
 `);

@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { BACKGROUND_BY_ID } from '../../data/backgrounds';
 import { CLASS_BY_ID } from '../../data/classes';
-import { costInCp, ITEM_BY_ID, ITEMS, MARTIAL_MELEE, MARTIAL_WEAPONS, SIMPLE_MELEE, SIMPLE_WEAPONS } from '../../data/equipment';
+import { costInCp, ITEM_BY_ID, ITEMS, itemLabel, MARTIAL_MELEE, MARTIAL_WEAPONS, SIMPLE_MELEE, SIMPLE_WEAPONS } from '../../data/equipment';
 import type { Item } from '../../data/types';
 import { CURRENCY } from '../../data/zemaiciai-1398';
-import { fmt } from '../../engine/calculator';
+import { damageTypeLabel, fmt } from '../../engine/calculator';
 import { buildStartingInventory, uid } from '../../engine/character';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
@@ -13,14 +13,14 @@ import { Icon, InfoPopover, Panel, StepHeading, coinShort } from '../ui';
 import { useDerived } from './shared';
 import { weaponCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
-import { getLang, t, tl } from '../../i18n';
+import { fmtNum, t, tl } from '../../i18n';
 
 const ANY: Record<string, string[]> = {
   'any:simple': SIMPLE_WEAPONS, 'any:martial': MARTIAL_WEAPONS, 'any:simpleMelee': SIMPLE_MELEE, 'any:martialMelee': MARTIAL_MELEE,
 };
 
 /** Item name in the active language; LT prefers the 1398 campaign alias. */
-export const itemName = (item: Item) => (getLang() === 'lt' ? item.alias1398 ?? item.name.lt : item.name.en);
+export const itemName = (item: Item) => itemLabel(item);
 
 export function coinsToText(c: { cp: number; sp: number; gp: number }) {
   return `${c.gp} ${coinShort('gp')} · ${c.sp} ${coinShort('sp')} · ${c.cp} ${coinShort('cp')}`;
@@ -28,6 +28,14 @@ export function coinsToText(c: { cp: number; sp: number; gp: number }) {
 
 function splitCp(total: number) {
   return { gp: Math.floor(total / 100), sp: Math.floor((total % 100) / 10), cp: total % 10 };
+}
+
+/** "Longsword — 1d8 slashing, versatile" so beginners can compare weapons in the kit dropdown. */
+function weaponOption(item: Item): string {
+  const w = item.weapon;
+  if (!w) return itemName(item);
+  const props = [w.properties.includes('two-handed') && t('dvirankis', 'two-handed'), w.properties.includes('finesse') && t('vikrumo', 'finesse'), w.versatile && t(`universalus ${w.versatile}`, `versatile ${w.versatile}`), w.range && t(`${w.range} pėd.`, `${w.range} ft.`)].filter(Boolean);
+  return `${itemName(item)} — ${w.damage} ${damageTypeLabel(w.damageType, true)}${props.length ? `, ${props.join(', ')}` : ''}`;
 }
 
 export function Step8Equipment() {
@@ -108,12 +116,12 @@ export function Step8Equipment() {
                 <legend className="label px-1">{t('Pasirinkimas', 'Choice')} {gi + 1}</legend>
                 {group.map((opt, oi) => (
                   <label key={oi} className="flex items-start gap-2.5 py-1 cursor-pointer">
-                    <input type="radio" className="mt-1" name={`g${gi}`} checked={(draft.equipmentChoices[`g${gi}`] ?? 0) === oi} onChange={() => update({ equipmentChoices: { ...draft.equipmentChoices, [`g${gi}`]: oi } })} />
+                    <input type="radio" className="mt-1" name={`g${gi}`} value={String(oi)} checked={(draft.equipmentChoices[`g${gi}`] ?? 0) === oi} onChange={() => update({ equipmentChoices: { ...draft.equipmentChoices, [`g${gi}`]: oi } })} />
                     <span className="min-w-0 flex-1">({String.fromCharCode(97 + oi)}) {opt.label}
                       {(draft.equipmentChoices[`g${gi}`] ?? 0) === oi && opt.items.map((it, ii) => it.id.startsWith('any:') && (
                         <select key={ii} className="field !w-full sm:!w-60 sm:ml-2 mt-1 sm:mt-0" value={draft.choices[`equip:${gi}:${ii}`]?.[0] ?? ''} onChange={(e) => setChoice(`equip:${gi}:${ii}`, [e.target.value])} aria-label={t('Pasirinkite ginklą', 'Choose a weapon')}>
                           <option value="">— {t('pasirinkite ginklą', 'choose a weapon')} —</option>
-                          {ANY[it.id].map((id) => <option key={id} value={id}>{itemName(ITEM_BY_ID[id])}</option>)}
+                          {ANY[it.id].map((id) => <option key={id} value={id}>{weaponOption(ITEM_BY_ID[id])}</option>)}
                         </select>
                       ))}
                     </span>
@@ -125,12 +133,17 @@ export function Step8Equipment() {
               <p className="text-sm"><span className="label">{t('Taip pat', 'Also')}:</span> {cls.startingEquipment.fixed.map((it, ii) => it.id.startsWith('any:') ? (
                 <select key={ii} className="field !w-56 mx-1" value={draft.choices[`equip:fixed:${ii}`]?.[0] ?? ''} onChange={(e) => setChoice(`equip:fixed:${ii}`, [e.target.value])} aria-label={t('Pasirinkite ginklą', 'Choose a weapon')}>
                   <option value="">— {t('ginklas', 'weapon')} —</option>
-                  {ANY[it.id].map((id) => <option key={id} value={id}>{itemName(ITEM_BY_ID[id])}</option>)}
+                  {ANY[it.id].map((id) => <option key={id} value={id}>{weaponOption(ITEM_BY_ID[id])}</option>)}
                 </select>
               ) : `${it.qty ? `${it.qty}× ` : ''}${itemName(ITEM_BY_ID[it.id])}`).reduce<ReactNode[]>((acc, x, i) => (i ? [...acc, ', ', x] : [x]), [])}</p>
             )}
-            {bg && <p className="text-sm"><span className="label">Kilmės rinkinys ({tl(bg.name)}):</span> {bg.equipment.map((e) => e.label ?? (ITEM_BY_ID[e.id] ? itemName(ITEM_BY_ID[e.id]) : e.id)).join(', ')} + {bg.gold} {coinShort('gp')}</p>}
-            <button type="button" className="btn btn-primary" onClick={applyBundle}>{t('Sudėti į inventorių', 'Add to inventory')}</button>
+            {bg && <p className="text-sm"><span className="label">{t('Kilmės rinkinys', 'Background kit')} ({tl(bg.name)}):</span> {bg.equipment.map((e) => e.label ?? (ITEM_BY_ID[e.id] ? itemName(ITEM_BY_ID[e.id]) : e.id)).join(', ')} + {bg.gold} {coinShort('gp')}</p>}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" className={`btn btn-primary ${draft.inventory.length === 0 ? 'ring-2 ring-gold-bright ring-offset-2' : ''}`} onClick={applyBundle}>
+                <Icon name="check" size={18} /> {draft.inventory.length === 0 ? t('Sudėti į inventorių', 'Add to inventory') : t('Sudėti iš naujo (pakeis inventorių)', 'Add again (replaces inventory)')}
+              </button>
+              {draft.inventory.length === 0 && <span className="text-sm text-gold-bright">{t('← Paspauskite, kad pasirinkti daiktai atsirastų inventoriuje.', '← Press to put the chosen items into your inventory.')}</span>}
+            </div>
           </div>
         </Panel>
       )}
@@ -221,13 +234,13 @@ export function Step8Equipment() {
           <span>{t('Šarvų klasė', 'Armor Class')}: <b>{d.ac}</b> <span className="text-bark text-xs">({d.acSource})</span></span>
           <span>{t('Greitis', 'Speed')}: <b>{d.speed} {t('pėd.', 'ft.')}</b></span>
           {d.stealthDisadvantage && <span className="pill pill-crimson">{t('Sėlinimas su nepalankumu', 'Stealth disadvantage')}</span>}
-          <span>{t('Nešama', 'Carried')}: <b>{d.carry.weight} / {d.carry.capacity} {t('sv.', 'lb.')}</b></span>
+          <span>{t('Nešama', 'Carried')}: <b>{fmtNum(d.carry.weight)} / {d.carry.capacity} {t('sv.', 'lb.')}</b></span>
         </div>
         {d.attacks.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead><tr className="text-left text-bark ui border-b border-ink-line/25"><th className="py-1.5 pr-2">{t('Ginklas', 'Weapon')}</th><th className="py-1.5 px-2">{t('Ataka', 'Attack')}</th><th className="py-1.5 px-2">{t('Žala', 'Damage')}</th><th className="py-1.5 pl-2">{t('Nuotolis', 'Range')}</th></tr></thead>
-              <tbody>{d.attacks.map((a, i) => <tr key={i} className="border-t border-ink-line/15"><td className="py-1.5 pr-2">{a.name}{!a.proficient && <span className="pill pill-crimson ml-1">{t('neįgudęs', 'not proficient')}</span>}</td><td className="py-1.5 px-2 num font-semibold">{fmt(a.bonus)}</td><td className="py-1.5 px-2 num">{a.damage} {a.type}</td><td className="py-1.5 pl-2 num">{a.range ?? t('5 pėd.', '5 ft.')}</td></tr>)}</tbody>
+              <tbody>{d.attacks.map((a, i) => <tr key={i} className="border-t border-ink-line/15"><td className="py-1.5 pr-2">{a.name}{!a.proficient && <span className="pill pill-crimson ml-1">{t('neįgudęs', 'not proficient')}</span>}</td><td className="py-1.5 px-2 num font-semibold">{fmt(a.bonus)}</td><td className="py-1.5 px-2 num">{a.damage} {damageTypeLabel(a.type)}</td><td className="py-1.5 pl-2 num">{a.range ? `${a.range} ${t('pėd.', 'ft.')}` : t('5 pėd.', '5 ft.')}</td></tr>)}</tbody>
             </table>
           </div>
         )}

@@ -10,13 +10,17 @@ const REQS = CAMPAIGN.requirements as { number: number; title: string; descripti
 const FIELDS = (CAMPAIGN.questionnaire as { essentialsFields: string[] }).essentialsFields;
 
 /** Inspiration chips from the campaign's own examples ("…, …, …"). */
-function chipsFrom(text: string): string[] {
-  return text
-    .replace(/[„“”"]/g, '')
-    .replace(/…$/, '')
-    .split(/,\s+|\.\s+|;\s+/)
+export function chipsFrom(text: string): string[] {
+  let body = text.replace(/[„“”"]/g, '').replace(/…$/, '').trim();
+  // "Habits you are known by: talks to…, never eats…" — the examples come after the colon.
+  if (body.includes(':')) body = body.slice(body.lastIndexOf(':') + 1);
+  // Drop a trailing relative clause ("…, kuris gyvena…" / "… who lives…") so it does not become its own chip.
+  body = body.replace(/,?\s+(kuris|kuri|kurie|kurios|who|which)\b.*$/i, '');
+  return body
+    .split(/,\s+|\.\s+|;\s+|\?\s+/)
     .map((s) => s.trim().replace(/[.:]$/, ''))
-    .filter((s) => s.length > 3 && s.length < 70);
+    .filter((s) => s.length > 3 && s.length < 70)
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1));
 }
 
 /** Client-side square crop + resize to ≤512px WebP (JPEG fallback) to keep IndexedDB and PDFs small. */
@@ -55,6 +59,9 @@ export function Step9Story() {
             aside={filled ? <span className="pill pill-moss">✓ {t('Užpildyta', 'Filled')}</span> : <span className="pill pill-src">{t('Liko užpildyti', 'To fill in')}</span>}
           >
             <p className="text-sm text-bark mb-2.5">{r.description}</p>
+            {r.number === 4 && (
+              <p className="text-xs text-bark italic mb-2">{t('Šį punktą galite užpildyti vėliau, kai susitarsite su kitais žaidėjais. Veikėją išsaugoti galima ir be jo.', 'You can fill this in later, once you have talked with the other players. The character can be saved without it.')}</p>
+            )}
             <textarea
               className="field"
               aria-label={FIELDS[i]}

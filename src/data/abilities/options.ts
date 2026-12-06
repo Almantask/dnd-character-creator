@@ -12,11 +12,12 @@ defense|def|Tu pats|||bonus:1:ŠK dėvint šarvus|+1 ŠK, kai dėvi šarvus.|Kie
 dueling|dmg|Tu pats|Ginklo||bonus:2:Žalai vienarankiu artimos kovos ginklu|+2 žalai, kai laikai vieną artimos kovos ginklą ir jokio kito ginklo.|Laisva ranka už nugaros, ašmenys šoka tiksliai kaip fechtuotojo.
 greatWeapon|dmg|Tu pats|Ginklo|||Dvirankio ar universalaus ginklo žalos kauliukuose 1 ar 2 galima permesti (vieną kartą).|Didžiulis ginklas, kuris niekada nenusileidžia silpnai — kiekvienas mostas sunkus kaip kūjis.
 protection|def|Sąjungininkas šalia|1,5 m (5 pėdos)||their:Puolėjas atakuoja tavo sąjungininką su nepalankumu|Reakcija su skydu: priešo ataka prieš šalia esantį sąjungininką — su nepalankumu.|Skydas šauna į šoną ir uždengia draugo petį pačią paskutinę akimirką.
-twoWeapon|dmg|1 padaras|Ginklo||atk:weapon; dmg:weapon:weapon:Antrojo ginklo žala (su savybės modifikatoriumi)|Papildomo veiksmo atakai antruoju ginklu pridedi savybės modifikatorių.|Du ašmenys sukasi kaip malūno sparnai — vienas kerta, kitas jau seka.
+twoWeapon|dmg|1 padaras|Ginklo||atk:weapon/light; dmg:weapon:weapon:Antrojo ginklo žala (su savybės modifikatoriumi)|Papildomo veiksmo atakai antruoju ginklu pridedi savybės modifikatorių.|Du ašmenys sukasi kaip malūno sparnai — vienas kerta, kitas jau seka.
 blindFighting|sense|Tu pats|3 m (10 pėdų)|||Aklaregystė 3 m: matai nematomus ir paslėptus padarus, jei jie neslepiasi už priedangos.|Užsimerki — ir girdi kvėpavimą, jauti grindų virpesį, žinai, kur stovi priešas.
 interception|def|Sąjungininkas šalia|1,5 m (5 pėdos)||val:1d10+pb:Sumažinta žala|Reakcija: sumažini šalia esančiam sąjungininkui padarytą žalą (reikia skydo ar ginklo).|Tavo ašmenys kerta per priešo smūgį ir nukreipia jį nuo draugo galvos.
 thrownWeapon|dmg|Tu pats|Mėtomo ginklo||bonus:2:Žalai mėtomu ginklu|Svaidomąjį ginklą išsitrauki atakuodamas; metus +2 žalai.|Kirvukas jau skrieja, kol priešas dar mato tuščią ranką.
 unarmed|dmg|1 padaras|Pasiekiamumas||atk:unarmed; dmg:1d6+str:bludgeoning:Smūgis (1d8 abiem laisvom rankom); dmg:1d4:bludgeoning:Sugriebtam ėjimo pradžioje|Smūgis be ginklo 1d6 + JĖG (1d8 be ginklų ir skydo); sugriebtam padarui 1d4 kiekvieno ėjimo pradžioje.|Kumščiai sunkūs kaip akmenys, o sugriebtas priešas jaučia, kaip traška jo šonkauliai.
+blessedWarrior|util|Tu pats||||Du žynio triukai, kuriuos buri CHA.|Prieš mūšį sušnibždi maldą — ir ašmenys sužimba šventa šviesa.
 
 # --- Totemo dvasia (barbaras) ---
 totemSpirit:bear|def|Tu pats||||Įniršio metu atsparumas visai žalai, išskyrus psichinę.|Už nugaros iškyla milžiniškos lokio dvasios šešėlis; smūgiai atsimuša lyg į kailį.
@@ -78,23 +79,23 @@ metamagic:subtle|util|Tu pats||||1 kerėjimo taškas: burtas be žodžių ir ges
 metamagic:twinned|buff|Antras taikinys|Burto||| Kerėjimo taškų tiek, kiek burto lygis (triukui — 1): vienam taikiniui skirtas burtas paveikia du.|Burtas suskyla į dvi gijas, kiekviena randa savo taikinį.
 
 # --- Raganiaus kvietimai ---
-invocations:agonizingBlast|dmg|Eldritch Blast taikinys|Burto||bonus:cha:Prie kiekvieno Eldritch Blast spindulio žalos|Prie kiekvieno Eldritch Blast spindulio žalos pridedi CHA modifikatorių.|Spindulys smigdamas dar ir sudrasko, palikdamas juodus ugnies pėdsakus.
-invocations:armorOfShadows|def|Tu pats|||val:13+dex:ŠK su Mage Armor|Mage Armor sau bet kada, be lizdo.|Šešėliai apsiveja kūną kaip antras apsiaustas.
-invocations:beastSpeech|social|Žvėrys||||Speak with Animals bet kada, be lizdo.|Varnas ant tvoros atsako tau balsu, kurį girdi tik tu.
+invocations:agonizingBlast|dmg|Mistinio spindulio taikinys|Burto||bonus:cha:Prie kiekvieno Mistinio spindulio žalos|Prie kiekvieno Mistinio spindulio žalos pridedi CHA modifikatorių.|Spindulys smigdamas dar ir sudrasko, palikdamas juodus ugnies pėdsakus.
+invocations:armorOfShadows|def|Tu pats|||val:13+dex:ŠK su Mago šarvais|Mago šarvai sau bet kada, be lizdo.|Šešėliai apsiveja kūną kaip antras apsiaustas.
+invocations:beastSpeech|social|Žvėrys||||Kalba su žvėrimis bet kada, be lizdo.|Varnas ant tvoros atsako tau balsu, kurį girdi tik tu.
 invocations:beguilingInfluence|social|Tu pats||||Įgudimas Apgaule ir Įtikinėjimu.|Tavo balsas medaus saldumo — ir kiekvienas žodis atrodo tiesa.
 invocations:devilsSight|sense|Tu pats|36 m (120 pėdų)|||Matai įprastoje ir magiškoje tamsoje.|Tavo akys nušvinta pragaro raudoniu, ir tamsa tampa skaidri.
-invocations:eldritchSight|sense|Tu pats||||Detect Magic bet kada, be lizdo.|Magija aplink švyti spalvotomis gijomis.
-invocations:eldritchSpear|dmg|Eldritch Blast taikinys|90 m (300 pėdų)|||Eldritch Blast nuotolis — 90 m.|Spindulys tįsta per visą lauką lyg mesta ietis.
+invocations:eldritchSight|sense|Tu pats||||Aptikti magiją bet kada, be lizdo.|Magija aplink švyti spalvotomis gijomis.
+invocations:eldritchSpear|dmg|Mistinio spindulio taikinys|90 m (300 pėdų)|||Mistinio spindulio nuotolis — 90 m.|Spindulys tįsta per visą lauką lyg mesta ietis.
 invocations:eyesOfRuneKeeper|util|Tu pats||||Skaitai bet kokį raštą.|Svetimi ženklai persirikiuoja tavo akyse į pažįstamus žodžius.
-invocations:fiendishVigor|def|Tu pats|||thp:1:Laikinos gyvybės (False Life, kas kart 1d4 + 4 1 lygio lizdu)|False Life sau bet kada, be lizdo.|Pragaro šiluma užlieja gyslas ir užpildo kūną svetimu gyvybingumu.
-invocations:maskOfManyFaces|social|Tu pats||||Disguise Self bet kada, be lizdo.|Veidas susiraibuliuoja kaip vanduo ir tampa svetimu.
-invocations:mistyVisions|util|Tu pats||||Silent Image bet kada, be lizdo.|Iš rūko iškyla vaizdai, kurių nėra.
-invocations:repellingBlast|cc|Eldritch Blast taikinys|Burto|||Kiekvienas pataikęs spindulys nustumia taikinį iki 3 m nuo tavęs.|Spindulys smogia kaip taranas, nubloškiantis priešą atgal.
+invocations:fiendishVigor|def|Tu pats|||thp:1:Laikinos gyvybės (Netikra gyvybė, kas kart 1d4 + 4 1 lygio lizdu)|Netikra gyvybė sau bet kada, be lizdo.|Pragaro šiluma užlieja gyslas ir užpildo kūną svetimu gyvybingumu.
+invocations:maskOfManyFaces|social|Tu pats||||Persikūnijimas bet kada, be lizdo.|Veidas susiraibuliuoja kaip vanduo ir tampa svetimu.
+invocations:mistyVisions|util|Tu pats||||Tylus vaizdas bet kada, be lizdo.|Iš rūko iškyla vaizdai, kurių nėra.
+invocations:repellingBlast|cc|Mistinio spindulio taikinys|Burto|||Kiekvienas pataikęs spindulys nustumia taikinį iki 3 m nuo tavęs.|Spindulys smogia kaip taranas, nubloškiantis priešą atgal.
 invocations:thiefOfFiveFates|debuff|1 padaras|Burto||save:cha:neg|Bane kartą per ilgą poilsį raganiaus lizdu.|Ištari jo vardą, ir likimo siūlai aplink jį susipainioja.
 
 # --- Pakto dovana ---
 pactBoon:chain|summon|Ypatinga dvasia palydovė||||Find Familiar su ypatinga forma (imp, pseudodrakonas, kvazitas, sprite); jis gali atakuoti tavo vietoje.|Ant peties tupi mažas padaras su per daug protingomis akimis.
-pactBoon:blade|dmg|Tu pats|||atk:weapon; dmg:weapon|Veiksmu iškvieti sandėrio ginklą; su juo esi įgudęs.|Iš tamsos rankoje susiformuoja ginklas — šaltas, juodas, tavo.
+pactBoon:blade|dmg|Tu pats|||atk:weapon/melee; dmg:weapon|Veiksmu iškvieti sandėrio ginklą; su juo esi įgudęs.|Iš tamsos rankoje susiformuoja ginklas — šaltas, juodas, tavo.
 pactBoon:tome|util|Tu pats||||Šešėlių knyga: trys papildomi triukai iš bet kurios klasės.|Knyga, kurios puslapiai šnabžda, kai jų niekas neskaito.
 
 # --- Išradėjo įkvėpimai ---

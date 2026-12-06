@@ -8,6 +8,13 @@ import { validateSpells } from '../../engine/spellcasting';
 import { RACE_BY_ID } from '../../data/races';
 import { tl, t } from '../../i18n';
 
+/** A proficiency id ("insight", "smithsTools") as its name in the active language. */
+const proficiencyName = (kind: string, id: string): string => {
+  const table = kind === 'skill' ? glossary.skills : kind === 'tool' ? glossary.tools : undefined;
+  const label = (table as Record<string, { lt: string; en: string }> | undefined)?.[id];
+  return label ? tl(label) : id;
+};
+
 export interface StepDef {
   id: string;
   title: string;
@@ -41,7 +48,7 @@ export const STEPS: StepDef[] = [
     missing: (c, d) => [
       ...(c.backgroundId ? [] : [t('Pasirinkite kilmę', 'Choose a background')]),
       ...pendingMissing(d, ['background']),
-      ...findDuplicates(d.agg, c).filter((x) => !x.replacement).map((x) => `${t('Pakeiskite pasikartojantį', 'Replace duplicate')}: ${x.id}`),
+      ...findDuplicates(d.agg, c).filter((x) => !x.replacement).map((x) => `${t('Pakeiskite pasikartojantį įgūdį', 'Replace duplicate proficiency')}: ${proficiencyName(x.kind, x.id)}`),
       ...(c.languages.length < d.agg.languageSlots ? [`${t('Kalbos', 'Languages')}: ${c.languages.length}/${d.agg.languageSlots}`] : []),
     ],
     summary: (c) => backgroundLabel(c),
@@ -68,16 +75,22 @@ export const STEPS: StepDef[] = [
       const v = validateSpells(c, d.casting);
       return v.ok ? [] : [t('Užbaikite burtų pasirinkimą', 'Finish choosing spells')];
     },
-    summary: (c, d) => (d.casting ? `${Object.values(c.spellsByClass[d.casting.classId] ?? {}).flat().length} ${t('burtai', 'spells')}` : t('Bonusiniai', 'Bonus')),
+    summary: (c, d) => {
+      if (!d.casting) return t('Papildomi', 'Bonus');
+      const n = Object.values(c.spellsByClass[d.casting.classId] ?? {}).flat().length;
+      return `${n} ${t(n % 10 === 1 && n % 100 !== 11 ? 'burtas' : 'burtai', n === 1 ? 'spell' : 'spells')}`;
+    },
   },
   {
     id: 'equipment', get title() { return t('Įranga ir monetos', 'Equipment & Coins'); }, get short() { return t('Įranga', 'Equipment'); }, visible: () => true,
-    missing: (c) => (c.inventory.length === 0 && c.coins.gp + c.coins.sp + c.coins.cp === 0 ? [t('Pasirinkite įrangą arba auksinų', 'Choose equipment or gold')] : []),
+    missing: (c) => (c.inventory.length === 0 && c.coins.gp + c.coins.sp + c.coins.cp === 0
+      ? [c.equipmentMode === 'bundle' ? t('Spauskite „Sudėti į inventorių“', 'Press “Add to inventory”') : t('Pasirinkite įrangą arba auksinų', 'Choose equipment or gold')]
+      : []),
     summary: (c) => t(`${c.inventory.length} daikt.`, `${c.inventory.length} items`),
   },
   {
     id: 'story', get title() { return t('1398 istorija', '1398 Story'); }, get short() { return t('Istorija', 'Story'); }, visible: () => true,
-    missing: (c) => c.story.hooks.map((h, i) => (h.trim() ? '' : t(`${i + 1} kabliukas`, `Hook ${i + 1}`))).filter(Boolean),
+    missing: (c) => c.story.hooks.map((h, i) => (h.trim() ? '' : t(`${i + 1} klausimas`, `Question ${i + 1}`))).filter(Boolean),
     summary: (c) => `${c.story.hooks.filter((h) => h.trim()).length}/7`,
   },
   { id: 'name', get title() { return t('Vardas ir eksportas', 'Name & Export'); }, get short() { return t('Vardas', 'Name'); }, visible: () => true, missing: (c) => (c.name.trim() ? [] : [t('Įrašykite vardą', 'Enter a name')]), summary: (c) => c.name },

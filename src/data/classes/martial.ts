@@ -80,7 +80,7 @@ export const fighter: Class = {
   subclassLabel: { lt: 'Karinis archetipas', en: 'Martial Archetype' },
   multiclassPrereq: { any: ['str', 'dex'] },
   features: [
-    f(1, 'Kovos stilius', 'Fighting Style', undefined, [choice('fighterStyle', { lt: 'Kovos stilius', en: 'Fighting Style' }, 1, Object.values(FS))]),
+    f(1, 'Kovos stilius', 'Fighting Style', undefined, [choice('fighterStyle', { lt: 'Kovos stilius', en: 'Fighting Style' }, 1, Object.values(FS).filter((o) => o.id !== 'blessedWarrior'))]),
     f(1, 'Antrasis kvėpavimas', 'Second Wind', 'Papildomu veiksmu atgauna 1d10 + lygis gyvybių.', [
       { type: 'resourcePool', id: 'secondWind', label: { lt: 'Antrasis kvėpavimas', en: 'Second Wind' }, max: '1', resetsOn: 'short' },
     ]),
@@ -132,7 +132,7 @@ export const fighter: Class = {
     choices: [
       [{ label: 'Grandininiai šarvai', items: [{ id: 'chainMail' }] }, { label: 'Odiniai šarvai, ilgasis lankas ir 20 strėlių', items: [{ id: 'leather' }, { id: 'longbow' }, { id: 'arrows' }] }],
       [{ label: 'Kariškasis ginklas ir skydas', items: [{ id: 'any:martial' }, { id: 'shield' }] }, { label: 'Du kariškieji ginklai', items: [{ id: 'any:martial' }, { id: 'any:martial' }] }],
-      [{ label: 'Lengvasis arbaletas ir 20 strėlių', items: [{ id: 'crossbowLight' }, { id: 'bolts' }] }, { label: 'Du kirveliai', items: [{ id: 'handaxe', qty: 2 }] }],
+      [{ label: 'Lengvasis arbaletas ir 20 strėlyčių', items: [{ id: 'crossbowLight' }, { id: 'bolts' }] }, { label: 'Du kirveliai', items: [{ id: 'handaxe', qty: 2 }] }],
       [{ label: 'Urvų tyrinėtojo rinkinys', items: [{ id: 'dungeoneersPack' }] }, { label: 'Keliautojo rinkinys', items: [{ id: 'explorersPack' }] }],
     ],
     fixed: [],
@@ -189,7 +189,7 @@ export const monk: Class = {
 
 export const rogue: Class = {
   id: 'rogue',
-  name: { lt: 'Plėšikas', en: 'Rogue' },
+  name: { lt: 'Šelmis', en: 'Rogue' },
   source: 'PHB',
   hitDie: 8,
   primary: ['dex'],
@@ -199,7 +199,7 @@ export const rogue: Class = {
   tools: ['thievesTools'],
   skillChoices: { count: 4, from: ['acrobatics', 'athletics', 'deception', 'insight', 'intimidation', 'investigation', 'perception', 'performance', 'persuasion', 'sleightOfHand', 'stealth'] },
   subclassLevel: 3,
-  subclassLabel: { lt: 'Plėšiko archetipas', en: 'Roguish Archetype' },
+  subclassLabel: { lt: 'Šelmio archetipas', en: 'Roguish Archetype' },
   multiclassPrereq: { all: ['dex'] },
   features: [
     f(1, 'Meistriškumas', 'Expertise', 'Dviguba įgudimo premija dviem įgūdžiams (arba vagies įrankiams).', [{ type: 'expertiseChoice', id: 'rogueExpertise1', count: 2, includeThievesTools: true }]),
@@ -291,7 +291,7 @@ export const ranger: Class = {
 const oath = (id: string, lt: string, en: string, summary: string, lore: string, spells: string[][], deities: string[]) => ({
   id, name: { lt, en }, source: 'PHB' as const, summary, lore, deitySynergy: deities,
   bonusSpells: spells.map((s, i) => ({ level: [3, 5, 9, 13, 17][i], spells: s })),
-  features: [f(3, 'Priesaikos burtai', 'Oath Spells'), f(3, 'Dieviškasis kanalas', 'Channel Divinity'), f(7, 'Aura', 'Aura'), f(15, 'Priesaikos savybė', 'Oath Feature'), f(20, 'Galutinis pavidalas', 'Capstone')],
+  features: [f(3, 'Priesaikos burtai', 'Oath Spells'), f(3, 'Dieviškasis kanalas', 'Channel Divinity', 'Kartą per trumpą ar ilgą poilsį.', [{ type: 'resourcePool', id: 'channelDivinity', label: { lt: 'Dieviškasis kanalas', en: 'Channel Divinity' }, max: '1', resetsOn: 'short' }]), f(7, 'Aura', 'Aura'), f(15, 'Priesaikos savybė', 'Oath Feature'), f(20, 'Galutinis pavidalas', 'Capstone')],
 });
 
 export const paladin: Class = {
@@ -312,7 +312,7 @@ export const paladin: Class = {
   features: [
     f(1, 'Dieviškasis pojūtis', 'Divine Sense', '1 + CHA kartų per ilgą poilsį.', [{ type: 'resourcePool', id: 'divineSense', label: { lt: 'Dieviškasis pojūtis', en: 'Divine Sense' }, max: '1+mod:cha', resetsOn: 'long' }]),
     f(1, 'Rankų uždėjimas', 'Lay on Hands', 'Gydymo telkinys = 5 × lygis.', [{ type: 'resourcePool', id: 'layOnHands', label: { lt: 'Rankų uždėjimas', en: 'Lay on Hands' }, max: 'level*5', resetsOn: 'long' }]),
-    f(2, 'Kovos stilius', 'Fighting Style', undefined, [choice('paladinStyle', { lt: 'Kovos stilius', en: 'Fighting Style' }, 1, [FS.defense, FS.dueling, FS.greatWeapon, FS.protection, FS.blindFighting, FS.interception])]),
+    f(2, 'Kovos stilius', 'Fighting Style', undefined, [choice('paladinStyle', { lt: 'Kovos stilius', en: 'Fighting Style' }, 1, [FS.defense, FS.dueling, FS.greatWeapon, FS.protection, FS.blindFighting, FS.interception, FS.blessedWarrior])]),
     f(2, 'Burtai', 'Spellcasting'), f(2, 'Dieviškasis smūgis', 'Divine Smite'), f(3, 'Dieviška sveikata', 'Divine Health'),
     asi(4), extraAttack(5), f(6, 'Apsaugos aura', 'Aura of Protection', '+CHA gelbėjimuisi sąjungininkams.'), asi(8),
     f(10, 'Drąsos aura', 'Aura of Courage'), f(11, 'Patobulintas dieviškasis smūgis', 'Improved Divine Smite'), asi(12),

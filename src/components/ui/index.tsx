@@ -136,7 +136,8 @@ export function StepHeading({ title, subtitle, children }: { title: string; subt
     <header className="mb-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="display text-2xl md:text-3xl text-parchment leading-tight">{title}</h1>
+          {/* No "7." prefix: step numbers shift when steps are hidden, so only the step list shows them. */}
+          <h1 className="display text-2xl md:text-3xl text-parchment leading-tight">{title.replace(/^\d+\.\s*/, '')}</h1>
           {subtitle && <p className="text-linen/85 italic mt-1">{subtitle}</p>}
         </div>
         {children}
@@ -202,7 +203,7 @@ export function Counter({ have, need, label }: { have: number; need: number; lab
   const done = have === need;
   return (
     <span className={`pill ${done ? 'pill-moss' : have > need ? 'pill-crimson' : 'pill-amber'}`}>
-      {label}: {have}/{need} {need - have > 0 ? `(liko ${need - have})` : ''}
+      {label}: {have}/{need} {need - have > 0 ? t(`(liko ${need - have})`, `(${need - have} left)`) : ''}
     </span>
   );
 }

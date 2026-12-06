@@ -9,6 +9,19 @@ import { tl, t } from '../../i18n';
 const GRID: Alignment[] = ['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE'];
 const AL = glossary.alignments as Record<Alignment, { lt: string; en: string }>;
 
+/** One plain-language line per alignment, for players new to the nine-box grid. */
+const BLURB: Record<Alignment, () => string> = {
+  LG: () => t('Laikosi žodžio ir įstatymo, padeda kitiems.', 'Keeps their word and the law, and helps others.'),
+  NG: () => t('Daro gera, nesvarbu, ką sako taisyklės.', 'Does good, whatever the rules say.'),
+  CG: () => t('Gina silpnus savaip, taisykles laužo be gailesčio.', 'Protects the weak their own way and breaks rules freely.'),
+  LN: () => t('Tvarka, pareiga ir tradicija svarbiau už viską.', 'Order, duty and tradition above all.'),
+  N: () => t('Vengia kraštutinumų, žiūri savo ir artimųjų.', 'Avoids extremes and looks after their own.'),
+  CN: () => t('Vertina laisvę, elgiasi pagal nuotaiką.', 'Values freedom and follows their mood.'),
+  LE: () => t('Siekia galios per tvarką ir hierarchiją.', 'Seeks power through order and hierarchy.'),
+  NE: () => t('Daro, kas naudinga sau, nepaisydamas kitų.', 'Does what benefits themself, whatever it costs others.'),
+  CE: () => t('Griauna ir žiaurauja, kad gautų, ko nori.', 'Destroys and harms to get what they want.'),
+};
+
 export function Step6Alignment() {
   const draft = useStore((s) => s.draft);
   const update = useStore((s) => s.update);
@@ -80,6 +93,7 @@ export function Step6Alignment() {
             </div>
             <div>
               <div className="display text-2xl sm:text-3xl">{tl(AL[result])}</div>
+              <p className="text-sm text-bark mt-1">{BLURB[result]()}</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 mt-4">
@@ -101,6 +115,7 @@ export function Step6Alignment() {
                 className={`ink-card p-4 text-center cursor-pointer transition-transform hover:-translate-y-0.5 ${on ? 'is-selected' : ''}`}
               >
                 <div className="display text-lg">{on ? '✓ ' : ''}{tl(AL[a])}</div>
+                <div className="text-xs text-bark mt-1">{BLURB[a]()}</div>
               </button>
             );
           })}

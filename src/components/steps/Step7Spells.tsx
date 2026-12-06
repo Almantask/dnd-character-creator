@@ -10,6 +10,7 @@ import { useDerived } from './shared';
 import { spellCard } from '../../data/abilities';
 import { AbilityLine, AbilityPopover } from '../abilities/AbilityCard';
 import { tl, t } from '../../i18n';
+import { SPELL_BY_ID } from '../../data/spells';
 
 const SCHOOLS = glossary.schools as Record<SpellSchool, { lt: string; en: string }>;
 const EMPTY: SpellSelection = { cantrips: [], known: [], spellbook: [], prepared: [] };
@@ -34,7 +35,7 @@ export function Step7Spells() {
       for (let lvl = 1; lvl <= info.maxSpellLevel; lvl++) {
         tabs.push({
           id: `prepared:${lvl}`,
-          label: t(`Paruošti L${lvl}`, `Prepared L${lvl}`),
+          label: t(`${lvl} lyg.`, `Lvl ${lvl}`),
           have: prepPool.filter((s) => s.level === lvl && preparedSet.has(s.id)).length,
         });
       }
@@ -52,13 +53,18 @@ export function Step7Spells() {
 
   const bonus = bonusSpells(d.agg);
 
+  /** Spells the character already has from race, feats or subclass: picking them again would waste a slot. */
+  const grantedIds = new Set(bonus.map((b) => b.id));
+  const picked = new Set([...sel.cantrips, ...sel.known, ...sel.spellbook, ...sel.prepared]);
+  const wasted = [...picked].filter((id) => grantedIds.has(id) && !(info?.spellbookSize !== undefined && sel.spellbook.includes(id)));
   const pool: Spell[] = useMemo(() => {
     if (!info || !activeTab) return [];
-    if (activeTab === 'cantrips') return selectableSpells(info, 'cantrip');
+    const keep = (s: Spell) => !grantedIds.has(s.id) || picked.has(s.id);
+    if (activeTab === 'cantrips') return selectableSpells(info, 'cantrip').filter(keep);
     if (activeTab.startsWith('prepared:')) return preparedPool(draft, info, d.agg);
-    return selectableSpells(info, 'leveled');
+    return selectableSpells(info, 'leveled').filter(keep);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [info?.classId, info?.maxSpellLevel, activeTab, sel.spellbook.join()]);
+  }, [info?.classId, info?.maxSpellLevel, activeTab, sel.spellbook.join(), [...grantedIds].join(), wasted.join()]);
 
   const effectiveLevel = !info || activeTab === 'cantrips' || isPreparedTab || (typeof level === 'number' && level > info.maxSpellLevel) ? 'all' : level;
 
@@ -110,6 +116,13 @@ export function Step7Spells() {
         {v.prepared && <Counter have={v.prepared.have} need={v.prepared.need} label={t('Paruošti', 'Prepared')} />}
         {v.offSchool && <span className={`pill ${v.offSchool.have <= v.offSchool.allowed ? 'pill-moss' : 'pill-crimson'}`}>{t('Ne iš', 'Not from')} {info.sc.schools!.map((s) => tl(SCHOOLS[s as SpellSchool])).join('/')}: {v.offSchool.have}/{v.offSchool.allowed}</span>}
       </div>
+
+      {wasted.length > 0 && (
+        <p role="alert" className="ink-card p-3 text-sm border-crimson">
+          ⚠ {t('Šiuos burtus jau gaunate iš rasės, talento ar subklasės — pakeiskite juos kitais, kad neprarastumėte vietos:', 'You already get these spells from your race, a feat or your subclass — swap them for others so you do not waste a slot:')}{' '}
+          <b>{wasted.map((id) => tl(SPELL_BY_ID[id]?.name ?? { lt: id, en: id })).join(', ')}</b>
+        </p>
+      )}
 
       {info.sc.model === 'prepared' && (
         <p className="text-linen/90 italic text-sm">{t('Galite rinktis iš viso klasės burtų sąrašo. Paruoštus burtus', 'You can choose from your whole class spell list. Prepared spells')} ({t('lygis', 'level')}{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {abilityShort(info.sc.ability)}, min. 1) {t('galėsite keisti po kiekvieno ilgo poilsio.', 'can be changed after each long rest.')}</p>
@@ -182,7 +195,7 @@ function BonusDrawer({ bonus }: { bonus: ReturnType<typeof bonusSpells> }) {
           <li key={`${b.id}-${i}`} className="flex gap-2 items-start">
             <div className="min-w-0 flex-1">
               <b>{b.spell ? L(b.spell.name) : b.id}</b>{' '}
-              <span className="pill pill-moss">{b.mode === 'alwaysPrepared' ? t('Visada paruoštas', 'Always prepared') : b.mode === 'innate' ? t('Įgimtas', 'Innate') : t('Žinomas', 'Known')}</span>{' '}
+              <span className="pill pill-moss">{b.mode === 'alwaysPrepared' ? t('Visada paruoštas burtas', 'Always prepared') : b.mode === 'innate' ? t('Įgimtas', 'Innate') : t('Žinomas', 'Known')}</span>{' '}
               <span className="text-bark italic">{b.source}</span>
               {b.spell && <div><AbilityLine source={spellCard(b.spell)} opts={{ spellAbility: b.ability }} /></div>}
             </div>

@@ -31,9 +31,10 @@ function recommendedOrder(primary: Ability[] = []): Ability[] {
 export function featPrereqMet(f: Feat, d: Derived, raceId: string): string | null {
   const p = f.prereq;
   if (!p) return null;
-  if (p.ability && !p.ability.abilities.some((a) => d.scores[a] >= p.ability!.min)) return `${p.ability.abilities.map((a) => abilityShort(a)).join(' arba ')} ≥ ${p.ability.min}`;
+  if (p.ability && !p.ability.abilities.some((a) => d.scores[a] >= p.ability!.min)) return `${p.ability.abilities.map((a) => abilityShort(a)).join(t(' arba ', ' or '))} ≥ ${p.ability.min}`;
   if (p.spellcasting && !d.casting && d.agg.spellGrants.length === 0) return t('Reikia mokėti burti', 'Requires spellcasting');
   if (p.armor && !d.agg.proficiencies.armor.has(p.armor)) return t(`Reikia ${p.armor === 'light' ? 'lengvųjų' : p.armor === 'medium' ? 'vidutinių' : 'sunkiųjų'} šarvų įgudimo`, `Requires ${p.armor} armor proficiency`);
+  if (p.martialWeapons && !d.agg.proficiencies.weapon.has('martial')) return t('Reikia kariškųjų ginklų įgūdžio', 'Requires martial weapon proficiency');
   if (p.races && !p.races.includes(raceId)) return t('Netinka šiai rasei', 'Not available to this race');
   return null;
 }

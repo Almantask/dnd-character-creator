@@ -51,7 +51,7 @@ function formulaErrors(key: string, info: AbilityInfo): string[] {
       if (!SEGMENTS.has(kind)) { errors.push(`${key}: unknown segment ${seg}`); continue; }
       if (lvl > 1) { if (['dmg', 'heal', 'thp', 'bonus', 'val', 'dc', 'up'].includes(kind) && arg !== 'weapon') expr(arg); continue; }
       switch (kind) {
-        case 'atk': if (!['', 'weapon', 'unarmed', 'martial'].includes(arg)) errors.push(`${key}: atk:${arg}`); break;
+        case 'atk': if (!['', 'weapon', 'unarmed', 'martial'].includes(arg) && !/^weapon\/(melee|ranged|crossbow|heavy|polearm|light)$/.test(arg)) errors.push(`${key}: atk:${arg}`); break;
         case 'dmg': if (arg !== 'weapon') expr(arg); if (arg !== 'weapon' && !tail[0]) errors.push(`${key}: dmg without type`); break;
         case 'heal': case 'thp': case 'bonus': case 'val': case 'dc': case 'up': expr(arg); break;
         case 'check': if (!CHECK_IDS.has(arg)) errors.push(`${key}: check:${arg}`); break;

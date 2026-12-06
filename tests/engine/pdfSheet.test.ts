@@ -9,6 +9,7 @@ import {
   WEAPON_FIELDS,
 } from '../../src/engine/pdfSheet';
 import { make } from '../helpers';
+import { setCurrentLang } from '../../src/i18n';
 
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -67,6 +68,34 @@ describe('PDF export', () => {
     expect(t(slotField(1))).toBe('4');
     expect(t('Wpn Name')).toBeTruthy();
     expect(t('Backstory')).toContain('1. Ryšys su Žemaitija: Užaugo prie Varnių');
+  });
+
+  it('lists attack cantrips, localized damage types and the spellcasting line in the active language', async () => {
+    const form = await fieldsOf(await fillCharacterSheet(template, font, wizard));
+    const t = (n: string) => form.getTextField(n).getText() ?? '';
+    const rows = WEAPON_FIELDS.map(([n, , dmg]) => `${t(n)} ${t(dmg)}`).join(' | ');
+    expect(rows).toContain('Ugnies strėlė');
+    expect(rows).not.toMatch(/bludgeoning|piercing|slashing/);
+    expect(t('AttacksSpellcasting')).toContain('gelbėjimosi SK');
+    setCurrentLang('en');
+    const en = await fillCharacterSheet(template, font, wizard).finally(() => setCurrentLang('lt'));
+    const fe = await fieldsOf(en);
+    expect(fe.getTextField('AttacksSpellcasting').getText()).toContain('save DC');
+    expect(fe.getTextField('AttacksSpellcasting').getText()).not.toContain('Burtai');
+  });
+
+  it('drops the spell page for characters without magic, and still re-imports', async () => {
+    const fighter = make({ name: 'Kęstutis', classId: 'fighter', raceId: 'human', backgroundId: 'soldier', inventory: [{ uid: 'x', itemId: 'longsword', qty: 1, equipped: true }] });
+    const bytes = await fillCharacterSheet(template, font, fighter);
+    expect((await PDFDocument.load(bytes)).getPageCount()).toBe(2);
+    const r = await readCharacterSheet(bytes);
+    expect(r.ok && r.character.name).toBe('Kęstutis');
+  });
+
+  it('keeps current HP from table play', async () => {
+    const hurt = { ...wizard, play: { hp: 5, temp: 3 } };
+    const form = await fieldsOf(await fillCharacterSheet(template, font, hurt));
+    expect(form.getTextField('HPCurrent').getText()).toBe('5');
   });
 
   it('keeps secrets out unless asked', async () => {

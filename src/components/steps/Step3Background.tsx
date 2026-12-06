@@ -123,14 +123,14 @@ export function Step3Background() {
       </Panel>
 
       {dups.length > 0 && (
-        <Panel title={t('Pasikartojantys įgudimai (PHB p. 125)', 'Duplicate proficiencies (PHB p. 125)')} className="!border-crimson">
-          <p className="text-sm mb-3">{t('Tą patį įgudimą suteikia keli šaltiniai. Pagal PHB vietoj jo galite nemokamai pasirinkti kitą.', 'Several sources grant the same proficiency. Per the PHB you may pick a different one instead.')}</p>
+        <Panel title={t('Pasikartojantys įgūdžiai', 'Duplicate proficiencies')} className="!border-crimson">
+          <p className="text-sm mb-3">{t('Tą patį įgūdį suteikia ir rasė ar klasė, ir kilmė. Taisyklės leidžia vietoj pasikartojančio nemokamai pasirinkti kitą.', 'Your race or class and your background grant the same proficiency. The rules let you pick a different one instead of the duplicate.')}</p>
           {dups.map((dup) => {
             const options = (dup.kind === 'skill' ? ALL_SKILLS : ALL_TOOLS).filter((id) => id === dup.replacement || !(d.agg.proficiencies[dup.kind].has(id)));
             return (
               <div key={dup.key} className="mb-3">
                 <div className="text-sm"><b>{profLabel(dup.kind, dup.id)}</b> — {dup.sources.join(' + ')}</div>
-                <select className="field mt-1 max-w-sm" value={dup.replacement ?? ''} aria-label={`${t('Pakaitinis įgudimas vietoje', 'Replacement for')} ${profLabel(dup.kind, dup.id)}`}
+                <select className="field mt-1 max-w-sm" value={dup.replacement ?? ''} aria-label={`${t('Pakaitinis įgūdis vietoje', 'Replacement for')} ${profLabel(dup.kind, dup.id)}`}
                   onChange={(e) => update((c) => ({ replacements: { ...c.replacements, [dup.key]: e.target.value } }))}>
                   <option value="">— {t('pasirinkite pakaitinį', 'choose a replacement')} —</option>
                   {options.map((id) => <option key={id} value={id}>{profLabel(dup.kind, id)}</option>)}

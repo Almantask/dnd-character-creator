@@ -48,13 +48,15 @@ export type ChoiceEffect =
   | { type: 'initiativeBonus'; value: number | Ability | 'halfPb' }
   | { type: 'darkvision'; range: number }
   | { type: 'attackBonus'; style: 'archery' | 'dueling'; value: number }
-  | { type: 'spellGrant'; spells: string[]; ability?: Ability; mode: 'alwaysPrepared' | 'known' | 'innate'; minLevel?: number }
+  | { type: 'spellGrant'; spells: string[]; ability?: Ability; mode: 'alwaysPrepared' | 'known' | 'innate'; minLevel?: number; castLevel?: number }
   | { type: 'spellChoice'; id: string; count: number; level: number; fromClass?: string; ability?: Ability; schools?: string[] }
   | { type: 'resourcePool'; id: string; label: Label; max: string; die?: string; resetsOn: ResetOn }
   | { type: 'featureChoice'; id: string; label: Label; count: number; options: FeatureOption[] }
   | { type: 'featSlot'; id: string }
   | { type: 'passiveBonus'; skill: SkillId; value: number }
   | { type: 'jackOfAllTrades' }
+  /** A named rules perk the calculators look up (e.g. 'discipleOfLife', 'agonizingBlast'). */
+  | { type: 'perk'; id: string }
   | { type: 'note'; text: Label };
 
 export interface FeatureOption {
@@ -191,6 +193,8 @@ export interface FeatPrereq {
   spellcasting?: boolean;
   armor?: 'light' | 'medium' | 'heavy';
   races?: string[];
+  /** Proficiency with martial weapons (Fighting Initiate). */
+  martialWeapons?: boolean;
 }
 
 export interface Feat {
@@ -314,6 +318,22 @@ export interface Story {
   secrets: string;
 }
 
+/** Table-play trackers saved with the character (HP, slots, resources…). Missing = fully rested. */
+export interface PlayState {
+  /** Current HP; undefined = at maximum. */
+  hp?: number;
+  temp?: number;
+  usedHd?: number;
+  deathSucc?: number;
+  deathFail?: number;
+  inspired?: boolean;
+  /** Used uses per resource id. */
+  spentRes?: Record<string, number>;
+  /** Used spell slots per slot level. */
+  spentSlots?: Record<string, number>;
+  spentPact?: number;
+}
+
 export interface Character {
   schemaVersion: 1;
   id: string;
@@ -353,6 +373,10 @@ export interface Character {
   hpRolls: number[];
   story: Story;
   portrait: string;
+  /** Live table-play state (HP, spent slots/resources). */
+  play?: PlayState;
+  /** Extra spells copied into a wizard's spellbook beyond the level-up allowance (scrolls, found books). */
+  extraSpellbook?: string[];
   createdAt: string;
   updatedAt: string;
 }

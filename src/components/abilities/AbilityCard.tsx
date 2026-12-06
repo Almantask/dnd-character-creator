@@ -14,6 +14,9 @@ export interface CardOptions {
   spellAbility?: Ability;
   /** Weapon cards: compute the attack for this weapon. */
   weapon?: Item;
+  /** Spell cards: the spell's level and the slot level it is cast at. */
+  spellLevel?: number;
+  castLevel?: number;
 }
 
 /** Overrides whose numbers the cards use (the character sheet shows a saved character, not the draft). */
@@ -31,10 +34,10 @@ export function useAbility(source: CardSource | undefined, opts: CardOptions = {
   const draftLevel = useStore((s) => s.draft.level);
   const d = override?.d ?? draftD;
   const level = override?.level ?? draftLevel;
-  const { spellAbility, weapon } = opts;
+  const { spellAbility, weapon, spellLevel, castLevel } = opts;
   return useMemo(
-    () => (source ? resolveAbility(source.info, { d, level, spellAbility, weapon }, source.fallback) : undefined),
-    [source, d, level, spellAbility, weapon],
+    () => (source ? resolveAbility(source.info, { d, level, spellAbility, weapon, spellLevel, castLevel }, source.fallback) : undefined),
+    [source, d, level, spellAbility, weapon, spellLevel, castLevel],
   );
 }
 
@@ -62,7 +65,7 @@ function Rolls({ title, lines }: { title: string; lines: RollLine[] }) {
                       type="button"
                       className="af-roll-value sheet-roll-inline font-bold"
                       title={`${t('Ridenti', 'Roll')} ${expr}`}
-                      onClick={() => dice.rollExpr(l.label, expr, undefined, l.note)}
+                      onClick={() => dice.rollExpr(l.label, expr, undefined, l.note, l.apply ? { apply: l.apply } : undefined)}
                     >
                       {l.value}
                     </button>
@@ -99,7 +102,7 @@ export function AbilityFacts({ r, compact = false }: { r: ResolvedAbility; compa
         {r.effect && <span>{r.effect}</span>}
       </div>
       <div className="af-roll-grid">
-        <Rolls title={t('Jūsų metimas', 'Your roll')} lines={r.yours} />
+        <Rolls title={t('Tavo metimas', 'Your roll')} lines={r.yours} />
         <Rolls title={t('Taikinys meta', 'Target rolls')} lines={r.theirs} />
       </div>
       {r.upcast && <div className="af-upcast">{t('Naudojant aukštesnio lygio lizdą', 'At higher levels')}: {r.upcast}</div>}

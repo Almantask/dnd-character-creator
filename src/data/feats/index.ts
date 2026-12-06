@@ -1,5 +1,6 @@
 import type { Ability, ChoiceEffect, Feat, FeatPrereq } from '../types';
 import { localizeDeep } from '../localize';
+import { FIGHTING_STYLES } from '../classes/helpers';
 
 const plus = (id: string, from: Ability[], grantsSave = false): ChoiceEffect => ({ type: 'statChoice', id, count: 1, value: 1, from, grantsSave });
 const ft = (id: string, lt: string, en: string, summary: string, effects: ChoiceEffect[] = [], prereq?: FeatPrereq, source: Feat['source'] = 'PHB'): Feat => ({
@@ -71,6 +72,18 @@ export const FEATS: Feat[] = [
     { type: 'proficiencyChoice', id: 'prodigySkill', kind: 'skill', count: 1 }, { type: 'proficiencyChoice', id: 'prodigyTool', kind: 'tool', count: 1 },
     { type: 'languageSlots', count: 1 }, { type: 'expertiseChoice', id: 'prodigyExpertise', count: 1 },
   ], { races: ['human', 'halfElf', 'halfOrc'] }, 'XGtE'),
+  ft('crusher', 'Triuškintojas', 'Crusher', '+1 JĖG ar IŠT; kartą per ėjimą pataikęs gniuždomąja žala pastumi taikinį 5 pėd.; kritinis smūgis suteikia pranašumą visiems prieš taikinį.', [plus('crusher', ['str', 'con'])], undefined, 'TCoE'),
+  ft('piercer', 'Duriantysis', 'Piercer', '+1 JĖG ar VIK; kartą per ėjimą permeti vieną duriamosios žalos kauliuką; kritinis smūgis — papildomas žalos kauliukas.', [plus('piercer', ['str', 'dex'])], undefined, 'TCoE'),
+  ft('slasher', 'Kapotojas', 'Slasher', '+1 JĖG ar VIK; pataikęs kertamąja žala sulėtini taikinį 10 pėd.; kritinis smūgis — nepalankumas jo atakoms.', [plus('slasher', ['str', 'dex'])], undefined, 'TCoE'),
+  ft('telekinetic', 'Telekinetikas', 'Telekinetic', '+1 INT, IŠM ar CHA; nematoma Mago ranka; papildomu veiksmu pastumi padarą 5 pėd. (JĖG gelbėjimasis).', [
+    plus('telekinetic', ['int', 'wis', 'cha']), { type: 'spellGrant', spells: ['mageHand'], mode: 'innate' },
+  ], undefined, 'TCoE'),
+  ft('telepathic', 'Telepatas', 'Telepathic', '+1 INT, IŠM ar CHA; telepatinė kalba 60 pėd.; Minčių skaitymas kartą per ilgą poilsį.', [
+    plus('telepathic', ['int', 'wis', 'cha']), { type: 'spellGrant', spells: ['detectThoughts'], mode: 'innate' },
+  ], undefined, 'TCoE'),
+  ft('fightingInitiate', 'Kovos naujokas', 'Fighting Initiate', 'Vienas kovos stilius (reikia kariškųjų ginklų įgūdžio).', [
+    { type: 'featureChoice', id: 'fightingInitiate', label: { lt: 'Kovos stilius', en: 'Fighting Style' }, count: 1, options: Object.values(FIGHTING_STYLES).filter((o) => o.id !== 'blessedWarrior') },
+  ], { martialWeapons: true }, 'TCoE'),
 ];
 
 localizeDeep(FEATS);

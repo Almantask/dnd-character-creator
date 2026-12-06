@@ -1,6 +1,7 @@
 import type { Item, SourceCode } from '../types';
 import { CAMPAIGN } from '../zemaiciai-1398';
 import { localizeDeep } from '../localize';
+import { getLang } from '../../i18n';
 
 type Cost = Item['cost'];
 const gp = (amount: number): Cost => ({ amount, unit: 'gp' });
@@ -76,7 +77,7 @@ const W: Item[] = [
 /** DMG p.267 Renaissance firearms — optional "Early Firearms" rule (Broliai Bombardieriai). */
 const FIREARMS: Item[] = [
   { id: 'pistol', name: { lt: 'Rankinė bombardelė', en: 'Pistol' }, kind: 'firearm', cost: gp(250), weight: 3, source: 'DMG', weapon: { category: 'martial', ranged: true, damage: '1d10', damageType: 'piercing', properties: ['ammunition', 'loading'], range: '30/90' } },
-  { id: 'musket', name: { lt: 'Hakabiusė (muškieta)', en: 'Musket' }, kind: 'firearm', cost: gp(500), weight: 10, source: 'DMG', weapon: { category: 'martial', ranged: true, damage: '1d12', damageType: 'piercing', properties: ['ammunition', 'loading', 'two-handed'], range: '40/120' } },
+  { id: 'musket', name: { lt: 'Hakabuzė (arkebuza)', en: 'Musket' }, kind: 'firearm', cost: gp(500), weight: 10, source: 'DMG', weapon: { category: 'martial', ranged: true, damage: '1d12', damageType: 'piercing', properties: ['ammunition', 'loading', 'two-handed'], range: '40/120' } },
   gear('bullets', 'Švino kulkos (10)', 'Bullets (10)', gp(3), 2, 'ammo', undefined, 'DMG'),
   gear('gunpowderKeg', 'Parako statinaitė', 'Keg of Gunpowder', gp(250), 20, 'gear', undefined, 'DMG'),
 ];
@@ -171,7 +172,9 @@ const norm = (s: string) =>
   s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
 
 const aliasByTerm = new Map<string, string>();
-for (const a of CAMPAIGN.shopAliases as { dndTerm: string; name: string }[]) {
+for (const a of CAMPAIGN.shopAliases as { id: string; dndTerm: string; name: string }[]) {
+  // Magic items ("Scimitar +1 (Moonlit Wave)") must never rename the mundane weapon.
+  if (a.id.startsWith('magic-') || /\+\d/.test(a.dndTerm)) continue;
   const key = norm(a.dndTerm);
   if (!aliasByTerm.has(key)) aliasByTerm.set(key, a.name);
 }
@@ -181,6 +184,12 @@ for (const item of ITEMS) {
 }
 
 localizeDeep(ITEMS);
+
+/**
+ * The one name an item goes by everywhere (sheet, wizard, PDF): the 1398 shop name in
+ * Lithuanian when there is one, otherwise the item's own name in the active language.
+ */
+export const itemLabel = (item: Item): string => (getLang() === 'lt' ? item.alias1398 ?? item.name.lt : item.name.en);
 
 export const ITEM_BY_ID: Record<string, Item> = Object.fromEntries(ITEMS.map((i) => [i.id, i]));
 

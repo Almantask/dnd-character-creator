@@ -78,6 +78,9 @@ export function deityLabel(c: Character): string {
   return DEITY_BY_SLUG[c.deitySlug]?.name ?? '';
 }
 
+/** Kit items a character never needs twice. */
+const ONE_IS_ENOUGH = new Set(['holySymbol']);
+
 /** Resolve the class (a)/(b) bundle + background kit into inventory entries. */
 export function buildStartingInventory(c: Character): InventoryEntry[] {
   const out: InventoryEntry[] = [];
@@ -85,8 +88,10 @@ export function buildStartingInventory(c: Character): InventoryEntry[] {
     let id = itemId;
     if (id.startsWith('any:')) return; // unresolved generic picks are stored via choices
     const existing = out.find((e) => e.itemId === id && !name);
-    if (existing) existing.qty += qty;
-    else out.push({ uid: uid(), itemId: id, qty, equipped: false, name });
+    if (existing) {
+      // Class and background kits both hand out a holy symbol; one is all a character uses.
+      if (!ONE_IS_ENOUGH.has(id)) existing.qty += qty;
+    } else out.push({ uid: uid(), itemId: id, qty, equipped: false, name });
   };
   const cls = CLASS_BY_ID[c.classId];
   if (cls && c.equipmentMode === 'bundle') {

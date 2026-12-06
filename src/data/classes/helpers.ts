@@ -36,5 +36,6 @@ export const FIGHTING_STYLES = {
   blindFighting: opt('blindFighting', 'Kova aklai', 'Blind Fighting (TCoE)', '10 pėdų aklasis regėjimas.'),
   interception: opt('interception', 'Perėmimas', 'Interception (TCoE)', 'Reakcija: sumažina sąjungininkui daromą žalą 1d10 + ĮP.'),
   thrownWeapon: opt('thrownWeapon', 'Svaidomieji ginklai', 'Thrown Weapon Fighting (TCoE)', '+2 žalai svaidomaisiais ginklais.'),
+  blessedWarrior: opt('blessedWarrior', 'Palaimintas karys', 'Blessed Warrior (TCoE)', 'Du žynio triukai (CHA).', [{ type: 'spellChoice', id: 'blessedWarrior', count: 2, level: 0, fromClass: 'cleric', ability: 'cha' }]),
   unarmed: opt('unarmed', 'Kova be ginklo', 'Unarmed Fighting (TCoE)', 'Smūgiai 1d6/1d8 + gniaužtų žala.'),
 };

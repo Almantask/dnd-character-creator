@@ -41,3 +41,7 @@ const ABILITY_SHORT_EN = { str: 'STR', dex: 'DEX', con: 'CON', int: 'INT', wis: 
 /** Ability abbreviation in the active language: JĖG / STR. */
 export const abilityShortFor = (a: keyof typeof ABILITY_SHORT_EN, ltShort: string, lang: Lang = current) =>
   lang === 'en' ? ABILITY_SHORT_EN[a] : ltShort;
+
+/** A number in the current language's style (Lithuanian uses a decimal comma), with at most one decimal. */
+export const fmtNum = (n: number, lang: Lang = current): string =>
+  n.toLocaleString(lang === 'lt' ? 'lt-LT' : 'en-US', { maximumFractionDigits: 1, useGrouping: false });

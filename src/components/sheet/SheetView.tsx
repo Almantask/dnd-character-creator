@@ -1,4 +1,6 @@
 import { useMemo, useRef, useState } from 'react';
+import type { Character } from '../../data/types';
+import type { Derived } from '../../engine/calculator';
 import { derive } from '../../engine/calculator';
 import { canLevelUp, MAX_LEVEL } from '../../engine/levelUp';
 import { useStore } from '../../store/characterStore';
@@ -6,11 +8,13 @@ import { AbilityCharacterProvider } from '../abilities/AbilityCard';
 import { HudPanel } from '../ui';
 import { DiceRollProvider } from './DiceRollLog';
 import { LevelUpDialog } from './LevelUpDialog';
-import { PdfExportButton } from './PdfExportButton';
+import { JsonBackupButton, PdfExportButton } from './PdfExportButton';
 import { SheetDetailsPage } from './SheetDetailsPage';
 import { SheetMainPage } from './SheetMainPage';
 import { SheetSpellsPage } from './SheetSpellsPage';
 import { StatTipProvider } from './StatTip';
+import { RestDialog } from './RestDialog';
+import { usePlay } from './usePlay';
 import { t } from '../../i18n';
 
 type SheetPage = 'all' | 'main' | 'details' | 'spells';
@@ -18,13 +22,9 @@ type SheetPage = 'all' | 'main' | 'details' | 'spells';
 export function SheetView() {
   const sheetId = useStore((s) => s.sheetId);
   const c = useStore((s) => s.saved.find((x) => x.id === s.sheetId));
-  const editSaved = useStore((s) => s.editSaved);
   const setView = useStore((s) => s.setView);
   const lang = useStore((s) => s.lang);
   const d = useMemo(() => (c ? derive(c) : null), [c, lang]);
-  const [page, setPage] = useState<SheetPage>('all');
-  const [levelUpOpen, setLevelUpOpen] = useState(false);
-  const spellsRef = useRef<HTMLDivElement>(null);
 
   if (!c || !d) {
     return (
@@ -34,6 +34,17 @@ export function SheetView() {
       </p>
     );
   }
+  return <SheetViewInner c={c} d={d} />;
+}
+
+function SheetViewInner({ c, d }: { c: Character; d: Derived }) {
+  const editSaved = useStore((s) => s.editSaved);
+  const setView = useStore((s) => s.setView);
+  const [page, setPage] = useState<SheetPage>('all');
+  const [levelUpOpen, setLevelUpOpen] = useState(false);
+  const [rest, setRest] = useState<'short' | 'long' | null>(null);
+  const spellsRef = useRef<HTMLDivElement>(null);
+  const play = usePlay(c, d);
 
   const hasSpells = !!(d.casting || d.castsSpells);
   const activePage: SheetPage = page === 'spells' && !hasSpells ? 'all' : page;
@@ -57,7 +68,7 @@ export function SheetView() {
   return (
     <AbilityCharacterProvider d={d} level={c.level}>
       <StatTipProvider>
-        <DiceRollProvider>
+        <DiceRollProvider hp={{ heal: play.heal, tempHp: play.tempHp, damage: play.damage }}>
           <div className="space-y-4">
         {/* ---------- HUD Toolbar (hidden when printing) ---------- */}
         <HudPanel as="div" className="sheet-toolbar">
@@ -84,9 +95,17 @@ export function SheetView() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <div className="sheet-rest-row" role="group" aria-label={t('Poilsis', 'Rest')}>
+                <button type="button" className="btn btn-dark" onClick={() => setRest('short')} title={t('Trumpas poilsis (1 val.): gyvybės kauliukai, kai kurie ištekliai', 'Short rest (1 hour): hit dice, some resources')}>
+                  ☕ {t('Trumpas poilsis', 'Short rest')}
+                </button>
+                <button type="button" className="btn btn-dark" onClick={() => setRest('long')} title={t('Ilgas poilsis (8 val.): visos gyvybės, burtų lizdai ir ištekliai', 'Long rest (8 hours): all HP, spell slots and resources')}>
+                  🌙 {t('Ilgas poilsis', 'Long rest')}
+                </button>
+              </div>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-hud"
                 onClick={() => setLevelUpOpen(true)}
                 disabled={!canLevelUp(c)}
                 title={c.level >= MAX_LEVEL ? t(`Pasiektas didžiausias ${MAX_LEVEL} lygis`, `Maximum level ${MAX_LEVEL} reached`) : t(`Kelti į ${c.level + 1} lygį`, `Level up to ${c.level + 1}`)}
@@ -97,6 +116,7 @@ export function SheetView() {
                 {t('Redaguoti vedlyje', 'Edit in wizard')}
               </button>
               <PdfExportButton c={c} secretsToggle />
+              <JsonBackupButton c={c} />
               <button type="button" className="btn btn-hud" onClick={() => window.print()}>
                 {t('Spausdinti', 'Print')}
               </button>
@@ -104,6 +124,7 @@ export function SheetView() {
           </div>
         </HudPanel>
         <LevelUpDialog c={c} open={levelUpOpen} onClose={() => setLevelUpOpen(false)} />
+        {rest && <RestDialog kind={rest} c={c} d={d} play={play} onClose={() => setRest(null)} />}
 
         {/* ---------- Rules warnings (armor prof, encumbrance, etc.) ---------- */}
         {d.warnings.length > 0 && (

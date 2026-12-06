@@ -17,12 +17,12 @@ export const RACES: Race[] = [
     speed: 30,
     isDefault: true,
     effects: [{ type: 'languageSlots', count: 1 }],
-    traits: [t('Savybių padidinimas', 'Ability Score Increase', 'Visos savybės +1.'), t('Kalbos', 'Languages', 'Gimtoji kalba ir viena papildoma.')],
+    traits: [t('Kalbos', 'Languages', 'Gimtoji kalba ir viena papildoma.')],
     subraces: [
       {
         id: 'standard', name: { lt: 'Įprastas', en: 'Standard' }, source: 'PHB',
         effects: [bonus('str', 1), bonus('dex', 1), bonus('con', 1), bonus('int', 1), bonus('wis', 1), bonus('cha', 1)],
-        traits: [],
+        traits: [t('Savybių padidinimas', 'Ability Score Increase', 'Visos savybės +1.')],
       },
       {
         id: 'variant',
@@ -33,7 +33,7 @@ export const RACES: Race[] = [
           { type: 'proficiencyChoice', id: 'variantHumanSkill', kind: 'skill', count: 1 },
           { type: 'featSlot', id: 'race' },
         ],
-        traits: [t('Variantas', 'Variant Human', 'Dvi savybės +1, vienas įgūdis ir vienas talentas (feat) 1 lygyje.')],
+        traits: [t('Savybių padidinimas', 'Ability Score Increase', 'Dvi pasirinktos savybės +1 (ne visos).'), t('Įgūdis', 'Skill', 'Vienas pasirinktas įgūdis.'), t('Talentas', 'Feat', 'Vienas talentas jau 1 lygyje.')],
       },
     ],
   },
@@ -83,12 +83,13 @@ export const RACES: Race[] = [
     effects: [bonus('dex', 2), dv(), prof('skill', 'perception'), lang('elvish')],
     traits: [
       t('Tamsoregė', 'Darkvision', '60 pėdų.'),
+      t('Aštrūs pojūčiai', 'Keen Senses', 'Įgūdis: Pastabumas.'),
       t('Laumių protėviai', 'Fey Ancestry', 'Pranašumas gelbėjantis nuo apžavų; magija negali užmigdyti.'),
       t('Transas', 'Trance', '4 valandų meditacija vietoje miego.'),
     ],
     subraces: [
-      { id: 'high', name: { lt: 'Aukštasis elfas', en: 'High Elf' }, source: 'PHB', effects: [bonus('int', 1), prof('weapon', 'longsword', 'shortsword', 'shortbow', 'longbow'), { type: 'spellChoice', id: 'highElfCantrip', count: 1, level: 0, fromClass: 'wizard', ability: 'int' }, { type: 'languageSlots', count: 1 }], traits: [t('Triukas', 'Cantrip', 'Vienas burtininko triukas (INT).')] },
-      { id: 'wood', name: { lt: 'Girių elfas', en: 'Wood Elf' }, source: 'PHB', effects: [bonus('wis', 1), prof('weapon', 'longsword', 'shortsword', 'shortbow', 'longbow'), { type: 'speedBase', value: 35 }], traits: [t('Greitakojis', 'Fleet of Foot', 'Greitis 35 pėdos.'), t('Girių kaukė', 'Mask of the Wild', 'Gali slėptis net lengvai pridengtas gamtos.')] },
+      { id: 'high', name: { lt: 'Aukštasis elfas', en: 'High Elf' }, source: 'PHB', effects: [bonus('int', 1), prof('weapon', 'longsword', 'shortsword', 'shortbow', 'longbow'), { type: 'spellChoice', id: 'highElfCantrip', count: 1, level: 0, fromClass: 'wizard', ability: 'int' }, { type: 'languageSlots', count: 1 }], traits: [t('Elfų ginklai', 'Elf Weapon Training', 'Ilgasis ir trumpasis kardai, trumpasis ir ilgasis lankai.'), t('Triukas', 'Cantrip', 'Vienas burtininko triukas (INT).'), t('Papildoma kalba', 'Extra Language', 'Viena papildoma kalba.')] },
+      { id: 'wood', name: { lt: 'Girių elfas', en: 'Wood Elf' }, source: 'PHB', effects: [bonus('wis', 1), prof('weapon', 'longsword', 'shortsword', 'shortbow', 'longbow'), { type: 'speedBase', value: 35 }], traits: [t('Elfų ginklai', 'Elf Weapon Training', 'Ilgasis ir trumpasis kardai, trumpasis ir ilgasis lankai.'), t('Greitakojis', 'Fleet of Foot', 'Greitis 35 pėdos.'), t('Girių kaukė', 'Mask of the Wild', 'Gali slėptis net lengvai pridengtas gamtos.')] },
       { id: 'drow', name: { lt: 'Tamsos elfas', en: 'Dark Elf (Drow)' }, source: 'PHB', effects: [bonus('cha', 1), dv(120), prof('weapon', 'rapier', 'shortsword', 'crossbowHand'), { type: 'spellGrant', spells: ['dancingLights'], ability: 'cha', mode: 'innate' }, { type: 'spellGrant', spells: ['faerieFire'], ability: 'cha', mode: 'innate', minLevel: 3 }, { type: 'spellGrant', spells: ['darkness'], ability: 'cha', mode: 'innate', minLevel: 5 }], traits: [t('Saulės jautrumas', 'Sunlight Sensitivity', 'Nepalankumas saulės šviesoje.')] },
     ],
   },
@@ -158,9 +159,9 @@ export const RACES: Race[] = [
     speed: 30,
     effects: [bonus('cha', 2), bonus('int', 1), dv(), lang('infernal'),
       { type: 'spellGrant', spells: ['thaumaturgy'], ability: 'cha', mode: 'innate' },
-      { type: 'spellGrant', spells: ['hellishRebuke'], ability: 'cha', mode: 'innate', minLevel: 3 },
+      { type: 'spellGrant', spells: ['hellishRebuke'], ability: 'cha', mode: 'innate', minLevel: 3, castLevel: 2 },
       { type: 'spellGrant', spells: ['darkness'], ability: 'cha', mode: 'innate', minLevel: 5 }],
-    traits: [t('Pragariškas atsparumas', 'Hellish Resistance', 'Atsparumas ugniai.'), t('Pragariškas palikimas', 'Infernal Legacy', 'Thaumaturgy; 3 lyg. Hellish Rebuke; 5 lyg. Darkness.')],
+    traits: [t('Tamsoregė', 'Darkvision', '60 pėdų.'), t('Pragariškas atsparumas', 'Hellish Resistance', 'Atsparumas ugniai.'), t('Pragariškas palikimas', 'Infernal Legacy', 'Stebuklai; nuo 3 lygio Pragariškas atkirtis (2 lygio burtas); nuo 5 lygio Tamsa.')],
   },
   {
     id: 'goliath',

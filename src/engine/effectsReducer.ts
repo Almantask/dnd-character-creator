@@ -29,6 +29,8 @@ export interface SpellGrant {
   mode: 'alwaysPrepared' | 'known' | 'innate';
   origin: EffectOrigin;
   source: string;
+  /** Innate spells cast at a fixed higher slot level (Tiefling: Hellish Rebuke as 2nd level). */
+  castLevel?: number;
 }
 
 export interface Resource {
@@ -63,6 +65,8 @@ export interface Aggregate {
   featSlots: { id: string; source: string }[];
   passiveBonuses: Extract<ChoiceEffect, { type: 'passiveBonus' }>[];
   jackOfAllTrades: boolean;
+  /** Rules perks granted by features/options (see `perk` effects). */
+  perks: Set<string>;
   pending: PendingChoice[];
   notes: { text: Label; source: string }[];
   statCap: number;
@@ -164,7 +168,7 @@ function apply(ctx: Ctx, effects: ChoiceEffect[], origin: EffectOrigin, source: 
         break;
       case 'spellGrant':
         if (e.minLevel === undefined || c.level >= e.minLevel) {
-          agg.spellGrants.push({ spells: e.spells, ability: e.ability, mode: e.mode, origin, source });
+          agg.spellGrants.push({ spells: e.spells, ability: e.ability, mode: e.mode, origin, source, castLevel: e.castLevel });
         }
         break;
       case 'spellChoice': {
@@ -195,6 +199,9 @@ function apply(ctx: Ctx, effects: ChoiceEffect[], origin: EffectOrigin, source: 
         break;
       case 'jackOfAllTrades':
         agg.jackOfAllTrades = true;
+        break;
+      case 'perk':
+        agg.perks.add(e.id);
         break;
       case 'note':
         agg.notes.push({ text: e.text, source });
@@ -241,6 +248,7 @@ export function reduceEffects(c: Character): Aggregate {
     featSlots: [],
     passiveBonuses: [],
     jackOfAllTrades: false,
+    perks: new Set(),
     pending: [],
     notes: [],
     statCap: 20,
