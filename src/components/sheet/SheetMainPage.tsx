@@ -17,7 +17,7 @@ import { backgroundLabel, classLabel, deityLabel, raceLabel } from '../../engine
 import { activeSubclass } from '../../engine/effectsReducer';
 import { AbilityFacts, AbilityRow, useAbility } from '../abilities/AbilityCard';
 import { itemName } from '../steps/Step8Equipment';
-import { CLASS_ICON, Icon, InfoPopover, Ornament, abilityName, abilityShort, coinShort, skillLabel, toolLabel, useLabel } from '../ui';
+import { CLASS_ICON, Icon, Ornament, abilityName, abilityShort, coinShort, skillLabel, toolLabel, useLabel } from '../ui';
 import { AcShieldFrame, D20Icon, HitDieIcon, PageCornerOrnaments, TaperedRule, WaxSealIcon } from './SheetOrnaments';
 import { ABILITY_HELP, CORE_HELP, SAVE_HELP, SKILL_HELP } from './statHelp';
 import { usePortraitUpload } from './SheetPortrait';
@@ -583,36 +583,14 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             <div className="sheet-hp-stack">
               <div className="sheet-hp-box">
                 <div
-                  className="sheet-hp-max-row"
+                  className="flex flex-col flex-1"
                   {...tip({
-                    ...CORE_HELP.hpMax,
-                    detail: d.hpBreakdown.join(' · '),
+                    ...CORE_HELP.hpCurrent,
+                    detail: `${t(`Dabar: ${hpCurrent} / ${d.hpMax} GT`, `Now: ${hpCurrent} / ${d.hpMax} HP`)} · ${d.hpBreakdown.join(' · ')}`,
                   })}
                 >
-                  <span className="inline-flex items-center gap-1.5">
-                    <Icon name="hp" size={14} className="sheet-danger-text shrink-0" />
-                    <span>{t('Maksimalios gyvybės', 'Max HP')}: <b className="num" style={{ color: 'var(--sh-ink)' }}>{d.hpMax}</b></span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    {hpCurrent !== d.hpMax && (
-                      <button
-                        type="button"
-                        className="sheet-link text-[0.68rem] sheet-no-print"
-                        onClick={() => setHpCurrent(d.hpMax)}
-                      >
-                        {t('Atstatyti', 'Reset')}
-                      </button>
-                    )}
-                    <InfoPopover title={t('Gyvybių skaičiavimas', 'HP calculation')} label={t('Gyvybių skaičiavimas', 'HP calculation')}>
-                      <ul className="list-disc pl-4 space-y-1">
-                        {d.hpBreakdown.map((line, i) => <li key={i}>{line}</li>)}
-                      </ul>
-                    </InfoPopover>
-                  </span>
-                </div>
-                <div {...tip({ ...CORE_HELP.hpCurrent, detail: t(`Dabar: ${hpCurrent} / ${d.hpMax} GT`, `Now: ${hpCurrent} / ${d.hpMax} HP`) })}>
                   <div className="sheet-hp-controls">
-                    <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t('Sumažinti gyvybes', 'Decrease HP')} onClick={() => setHpCurrent((v) => Math.max(0, v - 1))}>−</button>
+                    <Icon name="hp" size={15} className="sheet-danger-text shrink-0" />
                     <HpNumberInput
                       value={hpCurrent}
                       max={d.hpMax}
@@ -620,22 +598,20 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                       ariaLabel={t('Dabartinės gyvybės', 'Current HP')}
                       className={`sheet-hp-input sheet-hp-current num ${hpCurrent === 0 ? 'sheet-danger-text' : ''}`}
                     />
-                    <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t('Padidinti gyvybes', 'Increase HP')} onClick={() => setHpCurrent((v) => Math.min(d.hpMax, v + 1))}>+</button>
+                    <span className="sheet-hp-max num" aria-label={t('Maksimalios gyvybės', 'Max HP')}>/ {d.hpMax}</span>
                   </div>
-                  <div className="sheet-caption">{t('Dabartinės gyvybės', 'Current HP')}</div>
+                  <div className="sheet-caption">{t('Gyvybės', 'Hit points')}</div>
                 </div>
               </div>
 
               <div className="sheet-hp-box" {...tip(CORE_HELP.hpTemp)}>
-                <div className="sheet-hp-controls !py-1">
-                  <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t('Sumažinti laikinas gyvybes', 'Decrease temporary HP')} onClick={() => setHpTemp((v) => Math.max(0, v - 1))}>−</button>
+                <div className="sheet-hp-controls">
                   <HpNumberInput
                     value={hpTemp}
                     onChange={setHpTemp}
                     ariaLabel={t('Laikinos gyvybės', 'Temporary HP')}
                     className="sheet-hp-input sheet-hp-temp-val num"
                   />
-                  <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t('Padidinti laikinas gyvybes', 'Increase temporary HP')} onClick={() => setHpTemp((v) => v + 1)}>+</button>
                 </div>
                 <div className="sheet-caption">{t('Laikinos gyvybės', 'Temporary HP')}</div>
               </div>
@@ -671,20 +647,16 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             {/* Hit Dice & Death Saves */}
             <div className="sheet-vital-pair">
               <div
-                className="sheet-box !p-1.5"
+                className="sheet-box sheet-vital-box"
                 {...tip({
                   ...CORE_HELP.hitDice,
                   detail: t(`Vienas kauliukas atkuria: 1d${hd} ${fmt(d.mods.con)} GT (liko ${c.level - usedHd} iš ${c.level})`, `One die restores 1d${hd} ${fmt(d.mods.con)} HP (${c.level - usedHd} of ${c.level} left)`),
                 })}
               >
-                <div className="ui text-[0.66rem] sheet-muted flex justify-between pb-0.5 mb-1" style={{ borderBottom: '1px solid var(--sh-border-soft)' }}>
-                  <span>{t('Iš viso', 'Total')}</span>
-                  <b className="num" style={{ color: 'var(--sh-ink)' }}>{c.level}d{hd}</b>
-                </div>
-                <div className="flex flex-col items-center justify-center flex-1 gap-1">
+                <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 my-auto">
                   <button
                     type="button"
-                    className="display text-base font-bold num inline-flex items-center gap-1.5 sheet-roll-inline"
+                    className="display text-sm font-bold num inline-flex items-center gap-1 sheet-roll-inline"
                     title={t('Panaudoti gyvybės kauliuką: mesti 1d + IŠT ir pridėti prie GT', 'Spend a hit die: roll 1d + CON and add it to HP')}
                     disabled={usedHd >= c.level}
                     onClick={() => {
@@ -695,16 +667,16 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                       play.heal(Math.max(0, total));
                     }}
                   >
-                    <HitDieIcon die={hd} size={17} />
-                    <span>{c.level - usedHd}d{hd}</span>
+                    <HitDieIcon die={hd} size={14} />
+                    <span>{c.level - usedHd}/{c.level}d{hd}</span>
                   </button>
                   {c.level <= 12 && (
-                    <div className="sheet-pip-group justify-center sheet-no-print" role="group" aria-label={t('Panaudoti gyvybės kauliukai', 'Used hit dice')}>
+                    <div className="sheet-pip-group sheet-no-print" role="group" aria-label={t('Panaudoti gyvybės kauliukai', 'Used hit dice')}>
                       {Array.from({ length: c.level }, (_, i) => (
                         <button
                           key={i}
                           type="button"
-                          className="sheet-pip is-square"
+                          className="sheet-pip is-dot is-square"
                           aria-pressed={i < usedHd}
                           aria-label={t(`Kauliukas ${i + 1}`, `Die ${i + 1}`)}
                           onClick={() => play.set({ usedHd: toggleCount(usedHd, i) })}
@@ -716,7 +688,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 <div className="sheet-caption">{t('Gyvybės kauliukai', 'Hit dice')}</div>
               </div>
 
-              <div className="sheet-box !p-1.5 flex flex-col" {...tip(CORE_HELP.deathSaves)}>
+              <div className="sheet-box sheet-vital-box" {...tip(CORE_HELP.deathSaves)}>
                 <div className="sheet-death-grid">
                   <span>{t('Sėkmės', 'Successes')}</span>
                   <div className="sheet-pip-group" role="group" aria-label={t('Mirties metimų sėkmės', 'Death save successes')}>
