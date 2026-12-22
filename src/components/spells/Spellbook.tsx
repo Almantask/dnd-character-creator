@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import glossary from '../../data/glossary-lt.json';
 import type { Spell, SpellSchool } from '../../data/types';
 import { useStore } from '../../store/characterStore';
-import { Icon, SCHOOL_ICON, SourcePill } from '../ui';
+import { Icon, InfoPopover, SCHOOL_ICON, SourcePill } from '../ui';
 import { spellCard } from '../../data/abilities';
 import { AbilityFacts, useAbility } from '../abilities/AbilityCard';
 import { t, tl } from '../../i18n';
@@ -110,19 +110,45 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
 
   return (
     <div ref={wrapRef} className="spellbook-wrap" data-spread={double ? 'double' : 'single'}>
-      <div className="spellbook-tabs" role="tablist" aria-label={t('Burtų skirtukai', 'Spell tabs')}>
-        {tabs.map((t) => (
-          <button key={t.id} type="button" role="tab" aria-selected={activeTab === t.id} className="spellbook-tab" onClick={() => onTab(t.id)}>
-            <span>{t.label}</span>
-            {t.need !== undefined ? (
-              <span className="spellbook-tab-count" data-done={t.have === t.need || undefined}>
-                {t.have ?? 0}/{t.need}
-              </span>
-            ) : t.have !== undefined && t.have > 0 ? (
-              <span className="spellbook-tab-count">{t.have}</span>
-            ) : null}
-          </button>
-        ))}
+      <div className="spellbook-bar">
+        <div className="spellbook-tabs" role="tablist" aria-label={t('Burtų skirtukai', 'Spell tabs')}>
+          {tabs.map((tab) => (
+            <button key={tab.id} type="button" role="tab" aria-selected={activeTab === tab.id} className="spellbook-tab" onClick={() => onTab(tab.id)}>
+              <span>{tab.label}</span>
+              {tab.need !== undefined ? (
+                <span className="spellbook-tab-count" data-done={tab.have === tab.need || undefined}>
+                  {tab.have ?? 0}/{tab.need}
+                </span>
+              ) : tab.have !== undefined && tab.have > 0 ? (
+                <span className="spellbook-tab-count">{tab.have}</span>
+              ) : null}
+            </button>
+          ))}
+        </div>
+        <span className="spellbook-help">
+          <InfoPopover title={t('Burteliai ir burtai', 'Cantrips and spells')}>
+            <p>
+              <b>{t('Burteliai (0 lygio burtai)', 'Cantrips (level 0 spells)')}</b> —{' '}
+              {t(
+                'paprasčiausi burtai, kuriuos moki visada ir gali burti kiek tik nori kartų. Jiems nereikia burtų lizdų, o žalos burteliai automatiškai stiprėja 5, 11 ir 17 veikėjo lygyje.',
+                'simple spells you always know and can cast as many times as you like. They do not use spell slots, and damage cantrips automatically grow stronger at character levels 5, 11 and 17.',
+              )}
+            </p>
+            <p>
+              <b>{t('Burtai (1–9 lygio)', 'Spells (levels 1–9)')}</b> —{' '}
+              {t(
+                'galingesnė magija, kuriai kiekvieną kartą reikia sunaudoti atitinkamo arba aukštesnio lygio burtų lizdą. Išnaudoti lizdai atsinaujina po ilgo poilsio (raganiui — po trumpo).',
+                'stronger magic that spends a spell slot of the spell’s level or higher each time you cast it. Spent slots recharge after a long rest (or a short rest for warlocks).',
+              )}
+            </p>
+            <p className="text-bark text-sm">
+              {t(
+                'Ritualus [R] galima burti be lizdo, pridedant 10 minučių. Susikaupimo [S] burtai trunka tol, kol nenutrauki dėmesio — vienu metu galima laikyti tik vieną tokį burtą.',
+                'Rituals [R] can be cast without a slot by adding 10 minutes. Concentration [C] spells last as long as you hold focus — you can maintain only one at a time.',
+              )}
+            </p>
+          </InfoPopover>
+        </span>
       </div>
 
       <div className="spellbook">
@@ -166,14 +192,14 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                             onMouseEnter={() => setHoverId(s.id)} onFocus={() => setHoverId(s.id)}>
                             <span className="spell-seal" aria-hidden="true">
                               <Icon name={SCHOOL_ICON[s.school]} size={34} strokeWidth={1.5} />
-                              <span className="spell-level">{s.level === 0 ? t('T', '0') : s.level}</span>
+                              <span className="spell-level">{s.level === 0 ? t('B', '0') : s.level}</span>
                               {(s.concentration || s.ritual) && (
                                 <span className="spell-flags">{s.concentration && <span title={t('Susikaupimas', 'Concentration')}>{t('S', 'C')}</span>}{s.ritual && <span title={t('Ritualas', 'Ritual')}>R</span>}</span>
                               )}
                               {on && <span className="spell-check"><Icon name="check" size={14} strokeWidth={3} /></span>}
                             </span>
                             <span className="spell-name">{name(s)}</span>
-                            <span className="spell-meta">{s.level === 0 ? t('Triukas', 'Cantrip') : t(`${s.level} lyg.`, `Lvl ${s.level}`)} · {timeLabel(s.castingTime)}</span>
+                            <span className="spell-meta">{s.level === 0 ? t('Burtelis', 'Cantrip') : t(`${s.level} lyg.`, `Lvl ${s.level}`)} · {timeLabel(s.castingTime)}</span>
                             <span className="visually-hidden">
                               {tl(SCHOOLS[s.school], lang)}. {s.concentration ? t('Susikaupimas. ', 'Concentration. ') : ''}{s.ritual ? t('Ritualas. ', 'Ritual. ') : ''}{s.range}, {s.duration}. {s.summary}{cantripScaling(s)}
                             </span>
@@ -209,7 +235,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <b className="display">{name(detail)}</b>
                 <span className="pill pill-indigo">{tl(SCHOOLS[detail.school], lang)}</span>
-                <span className="pill pill-lantern">{detail.level === 0 ? t('Triukas', 'Cantrip') : t(`${detail.level} lyg.`, `Level ${detail.level}`)}</span>
+                <span className="pill pill-lantern">{detail.level === 0 ? t('Burtelis', 'Cantrip') : t(`${detail.level} lyg.`, `Level ${detail.level}`)}</span>
                 {detail.concentration && <span className="pill pill-amber" title={t('Reikia susikaupimo', 'Requires concentration')}>{t('Susikaupimas', 'Concentration')}</span>}
                 {detail.ritual && <span className="pill pill-moss">[R] {t('Ritualas', 'Ritual')}</span>}
                 <SourcePill source={detail.source} />
@@ -221,7 +247,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
           ) : (
             <div className="space-y-1.5">
               <p className="italic text-bark text-sm">{t('Užveskite pelę, fokusuokite arba bakstelėkite burtą, kad pamatytumėte jo aprašymą ir metimus. Puslapius verskite apatiniais kampais arba ← →.', 'Hover, focus or tap a spell to see its description and rolls. Turn pages with the bottom corners or ← →.')}</p>
-              <p className="ui text-xs text-bark"><b>{t('Žymėjimai', 'Legend')}:</b> <b>{t('T', '0')}</b> — {t('Triukas', 'Cantrip')} · <b>{t('S', 'C')}</b> — {t('Susikaupimas', 'Concentration')} · <b>R</b> — {t('Ritualas', 'Ritual')}</p>
+              <p className="ui text-xs text-bark"><b>{t('Žymėjimai', 'Legend')}:</b> <b>{t('B', '0')}</b> — {t('Burtelis', 'Cantrip')} · <b>{t('S', 'C')}</b> — {t('Susikaupimas', 'Concentration')} · <b>R</b> — {t('Ritualas', 'Ritual')}</p>
             </div>
           )}
         </div>

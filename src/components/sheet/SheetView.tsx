@@ -75,7 +75,7 @@ function SheetViewInner({ c, d }: { c: Character; d: Derived }) {
                 disabled={!canLevelUp(c)}
                 title={c.level >= MAX_LEVEL ? t(`Pasiektas didžiausias ${MAX_LEVEL} lygis`, `Maximum level ${MAX_LEVEL} reached`) : t(`Kelti į ${c.level + 1} lygį`, `Level up to ${c.level + 1}`)}
               >
-                ⬆ {t('Kelk lvl', 'Lvl up')} ({c.level}→{Math.min(MAX_LEVEL, c.level + 1)})
+                ⬆ {t('Kelti lygį', 'Lvl up')} ({c.level}→{Math.min(MAX_LEVEL, c.level + 1)})
               </button>
               <button type="button" className={`${small} btn-hud`} onClick={() => editSaved(c.id)}>
                 {t('Redaguoti', 'Edit')}

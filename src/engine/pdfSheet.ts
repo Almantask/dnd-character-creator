@@ -24,6 +24,7 @@ import { SPELLS } from '../data/spells';
 import type { Ability, Alignment, Character, InventoryEntry, Label, SkillId, Spell } from '../data/types';
 import { ABILITIES } from '../data/types';
 import { CAMPAIGN, NATIVE_LANGUAGE, languageName } from '../data/zemaiciai-1398';
+import { localizeTraitHook } from '../data/storyTraits';
 import { damageTypeLabel, derive, fmt, SKILLS, type Derived } from './calculator';
 import { spellCard } from '../data/abilities';
 import { resolveAbility } from './abilityInfo';
@@ -235,7 +236,10 @@ function proficiencyText(d: Derived): string {
 function backstoryText(c: Character, includeSecrets: boolean): string {
   const parts: string[] = [];
   if (c.story.appearance) parts.push(`${tr('Išvaizda', 'Appearance')}: ${c.story.appearance}`);
-  essentials.forEach((label, i) => { if (c.story.hooks[i]) parts.push(`${label} ${c.story.hooks[i]}`); });
+  essentials.forEach((label, i) => {
+    const val = localizeTraitHook(i, c.story.hooks[i]);
+    if (val) parts.push(`${label} ${val}`);
+  });
   if (includeSecrets && c.story.secrets) parts.push(`${tr('Paslaptys', 'Secrets')}: ${c.story.secrets}`);
   return parts.join('\n\n');
 }

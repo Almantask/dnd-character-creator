@@ -86,6 +86,15 @@ export interface Subrace {
   traits: Trait[];
 }
 
+export interface RaceAge {
+  /** Typical age of adulthood (5e rules). */
+  adult: number;
+  /** Suggested starting age for a 1st-level adventurer. */
+  suggested: number;
+  /** Typical maximum lifespan. */
+  max: number;
+}
+
 export interface Race {
   id: string;
   name: Label;
@@ -94,6 +103,7 @@ export interface Race {
   mpmm?: { effects: ChoiceEffect[]; traits: Trait[] };
   size: 'Small' | 'Medium' | 'Small/Medium';
   speed: number;
+  age: RaceAge;
   isDefault?: boolean;
   effects: ChoiceEffect[];
   traits: Trait[];

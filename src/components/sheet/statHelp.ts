@@ -22,11 +22,11 @@ export const ABILITY_HELP: Record<Ability, { title: string; body: string }> = {
   },
   dex: {
     get title() { return t('Vikrumas (VIK)', 'Dexterity (DEX)'); },
-    get body() { return t('Judrumas, reakcija ir rankų tikslumas. Pridedamas prie iniciatyvos, Šarvų klasės (jei nevilki sunkiųjų šarvų), nuotolinių ir vikrių ginklų atakų bei Sėlinimo, Akrobatikos ir Miklių rankų patikrinimų.', 'Agility, reflexes and hand precision. Added to initiative, Armor Class (unless wearing heavy armor), ranged and finesse weapon attacks, and Stealth, Acrobatics and Sleight of Hand checks.'); },
+    get body() { return t('Judrumas, reakcija ir rankų tikslumas. Pridedamas prie iniciatyvos, Šarvų klasės (jei nevilki sunkiųjų šarvų), nuotolinių ir vikrių ginklų atakų bei Sėlinimo, Akrobatikos ir Rankų miklumo patikrinimų.', 'Agility, reflexes and hand precision. Added to initiative, Armor Class (unless wearing heavy armor), ranged and finesse weapon attacks, and Stealth, Acrobatics and Sleight of Hand checks.'); },
   },
   con: {
     get title() { return t('Ištvermė (IŠT)', 'Constitution (CON)'); },
-    get body() { return t('Sveikata, atsparumas ir gyvybingumas. Didina maksimalias gyvybes kiekviename lygyje, padeda atsispirti nuodams bei šalčiui ir, gavus žalos, išlaikyti susikaupimą ant burto.', 'Health, stamina and vitality. Raises maximum hit points every level, helps resist poison and cold, and keeps concentration on a spell after taking damage.'); },
+    get body() { return t('Sveikata, atsparumas ir gyvybingumas. Didina maksimalias gyvybes kiekviename lygyje, padeda atsispirti nuodams bei šalčiui ir, gavus žalos, išlaikyti susikaupimą palaikant burtą.', 'Health, stamina and vitality. Raises maximum hit points every level, helps resist poison and cold, and keeps concentration on a spell after taking damage.'); },
   },
   int: {
     get title() { return t('Intelektas (INT)', 'Intelligence (INT)'); },
@@ -34,11 +34,11 @@ export const ABILITY_HELP: Record<Ability, { title: string; body: string }> = {
   },
   wis: {
     get title() { return t('Išmintis (IŠM)', 'Wisdom (WIS)'); },
-    get body() { return t('Pastabumas, intuicija ir valios tvirtumas. Lemiamas Pastabumui, Įžvalgumui, Gydymui ir Išgyvenimui; iš jos burtus kuria vaidilos, žyniai ir pėdsekiai.', 'Awareness, intuition and strength of will. Key to Perception, Insight, Medicine and Survival; clerics, druids and rangers cast spells with it.'); },
+    get body() { return t('Pastabumas, intuicija ir valios tvirtumas. Lemiamas Pastabumui, Įžvalgumui, Gydymui ir Išgyvenimui; iš jos burtus kuria vaidilos, žyniai ir šauliai.', 'Awareness, intuition and strength of will. Key to Perception, Insight, Medicine and Survival; clerics, druids and rangers cast spells with it.'); },
   },
   cha: {
     get title() { return t('Charizma (CHA)', 'Charisma (CHA)'); },
-    get body() { return t('Asmenybės jėga, įtaiga ir lyderystė. Naudojama Įtikinėjimui, Apgaulei, Bauginimui ir Atlikimui; iš jos burtus kuria dainiai, kerėtojai, raganiai ir paladinai.', 'Force of personality, persuasiveness and leadership. Used for Persuasion, Deception, Intimidation and Performance; bards, sorcerers, warlocks and paladins cast spells with it.'); },
+    get body() { return t('Asmenybės jėga, įtaiga ir lyderystė. Naudojama Įtikinėjimui, Apgaulei, Bauginimui ir Pasirodymui; iš jos burtus kuria dainiai, kerėtojai, raganiai ir paladinai.', 'Force of personality, persuasiveness and leadership. Used for Persuasion, Deception, Intimidation and Performance; bards, sorcerers, warlocks and paladins cast spells with it.'); },
   },
 };
 
@@ -167,7 +167,7 @@ export const CORE_HELP = {
   },
   alignment: {
     get title() { return t('Pasaulėžiūra', 'Alignment'); },
-    get body() { return t('Moralinis kompasas dviejose ašyse: Teisėtas–Chaotiškas (požiūris į tvarką) ir Gėris–Blogis (požiūris į kitus).', 'A moral compass on two axes: Lawful–Chaotic (attitude to order) and Good–Evil (attitude to others).'); },
+    get body() { return t('Moralinis kompasas dviejose ašyse: Tvarka–Chaosas (požiūris į taisykles ir tvarką) ir Gėris–Blogis (požiūris į kitus).', 'A moral compass on two axes: Lawful–Chaotic (attitude to order) and Good–Evil (attitude to others).'); },
   },
   deity: {
     get title() { return t('Tikėjimas', 'Faith'); },
@@ -247,7 +247,7 @@ export const CORE_HELP = {
   },
   resources: {
     get title() { return t('Ištekliai', 'Resources'); },
-    get body() { return t('Riboto panaudojimo klasės galios (pvz., Įniršis, Mistinis atsigavimas, Antras kvėpavimas). Panaudojęs pažymėk langelį — jie atsinaujina po nurodyto poilsio.', 'Limited-use class powers (e.g. Rage, Arcane Recovery, Second Wind). Tick a box when used — they recharge after the listed rest.'); },
+    get body() { return t('Riboto panaudojimo klasės galios (pvz., Įniršis, Mistinis atsigavimas, Antrasis kvėpavimas). Panaudojęs pažymėk langelį — jie atsinaujina po nurodyto poilsio.', 'Limited-use class powers (e.g. Rage, Arcane Recovery, Second Wind). Tick a box when used — they recharge after the listed rest.'); },
   },
   coinsGp: {
     get title() { return t('Auksinai', 'Gold pieces (GP)'); },
@@ -314,8 +314,8 @@ export const CORE_HELP = {
     get body() { return t('Pridedama prie d20 metimo (ĮP + burtų savybės mod.), kai burtas reikalauja pataikyti į priešo ŠK.', 'Added to the d20 roll (PB + spellcasting ability mod.) when a spell must hit an enemy\'s AC.'); },
   },
   cantrips: {
-    get title() { return t('Triukai (0 lygis)', 'Cantrips (level 0)'); },
-    get body() { return t('Paprasčiausi burtai, kuriuos gali burti kiek nori — jiems nereikia burtų lizdų ir stiprėja 5, 11 ir 17 veikėjo lygyje.', 'The simplest spells, which you can cast at will — they need no spell slots and grow stronger at character levels 5, 11 and 17.'); },
+    get title() { return t('Burteliai (0 lygis)', 'Cantrips (level 0)'); },
+    get body() { return t('Paprasčiausi burtai, kuriuos gali burti kiek nori — jiems nereikia burtų lizdų, o jų galia auga 5, 11 ir 17 veikėjo lygyje.', 'The simplest spells, which you can cast at will — they need no spell slots and grow stronger at character levels 5, 11 and 17.'); },
   },
   spellSlots: {
     get title() { return t('Burtų lizdai', 'Spell Slots'); },

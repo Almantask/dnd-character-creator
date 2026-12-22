@@ -1,12 +1,12 @@
-import { useCallback } from 'react';
 import { RACES } from '../../data/races';
-import type { Race } from '../../data/types';
+import { RACE_GUIDES, SUBRACE_GUIDES } from '../../data/choiceGuides';
+import type { Race, Subrace } from '../../data/types';
 import { HOMELANDS, SETTING_BRIEF } from '../../data/zemaiciai-1398';
 import { usesFlexibleAsi } from '../../engine/effectsReducer';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
 import { InfoPopover, Panel, SourcePill, StepHeading, abilityShort, sizeLabel, useLabel } from '../ui';
-import { ChoiceList, LoreBox, NoMapping } from './shared';
+import { ChoiceGuideBlock, ChoiceList, StepGuide } from './shared';
 import { traitCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
 import { t } from '../../i18n';
@@ -18,6 +18,14 @@ function asiSummary(r: Race): string {
   return parts.length ? parts.join(', ') : t('Kintamos', 'Variable');
 }
 
+function subraceBonusSummary(s: Subrace): string {
+  const bonuses = s.effects.filter((e) => e.type === 'statBonus').map((e) => (e.type === 'statBonus' ? `${abilityShort(e.ability)} +${e.value}` : ''));
+  if (bonuses.length === 6) return t('Visos +1', 'All +1');
+  if (bonuses.length > 0) return bonuses.join(', ');
+  if (s.effects.some((e) => e.type === 'featSlot')) return t('2× +1 · Įgūdis · Talentas', '2× +1 · Skill · Feat');
+  return '';
+}
+
 export function Step1Race() {
   const draft = useStore((s) => s.draft);
   const rules = useStore((s) => s.rules);
@@ -27,11 +35,21 @@ export function Step1Race() {
   const races = RACES.filter((r) => rules.sources.includes(r.source) || r.isDefault || (r.mpmm && rules.sources.includes('MPMM')));
   // Campaign-mapped races first, default (Human) leading.
   races.sort((a, b) => Number(!!b.isDefault) - Number(!!a.isDefault) || Number(!!b.lore) - Number(!!a.lore));
-  const fields = useCallback((r: Race) => [r.name.lt, r.name.en, r.lore?.archetype, ...(r.subraces?.map((s) => s.name.en) ?? [])], []);
 
   return (
     <div className="space-y-5">
       <StepHeading title={t('1. Kraštas ir rasė', '1. Homeland & Race')} subtitle={t('Iš kur tavo veikėjas ir kokio jis kraujo?', 'Where is your character from, and what blood runs in their veins?')} />
+
+      <StepGuide
+        character={t(
+          'Nustato tavo šaknis 1398 m. rudenį — kur užaugai, kokios tarmės ir papročiai tau artimi bei kokia baltų tautosakos kilmė (žmogus, laumės vaikas, kalvių giminė ar kt.) tave išskiria pasaulyje.',
+          'Anchors your roots in autumn 1398 — where you grew up, which customs feel like home, and what folkloric lineage (human, laumė’s child, smith-kin, etc.) sets you apart in the world.',
+        )}
+        gameplay={t(
+          'Duoda pradines savybių premijas, judėjimo greitį, dydį ir įgimtus rasės bruožus (pvz., regėjimą tamsoje, atsparumą, papildomus burtus ar 1 lygio talentą pasirinktiniam žmogui).',
+          'Sets your racial ability bonuses, walking speed, size, and innate traits (such as darkvision, resistances, bonus spells, or a level-1 feat for Variant Human).',
+        )}
+      />
 
       <Panel title={t('Iš kur — žemė, kaimas', 'Homeland — land, village')} aside={
         <InfoPopover title={t('1398 m. ruduo — po Salyno sutarties', 'Autumn 1398 — after the Treaty of Salynas')}><p>{ct(SETTING_BRIEF)}</p></InfoPopover>
@@ -63,15 +81,15 @@ export function Step1Race() {
         getTitle={(r) => L(r.name)}
         getTier={(r) => (r.isDefault || r.lore ? 'gold' : r.mpmm ? 'indigo' : r.source === 'PHB' ? 'bronze' : 'silver')}
         selectedId={draft.raceId}
-        searchFields={fields}
-        searchPlaceholder={t('Ieškoti rasės (pvz. žmogus, elfas)…', 'Search races (e.g. human, elf)…')}
         onSelect={(id) => {
           const r = RACES.find((x) => x.id === id)!;
           update({ raceId: id, subraceId: r.subraces?.[0]?.id ?? '' });
         }}
         renderAction={(r) => (
           <InfoPopover title={L(r.name)}>
-            <ul className="list-disc pl-5 space-y-1">{r.traits.map((t) => <li key={t.name.en}><b>{L(t.name)}</b>: {t.summary}</li>)}</ul>
+            <ChoiceGuideBlock guide={RACE_GUIDES[r.id]} archetype={r.lore?.archetype} unmappedNote={!r.lore} variant="popover" />
+            <div className="label mb-1">{t('Rasės bruožai', 'Racial traits')}</div>
+            <ul className="list-disc pl-5 space-y-1">{r.traits.map((tr) => <li key={tr.name.en}><b>{L(tr.name)}</b>: {tr.summary}</li>)}</ul>
           </InfoPopover>
         )}
         renderCard={(r, selected, titleTrigger) => (
@@ -85,27 +103,59 @@ export function Step1Race() {
               <SourcePill source={r.source} />
               {r.mpmm && <span className="pill pill-indigo">{t('Senoji versija / MPMM', 'Legacy / MPMM')}</span>}
             </div>
-            <dl className="ui text-sm mt-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
+            <dl className="ui text-sm mt-2.5 grid grid-cols-2 gap-x-2 gap-y-0.5">
               <dt className="text-bark">{t('Savybės', 'Abilities')}</dt><dd className="font-medium">{asiSummary(r)}</dd>
               <dt className="text-bark">{t('Greitis', 'Speed')}</dt><dd className="num font-medium">{r.speed} {t('pėd.', 'ft.')}</dd>
               <dt className="text-bark">{t('Dydis', 'Size')}</dt><dd className="font-medium">{sizeLabel(r.size)}</dd>
             </dl>
-            <div className="mt-auto pt-2">
-              {r.lore ? <LoreBox archetype={r.lore.archetype} note={r.lore.note} /> : <NoMapping />}
-            </div>
+            <ChoiceGuideBlock guide={RACE_GUIDES[r.id]} archetype={r.lore?.archetype} unmappedNote={!r.lore} variant="card" />
           </div>
         )}
       />
 
       {race && (
         <Panel title={`${L(race.name)} — ${t('pasirinkimai', 'choices')}`}>
+          <ChoiceGuideBlock guide={RACE_GUIDES[race.id]} archetype={race.lore?.archetype} unmappedNote={!race.lore} variant="panel" />
+
           {race.subraces && (
             <div className="mb-4">
-              <div className="label mb-1">{t('Porasė / variantas', 'Subrace / variant')}</div>
-              <div className="flex flex-wrap gap-2">
-                {race.subraces.map((s) => (
-                  <button key={s.id} type="button" className="chip" aria-pressed={draft.subraceId === s.id} onClick={() => update({ subraceId: s.id })}>{L(s.name)}</button>
-                ))}
+              <div className="label mb-2">{t('Porasė / atmaina', 'Subrace / variant')}</div>
+              <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}>
+                {race.subraces.map((s) => {
+                  const on = draft.subraceId === s.id;
+                  const subGuide = SUBRACE_GUIDES[`${race.id}:${s.id}`];
+                  const bonusText = subraceBonusSummary(s);
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      aria-pressed={on}
+                      className={`inset-scroll text-left p-3 flex flex-col gap-1.5 ${on ? 'ring-3 ring-amber' : ''}`}
+                      onClick={() => update({ subraceId: s.id })}
+                    >
+                      <div className="flex items-start justify-between gap-2">
+                        <span className="font-bold leading-snug">{on ? '✓ ' : ''}{L(s.name)}</span>
+                        {bonusText && <span className="pill pill-src">{bonusText}</span>}
+                      </div>
+                      {subGuide && (
+                        <>
+                          <div className="text-sm leading-snug">
+                            <span className="guide-tag text-bark mr-1.5">{t('Kas tai', 'What')}:</span>
+                            {L(subGuide.what)}
+                          </div>
+                          <div className="text-sm leading-snug">
+                            <span className="guide-tag text-moss mr-1.5">{t('Kam tinka', 'Good for')}:</span>
+                            {L(subGuide.goodFor)}
+                          </div>
+                          <div className="text-xs italic text-indigo leading-snug mt-auto pt-1">
+                            <span className="guide-tag not-italic mr-1.5">{t('Lore', 'Lore')}:</span>
+                            {L(subGuide.lore)}
+                          </div>
+                        </>
+                      )}
+                    </button>
+                  );
+                })}
               </div>
             </div>
           )}

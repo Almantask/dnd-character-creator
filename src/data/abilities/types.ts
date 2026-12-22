@@ -16,7 +16,7 @@ export const ABILITY_KIND_LABEL: Record<AbilityKind, string> = {
   def: 'Gynyba',
   move: 'Judėjimas',
   util: 'Pagalbinis',
-  summon: 'Iššaukimas',
+  summon: 'Iškvietimas',
   sense: 'Pojūčiai',
   social: 'Bendravimas',
   passive: 'Pasyvi savybė',

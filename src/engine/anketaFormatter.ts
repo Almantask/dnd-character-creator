@@ -3,6 +3,7 @@
  * The local-only secrets field is never included.
  */
 import { CAMPAIGN } from '../data/zemaiciai-1398';
+import { localizeTraitHook } from '../data/storyTraits';
 import type { Character } from '../data/types';
 import { backgroundLabel, classLabel, deityLabel, raceLabel } from './character';
 import { ct } from '../data/localize';
@@ -29,7 +30,7 @@ export function formatAnketa(c: Character): string {
       const bi = basicLabels.findIndex((l) => line.startsWith(`- ${l}:`));
       if (bi >= 0) return `- ${ct(basicLabels[bi])}: ${basic[bi] ?? ''}`.trimEnd();
       const hi = essentials.findIndex((f) => line.startsWith(f));
-      if (hi >= 0) return `${ct(essentials[hi])} ${c.story.hooks[hi] ?? ''}`.trimEnd();
+      if (hi >= 0) return `${ct(essentials[hi])} ${localizeTraitHook(hi, c.story.hooks[hi])}`.trimEnd();
       const ai = appearanceLabels.findIndex((f) => line.startsWith(`- ${f}`));
       if (ai >= 0) return `- ${ct(appearanceLabels[ai])} ${appearance[ai] ?? ''}`.trimEnd();
       return ct(line);

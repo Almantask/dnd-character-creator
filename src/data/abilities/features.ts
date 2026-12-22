@@ -7,7 +7,7 @@ import { parseAbilityRows } from './types';
  */
 export const FEATURE_CARDS = parseAbilityRows(`
 # --- Bendros ---
-Ability Score Improvement|passive|Tu pats||||+2 vienai arba +1 dviem savybėms, arba talentas (feat).|Treniruotės, mūšiai ir patirtis palieka žymę — tampi stipresnis, vikresnis ar išmintingesnis.
+Ability Score Improvement|passive|Tu pats||||+2 vienai arba +1 dviem savybėms, arba talentas.|Treniruotės, mūšiai ir patirtis palieka žymę — tampi stipresnis, vikresnis ar išmintingesnis.
 Spellcasting|util|Tu pats|||val:8+pb+mod:Burtų SK (taikiniai gelbėjasi prieš jį); val:pb+mod:Burto atakos premija|Buri burtus; SK ir atakos premija priklauso nuo burtų savybės ir ĮP.|Žodžiai, gestai ir židinys sujungia tavo valią su magijos audiniu — ore suvirpa nematomos gijos.
 Extra Attack|dmg|1–2 padarai|Ginklo||atk:weapon; dmg:weapon|Atakos veiksmu atakuoji du kartus.|Vienu sklandžiu judesiu kerti du kartus — antras smūgis seka, kol priešas dar atsigauna nuo pirmo.
 Expertise|passive|Tu pats||||Dviguba įgudimo premija pasirinktiems įgūdžiams.|Šitą darai taip gerai, kad kiti gali tik stebėtis.
@@ -16,8 +16,8 @@ Bonus Proficiencies|passive|Tu pats||||=|Nauji mokytojai, nauji ginklai ir šarv
 Bonus Proficiency|passive|Tu pats||||=|Šventyklos ginklininkai išmokė tave nešioti sunkesnį plieną.
 Tool Proficiency|passive|Tu pats||||=|Rankos įgudo prie amato įrankių — kiekvienas judesys tikslus.
 Bonus Cantrip|util|Tu pats||||=|Mažas stebuklas, kuris tau tapo toks pat natūralus kaip kvėpavimas.
-Land's Stride|move|Tu pats||||Nemagiškas sunkus reljefas nelėtina, augalai nekliudo; pranašumas gelbėtis nuo magiškų augalų.|Brūzgynai prasiskiria, o vijokliai atsitraukia, kai eini pro šalį.
-Evasion|def|Tu pats|||selfsave:dex:Pavykus — jokios žalos, nepavykus — tik pusė|VIK gelbėjimuisi nuo plotinių burtų ir pavojų (pvz., Fireball).|Ugnies kamuoliui sprogus tu jau esi už kampo — nė plauko neapdeginęs.
+Land's Stride|move|Tu pats||||Nemagiška sunki vietovė nelėtina, augalai nekliudo; pranašumas gelbėtis nuo magiškų augalų.|Brūzgynai prasiskiria, o vijokliai atsitraukia, kai eini pro šalį.
+Evasion|def|Tu pats|||selfsave:dex:Pavykus — jokios žalos, nepavykus — tik pusė|VIK gelbėjimuisi nuo plotinių burtų ir pavojų (pvz., Ugnies kamuolio).|Ugnies kamuoliui sprogus tu jau esi už kampo — nė plauko neapdeginęs.
 
 # --- Barbaras ---
 Rage|buff,def|Tu pats|||val:rage:Žalos priedas JĖG ginklų atakoms|Papildomu veiksmu 1 min: pranašumas JĖG patikrinimams ir gelbėjimuisi, atsparumas kertamajai, durtinei ir smūginei žalai. Negali burti.|Akys pasrūva krauju, gyslos išsipučia, iš gerklės išsiveržia žvėriškas riksmas — tu tampi audra.
@@ -38,7 +38,7 @@ Retaliation|dmg|Tave sužeidęs padaras|5 pėd.||atk:weapon/melee; dmg:weapon|Re
 Spirit Seeker|sense,social|Tu pats||||=|Kuždi totemo dvasiai, ir girios žvėrys atsiliepia.
 Totem Spirit|buff|Tu pats||||Totemo dvasia suteikia galią įniršio metu (žr. pasirinkimą).|Ant pečių užsimeti žvėries kailį, o įniršyje aplink tave šmėžuoja dvasios siluetas.
 Aspect of the Beast|util|Tu pats||||Antra totemo dovana: lokio jėga nešti, erelio regėjimas ar vilko sekimas.|Tavo pojūčiai paaštrėja kaip žvėries — jauti, girdi ir matai lyg vilkas.
-Spirit Walker|social|Tu pats||||Gali ritualu burti Commune with Nature.|Ramiai meditojant pas tave ateina totemo dvasia ir pasakoja apie girią.
+Spirit Walker|social|Tu pats||||Gali ritualu burti Bendrystę su gamta.|Ramiai medituojant pas tave ateina totemo dvasia ir pasakoja apie girią.
 Totemic Attunement|buff,cc|Tu pats ar priešai šalia|5 pėd.|||Įniršio metu: lokys — priešai šalia atakuoja kitus su nepalankumu; erelis — skrydis; vilkas — papildomu veiksmu parverti pataikytą priešą.|Totemo dvasia susilieja su tavimi — pats tampi lokiu, ereliu ar vilku.
 
 # --- Dainius ---
@@ -50,7 +50,7 @@ Font of Inspiration|passive|Tu pats||||=|Įkvėpimas trykšta iš tavęs kaip š
 Countercharm|def|Tu ir sąjungininkai aplink|30 pėd.||selfsave:wis:Sąjungininkai gelbėjasi nuo išgąsčio ir apžavų su pranašumu|Veiksmu groji iki tavo kito ėjimo pabaigos.|Užgroji senovinę melodiją, kuri išsklaido kerus kaip vėjas rūką.
 Magical Secrets|util|Tu pats||||Du burtai iš bet kurios klasės sąrašo.|Iš kitų tradicijų pavogtos paslaptys įsipina į tavo dainas.
 Superior Inspiration|buff|Tu pats||||Pradėjus kovą be įkvėpimo kauliukų, atgauni vieną.|Mūšio įkarštis pats įžiebia tavyje dainą.
-Cutting Words|debuff|1 matomas padaras|60 pėd.||bonus:1d(bi):Atima iš taikinio atakos, patikrinimo ar žalos|Reakcija: panaudoji įkvėpimo kauliuką priešo metimui sumažinti.|Kandi replika priverčia priešą suklupti pačiu smūgio metu.
+Cutting Words|debuff|1 matomas padaras|60 pėd.||bonus:1d(bi):Atima iš taikinio atakos, patikrinimo ar žalos|Reakcija: panaudoji įkvėpimo kauliuką priešo metimui sumažinti.|Kandus žodis priverčia priešą suklupti pačiu smūgio metu.
 Additional Magical Secrets|util|Tu pats||||Du burtai iš bet kurios klasės sąrašo.|Senose knygose radai burtų, kurių tavo kolegija nemoko.
 Peerless Skill|buff|Tu pats|||bonus:1d(bi):Prie savo patikrinimo|Panaudoji įkvėpimo kauliuką savo savybės patikrinimui.|Kai visiems nesiseka, tu sušvinti — lyg pati Laima tau pamerktų akį.
 Combat Inspiration|buff,def|Įkvėptas sąjungininkas|||bonus:1d(bi):Prie ginklo žalos arba ŠK prieš vieną ataką|Įkvėptasis kauliuką prideda prie žalos arba reakcija — prie ŠK.|Tavo karo giesmė skamba mūšyje, ir draugų skydai pakyla tiksliau.
@@ -62,27 +62,27 @@ Turn Undead|cc|Numirėliai aplink|30 pėd.||dc:8+pb+wis; save:wis:Pavykus nebėg
 Destroy Undead|dmg|Atstumti numirėliai|30 pėd.|||Atstumti numirėliai, kurių CR ne didesnis nei ½ (5 lyg.), 1 (8), 2 (11), 3 (14), 4 (17), iškart sunaikinami.|Šventa šviesa paverčia silpnus numirėlius pelenais.
 Divine Intervention|util|Tu pats|||val:lvl:Pavyksta, jei d100 ne daugiau nei|Prašai dievo pagalbos; 20 lygyje pavyksta visada.|Šauki savo dievą — ir kartais dangus atsako griausmu.
 Blessings of Knowledge|passive|Tu pats||||=|Senųjų giesmių ir raštų žinios guli tavo atmintyje kaip atversta knyga.
-Channel Divinity (Domain)|util|Tu pats||||Srities dieviškasis kanalas (žr. srities aprašą).|Tavo dievas kalba per tave savo srities kalba.
-knowledge:Channel Divinity (Domain)|buff|Tu pats||||Knowledge of the Ages: 10 min įgudimas pasirinktam įgūdžiui ar įrankiui.|Iš dievo gauni žinių blyksnį — rankos pačios žino, ką daryti.
-life:Channel Divinity (Domain)|heal|Padarai iki 30 pėd.|30 pėd.||heal:5*lvl:Gydymo telkinys (dalijamas)|Preserve Life: paskirstai gyvybes, bet ne daugiau nei iki pusės kiekvieno maksimumo.|Iškeli simbolį — pasklinda gyvybės banga, užtraukianti žaizdas.
-light:Channel Divinity (Domain)|dmg|Priešai aplink|30 pėd.||dc:8+pb+wis; save:con:half; dmg:2d10+lvl:radiant|Radiance of the Dawn: išsklaido magišką tamsą ir degina priešus.|Pliūpteli aušros šviesa — tamsa išsisklaido, o priešai užsidengia akis.
-nature:Channel Divinity (Domain)|cc,social|Žvėrys ir augalai|30 pėd.||dc:8+pb+wis; save:wis:neg|Charm Animals and Plants: 1 min apžavėti, kol negauna žalos.|Pakeli simbolį, ir žvėrys bei vijokliai nusilenkia tau.
-tempest:Channel Divinity (Domain)|dmg|Tu pats||||Destructive Wrath: žaibo ar griaustinio žalos kauliukai — maksimalūs.|Tavo žaibas trenkia su visa Perkūno rūstybe.
-trickery:Channel Divinity (Domain)|util|Iliuzinis antrininkas|30 pėd.|||Invoke Duplicity: 1 min antrininkas; gali burti iš jo vietos; pranašumas atakoms, kai abu per 5 pėd. nuo taikinio.|Šalia tavęs atsiranda tavo kopija ir šaiposi iš priešų.
-war:Channel Divinity (Domain)|buff|Tu pats|||val:10:Atakos metimo priedas|Guided Strike: +10 vienai atakai (nusprendi pamatęs metimą).|Dievas pats nukreipia tavo ranką — ašmenys randa plyšį šarvuose.
-grave:Channel Divinity (Domain)|debuff|1 padaras|30 pėd.|||Path to the Grave: kitas pataikymas jam daro dvigubą žalą.|Pažymi priešą Giltinės ženklu — jo kūnas tampa trapus kaip sudžiūvęs lapas.
-death:Channel Divinity (Domain)|dmg|Pataikytas padaras|5 pėd.||dmg:5+2*lvl:necrotic:Prie artimos kovos pataikymo|Touch of Death.|Tavo smūgis išsiurbia gyvybę — oda aplink žaizdą pajuoduoja.
+Channel Divinity (Domain)|util|Tu pats||||Srities dieviškoji galia (žr. srities aprašą).|Tavo dievas kalba per tave savo srities kalba.
+knowledge:Channel Divinity (Domain)|buff|Tu pats||||Amžių žinios: 10 min įgudimas pasirinktam įgūdžiui ar įrankiui.|Iš dievo gauni žinių blyksnį — rankos pačios žino, ką daryti.
+life:Channel Divinity (Domain)|heal|Padarai iki 30 pėd.|30 pėd.||heal:5*lvl:Gydymo atsarga (dalijama)|Gyvybės išsaugojimas: paskirstai gyvybes, bet ne daugiau nei iki pusės kiekvieno maksimumo.|Iškeli simbolį — pasklinda gyvybės banga, užtraukianti žaizdas.
+light:Channel Divinity (Domain)|dmg|Priešai aplink|30 pėd.||dc:8+pb+wis; save:con:half; dmg:2d10+lvl:radiant|Aušros spindesys: išsklaido magišką tamsą ir degina priešus.|Pliūpteli aušros šviesa — tamsa išsisklaido, o priešai užsidengia akis.
+nature:Channel Divinity (Domain)|cc,social|Žvėrys ir augalai|30 pėd.||dc:8+pb+wis; save:wis:neg|Žvėrių ir augalų apžavėjimas: 1 min apžavėti, kol negauna žalos.|Pakeli simbolį, ir žvėrys bei vijokliai nusilenkia tau.
+tempest:Channel Divinity (Domain)|dmg|Tu pats||||Naikinanti rūstybė: žaibo ar griaustinio žalos kauliukai — maksimalūs.|Tavo žaibas trenkia su visa Perkūno rūstybe.
+trickery:Channel Divinity (Domain)|util|Iliuzinis antrininkas|30 pėd.|||Antrininko iškvietimas: 1 min antrininkas; gali burti iš jo vietos; pranašumas atakoms, kai abu per 5 pėd. nuo taikinio.|Šalia tavęs atsiranda tavo kopija ir šaiposi iš priešų.
+war:Channel Divinity (Domain)|buff|Tu pats|||val:10:Atakos metimo priedas|Nukreiptas smūgis: +10 vienai atakai (nusprendi pamatęs metimą).|Dievas pats nukreipia tavo ranką — ašmenys randa plyšį šarvuose.
+grave:Channel Divinity (Domain)|debuff|1 padaras|30 pėd.|||Kelias į kapą: kitas pataikymas jam daro dvigubą žalą.|Pažymi priešą Giltinės ženklu — jo kūnas tampa trapus kaip sudžiūvęs lapas.
+death:Channel Divinity (Domain)|dmg|Pataikytas padaras|5 pėd.||dmg:5+2*lvl:necrotic:Prie artimos kovos pataikymo|Mirties prisilietimas.|Tavo smūgis išsiurbia gyvybę — oda aplink žaizdą pajuoduoja.
 Domain Feature|passive|Tu pats||||Antroji srities savybė (žr. pasirinktos srities aprašą).|Ilgainiui dievo dovana tampa tavo dalimi.
-Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:var:Kartą per ėjimą prie ginklo pataikymo|Divine Strike arba Potent Spellcasting (+IŠM triukų žalai) — pagal sritį.|Tavo ginklas ar burtas sužimba dievo spalva.
-life:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:radiant:Kartą per ėjimą prie ginklo pataikymo|Divine Strike.|Ginklas sušvinta gyvybės šviesa ir degina priešo blogį.
-nature:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:var:Šalčio, ugnies ar žaibo — kartą per ėjimą|Divine Strike.|Ginklą apgaubia šerkšnas, liepsna ar žaibeliai — gamtos rūstybė.
-tempest:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:thunder:Kartą per ėjimą prie ginklo pataikymo|Divine Strike.|Smūgis nuaidi kaip griaustinis.
-trickery:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:poison:Kartą per ėjimą prie ginklo pataikymo|Divine Strike.|Ašmenys pažaliuoja nuo nuodų, kurie atsiranda iš niekur.
-war:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:weapon:Kartą per ėjimą prie ginklo pataikymo|Divine Strike.|Ginklas smogia su karo dievo svoriu.
-death:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:necrotic:Kartą per ėjimą prie ginklo pataikymo|Divine Strike.|Ginklas palieka juodus, rūkstančius randus.
-knowledge:Divine Strike / Potent Spellcasting|dmg|Triukų taikiniai|||val:wis:Prie dvasininko triukų žalos|Potent Spellcasting.|Tavo triukai degina stipriau — dievas prideda savo jėgos.
-light:Divine Strike / Potent Spellcasting|dmg|Triukų taikiniai|||val:wis:Prie dvasininko triukų žalos|Potent Spellcasting.|Šventoji ugnis tavo rankose dega kaitriau nei bet kada.
-grave:Divine Strike / Potent Spellcasting|dmg|Triukų taikiniai|||val:wis:Prie dvasininko triukų žalos|Potent Spellcasting.|Mirties varpo dūžis tavo lūpose skamba dvigubai grėsmingiau.
+Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:var:Kartą per ėjimą prie ginklo pataikymo|Dieviškasis smūgis arba Galingi burteliai (+IŠM burtelių žalai) — pagal sritį.|Tavo ginklas ar burtas sužimba dievo spalva.
+life:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:radiant:Kartą per ėjimą prie ginklo pataikymo|Dieviškasis smūgis.|Ginklas sušvinta gyvybės šviesa ir degina priešo blogį.
+nature:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:var:Šalčio, ugnies ar žaibo — kartą per ėjimą|Dieviškasis smūgis.|Ginklą apgaubia šerkšnas, liepsna ar žaibeliai — gamtos rūstybė.
+tempest:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:thunder:Kartą per ėjimą prie ginklo pataikymo|Dieviškasis smūgis.|Smūgis nuaidi kaip griaustinis.
+trickery:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:poison:Kartą per ėjimą prie ginklo pataikymo|Dieviškasis smūgis.|Ašmenys pažaliuoja nuo nuodų, kurie atsiranda iš niekur.
+war:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:weapon:Kartą per ėjimą prie ginklo pataikymo|Dieviškasis smūgis.|Ginklas smogia su karo dievo svoriu.
+death:Divine Strike / Potent Spellcasting|dmg|Pataikytas padaras|||dmg:(min(2, 1+floor(lvl/14)))d8:necrotic:Kartą per ėjimą prie ginklo pataikymo|Dieviškasis smūgis.|Ginklas palieka juodus, rūkstančius randus.
+knowledge:Divine Strike / Potent Spellcasting|dmg|Burtelių taikiniai|||val:wis:Prie vaidilos burtelių žalos|Galingi burteliai.|Tavo burteliai degina stipriau — dievas prideda savo jėgos.
+light:Divine Strike / Potent Spellcasting|dmg|Burtelių taikiniai|||val:wis:Prie vaidilos burtelių žalos|Galingi burteliai.|Šventoji ugnis tavo rankose dega kaitriau nei bet kada.
+grave:Divine Strike / Potent Spellcasting|dmg|Burtelių taikiniai|||val:wis:Prie vaidilos burtelių žalos|Galingi burteliai.|Mirties varpo dūžis tavo lūpose skamba dvigubai grėsmingiau.
 Domain Capstone|passive|Tu pats||||17 lygio srities savybė (žr. srities aprašą).|Tu tampi gyvu savo dievo įsikūnijimu.
 Disciple of Life|heal|Gydomi padarai|||heal:3:Papildomai su 1 lygio burtu (+1 už kiekvieną lizdo lygį)|=|Tavo gydomoji šviesa ryškesnė — Žemyna pati laimina žaizdas.
 Warding Flare|def|Tave atakuojantis padaras|30 pėd.||val:max(1, wis):Kartų per ilgą poilsį; their:Puolantis atakuoja su nepalankumu|Reakcija prieš ataką (ne prieš matantį nematomus).|Prieš pat smūgį tarp tavęs ir priešo sužimba akinantis blyksnis.
@@ -92,7 +92,7 @@ Blessing of the Trickster|buff|1 noriai sutinkantis padaras|Prisilietimas|||1 va
 War Priest|dmg|1 padaras|Ginklo||atk:weapon; dmg:weapon; val:max(1, wis):Kartų per ilgą poilsį|Atakos veiksmu atakavęs — papildomu veiksmu dar viena ginklo ataka.|Karo dievas veda tavo ranką — antras smūgis seka iškart po pirmojo.
 Circle of Mortality|heal|Padarai su 0 gyvybių||||=|Kritusiems tavo gydymas veikia visa jėga — Giltinė dar palauks.
 Eyes of the Grave|sense|Tu pats|60 pėd.||val:max(1, wis):Kartų per ilgą poilsį|Veiksmu iki kito ėjimo pabaigos jauti numirėlius aplink.|Akys pabąla, ir tu matai numirėlių šešėlius pro sienas.
-Reaper|dmg|2 gretimi padarai|5 pėd. vienas nuo kito|||Nekromantijos triukas, taikantis vieną padarą, gali taikyti du.|Tavo mirties magija išsišakoja kaip dalgis, kertantis du stiebus.
+Reaper|dmg|2 gretimi padarai|5 pėd. vienas nuo kito|||Nekromantijos burtelis, taikantis vieną padarą, gali taikyti du.|Tavo mirties magija išsišakoja kaip dalgis, kertantis du stiebus.
 
 # --- Žynys ---
 Druidic|social|Tu pats||||=|Ant medžio žievės išraižyti ženklai, kuriuos supranta tik žyniai.
@@ -108,7 +108,7 @@ Combat Wild Shape|heal|Tu pats|||heal:1d8:Už kiekvieną išleisto lizdo lygį|P
 Circle Forms|util|Tu pats|||val:max(1, floor(lvl/3)):Didžiausias žvėries CR|Galingesni laukiniai pavidalai.|Virsti lokiu — dideliu, gauruotu ir pavojingu.
 Primal Strike|dmg|Tu pats||||Laukinio pavidalo atakos laikomos magiškomis.|Tavo nagai ir iltys švyti silpna mėnulio šviesa.
 Elemental Wild Shape|summon,move|Tu pats||||Už du laukinio pavidalo panaudojimus virsti oro, žemės, ugnies ar vandens stichija.|Kūnas suyra į liepsnas, akmenį ar sūkurį — tu tampi pačia stichija.
-Thousand Forms|util|Tu pats||||Alter Self gali burti bet kada, be lizdo.|Tavo veidas ir kūnas keičiasi taip lengvai, kaip debesys danguje.
+Thousand Forms|util|Tu pats||||Kūno permainą gali burti bet kada, be lizdo.|Tavo veidas ir kūnas keičiasi taip lengvai, kaip debesys danguje.
 
 # --- Karys ---
 Second Wind|heal|Tu pats|||heal:1d10+lvl|Papildomu veiksmu atgauni gyvybių; kartą per trumpą poilsį.|Giliai įkvepi, sukandi dantis — ir jėgos sugrįžta.
@@ -116,26 +116,26 @@ Action Surge|buff|Tu pats||||Šį ėjimą gauni dar vieną veiksmą.|Akimirką v
 Indomitable|def|Tu pats|||selfsave:any:Permeti nepavykusį gelbėjimąsi|1 kartas per ilgą poilsį (13 lyg. — 2, 17 lyg. — 3).|Kai kūnas jau pasiduoda, valia jį vėl pastato ant kojų.
 Extra Attack (2)|dmg|1–3 padarai|Ginklo||atk:weapon; dmg:weapon|Atakos veiksmu atakuoji tris kartus.|Tavo ašmenys šoka kaip žaibas — trys smūgiai per vieną įkvėpimą.
 Extra Attack (3)|dmg|1–4 padarai|Ginklo||atk:weapon; dmg:weapon|Atakos veiksmu atakuoji keturis kartus.|Plieno sūkurys — keturi smūgiai, ir priešas nespėja net mirktelėti.
-Improved Critical|dmg|Tu pats|||val:19:Kritinis smūgis nuo d20 rezultato|Ginklo atakos kritinės ant 19–20.|Tu tiksliai žinai, kur kirsti — į šarvų siūles.
+Improved Critical|dmg|Tu pats|||val:19:Kritinis smūgis nuo d20 rezultato|Ginklo atakos kritinės išmetus 19–20.|Tu tiksliai žinai, kur kirsti — į šarvų siūles.
 Remarkable Athlete|buff|Tu pats|||val:ceil(pb/2):Priedas neįgudusiems JĖG, VIK, IŠT patikrinimams|+½ ĮP (į viršų) neįgudusiems JĖG, VIK ir IŠT patikrinimams; ilgesni šuoliai.|Tavo kūnas — tobulas karo įrankis: lengvai šoki, bėgi ir kopi.
 Additional Fighting Style|buff|Tu pats||||Antras kovos stilius.|Išmokai ir kitą kovos būdą — priešai nebežino, ko tikėtis.
-Superior Critical|dmg|Tu pats|||val:18:Kritinis smūgis nuo d20 rezultato|Ginklo atakos kritinės ant 18–20.|Beveik kiekvienas tavo smūgis randa silpnąją vietą.
+Superior Critical|dmg|Tu pats|||val:18:Kritinis smūgis nuo d20 rezultato|Ginklo atakos kritinės išmetus 18–20.|Beveik kiekvienas tavo smūgis randa silpnąją vietą.
 Survivor|heal|Tu pats|||heal:5+con:Kiekvieno ėjimo pradžioje|Jei turi ne daugiau nei pusę gyvybių (bet ne 0).|Sužeistas tu tik užsispyrimu laikaisi — ir žaizdos pačios užsitraukia.
 Combat Superiority|dmg,cc|Tu pats|||val:1d(sup):Manevrų kauliukas; val:8+pb+max(str, dex):Manevrų SK|Manevrams naudoji manevrų kauliukus (atsinaujina po trumpo poilsio).|Kiekvienas tavo judesys apgalvotas — finta, kirtis, parvertimas.
 Student of War|passive|Tu pats||||=|Kalvėje ar dirbtuvėse išmokai amato tarp karo žygių.
 Know Your Enemy|sense|1 padaras|||| Stebėdamas priešą 1 min sužinai, ar jis stipresnis ar silpnesnis dviem pasirinktais rodikliais.|Žvilgsnis į priešo laikyseną, ginklą ir randus — ir jau žinai, ko verta jo ranka.
-Improved Combat Superiority|buff|Tu pats|||val:1d(sup):Manevrų kauliukas|Kauliukas tampa d10 (18 lyg. — d12).|Patirtis paverčia tavo triukus dar pavojingesniais.
+Improved Combat Superiority|buff|Tu pats|||val:1d(sup):Manevrų kauliukas|Kauliukas tampa d10 (18 lyg. — d12).|Patirtis paverčia tavo manevrus dar pavojingesniais.
 Relentless|buff|Tu pats||||Pradėjus kovą be manevrų kauliukų, atgauni vieną.|Net išsekęs randi jėgų dar vienam gudriam kirčiui.
 Weapon Bond|util|Tu pats||||Ritualu susieji iki dviejų ginklų: negali būti nuginkluotas, papildomu veiksmu ginklas grįžta į ranką.|Tavo kardas iššoka iš makštų ir pats įskrenda į delną.
-War Magic|dmg|1 padaras|Ginklo||atk:weapon; dmg:weapon|Veiksmu panaudojęs triuką, papildomu veiksmu atakuoji ginklu.|Ugnies kibirkštis iš delno, o paskui — kirtis kardu.
+War Magic|dmg|1 padaras|Ginklo||atk:weapon; dmg:weapon|Veiksmu panaudojęs burtelį, papildomu veiksmu atakuoji ginklu.|Ugnies kibirkštis iš delno, o paskui — kirtis kardu.
 Eldritch Strike|debuff|Pataikytas padaras|||their:Kitą tavo burtą iki tavo kito ėjimo pabaigos gelbėjasi su nepalankumu|Pataikius ginklu, priešo apsauga nuo tavo magijos susilpnėja.|Kirtis palieka ant priešo švytinčią runą.
-Arcane Charge|move|Tu pats|30 pėd.|||Panaudojus Action Surge, teleportuojiesi iki 30 pėd.|Sužimbi ir išnyksti — po akimirkos stovi priešui už nugaros.
+Arcane Charge|move|Tu pats|30 pėd.|||Panaudojus Jėgų antplūdį, teleportuojiesi iki 30 pėd.|Sužimbi ir išnyksti — po akimirkos stovi priešui už nugaros.
 Improved War Magic|dmg|1 padaras|Ginklo||atk:weapon; dmg:weapon|Veiksmu panaudojęs burtą, papildomu veiksmu atakuoji ginklu.|Burtas ir plienas susilieja į vieną nepertraukiamą judesį.
 
 # --- Vienuolis ---
 monk:Unarmored Defense|def|Tu pats|||val:10+dex+wis:ŠK be šarvų ir skydo|=|Lengvai išsisukinėji nuo smūgių, lyg nujaustum kiekvieną judesį iš anksto.
 Martial Arts|dmg|1 padaras|5 pėd.||atk:martial; dmg:1d(ma)+max(str, dex):bludgeoning:Smūgis be ginklo ar vienuolio ginklu|VIK smūgiams; smūgio kauliukas didėja; po Atakos veiksmo — papildomu veiksmu dar vienas smūgis.|Tavo kumščiai ir kojos juda greičiau, nei akis spėja sekti — lyg šokis, tik mirtinas.
-Ki|buff|Tu pats|||val:lvl:Ki taškai; val:8+pb+wis:Ki SK|Flurry of Blows (2 smūgiai papildomu veiksmu), Patient Defense (Dodge), Step of the Wind (Dash ar Disengage, šuolis ×2).|Giliai įkvėpus pilve įsižiebia vidinė ugnis, ir kūnas tampa lengvas kaip plunksna.
+Ki|buff|Tu pats|||val:lvl:Ki taškai; val:8+pb+wis:Ki SK|Smūgių kruša (2 smūgiai papildomu veiksmu), Kantri gynyba (išsisukimas), Vėjo žingsnis (spurtas ar atsitraukimas, šuolis ×2).|Giliai įkvėpus pilve įsižiebia vidinė ugnis, ir kūnas tampa lengvas kaip plunksna.
 Unarmored Movement|move|Tu pats||||=|Bėgi taip greitai, kad dulkės vos spėja pakilti iš po kojų.
 Deflect Missiles|def|Tu pats|||val:1d10+dex+lvl:Žalos sumažinimas|Reakcija prieš nuotolinę ataką; sumažinus iki 0 — už 1 ki sviedi šovinį atgal.|Sugauni strėlę ore pirštais ir sviedi ją atgal šauliui.
 Slow Fall|def|Tu pats|||val:5*lvl:Kritimo žalos sumažinimas|Reakcija krentant.|Krisdamas atsispiri nuo sienos, apsiverti ore ir lengvai nusileidi ant kojų.
@@ -146,64 +146,64 @@ Purity of Body|def|Tu pats||||Imunitetas ligoms ir nuodams.|Vidinė ki tėkmė i
 Tongue of the Sun and Moon|social|Tu pats||||Supranti visas kalbas ir esi suprantamas.|Tavo žodžiai pasiekia kiekvieną širdį, kokia kalba ji bekalbėtų.
 Diamond Soul|def|Tu pats|||selfsave:any:Visi gelbėjimosi metimai su ĮP, nepavykus — už 1 ki permeti|Įgudimas visiems gelbėjimosi metimams.|Tavo dvasia kieta kaip deimantas — nė vienas kerėjimas jos neperskelia.
 monk:Timeless Body|passive|Tu pats||||Nebesensti nuo laiko; nereikia maisto ir vandens.|Kūnas sustoja laike — tik akys liudija, kiek daug matei.
-Empty Body|def|Tu pats||||Už 4 ki — 1 min nematomas ir atsparus visai žalai (išskyrus jėgos); už 8 ki — Astral Projection.|Kūnas tampa permatomas kaip rūkas, ir smūgiai praeina kiaurai.
+Empty Body|def|Tu pats||||Už 4 ki — 1 min nematomas ir atsparus visai žalai (išskyrus jėgos); už 8 ki — Astralinė kelionė.|Kūnas tampa permatomas kaip rūkas, ir smūgiai praeina kiaurai.
 Perfect Self|buff|Tu pats||||Pradėjus kovą be ki, atgauni 4 ki taškus.|Tobula ramybė: kiekviena kova prasideda nuo gilaus, švaraus įkvėpimo.
-Open Hand Technique|cc|Flurry of Blows pataikytas padaras|5 pėd.||dc:8+pb+wis; save:dex:Parvertimas — pavykus nepargriūna; save:str:Nustūmimas 15 pėd. — pavykus nenustumiamas|Kiekvienam Flurry of Blows pataikymui: parverti, nustumi arba atimi reakcijas.|Delnas smogia į krūtinę — priešas skrieja atgal kaip lapas vėjyje.
+Open Hand Technique|cc|Smūgių krušos pataikytas padaras|5 pėd.||dc:8+pb+wis; save:dex:Parvertimas — pavykus nepargriūna; save:str:Nustūmimas 15 pėd. — pavykus nenustumiamas|Kiekvienam Smūgių krušos pataikymui: parverti, nustumi arba atimi reakcijas.|Delnas smogia į krūtinę — priešas skrieja atgal kaip lapas vėjyje.
 Wholeness of Body|heal|Tu pats|||heal:3*lvl|Veiksmu, kartą per ilgą poilsį.|Sėdi ramiai, ir žaizdos pačios užsiveria nuo vidinės šviesos.
 Tranquility|def|Tu pats|||dc:8+pb+wis; save:wis:Puolantis tave turi išsigelbėti — kitaip renkasi kitą taikinį|Po ilgo poilsio tave saugo Šventovė, kol pats nepuoli.|Aplink tave tvyro tokia ramybė, kad priešai dvejoja kelti ginklą.
 Quivering Palm|dmg|Pataikytas padaras|5 pėd.||dc:8+pb+wis; save:con:Pavykus — 10d10 nekrozinė žala, nepavykus krenta iki 0 gyvybių; dmg:10d10:necrotic:Pavykus gelbėjimuisi|Už 3 ki pataikius sukeli virpesius; vėliau veiksmu juos paleidi.|Lengvas delno prisilietimas — ir po kelių dienų priešo širdis tiesiog sustoja.
-Shadow Arts|util|Tu pats||||Už 2 ki: Tamsa, Tamsoregė, Be pėdsakų ar Tyla; Maža iliuzija (triukas).|Šešėliai susirenka aplink tave ir paklūsta kaip šunys.
+Shadow Arts|util|Tu pats||||Už 2 ki: Tamsa, Tamsoregė, Be pėdsakų ar Tyla; Mažoji iliuzija (burtelis).|Šešėliai susirenka aplink tave ir paklūsta kaip šunys.
 Shadow Step|move|Tu pats|60 pėd.|||Papildomu veiksmu iš šešėlio į šešėlį; pranašumas kitai artimos kovos atakai.|Įžengi į šešėlį ir išlendi iš kito — tiesiai priešui už nugaros.
 Cloak of Shadows|def|Tu pats||||Tamsoje veiksmu tampi nematomas.|Tamsa apsigaubia tave kaip apsiaustas — tu tiesiog išnyksti.
 Opportunist|dmg|Padaras šalia|5 pėd.||atk:martial; dmg:1d(ma)+max(str, dex):bludgeoning|Reakcija: kai kitas pataiko padarą šalia tavęs — tu jį atakuoji.|Pastebėjęs atsivėrusį plyšį, smogi akimirksniu.
-Disciple of the Elements|dmg,util|Pagal discipliną|||val:8+pb+wis:Ki SK|Ki paverti stichijų magija (Fangs of the Fire Snake, Water Whip ir kt.).|Ugnis išsiveržia iš kumščio, vanduo virsta botagu — tavo judesiai šaukia stichijas.
+Disciple of the Elements|dmg,util|Pagal discipliną|||val:8+pb+wis:Ki SK|Ki paverti stichijų magija (pvz., ugnies gyvatės iltys, vandens botagas ir kt.).|Ugnis išsiveržia iš kumščio, vanduo virsta botagu — tavo judesiai šaukia stichijas.
 
 # --- Paladinas ---
 Divine Sense|sense|Tu pats|60 pėd.||val:1+max(0, cha):Kartų per ilgą poilsį|Veiksmu iki kito ėjimo pabaigos jauti dangiškuosius, velnius ir numirėlius.|Užmerki akis ir jauti: šventumas kvepia smilkalais, blogis — sieros dvoku.
-Lay on Hands|heal|1 padaras (prisilietimas)|||val:5*lvl:Gydymo telkinys|Veiksmu gydai iš telkinio; už 5 taškus išgydai ligą ar nuodus.|Uždedi rankas — iš delnų sklinda šiluma ir šviesa, sutraukianti žaizdas.
+Lay on Hands|heal|1 padaras (prisilietimas)|||val:5*lvl:Gydymo atsarga|Veiksmu gydai iš atsargos; už 5 taškus išgydai ligą ar nuodus.|Uždedi rankas — iš delnų sklinda šiluma ir šviesa, sutraukianti žaizdas.
 Divine Smite|dmg|Pataikytas padaras|||dmg:2d8:radiant:Su 1 lygio lizdu (+1d8 už lygį, iki 5d8); dmg:1d8:radiant:Papildomai prieš numirėlius ir velnius|Pataikius artimoje kovoje, eikvoji lizdą.|Ginklas sužimba šventa šviesa ir smogia su dievišku griausmu.
 Divine Health|def|Tu pats||||Imunitetas ligoms.|Dievo palaima saugo tavo kūną nuo bet kokio maro.
-Aura of Protection|def|Tu ir sąjungininkai aure|10 pėd.||val:max(1, cha):Gelbėjimosi metimų priedas|=|Aplink tave švyti šilta šviesa — draugai jaučiasi saugūs šalia tavęs.
-Aura of Courage|def|Tu ir sąjungininkai aure|10 pėd.|||Tavęs ir šalia esančių sąjungininkų negalima išgąsdinti, kol esi sąmoningas.|Šalia tavęs net bailys stovi tvirtai.
+Aura of Protection|def|Tu ir sąjungininkai auroje|10 pėd.||val:max(1, cha):Gelbėjimosi metimų priedas|=|Aplink tave švyti šilta šviesa — draugai jaučiasi saugūs šalia tavęs.
+Aura of Courage|def|Tu ir sąjungininkai auroje|10 pėd.|||Tavęs ir šalia esančių sąjungininkų negalima išgąsdinti, kol esi sąmoningas.|Šalia tavęs net bailys stovi tvirtai.
 Improved Divine Smite|dmg|Pataikytas padaras|||dmg:1d8:radiant:Prie kiekvieno artimos kovos pataikymo|Kiekvienas artimos kovos pataikymas — papildoma spinduliavimo žala.|Kiekvienas tavo smūgis spinduliuoja dievišką šviesą.
 Cleansing Touch|heal|1 padaras|||val:max(1, cha):Kartų per ilgą poilsį|Veiksmu nutrauki vieną burtą sau ar kitam.|Prisilietimu ištirpdai prakeiksmą lyg sniegą saulėje.
 Oath Spells|util|Tu pats||||Priesaikos burtai visada paruošti.|Priesaika atveria tau dievo dovanotus burtus.
-Channel Divinity|util|Tu pats||||Priesaikos dieviškasis kanalas.|Iškeli ginklą ar simbolį — per tave prabyla tavo priesaika.
-devotion:Channel Divinity|buff|Tu pats|||val:max(1, cha):Atakos priedas (Sacred Weapon)|Sacred Weapon: 1 min ginklas švyti; Turn the Unholy: velniai ir numirėliai bėga (IŠM).|Ginklas nušvinta šventa šviesa, o velniai traukiasi nuo tavo žvilgsnio.
-ancients:Channel Divinity|cc|1 padaras|10 pėd.||dc:8+pb+cha; save:str:Pavykus nesukaustomas (gali rinktis VIK)|Nature's Wrath: vijokliai sukausto; Turn the Faithless: laumės ir velniai bėga.|Iš žemės išsiveržia spektriniai vijokliai ir apsiveja priešą.
-vengeance:Channel Divinity|buff|1 padaras|10 pėd.|||Vow of Enmity: 1 min pranašumas atakoms prieš taikinį; Abjure Enemy: priešas sustingsta iš baimės (IŠM).|Prisieki sunaikinti priešą — ir tavo akyse jis švyti kaip taikinys.
-Aura|def|Tu ir sąjungininkai aure|10 pėd.|||Priesaikos aura (žr. priesaikos aprašą).|Aplink tave jaučiama tavo priesaikos jėga.
+Channel Divinity|util|Tu pats||||Priesaikos dieviškoji galia.|Iškeli ginklą ar simbolį — per tave prabyla tavo priesaika.
+devotion:Channel Divinity|buff|Tu pats|||val:max(1, cha):Atakos priedas (Šventasis ginklas)|Šventasis ginklas: 1 min ginklas švyti; Nešvariųjų išvaikymas: velniai ir numirėliai bėga (IŠM).|Ginklas nušvinta šventa šviesa, o velniai traukiasi nuo tavo žvilgsnio.
+ancients:Channel Divinity|cc|1 padaras|10 pėd.||dc:8+pb+cha; save:str:Pavykus nesukaustomas (gali rinktis VIK)|Gamtos rūstybė: vijokliai sukausto; Netikinčiųjų išvaikymas: laumės ir velniai bėga.|Iš žemės išsiveržia spektriniai vijokliai ir apsiveja priešą.
+vengeance:Channel Divinity|buff|1 padaras|10 pėd.|||Priešiškumo įžadas: 1 min pranašumas atakoms prieš taikinį; Priešo prakeikimas: priešas sustingsta iš baimės (IŠM).|Prisieki sunaikinti priešą — ir tavo akyse jis švyti kaip taikinys.
+Aura|def|Tu ir sąjungininkai auroje|10 pėd.|||Priesaikos aura (žr. priesaikos aprašą).|Aplink tave jaučiama tavo priesaikos jėga.
 Oath Feature|passive|Tu pats||||15 lygio priesaikos savybė.|Priesaika tampa tavo antra prigimtimi.
 Capstone|buff|Tu pats||||20 lygio priesaikos virsmas (1 min, kartą per ilgą poilsį).|Tu sušvinti kaip dievo pasiuntinys — sparnai, šviesa ar keršto šešėlis.
 
-# --- Pėdsekys ---
+# --- Šaulys ---
 Favored Enemy|sense,social|Pasirinkto tipo priešai||||Pranašumas juos sekant ir prisimenant apie juos; papildoma kalba.|Žinai jų pėdsakus, kvapą ir įpročius kaip savo delną.
 Natural Explorer|move,sense|Tu pats||||Gimtajame kraštovaizdyje keliauji greitai, nepasiklysti, randi dvigubai maisto.|Giria tau kaip namai: kiekvienas takas ir brastas pažįstamas.
-Primeval Awareness|sense|Tu pats|1 mylia (6 — pamėgtame reljefe)|||Už burtų lizdą jauti aberacijas, dangiškuosius, slibinus, stichijas, laumes, velnius ir numirėlius.|Klausaisi girios — ir ji pasakoja apie svetimas būtybes.
+Primeval Awareness|sense|Tu pats|1 mylia (6 — gimtojoje vietovėje)|||Už burtų lizdą jauti aberacijas, dangiškuosius, slibinus, stichijas, laumes, velnius ir numirėlius.|Klausaisi girios — ir ji pasakoja apie svetimas būtybes.
 Hide in Plain Sight|util|Tu pats|||val:10:Sėlinimo priedas, kol nejudi|Per 1 min pasiruošęs maskuojiesi.|Purvas, samanos ir lapai paverčia tave miško dalimi.
-Vanish|util|Tu pats||||Hide — papildomu veiksmu; nepalieki pėdsakų.|Mirktelėjus akimis tavęs jau nebėra.
+Vanish|util|Tu pats||||Slėpimasis — papildomu veiksmu; nepalieki pėdsakų.|Mirktelėjus akimis tavęs jau nebėra.
 Feral Senses|sense|Tu pats|30 pėd.|||Atakuoji nematomus be nepalankumo; jauti juos šalia.|Jauti priešo kvapą ir kvėpavimą net tamsoje.
-Foe Slayer|dmg|Pamėgtas priešas|||val:wis:Priedas atakai arba žalai (kartą per ėjimą)|=|Tavo strėlė randa kiekvieno priešo silpniausią vietą.
-Hunter's Prey|dmg|1 padaras|Ginklo||dmg:1d8:weapon:Colossus Slayer — jau sužeistam (kartą per ėjimą)|Colossus Slayer, Giant Killer (reakcija prieš Didelius) arba Horde Breaker (papildoma ataka gretimam).|Tu žinai, kaip nugalėti milžiną — kirsti į kelį, o paskui į širdį.
-Defensive Tactics|def|Tu pats||||Escape the Horde, Multiattack Defense (+4 ŠK) arba Steel Will (pranašumas prieš išgąstį).|Išmokai išsisukti iš apsupties ir atremti gaujos puolimą.
-Multiattack|dmg|Padarai plote|Ginklo|10 pėd. spindulys arba 5 pėd. aplink|atk:weapon; dmg:weapon|Volley — nuotolinė ataka kiekvienam plote; Whirlwind Attack — artima ataka kiekvienam šalia.|Strėlių lietus ar plieno sūkurys — priešai krenta vienu metu.
-Superior Hunter's Defense|def|Tu pats||||Evasion, Stand Against the Tide arba Uncanny Dodge.|Joks priešas nebegali tavęs užklupti netikėtai.
+Foe Slayer|dmg|Prisiekęs priešas|||val:wis:Priedas atakai arba žalai (kartą per ėjimą)|=|Tavo strėlė randa kiekvieno priešo silpniausią vietą.
+Hunter's Prey|dmg|1 padaras|Ginklo||dmg:1d8:weapon:Kolosų žudikas — jau sužeistam (kartą per ėjimą)|Kolosų žudikas, Milžinų žudikas (reakcija prieš Didelius) arba Ordų laužytojas (papildoma ataka gretimam).|Tu žinai, kaip nugalėti milžiną — kirsti į kelį, o paskui į širdį.
+Defensive Tactics|def|Tu pats||||Pabėgimas iš apsupties, Gynyba nuo daugybinių atakų (+4 ŠK) arba Plieninė valia (pranašumas prieš išgąstį).|Išmokai išsisukti iš apsupties ir atremti gaujos puolimą.
+Multiattack|dmg|Padarai plote|Ginklo|10 pėd. spindulys arba 5 pėd. aplink|atk:weapon; dmg:weapon|Strėlių salvė — nuotolinė ataka kiekvienam plote; Sūkurio ataka — artima ataka kiekvienam šalia.|Strėlių lietus ar plieno sūkurys — priešai krenta vienu metu.
+Superior Hunter's Defense|def|Tu pats||||Išsisukinėjimas, Atsispyrimas bangai arba Nepaprastas išsisukimas.|Joks priešas nebegali tavęs užklupti netikėtai.
 Ranger's Companion|summon|Žvėris palydovas||||Žvėris (CR ¼ ar mažiau) kovoja kartu; veikia tavo įsakymu; prideda tavo ĮP.|Šalia tavęs tyliai žingsniuoja vilkas, o virš galvos sklendžia sakalas.
-Exceptional Training|buff|Žvėris palydovas||||Papildomu veiksmu įsakai Dash, Disengage, Dodge ar Help; jo atakos magiškos.|Užtenka švilptelėti — ir tavo žvėris jau žino, ką daryti.
+Exceptional Training|buff|Žvėris palydovas||||Papildomu veiksmu įsakai spurtą, atsitraukimą, išsisukimą ar pagalbą; jo atakos magiškos.|Užtenka švilptelėti — ir tavo žvėris jau žino, ką daryti.
 Bestial Fury|dmg|Žvėris palydovas||||Įsakius atakuoti, palydovas atakuoja du kartus.|Tavo žvėris puola dvigubu įniršiu.
 Share Spells|buff|Tu ir palydovas|30 pėd.|||Burtas, taikomas tau, gali paveikti ir palydovą.|Tarp tavęs ir žvėries pulsuoja ta pati magija.
 
 # --- Plėšikas ---
 Sneak Attack|dmg|1 padaras|Ginklo||atk:weapon; dmg:(ceil(lvl/2))d6:weapon:Papildoma žala (kartą per ėjimą)|Su pranašumu arba kai sąjungininkas šalia taikinio; tik vikriu ar nuotoliniu ginklu.|Akimirka, kai priešas nusisuka — ir tavo peilis randa plyšį tarp šonkaulių.
 Thieves' Cant|social|Tu pats||||=|Ženklas kreida ant tvoros, mirktelėjimas, keistas žodis — ir saviškiai supranta.
-Cunning Action|move|Tu pats||||Papildomu veiksmu Dash, Disengage arba Hide.|Žaibiškai išsprūsti, pasislepi ar dingsti už kampo.
+Cunning Action|move|Tu pats||||Papildomu veiksmu — spurtas, atsitraukimas arba slėpimasis.|Žaibiškai išsprūsti, pasislepi ar dingsti už kampo.
 Uncanny Dodge|def|Tu pats||||Reakcija: perpus sumažini matomo puolėjo atakos žalą.|Paskutinę akimirką pasisuki, ir ašmenys vos brūkšteli.
 Reliable Talent|buff|Tu pats|||val:10:Mažiausias d20 rezultatas įgudusiems patikrinimams|=|Tavo įgūdžiai tokie patikimi, kad nesėkmė tiesiog neįmanoma.
 Blindsense|sense|Tu pats|10 pėd.|||Jauti paslėptus ir nematomus padarus šalia, jei girdi.|Ausys gaudo kiekvieną šnaresį — net užsimerkęs žinai, kas šalia.
 Slippery Mind|def|Tu pats|||selfsave:wis|=|Svetimos mintys nuslysta nuo tavo proto kaip lietus nuo stogo.
 Elusive|def|Tu pats||||Atakos prieš tave negali turėti pranašumo, kol nesi bejėgis.|Nė vienas priešas negali tavęs užklupti — tu visada kitur.
 Stroke of Luck|buff|Tu pats||||Prašovus — paverti pataikymu; nepavykus patikrinimui — d20 laikomas 20. Kartą per trumpą poilsį.|Kai viskas atrodo prarasta, Laima tau nusišypso.
-Fast Hands|util|Tu pats||||Papildomu veiksmu: Sleight of Hand, vagies įrankiai ar Use an Object.|Tavo pirštai juda greičiau nei akys — piniginė jau tavo.
+Fast Hands|util|Tu pats||||Papildomu veiksmu: Rankų miklumas, vagies įrankiai ar daikto panaudojimas.|Tavo pirštai juda greičiau nei akys — piniginė jau tavo.
 Second-Story Work|move|Tu pats|||val:dex:Ilgesnis šuolis (pėdos)|Laipiodamas nesugaišti papildomo judėjimo.|Lyg katė lipi sienomis ir šokinėji stogais.
 Supreme Sneak|util|Tu pats|||check:stealth:Sėlinimas su pranašumu (judant ne daugiau nei pusę greičio)|=|Žingsniuoji taip tyliai, kad net šunys nesubunda.
 Use Magic Device|util|Tu pats||||Ignoruoji klasės, rasės ir lygio reikalavimus magiškiems daiktams.|Nesvarbu, kam skirtas daiktas — tu išsiaiškinsi, kaip jis veikia.
@@ -212,9 +212,9 @@ Assassinate|dmg|Dar neveikęs padaras|Ginklo||atk:weapon; their:Užkluptas — t
 Infiltration Expertise|social|Tu pats||||Per 7 d. ir 25 auksinius susikuri patikimą netikrą tapatybę.|Naujas vardas, nauji popieriai, nauja praeitis — ir niekas neįtaria.
 Impostor|social|Stebimas asmuo|||contest:deception/insight|Tiksliai mėgdžioji kito kalbą, raštą ir elgesį; pranašumas apgaulei.|Tavo balsas, eisena ir raštas — tikslios kito žmogaus kopijos.
 Death Strike|dmg|Užkluptas padaras|Ginklo||atk:weapon; dc:8+pb+dex; save:con:Pavykus — įprasta žala, nepavykus — dviguba|Pirmą kovos raundą pataikius užkluptam.|Vienas tikslus dūris — ir priešas sukniumba be garso.
-Mage Hand Legerdemain|util|Daiktas ar padaras|30 pėd.||contest:sleightOfHand/perception|Nematoma Mage Hand ranka vagia ir padeda daiktus, atrakina spynas; valdai papildomu veiksmu.|Nematomi pirštai išsega piniginę, kol tu šypsodamasis kalbiesi.
+Mage Hand Legerdemain|util|Daiktas ar padaras|30 pėd.||contest:sleightOfHand/perception|Nematoma Mago ranka vagia ir padeda daiktus, atrakina spynas; valdai papildomu veiksmu.|Nematomi pirštai išsega piniginę, kol tu šypsodamasis kalbiesi.
 Magical Ambush|debuff|Taikinys|||their:Gelbėjasi nuo tavo burto su nepalankumu|Kai buri iš slėptuvės.|Iš šešėlio paleistas burtas užklumpa nepasiruošusį.
-Versatile Trickster|buff|1 padaras šalia Mage Hand|5 pėd.|||Papildomu veiksmu pranašumas atakoms prieš taikinį.|Nematoma ranka timpteli priešą už apsiausto — jis atsivėrė.
+Versatile Trickster|buff|1 padaras šalia Mago rankos|5 pėd.|||Papildomu veiksmu pranašumas atakoms prieš taikinį.|Nematoma ranka timpteli priešą už apsiausto — jis atsivėrė.
 Spell Thief|util|Tave užkerėjęs padaras|||their:Gelbėjasi savo burtų savybe prieš tavo burtų SK|Reakcija: burtas tavęs nepaveikia, o tu 8 val. gali jį burti pats.|Ištiesi ranką ir išsiurbi priešo burtą lyg dūmą.
 
 # --- Kerėtojas ---
@@ -234,7 +234,7 @@ Spell Bombardment|dmg|Tu pats||||Išmetus didžiausią žalos kauliuko reikšmę
 
 # --- Raganius ---
 Pact Magic|util|Tu pats|||val:8+pb+mod:Burtų SK (taikiniai gelbėjasi prieš jį); val:pb+mod:Burto atakos premija|Visi lizdai to paties lygio ir atsinaujina po trumpo poilsio.|Globėjo dovanota galia pulsuoja tavyje kaip svetima širdis.
-Eldritch Invocations|buff|Tu pats||||Mistiniai kvietimai (žr. pasirinkimus).|Ant odos išryškėja globėjo ženklai, suteikiantys naujų galių.
+Eldritch Invocations|buff|Tu pats||||Mistiniai užkalbėjimai (žr. pasirinkimus).|Ant odos išryškėja globėjo ženklai, suteikiantys naujų galių.
 Pact Boon|util|Tu pats||||Sandėrio dovana (žr. pasirinkimą).|Globėjas įteikia dovaną — ginklą, knygą ar ištikimą dvasią palydovę.
 Mystic Arcanum|util|Tu pats||||Po vieną 6, 7, 8, 9 lygio burtą kartą per ilgą poilsį.|Globėjas atskleidžia tau paslaptį, kurią moka tik dievai.
 Eldritch Master|util|Tu pats||||Kartą per ilgą poilsį per 1 min atgauni visus sandėrio lizdus.|Maldauji globėjo — ir jis vėl pripildo tave galia.
@@ -249,7 +249,7 @@ Hurl Through Hell|dmg|Pataikytas padaras|||dmg:10d10:psychic:Grįžus (ne velnia
 Awakened Mind|social|1 padaras|30 pėd.|||Telepatiškai kalbiesi su bet kuo, kas moka kalbą.|Tavo mintys skamba svetimoje galvoje lyg jo paties.
 Entropic Ward|def|Tave atakuojantis padaras|||their:Atakuoja su nepalankumu, prašovus tavo kita ataka prieš jį — su pranašumu|Reakcija, kartą per trumpą poilsį.|Puolėjo kardas nuslysta, lyg pasaulis pats pasislinktų.
 Thought Shield|def|Tu pats||||Tavo mintys neperskaitomos; atsparumas psichinei žalai; ją padaręs gauna tiek pat.|Tavo protas apsuptas tamsios jūros, kurioje paskęsta svetimi žvilgsniai.
-Create Thrall|cc|Bejėgis humanoidas|Prisilietimas|||Prisilietimu apžavi, kol nutrauks Remove Curse; telepatija.|Prisilieti prie kaktos — ir jo akyse įsikuria tavo valia.
+Create Thrall|cc|Bejėgis humanoidas|Prisilietimas|||Prisilietimu apžavi, kol nutrauks Prakeiksmo nuėmimas; telepatija.|Prisilieti prie kaktos — ir jo akyse įsikuria tavo valia.
 
 # --- Burtininkas ---
 Arcane Recovery|util|Tu pats|||val:ceil(lvl/2):Atgaunamų lizdų lygių suma (ne 6+ lygio)|Kartą per dieną po trumpo poilsio.|Atsiverti burtų knygą, ir raidės pripildo tave magija.
@@ -262,11 +262,11 @@ School Capstone|passive|Tu pats||||14 lygio mokyklos viršūnė.|Tampi savo moky
 # --- Išradėjas ---
 Artisan's Tools|passive|Tu pats||||=|Įrankiai tavo rankose — tarsi pirštų tęsinys.
 Magical Tinkering|util|Mažas daiktas|Prisilietimas|||Įdedi į daiktą šviesą, įrašytą žinią, kvapą ar vaizdą.|Varinis žiedas sužiba, o sagutė ima groti melodiją.
-Infuse Item|buff|Daiktai||||Įdiegi į daiktus magiškus patobulinimus (žr. pasirinkimus).|Ant daikto išryškėja švytinčios grandinės ir runos.
+Infuse Item|buff|Daiktai||||Suteiki daiktams magiškų patobulinimų — infuzijų (žr. pasirinkimus).|Ant daikto išryškėja švytinčios grandinės ir runos.
 The Right Tool for the Job|util|Tu pats||||Per valandą pasigamini bet kuriuos amatininko įrankius.|Iš krūvos laužo surenki būtent tą įrankį, kurio reikia.
 Tool Expertise|passive|Tu pats||||Dviguba ĮP visiems įrankių patikrinimams.|Tavo meistriškumas — legenda tarp amatininkų.
 Flash of Genius|buff|Tu ar sąjungininkas|30 pėd.||bonus:max(1, int):Prie patikrinimo ar gelbėjimosi|Reakcija; INT kartų per ilgą poilsį.|Šūkteli patarimą — ir draugas suranda išeitį.
-Magic Item Adept|util|Tu pats||||Prisiderini prie 4 daiktų; bendrus ir nedažnus gamini greičiau ir pigiau.|Magiški daiktai tau atsiveria kaip seni pažįstami.
+Magic Item Adept|util|Tu pats||||Prisiderini prie 4 daiktų; įprastus ir retesnius gamini greičiau ir pigiau.|Magiški daiktai tau atsiveria kaip seni pažįstami.
 Spell-Storing Item|util|Daiktas|||val:2*max(1, int):Panaudojimų|Įrašai 1–2 lygio burtą; laikantis gali jį paleisti.|Lazdelėje sužimba įrašytas burtas, laukiantis savo valandos.
 Magic Item Savant|util|Tu pats||||Prisiderini prie 5 daiktų; ignoruoji reikalavimus.|Joks magiškas daiktas tau nebėra paslaptis.
 Magic Item Master|util|Tu pats||||Prisiderini prie 6 daiktų.|Esi apkabinėtas magiškais daiktais kaip kalvio dirbtuvė įrankiais.

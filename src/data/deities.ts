@@ -42,12 +42,31 @@ export const DEITY_COUNTS = synced.counts as Record<string, number>;
  */
 const LT_FIXES: [string, 'name' | 'summary' | 'epithet', string, string][] = [
   ['aitvaras', 'summary', 'naminis dvasinis būtis', 'naminė dvasinė būtybė'],
+  ['aitvaras', 'summary', 'vogiant iš kaimynų', 'vogdamas iš kaimynų'],
+  ['austeja', 'summary', 'Bičių deivė spiečiaus ir austų korių', 'Bičių spiečiaus ir austų korių deivė'],
   ['ausrine', 'summary', 'vyriškas Dieva sūnus', 'vyriškas Dievo sūnus'],
+  ['bangu-mate', 'summary', 'Bangų motina yra latvių bangų motinos dvasia', 'Latvių bangų dvasia'],
+  ['bubilas', 'summary', 'rūpinantis avilio stiprumu', 'besirūpinantis avilio stiprumu'],
+  ['dalia', 'summary', 'Šalia Laimos platesnio gyvenimo kelio', 'Greta Laimos skirto gyvenimo kelio'],
+  ['dausos', 'epithet', 'Šviesioji anapasaulis', 'Šviesusis anapasaulis'],
+  ['duobkasis', 'summary', 'Žemynai ir Kapu māte globai', 'Žemynos ir Kapų motinos globai'],
+  ['indraja', 'summary', 'šis tėlas', 'šis įvaizdis'],
   ['jumis', 'summary', 'kaip dvigalvė stiebas', 'kaip dvigalvis stiebas'],
+  ['kurbads', 'epithet', 'Kumelės gimdytas herojaus ir monstrų nugalėtojas', 'Kumelės pagimdytas didvyris ir pabaisų nugalėtojas'],
+  ['lacplesis', 'summary', 'Žmogaus ir meškos sūnus, jo antgamtinė jėga buvo ausyse', 'Žmogaus ir lokės sūnus; jo antgamtinė jėga glūdėjo ausyse'],
+  ['lietus-mate', 'summary', 'Lietaus motina yra latvių lietaus motinos dvasia', 'Latvių lietaus dvasia'],
   ['mara', 'summary', 'palieka Dievs dangų', 'palieka Dievo dangų'],
   ['mara', 'epithet', 'Didžioji Motina materialaus pasaulio', 'Materialaus pasaulio Didžioji Motina'],
-  ['patrimpas', 'epithet', 'Juokiasi jaunuolis', 'Besijuokiantis jaunuolis'],
+  ['maro-deive', 'epithet', 'Maro deivė — maro deivė', 'Maro ir ligų nešėja'],
   ['medine', 'name', 'Medinė', 'Medeina'],
+  ['neringa', 'summary', 'apklodama prijuostę smėlio', 'pripylusi prijuostę smėlio'],
+  ['patrimpas', 'epithet', 'Juokiasi jaunuolis', 'Besijuokiantis jaunuolis'],
+  ['sovijus', 'summary', 'įkurdami baltų kremavimo papročius', 'įtvirtindami baltų deginimo papročius'],
+  ['ugniazaltis', 'epithet', 'šventosios žarijų sargybinis', 'šventųjų žarijų sargybinis'],
+  ['upes-mate', 'summary', 'Upių motina yra latvių upių motinos dvasia', 'Latvių upių dvasia'],
+  ['vejopatis', 'summary', 'pirmą kartą Matas Pretorijus (~1690) aprašė iš dviveidės sparnuotos stovylos', 'pirmą kartą Mato Pretorijaus (~1690) aprašytas pagal dviveidę sparnuotą stovylą'],
+  ['zaltys', 'summary', 'šventoji žalčio gyvatė', 'šventasis žaltys'],
+  ['zvaigznes-mate', 'summary', 'Žvaigždžių motina yra latvių žvaigždžių motinos dvasia', 'Latvių žvaigždžių dvasia'],
 ];
 const entries = structuredClone(synced.entries) as Deity[];
 for (const [slug, field, from, to] of LT_FIXES) {

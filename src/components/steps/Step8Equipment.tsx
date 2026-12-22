@@ -10,7 +10,7 @@ import { buildStartingInventory, uid } from '../../engine/character';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { Icon, InfoPopover, Panel, StepHeading, coinShort } from '../ui';
-import { useDerived } from './shared';
+import { StepGuide, useDerived } from './shared';
 import { weaponCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
 import { fmtNum, t, tl } from '../../i18n';
@@ -34,7 +34,7 @@ function splitCp(total: number) {
 function weaponOption(item: Item): string {
   const w = item.weapon;
   if (!w) return itemName(item);
-  const props = [w.properties.includes('two-handed') && t('dvirankis', 'two-handed'), w.properties.includes('finesse') && t('vikrumo', 'finesse'), w.versatile && t(`universalus ${w.versatile}`, `versatile ${w.versatile}`), w.range && t(`${w.range} pėd.`, `${w.range} ft.`)].filter(Boolean);
+  const props = [w.properties.includes('two-handed') && t('dvirankis', 'two-handed'), w.properties.includes('finesse') && t('vikrus', 'finesse'), w.versatile && t(`universalus ${w.versatile}`, `versatile ${w.versatile}`), w.range && t(`${w.range} pėd.`, `${w.range} ft.`)].filter(Boolean);
   return `${itemName(item)} — ${w.damage} ${damageTypeLabel(w.damageType, true)}${props.length ? `, ${props.join(', ')}` : ''}`;
 }
 
@@ -96,6 +96,17 @@ export function Step8Equipment() {
           <p>{t('Denaras — kasdienė duona ar bokalas; Grašis — soti vakarienė; Auksinas — pirklių ir bajorų pinigas.', 'A denier (CP) buys daily bread or a mug of ale; a groat (SP) a hearty supper; gold (GP) is the coin of merchants and nobles.')}</p>
         </InfoPopover>
       </StepHeading>
+
+      <StepGuide
+        character={t(
+          'Parodo, ką tavo veikėjas iš tiesų nešiojasi 1398 m. keliuose — nuo bajoro šarvų ir kalavijo iki šaulio lanko, įrankių ir kišenėje žvangančių auksinių, grašių bei denarų.',
+          'Grounds what your hero visibly carries on 1398 roads — from noble armor and blade to a tracker’s bow, tools, and the gold, groats, and deniers in their purse.',
+        )}
+        gameplay={t(
+          'Užsidėti šarvai ir skydas tiesiogiai skaičiuoja Šarvų klasę (ir galimą nepalankumą Sėlinimui), o ginklai sukuria tikslias atakos bei žalos eilutes. Nepamiršk spustelėti „Sudėti į inventorių“, kad daiktai patektų į lapą.',
+          'Equipped armor and shields directly calculate your Armor Class (and any Stealth disadvantage), while weapons populate your attack and damage rows. Remember to click “Add to inventory” so your kit enters your sheet.',
+        )}
+      />
 
       <div className="seg-group" role="group" aria-label={t('Įrangos gavimo būdas', 'How to get equipment')}>
         <button type="button" className="btn btn-hud" aria-pressed={draft.equipmentMode === 'bundle'} onClick={() => update({ equipmentMode: 'bundle' })}>{t('Pradinė įranga (a)/(b)', 'Starting equipment (a)/(b)')}</button>

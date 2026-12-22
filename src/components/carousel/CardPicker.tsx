@@ -15,7 +15,7 @@ interface Props<T> {
   getTier?: (item: T) => CardTier | undefined;
   /** Optional secondary control (e.g. InfoPopover) rendered as a sibling above the card trigger — zero nested interactive elements. */
   renderAction?: (item: T) => ReactNode;
-  searchFields: (item: T) => (string | undefined | null)[];
+  searchFields?: (item: T) => (string | undefined | null)[];
   searchPlaceholder?: string;
   label: string;
   emptyText?: string;
@@ -42,8 +42,11 @@ export function CardPicker<T>({
 }: Props<T>) {
   const layout = useStore((s) => s.layout);
   const setLayout = useStore((s) => s.setLayout);
+  const searchable = Boolean(searchFields);
   const [query, setQuery] = useState('');
-  const filtered = useMemo(() => searchBy(items, query, searchFields), [items, query, searchFields]);
+  const filtered = useMemo(() => (searchFields ? searchBy(items, query, searchFields) : items), [items, query, searchFields]);
+  const selectedIndex = filtered.findIndex((x) => getId(x) === selectedId);
+  const selectedItem = selectedIndex >= 0 ? filtered[selectedIndex] : undefined;
   const track = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
   const [status, setStatus] = useState('');
@@ -137,40 +140,98 @@ export function CardPicker<T>({
     );
   };
 
+  const viewToggle = (
+    <div className="ml-auto seg-group" role="group" aria-label={tr('Rodymo būdas', 'View mode')}>
+      <button type="button" className="btn btn-hud" aria-pressed={layout === 'carousel'} onClick={() => setLayout('carousel')}>
+        <Icon name="carousel" size={16} /><span>{tr('Karuselė', 'Carousel')}</span>
+      </button>
+      <button type="button" className="btn btn-hud" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}>
+        <Icon name="grid" size={16} /><span>{tr('Tinklelis', 'Grid')}</span>
+      </button>
+    </div>
+  );
+
+  const carouselNav = (compact: boolean) => (
+    <div className="flex items-center gap-1.5 sm:gap-2" role="group" aria-label={tr('Karuselės naršymas', 'Carousel navigation')}>
+      <button
+        type="button"
+        className={`btn btn-hud icon-btn ${compact ? 'picker-nav-btn' : ''}`}
+        disabled={current <= 0}
+        onClick={() => scrollToIndex(Math.max(0, nearest() - 1))}
+        aria-label={tr('Ankstesnė kortelė', 'Previous card')}
+      >
+        <Icon name="left" size={compact ? 16 : 18} />
+      </button>
+      <span className="ui text-xs text-linen num min-w-[3.25rem] text-center">{Math.min(current + 1, filtered.length)} / {filtered.length}</span>
+      <button
+        type="button"
+        className={`btn btn-hud icon-btn ${compact ? 'picker-nav-btn' : ''}`}
+        disabled={current >= filtered.length - 1}
+        onClick={() => scrollToIndex(Math.min(filtered.length - 1, nearest() + 1))}
+        aria-label={tr('Kita kortelė', 'Next card')}
+      >
+        <Icon name="right" size={compact ? 16 : 18} />
+      </button>
+    </div>
+  );
+
   return (
     <section aria-roledescription={layout === 'carousel' ? 'carousel' : undefined} aria-label={label} className="relative">
-      <div className="flex flex-wrap items-center gap-2.5 mb-3">
-        <div className="search-wrap flex-1 min-w-[14rem] max-w-sm">
-          <Icon name="search" size={16} className="search-icon" />
-          <input
-            type="search"
-            className="field !bg-parchment"
-            placeholder={searchPlaceholder}
-            aria-label={`${tr('Ieškoti', 'Search')}: ${label}`}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          {query && (
-            <button type="button" className="search-clear" aria-label={tr('Išvalyti paiešką', 'Clear search')} onClick={() => setQuery('')}>
-              <Icon name="close" size={14} />
-            </button>
-          )}
+      {searchable ? (
+        <div className="flex flex-wrap items-center gap-2.5 mb-3">
+          <div className="search-wrap flex-1 min-w-[14rem] max-w-sm">
+            <Icon name="search" size={16} className="search-icon" />
+            <input
+              type="search"
+              className="field !bg-parchment"
+              placeholder={searchPlaceholder}
+              aria-label={`${tr('Ieškoti', 'Search')}: ${label}`}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            {query && (
+              <button type="button" className="search-clear" aria-label={tr('Išvalyti paiešką', 'Clear search')} onClick={() => setQuery('')}>
+                <Icon name="close" size={14} />
+              </button>
+            )}
+          </div>
+          <div className="ui text-sm text-linen/85 num" aria-live="polite">{filtered.length} / {items.length}</div>
+          {viewToggle}
         </div>
-        <div className="ui text-sm text-linen/85 num" aria-live="polite">{filtered.length} / {items.length}</div>
-        <div className="ml-auto seg-group" role="group" aria-label={tr('Rodymo būdas', 'View mode')}>
-          <button type="button" className="btn btn-hud" aria-pressed={layout === 'carousel'} onClick={() => setLayout('carousel')}>
-            <Icon name="carousel" size={16} /><span>{tr('Karuselė', 'Carousel')}</span>
-          </button>
-          <button type="button" className="btn btn-hud" aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}>
-            <Icon name="grid" size={16} /><span>{tr('Tinklelis', 'Grid')}</span>
-          </button>
+      ) : (
+        <div className={`hud-panel picker-bar ${layout === 'carousel' ? 'mb-1' : 'mb-2'}`}>
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="hud-title">{label}</span>
+            <span className="picker-count num">{items.length}</span>
+            {selectedItem && (
+              layout === 'carousel' ? (
+                <button
+                  type="button"
+                  className="picker-selected"
+                  onClick={() => scrollToIndex(selectedIndex)}
+                  title={tr('Pereiti prie pasirinktos kortelės', 'Jump to selected card')}
+                >
+                  ✓ {getTitle(selectedItem)}
+                </button>
+              ) : (
+                <span className="picker-selected">✓ {getTitle(selectedItem)}</span>
+              )
+            )}
+            {layout === 'carousel' && filtered.length > 0 && (
+              <span className="picker-hint ui text-xs text-scroll">· {tr('Slinkite arba naudokite rodykles', 'Scroll or use the arrows')}</span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-2 w-full sm:w-auto sm:ml-auto">
+            {layout === 'carousel' && filtered.length > 0 && carouselNav(true)}
+            {viewToggle}
+          </div>
         </div>
-      </div>
+      )}
 
       {filtered.length === 0 && (
         <div className="hud-panel p-6 text-center space-y-2">
           <p className="text-linen/90 italic">{emptyText}</p>
-          {query && (
+          {searchable && query && (
             <button type="button" className="btn btn-hud" onClick={() => setQuery('')}>{tr('Išvalyti paiešką', 'Clear search')}</button>
           )}
         </div>
@@ -178,25 +239,19 @@ export function CardPicker<T>({
 
       {layout === 'carousel' && filtered.length > 0 ? (
         <>
-          <div className="flex items-center justify-between gap-2 mb-1">
-            <span className="ui text-xs text-scroll">{tr('Slinkite arba naudokite rodykles', 'Scroll or use the arrows')}</span>
-            <div className="flex items-center gap-2">
-              <button type="button" className="btn btn-hud icon-btn" disabled={current <= 0} onClick={() => scrollToIndex(Math.max(0, nearest() - 1))} aria-label={tr('Ankstesnė kortelė', 'Previous card')}>
-                <Icon name="left" size={18} />
-              </button>
-              <span className="ui text-xs text-linen num min-w-[3.5rem] text-center">{Math.min(current + 1, filtered.length)} / {filtered.length}</span>
-              <button type="button" className="btn btn-hud icon-btn" disabled={current >= filtered.length - 1} onClick={() => scrollToIndex(Math.min(filtered.length - 1, nearest() + 1))} aria-label={tr('Kita kortelė', 'Next card')}>
-                <Icon name="right" size={18} />
-              </button>
+          {searchable && (
+            <div className="flex items-center justify-between gap-2 mb-1">
+              <span className="ui text-xs text-scroll">{tr('Slinkite arba naudokite rodykles', 'Scroll or use the arrows')}</span>
+              {carouselNav(false)}
             </div>
-          </div>
+          )}
           <div ref={track} className="carousel-track" tabIndex={0} role="group" aria-label={`${label} — ${tr('kortelės', 'cards')}`} onKeyDown={onKeyDown}>
             {filtered.map(card)}
           </div>
           <p className="visually-hidden" role="status" aria-live="polite">{status}</p>
         </>
       ) : filtered.length > 0 ? (
-        <div className="grid gap-4 py-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}>
+        <div className="grid gap-4 py-2" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(18rem, 1fr))' }}>
           {filtered.map(card)}
         </div>
       ) : null}

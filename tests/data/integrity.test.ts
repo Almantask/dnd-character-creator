@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import glossary from '../../src/data/glossary-lt.json';
-import { BACKGROUNDS } from '../../src/data/backgrounds';
+import { BACKGROUNDS, CUSTOM_BACKGROUND_ID } from '../../src/data/backgrounds';
+import { BACKGROUND_GUIDES, CLASS_GUIDES, RACE_GUIDES, SUBCLASS_GOOD_FOR, SUBRACE_GUIDES } from '../../src/data/choiceGuides';
 import { CLASSES } from '../../src/data/classes';
 import { DEITIES, DEITY_COUNTS } from '../../src/data/deities';
 import { ITEM_BY_ID, ITEMS } from '../../src/data/equipment';
 import { FEATS } from '../../src/data/feats';
-import { RACES } from '../../src/data/races';
+import { RACES, raceAgePresets } from '../../src/data/races';
 import { SPELL_BY_ID, SPELLS } from '../../src/data/spells';
 import type { ChoiceEffect } from '../../src/data/types';
 import { SOURCEBOOKS } from '../../src/data/sourcebooks';
@@ -99,5 +100,51 @@ describe('content integrity', () => {
   it('weapons and armor get 1398 shop aliases', () => {
     expect(ITEM_BY_ID.halfPlate.alias1398).toBe('Bajoro pusiniai plokštiniai šarvai');
     expect(ITEMS.filter((i) => i.weapon || i.armor).filter((i) => i.alias1398).length).toBeGreaterThan(40);
+  });
+
+  it('every race declares sensible 5e age ranges and presets', () => {
+    for (const r of RACES) {
+      expect(r.age.adult, r.id).toBeGreaterThan(0);
+      expect(r.age.suggested, r.id).toBeGreaterThan(r.age.adult);
+      expect(r.age.max, r.id).toBeGreaterThan(r.age.suggested);
+      const p = raceAgePresets(r.id);
+      expect(p.young, r.id).toBeGreaterThanOrEqual(r.age.adult);
+      expect(p.typical, r.id).toBe(r.age.suggested);
+      expect(p.seasoned, r.id).toBeGreaterThan(p.typical);
+      expect(p.seasoned, r.id).toBeLessThan(r.age.max);
+    }
+  });
+
+  it('every race, subrace, class, subclass, and background has bilingual what/goodFor/lore guidance', () => {
+    const checkGuide = (g: { what: { lt: string; en: string }; goodFor: { lt: string; en: string }; lore: { lt: string; en: string } } | undefined, key: string) => {
+      expect(g, key).toBeDefined();
+      expect(g!.what.lt.trim().length, `${key}.what.lt`).toBeGreaterThan(10);
+      expect(g!.what.en.trim().length, `${key}.what.en`).toBeGreaterThan(10);
+      expect(g!.goodFor.lt.trim().length, `${key}.goodFor.lt`).toBeGreaterThan(10);
+      expect(g!.goodFor.en.trim().length, `${key}.goodFor.en`).toBeGreaterThan(10);
+      expect(g!.lore.lt.trim().length, `${key}.lore.lt`).toBeGreaterThan(10);
+      expect(g!.lore.en.trim().length, `${key}.lore.en`).toBeGreaterThan(10);
+    };
+
+    for (const r of RACES) {
+      checkGuide(RACE_GUIDES[r.id], `race:${r.id}`);
+      for (const sr of r.subraces ?? []) {
+        checkGuide(SUBRACE_GUIDES[`${r.id}:${sr.id}`], `subrace:${r.id}:${sr.id}`);
+      }
+    }
+    for (const c of CLASSES) {
+      checkGuide(CLASS_GUIDES[c.id], `class:${c.id}`);
+      for (const sc of c.subclasses) {
+        const gf = SUBCLASS_GOOD_FOR[`${c.id}:${sc.id}`];
+        expect(gf?.lt.trim().length, `subclass:${c.id}:${sc.id}.lt`).toBeGreaterThan(10);
+        expect(gf?.en.trim().length, `subclass:${c.id}:${sc.id}.en`).toBeGreaterThan(10);
+        expect(sc.summary.trim().length, `subclass:${c.id}:${sc.id}.summary`).toBeGreaterThan(5);
+        expect((sc.lore ?? '').trim().length, `subclass:${c.id}:${sc.id}.lore`).toBeGreaterThan(5);
+      }
+    }
+    for (const b of BACKGROUNDS) {
+      checkGuide(BACKGROUND_GUIDES[b.id], `background:${b.id}`);
+    }
+    checkGuide(BACKGROUND_GUIDES[CUSTOM_BACKGROUND_ID], `background:${CUSTOM_BACKGROUND_ID}`);
   });
 });

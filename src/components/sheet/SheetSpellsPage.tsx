@@ -176,7 +176,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                   type="button"
                   className="sheet-pip is-square"
                   aria-pressed={i < spentPact}
-                  aria-label={`${t('Pakto lizdas', 'Pact slot')} ${i + 1}`}
+                  aria-label={`${t('Sandėrio lizdas', 'Pact slot')} ${i + 1}`}
                   onClick={() => setSpentPact(toggleCount(spentPact, i))}
                 />
               ))}
@@ -192,7 +192,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
           const spent = spentSlots[lvl] ?? 0;
           const list = levels[lvl];
           return (
-            <section key={lvl} className="sheet-box" aria-label={lvl === 0 ? t('Triukai', 'Cantrips') : t(`${lvl} lygio burtai`, `Level ${lvl} spells`)}>
+            <section key={lvl} className="sheet-box" aria-label={lvl === 0 ? t('Burteliai', 'Cantrips') : t(`${lvl} lygio burtai`, `Level ${lvl} spells`)}>
               <div
                 className="sheet-spell-level-bar"
                 {...tip(
@@ -206,7 +206,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
               >
                 <span className="sheet-spell-level-num num">{lvl}</span>
                 <div className="sheet-spell-level-meta">
-                  <span>{lvl === 0 ? t('Triukai', 'Cantrips') : t(`${lvl} lygio burtai`, `Level ${lvl} spells`)}</span>
+                  <span>{lvl === 0 ? t('Burteliai', 'Cantrips') : t(`${lvl} lygio burtai`, `Level ${lvl} spells`)}</span>
                   {lvl > 0 && slotMax > 0 && !pact && (
                     <span className="inline-flex items-center gap-1.5">
                       <span className="text-[0.68rem] sheet-muted num">{t('Lizdai', 'Slots')}: {slotMax - spent}/{slotMax}</span>
@@ -348,13 +348,13 @@ function CopySpellModal({ c, casting, onClose }: { c: Character; casting: Castin
       }
     >
       <div className="space-y-3">
-        <p className="text-sm">{t('Rastą ritinį ar kito burtininko knygą galite persirašyti: kiekvienas burto lygis kainuoja 2 valandas ir 50 aukso.', 'You can copy a found scroll or another wizard’s book: each spell level costs 2 hours and 50 gp.')}</p>
+        <p className="text-sm">{t('Rastą ritinį ar kito burtininko knygą galite persirašyti: kiekvienas burto lygis kainuoja 2 valandas ir 50 auksinų.', 'You can copy a found scroll or another wizard’s book: each spell level costs 2 hours and 50 gp.')}</p>
         <label className="label block" htmlFor="copy-spell">{t('Burtas', 'Spell')}</label>
         <select id="copy-spell" className="field" value={pick} onChange={(e) => setPick(e.target.value)}>
           <option value="">— {t('pasirinkite', 'choose')} —</option>
           {options.map((s) => <option key={s.id} value={s.id}>{tl(s.name)} ({t(`${s.level} lyg.`, `level ${s.level}`)})</option>)}
         </select>
-        {spell && <p className="text-sm">{spell.summary} · <b>{t(`Kaina: ${spell.level * 50} aukso, ${spell.level * 2} val.`, `Cost: ${spell.level * 50} gp, ${spell.level * 2} h.`)}</b></p>}
+        {spell && <p className="text-sm">{spell.summary} · <b>{t(`Kaina: ${spell.level * 50} auks., ${spell.level * 2} val.`, `Cost: ${spell.level * 50} gp, ${spell.level * 2} h.`)}</b></p>}
         {extra.length > 0 && (
           <div>
             <div className="label mb-1">{t('Jau įrašyti papildomai', 'Already copied')}</div>
@@ -469,7 +469,7 @@ function PreparedSpellsModal({ c, d, casting, open, onClose }: {
           tabs={tabs}
           activeTab={String(effectiveLevel)}
           onTab={(id) => setLevel(Number(id))}
-          heading={<>{t('Paruošti', 'Prepared')} · L{effectiveLevel} <span className="num">{draftPrepared.length}/{cap}</span></>}
+          heading={<>{t('Paruošti', 'Prepared')} · {t(`${effectiveLevel} lyg.`, `L${effectiveLevel}`)} <span className="num">{draftPrepared.length}/{cap}</span></>}
           emptyText={casting.spellbookSize ? t('Burtų knygoje šio lygio burtų nėra.', 'No spells of this level in your spellbook.') : t('Nieko nerasta.', 'Nothing found.')}
         />
       </div>

@@ -167,7 +167,7 @@ const FILTER_HINT: Record<string, { lt: string; en: string }> = {
   ranged: { lt: 'nuotolinį ginklą', en: 'a ranged weapon' },
   crossbow: { lt: 'arbaletą', en: 'a crossbow' },
   heavy: { lt: 'sunkųjį artimos kovos ginklą', en: 'a heavy melee weapon' },
-  polearm: { lt: 'ietį, alebardą, glevę ar lazdą', en: 'a glaive, halberd, pike, quarterstaff or spear' },
+  polearm: { lt: 'ietį, alebardą, sovnią ar lazdą', en: 'a glaive, halberd, pike, quarterstaff or spear' },
   light: { lt: 'lengvą artimos kovos ginklą', en: 'a light melee weapon' },
 };
 

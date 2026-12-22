@@ -8,7 +8,7 @@ import { PdfExportButton } from '../sheet/PdfExportButton';
 import { useStore } from '../../store/characterStore';
 import { Modal, Panel, StepHeading } from '../ui';
 import { STEPS } from './registry';
-import { useDerived } from './shared';
+import { StepGuide, useDerived } from './shared';
 import { tl, t } from '../../i18n';
 import { ct } from '../../data/localize';
 
@@ -38,6 +38,17 @@ export function Step10Name() {
   return (
     <div className="space-y-5">
       <StepHeading title={t('10. Vardas, peržiūra ir eksportas', '10. Name, Review & Export')} />
+
+      <StepGuide
+        character={t(
+          'Suteikia veikėjui laikmečiui tinkamą vardą ir leidžia vienu žvilgsniu pamatyti visą jo portretą — kas jis, iš kur atkeliavo ir kuo tiki.',
+          'Gives your hero a period-fitting name and lets you review their complete identity at a glance — who they are, where they come from, and what they stand for.',
+        )}
+        gameplay={t(
+          'Patikrina, ar neliko neužbaigtų privalomų pasirinkimų, ir perkelia veikėją į interaktyvų žaidimo lapą (su kauliukų metimu, poilsiu ir lygio kėlimu), leidžia nukopijuoti anketą vedėjui arba išsisaugoti PDF atsarginę kopiją.',
+          'Checks for any unfinished required picks and moves your hero into the playable character sheet (with dice rolling, rests, and level-up), lets you copy the campaign questionnaire for your GM, or export a fillable PDF backup.',
+        )}
+      />
 
       <Panel title={t('Vardas', 'Name')}>
         <input className="field text-xl display" value={draft.name} onChange={(e) => update({ name: e.target.value })} placeholder={t('Veikėjo vardas', 'Character name')} aria-label={t('Veikėjo vardas', 'Character name')} />

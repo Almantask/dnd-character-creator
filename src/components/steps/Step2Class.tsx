@@ -1,32 +1,16 @@
 import { useCallback, useState } from 'react';
 import { CLASSES } from '../../data/classes';
+import { BEGINNER_CLASSES, CLASS_GUIDES, SUBCLASS_GOOD_FOR } from '../../data/choiceGuides';
 import type { Class } from '../../data/types';
 import { DEITY_BY_SLUG } from '../../data/deities';
 import { BACKGROUND_BY_ID } from '../../data/backgrounds';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
 import { abilityName, abilityShort, CLASS_ICON, Icon, InfoPopover, Panel, skillLabel, SourcePill, StepHeading, toolLabel, useLabel } from '../ui';
-import { ChoiceList, LoreBox } from './shared';
+import { ChoiceGuideBlock, ChoiceList, StepGuide } from './shared';
 import { featureCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
 import { t } from '../../i18n';
-
-/** How each class plays, in one line, and whether it suits a first game. */
-const PLAYSTYLE: Record<string, { easy?: boolean; play: () => string }> = {
-  barbarian: { easy: true, play: () => t('Stipriausias kovotojas priekyje: įsiutis, daug gyvybės, mažai taisyklių.', 'Front-line brawler: rage, lots of HP, few rules to track.') },
-  fighter: { easy: true, play: () => t('Universalus karys: geri šarvai, daug atakų, paprasta žaisti.', 'All-round warrior: good armor, many attacks, simple to play.') },
-  rogue: { easy: true, play: () => t('Vikrus ir gudrus: slapta ataka, daug įgūdžių, spynos ir spąstai.', 'Quick and clever: sneak attack, many skills, locks and traps.') },
-  cleric: { easy: true, play: () => t('Dievybės tarnas: gydo, saugo ir kovoja. Burtų daug, bet sąrašas aiškus.', 'Servant of a god: heals, protects and fights. Many spells, but a clear list.') },
-  paladin: { play: () => t('Šventas riteris: sunkūs šarvai, gydymas rankomis ir galingi smūgiai.', 'Holy knight: heavy armor, healing hands and mighty smites.') },
-  ranger: { play: () => t('Girių sekėjas: lankas, gamta ir keli burtai.', 'Tracker of the wilds: bow, nature and a few spells.') },
-  monk: { play: () => t('Kovos menininkas: greiti smūgiai be ginklų, reikia sekti ki taškus.', 'Martial artist: fast unarmed strikes, with ki points to track.') },
-  bard: { play: () => t('Dainius: palaiko draugus, kalba ir kerėja. Daug pasirinkimų.', 'Bard: supports friends, talks and enchants. Many choices.') },
-  druid: { play: () => t('Gamtos žynys: burtai ir virsmas žvėrimis. Sudėtingesnis.', 'Priest of nature: spells and turning into beasts. More complex.') },
-  sorcerer: { play: () => t('Įgimta magija: mažai burtų, bet galingi ir lankstūs.', 'Innate magic: few spells, but strong and flexible.') },
-  warlock: { play: () => t('Sandėris su galia: stiprus mistinis spindulys ir nedaug lizdų.', 'A pact with a power: a strong eldritch blast and few slots.') },
-  wizard: { play: () => t('Mokytas magas: didžiausias burtų pasirinkimas, bet trapus. Reikia planuoti.', 'Learned mage: the widest choice of spells, but fragile. Needs planning.') },
-  artificer: { play: () => t('Išradėjas: magiški daiktai ir prietaisai. Sudėtingesnis.', 'Inventor: magic items and gadgets. More complex.') },
-};
 
 export function Step2Class() {
   const draft = useStore((s) => s.draft);
@@ -35,7 +19,14 @@ export function Step2Class() {
   const L = useLabel();
   const cls = CLASSES.find((c) => c.id === draft.classId);
   const classes = CLASSES.filter((c) => rules.sources.includes(c.source));
-  const fields = useCallback((c: Class) => [c.name.lt, c.name.en, c.lore?.archetype, ...c.subclasses.flatMap((s) => [s.name.lt, s.name.en])], []);
+  const fields = useCallback((c: Class) => {
+    const g = CLASS_GUIDES[c.id];
+    return [
+      c.name.lt, c.name.en, c.lore?.archetype,
+      g?.what.lt, g?.what.en, g?.goodFor.lt, g?.goodFor.en, g?.lore.lt, g?.lore.en,
+      ...c.subclasses.flatMap((s) => [s.name.lt, s.name.en, s.summary, s.lore]),
+    ];
+  }, []);
   const subclassId = cls ? draft.subclassByClass[cls.id] : '';
   /** Class skill picks that the chosen background also grants (PHB lets you swap, but it is easier to avoid). */
   const bgSkills = new Set<string>(BACKGROUND_BY_ID[draft.backgroundId]?.skills ?? []);
@@ -61,9 +52,20 @@ export function Step2Class() {
         </label>
       </StepHeading>
 
+      <StepGuide
+        character={t(
+          'Apibrėžia tavo pašaukimą ir vietą 1398 m. visuomenėje — nuo vaidilos, girių žynio ar bajoro raitelio iki Ordino perbėgėlio ar su nešvaria galia sandėrį sudariusio raganiaus.',
+          'Defines your calling and role in 1398 society — from a Baltic vaidila, sacred-grove druid, or noble rider to an Order defector or a warlock bound to an otherworldly pact.',
+        )}
+        gameplay={t(
+          'Svarbiausias mechaninis pasirinkimas: lemia gyvybės kauliuką, šarvų ir ginklų įgudimus, gelbėjimosi metimus, pagrindinius veiksmus kovoje ir ar atsivers burtų žingsnis. Subklasė dar labiau išskiria tavo žaidimo stilių.',
+          'Your biggest mechanical choice: sets your Hit Die, armor and weapon proficiencies, saving throws, core combat loop, and whether the Spells step unlocks. Your subclass specializes how you play.',
+        )}
+      />
+
       {staleKit && (
         <p role="status" className="ink-card p-3 text-sm border-amber">
-          ⚠ {t('Pakeitėte klasę. Inventoriuje liko ankstesnės klasės daiktai — peržiūrėkite juos Ekipuotės žingsnyje.', 'You changed class. The inventory still holds items from the previous class — review them in the Equipment step.')}
+          ⚠ {t('Pakeitėte klasę. Inventoriuje liko ankstesnės klasės daiktai — peržiūrėkite juos Įrangos žingsnyje.', 'You changed class. The inventory still holds items from the previous class — review them in the Equipment step.')}
         </p>
       )}
 
@@ -75,14 +77,17 @@ export function Step2Class() {
         getTier={(c) => (c.lore ? 'gold' : c.source === 'PHB' ? 'bronze' : 'silver')}
         selectedId={draft.classId}
         searchFields={fields}
-        searchPlaceholder={t('Ieškoti klasės ar subklasės (pvz. karys)…', 'Search class or subclass (e.g. fighter)…')}
+        searchPlaceholder={t('Ieškoti klasės ar subklasės (pvz. karys, gydymas)…', 'Search class or subclass (e.g. fighter, healing)…')}
         onSelect={pickClass}
         renderAction={(c) => (
           <InfoPopover title={L(c.name)}>
-            <p><b>{t('Gelbėjimosi metimai', 'Saving throws')}:</b> {c.saves.map((a) => abilityName(a)).join(', ')}</p>
-            <p><b>{t('Šarvai', 'Armor')}:</b> {c.armor.map((a) => L(toolLabel(a))).join(', ') || '—'}</p>
-            <p><b>{t('Ginklai', 'Weapons')}:</b> {c.weapons.map((w) => L(toolLabel(w))).join(', ')}</p>
-            <p><b>{L(c.subclassLabel)}</b> {t(`nuo ${c.subclassLevel} lygio.`, `from level ${c.subclassLevel}.`)}</p>
+            <ChoiceGuideBlock guide={CLASS_GUIDES[c.id]} archetype={c.lore?.archetype} variant="popover" />
+            <div className="space-y-1 text-sm">
+              <p><b>{t('Gelbėjimosi metimai', 'Saving throws')}:</b> {c.saves.map((a) => abilityName(a)).join(', ')}</p>
+              <p><b>{t('Šarvai', 'Armor')}:</b> {c.armor.map((a) => L(toolLabel(a))).join(', ') || '—'}</p>
+              <p><b>{t('Ginklai', 'Weapons')}:</b> {c.weapons.map((w) => L(toolLabel(w))).join(', ')}</p>
+              <p><b>{L(c.subclassLabel)}</b> {t(`nuo ${c.subclassLevel} lygio.`, `from level ${c.subclassLevel}.`)}</p>
+            </div>
           </InfoPopover>
         )}
         renderCard={(c, selected, titleTrigger) => (
@@ -97,15 +102,14 @@ export function Step2Class() {
               {selected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
               <SourcePill source={c.source} />
               {c.spellcasting && <span className="pill pill-lantern">{t('Burtai', 'Spells')}</span>}
-              {PLAYSTYLE[c.id]?.easy && <span className="pill pill-moss" title={t('Paprasta pirmam žaidimui', 'Easy for a first game')}>{t('Tinka pradedantiesiems', 'Good for beginners')}</span>}
+              {BEGINNER_CLASSES.has(c.id) && <span className="pill pill-moss" title={t('Paprasta pirmam žaidimui', 'Easy for a first game')}>{t('Tinka pradedantiesiems', 'Good for beginners')}</span>}
             </div>
-            {PLAYSTYLE[c.id] && <p className="text-sm mt-2">{PLAYSTYLE[c.id].play()}</p>}
-            <dl className="ui text-sm mt-3 grid grid-cols-2 gap-x-2 gap-y-0.5">
+            <dl className="ui text-sm mt-2.5 grid grid-cols-2 gap-x-2 gap-y-0.5">
               <dt className="text-bark">{t('Gyvybės kauliukas', 'Hit die')}</dt><dd className="num font-medium">d{c.hitDie}</dd>
               <dt className="text-bark">{t('Pagrindinė', 'Primary')}</dt><dd className="font-medium">{c.primary.map((a) => abilityShort(a)).join(' / ')}</dd>
               <dt className="text-bark">{t('Įgūdžiai', 'Skills')}</dt><dd className="num font-medium">{t(`renkatės ${c.skillChoices.count}`, `choose ${c.skillChoices.count}`)}</dd>
             </dl>
-            {c.lore && <div className="mt-auto pt-2"><LoreBox archetype={c.lore.archetype} /></div>}
+            <ChoiceGuideBlock guide={CLASS_GUIDES[c.id]} archetype={c.lore?.archetype} variant="card" />
           </div>
         )}
       />
@@ -119,26 +123,50 @@ export function Step2Class() {
 
       {cls && (
         <>
+          <Panel title={`${L(cls.name)} — ${t('apžvalga', 'overview')}`}>
+            <ChoiceGuideBlock guide={CLASS_GUIDES[cls.id]} archetype={cls.lore?.archetype} variant="panel" />
+            <div className="flex flex-wrap gap-x-5 gap-y-1 ui text-sm text-bark">
+              <span><b>{t('Gelbėjimasis', 'Saves')}:</b> {cls.saves.map((a) => abilityName(a)).join(', ')}</span>
+              <span><b>{t('Šarvai', 'Armor')}:</b> {cls.armor.map((a) => L(toolLabel(a))).join(', ') || '—'}</span>
+              <span><b>{t('Ginklai', 'Weapons')}:</b> {cls.weapons.map((w) => L(toolLabel(w))).join(', ')}</span>
+            </div>
+          </Panel>
+
           <Panel title={`${L(cls.subclassLabel)}${draft.level < cls.subclassLevel ? t(` — atsiveria ${cls.subclassLevel} lygyje`, ` — unlocks at level ${cls.subclassLevel}`) : ''}`}>
             {draft.level < cls.subclassLevel ? (
-              <p className="italic text-bark">{t(`Subklasė pasirenkama ${cls.subclassLevel} lygyje. Galite planuoti dabar — pasirinkimas išliks.`, `The subclass is chosen at level ${cls.subclassLevel}. You can plan now — your choice is kept.`)}</p>
+              <p className="italic text-bark mb-3">{t(`Subklasė pasirenkama ${cls.subclassLevel} lygyje. Galite planuoti dabar — pasirinkimas išliks.`, `The subclass is chosen at level ${cls.subclassLevel}. You can plan now — your choice is kept.`)}</p>
             ) : null}
-            <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(15rem, 1fr))' }}>
+            <div className="grid gap-3" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16.5rem, 1fr))' }}>
               {cls.subclasses.filter((s) => rules.sources.includes(s.source)).map((s) => {
                 const on = subclassId === s.id;
+                const goodFor = SUBCLASS_GOOD_FOR[`${cls.id}:${s.id}`];
                 return (
-                  <button key={s.id} type="button" aria-pressed={on} className={`inset-scroll text-left p-3 ${on ? 'ring-3 ring-amber' : ''}`}
+                  <button key={s.id} type="button" aria-pressed={on} className={`inset-scroll text-left p-3 flex flex-col gap-1.5 ${on ? 'ring-3 ring-amber' : ''}`}
                     onClick={() => update((c) => ({ subclassByClass: { ...c.subclassByClass, [cls.id]: s.id } }))}>
                     <div className="flex items-center justify-between gap-1">
                       <span className="font-bold">{on ? '✓ ' : ''}{L(s.name)}</span>
                       <SourcePill source={s.source} />
                     </div>
-                    <div className="text-sm mt-1">{s.summary}</div>
-                    {s.lore && <div className="text-sm italic text-indigo mt-1">{s.lore}</div>}
-                    {s.deitySynergy && (
-                      <div className="text-xs mt-1 text-moss">{t('Dievai', 'Deities')}: {s.deitySynergy.map((d) => DEITY_BY_SLUG[d]?.name ?? d).join(', ')}</div>
+                    <div className="text-sm leading-snug">
+                      <span className="guide-tag text-bark mr-1.5">{t('Kas tai', 'What')}:</span>
+                      {s.summary}
+                    </div>
+                    {goodFor && (
+                      <div className="text-sm leading-snug">
+                        <span className="guide-tag text-moss mr-1.5">{t('Kam tinka', 'Good for')}:</span>
+                        {L(goodFor)}
+                      </div>
                     )}
-                    <div className="text-xs mt-1 text-bark">{s.features.filter((f) => f.level <= Math.max(draft.level, cls.subclassLevel)).map((f) => `${f.level}: ${L(f.name)}`).join(' · ')}</div>
+                    {s.lore && (
+                      <div className="text-xs italic text-indigo leading-snug">
+                        <span className="guide-tag not-italic mr-1.5">{t('Lore', 'Lore')}:</span>
+                        {s.lore}
+                      </div>
+                    )}
+                    {s.deitySynergy && (
+                      <div className="text-xs text-moss">{t('Dievai', 'Deities')}: {s.deitySynergy.map((d) => DEITY_BY_SLUG[d]?.name ?? d).join(', ')}</div>
+                    )}
+                    <div className="text-xs mt-auto pt-1 text-bark">{s.features.filter((f) => f.level <= Math.max(draft.level, cls.subclassLevel)).map((f) => `${f.level}: ${L(f.name)}`).join(' · ')}</div>
                   </button>
                 );
               })}

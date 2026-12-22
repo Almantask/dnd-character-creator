@@ -4,6 +4,7 @@ import type { Alignment } from '../../data/types';
 import { ALIGNMENT_QUIZ, alignmentFromScores } from '../../data/zemaiciai-1398';
 import { useStore } from '../../store/characterStore';
 import { Icon, Meter, Ornament, Panel, StepHeading } from '../ui';
+import { StepGuide } from './shared';
 import { tl, t } from '../../i18n';
 
 const GRID: Alignment[] = ['LG', 'NG', 'CG', 'LN', 'N', 'CN', 'LE', 'NE', 'CE'];
@@ -48,6 +49,17 @@ export function Step6Alignment() {
           <button type="button" className="btn btn-hud" aria-pressed={mode === 'grid'} onClick={() => setMode('grid')}>{t('Tiesioginis pasirinkimas', 'Pick directly')}</button>
         </div>
       </StepHeading>
+
+      <StepGuide
+        character={t(
+          'Nubrėžia tavo moralinį kompasą dviejose ašyse (tvarka–chaosas ir gėris–blogis) — kaip veikėjas elgiasi, kai įstatymas kertasi su sąžine arba kai tenka rinktis tarp savųjų ir asmeninės naudos.',
+          'Maps your moral compass along Order–Chaos and Good–Evil — how your hero reacts when law clashes with conscience, or when forced to choose between loyalty and self-interest.',
+        )}
+        gameplay={t(
+          'D&D 5e taisyklėse pasaulėžiūra nėra griežtas apribojimas — tai orientyras vaidybai, padedantis greitai priimti sprendimus įtemptose scenose, pelnyti Įkvėpimą ir sukurti gyvą dinamiką grupėje.',
+          'In 5e, alignment is a roleplay compass rather than a straitjacket — it helps you make quick in-character decisions under pressure, earn Inspiration, and spark memorable party dynamics.',
+        )}
+      />
 
       {mode === 'quiz' && !done && q && (
         <Panel

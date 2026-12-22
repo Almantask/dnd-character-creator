@@ -37,7 +37,7 @@ const W: Item[] = [
   weapon('greatclub', 'Kuoka', 'Greatclub', 'simple', false, sp(2), '1d8', 'bludgeoning', 10, ['two-handed']),
   weapon('handaxe', 'Kirvelis', 'Handaxe', 'simple', false, gp(5), '1d6', 'slashing', 2, ['light', 'thrown'], { range: '20/60' }),
   weapon('javelin', 'Sulica', 'Javelin', 'simple', false, sp(5), '1d6', 'piercing', 2, ['thrown'], { range: '30/120' }),
-  weapon('lightHammer', 'Lengvas plaktukas', 'Light hammer', 'simple', false, gp(2), '1d4', 'bludgeoning', 2, ['light', 'thrown'], { range: '20/60' }),
+  weapon('lightHammer', 'Lengvasis plaktukas', 'Light hammer', 'simple', false, gp(2), '1d4', 'bludgeoning', 2, ['light', 'thrown'], { range: '20/60' }),
   weapon('mace', 'Buožė', 'Mace', 'simple', false, gp(5), '1d6', 'bludgeoning', 4),
   weapon('quarterstaff', 'Kelioninė lazda', 'Quarterstaff', 'simple', false, sp(2), '1d6', 'bludgeoning', 4, ['versatile'], { versatile: '1d8' }),
   weapon('sickle', 'Pjautuvas', 'Sickle', 'simple', false, gp(1), '1d4', 'slashing', 2, ['light']),

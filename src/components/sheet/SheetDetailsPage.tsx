@@ -3,6 +3,7 @@ import { DEITY_BY_SLUG } from '../../data/deities';
 import { RACE_BY_ID } from '../../data/races';
 import type { Character } from '../../data/types';
 import { CAMPAIGN, SECRET_WARNING } from '../../data/zemaiciai-1398';
+import { parseStoryTraits, traitConfigForHook } from '../../data/storyTraits';
 import { formatAnketa } from '../../engine/anketaFormatter';
 import { backgroundLabel, deityLabel, raceLabel } from '../../engine/character';
 import { useLabel } from '../ui';
@@ -131,14 +132,42 @@ export function SheetDetailsPage({ c }: { c: Character }) {
           <section className="sheet-box" aria-label={t('Veikėjo istorija', 'Character story')}>
             <div className="sheet-box-head">{t('Veikėjo istorija (Žemaitija 1398)', 'Character story (Samogitia 1398)')}</div>
             <dl className="space-y-2.5 text-sm">
-              {ESSENTIALS.map((prompt, i) => (
-                <div key={i} className="pb-2 last:pb-0" style={{ borderBottom: i < ESSENTIALS.length - 1 ? '1px solid var(--sh-border-soft)' : 'none' }}>
-                  <dt className="sheet-sublabel">{prompt}</dt>
-                  <dd className="mt-0.5 whitespace-pre-wrap leading-snug">
-                    {c.story.hooks[i] || <span className="sheet-muted italic opacity-60">—</span>}
-                  </dd>
-                </div>
-              ))}
+              {ESSENTIALS.map((prompt, i) => {
+                const traitCfg = traitConfigForHook(i);
+                const parsedTraits = traitCfg ? parseStoryTraits(c.story.hooks[i], traitCfg.options) : [];
+                return (
+                  <div key={i} className="pb-2 last:pb-0" style={{ borderBottom: i < ESSENTIALS.length - 1 ? '1px solid var(--sh-border-soft)' : 'none' }}>
+                    <dt className="sheet-sublabel">{prompt}</dt>
+                    <dd className="mt-1">
+                      {traitCfg && parsedTraits.length > 0 ? (
+                        <div className="sheet-story-traits">
+                          {parsedTraits.map((entry, idx) => (
+                            <div key={`${entry.option?.id ?? entry.raw}-${idx}`} className="sheet-story-trait" data-tone={traitCfg.kind}>
+                              <span className="sheet-story-trait-glyph" aria-hidden="true">
+                                {traitCfg.kind === 'quirk' ? '✦' : '◆'}
+                              </span>
+                              <div className="min-w-0">
+                                {entry.option ? (
+                                  <>
+                                    <div className="font-bold leading-snug">{L(entry.option.title)}</div>
+                                    <div className="text-xs sheet-muted leading-snug mt-0.5">{L(entry.option.text)}</div>
+                                  </>
+                                ) : (
+                                  <div className="leading-snug">{entry.raw}</div>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <span className="whitespace-pre-wrap leading-snug">
+                          {c.story.hooks[i] || <span className="sheet-muted italic opacity-60">—</span>}
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           </section>
 

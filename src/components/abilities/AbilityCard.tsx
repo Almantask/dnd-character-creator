@@ -65,7 +65,7 @@ function Rolls({ title, lines }: { title: string; lines: RollLine[] }) {
                     <button
                       type="button"
                       className="af-roll-value sheet-roll-inline font-bold"
-                      title={`${t('Ridenti', 'Roll')} ${expr}`}
+                      title={`${t('Mesti', 'Roll')} ${expr}`}
                       onClick={() => dice.rollExpr(l.label, expr, undefined, l.note, l.apply ? { apply: l.apply } : undefined)}
                     >
                       {l.value}

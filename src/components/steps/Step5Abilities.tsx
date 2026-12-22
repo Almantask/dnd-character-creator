@@ -7,13 +7,13 @@ import { fmt, mod, POINT_BUY_BUDGET, POINT_BUY_COST, pointBuySpent, roll4d6DropL
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { abilityName, abilityShort, Icon, InfoPopover, Meter, Panel, SourcePill, StepHeading, useLabel } from '../ui';
-import { ChoiceList, useDerived } from './shared';
+import { ChoiceList, StepGuide, useDerived } from './shared';
 import { featCard } from '../../data/abilities';
 import { AbilityCard, AbilityLine } from '../abilities/AbilityCard';
 import { t } from '../../i18n';
 
 const METHODS: () => [AbilityMethod, string, string][] = () => [
-  ['pointBuy', t('Taškų pirkimas', 'Point buy'), t('27 tšk. biudžetas', '27-point budget')],
+  ['pointBuy', t('Taškų paskirstymas', 'Point buy'), t('27 tšk. biudžetas', '27-point budget')],
   ['standardArray', t('Standartinis rinkinys', 'Standard array'), '15, 14, 13, 12, 10, 8'],
   ['roll', t('4d6 metimas', 'Roll 4d6'), t('Mažiausias kauliukas atmetamas', 'Drop the lowest die')],
   ['manual', t('Rankinis įvedimas', 'Manual entry'), t('Bet kokios reikšmės nuo 1 iki 20', 'Any values from 1 to 20')],
@@ -34,7 +34,7 @@ export function featPrereqMet(f: Feat, d: Derived, raceId: string): string | nul
   if (p.ability && !p.ability.abilities.some((a) => d.scores[a] >= p.ability!.min)) return `${p.ability.abilities.map((a) => abilityShort(a)).join(t(' arba ', ' or '))} ≥ ${p.ability.min}`;
   if (p.spellcasting && !d.casting && d.agg.spellGrants.length === 0) return t('Reikia mokėti burti', 'Requires spellcasting');
   if (p.armor && !d.agg.proficiencies.armor.has(p.armor)) return t(`Reikia ${p.armor === 'light' ? 'lengvųjų' : p.armor === 'medium' ? 'vidutinių' : 'sunkiųjų'} šarvų įgudimo`, `Requires ${p.armor} armor proficiency`);
-  if (p.martialWeapons && !d.agg.proficiencies.weapon.has('martial')) return t('Reikia kariškųjų ginklų įgūdžio', 'Requires martial weapon proficiency');
+  if (p.martialWeapons && !d.agg.proficiencies.weapon.has('martial')) return t('Reikia karo ginklų įgudimo', 'Requires martial weapon proficiency');
   if (p.races && !p.races.includes(raceId)) return t('Netinka šiai rasei', 'Not available to this race');
   return null;
 }
@@ -194,6 +194,17 @@ export function Step5Abilities() {
     <div className="space-y-5">
       <StepHeading title={t('5. Savybės ir talentai', '5. Abilities & Feats')} subtitle={t('Savybių reikšmės, gyvybės ir talentai', 'Ability scores, hit points and feats')} />
 
+      <StepGuide
+        character={t(
+          'Paverčia veikėjo įvaizdį šešiais prigimtiniais bruožais: kiek jis stiprus, vikrus, ištvermingas, išsilavinęs, įžvalgus ir įtaigus — o talentai prideda išskirtinių gebėjimų.',
+          'Turns your concept into six core traits — how strong, agile, tough, learned, perceptive, and persuasive your hero is — while feats add signature specialties.',
+        )}
+        gameplay={t(
+          'Šešių savybių modifikatoriai tiesiogiai keičia beveik kiekvieną metimą: atakas, žalą, Šarvų klasę, iniciatyvą, gyvybės taškus (IŠT), įgūdžių patikrinimus ir burtų sudėtingumo klasę. ★ žymi svarbiausias tavo klasės savybes.',
+          'These six modifiers drive almost every roll at the table: attacks, damage, Armor Class, initiative, max HP (CON), skill checks, and spell save DC. ★ marks your class’s priority abilities.',
+        )}
+      />
+
       <Panel title={t('Savybių generavimo būdas', 'Ability score method')}>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-4" role="group" aria-label={t('Generavimo būdas', 'Generation method')}>
           {METHODS().map(([m, label, hint]) => {
@@ -222,7 +233,7 @@ export function Step5Abilities() {
               <Meter
                 className="is-light flex-1 min-w-[8rem]"
                 value={spent / POINT_BUY_BUDGET}
-                label={t('Taškų pirkimo biudžetas', 'Point-buy budget')}
+                label={t('Taškų paskirstymo biudžetas', 'Point-buy budget')}
                 valueText={t(`Išleista ${spent} iš ${POINT_BUY_BUDGET} taškų`, `Spent ${spent} of ${POINT_BUY_BUDGET} points`)}
               />
               <div className="flex gap-2">
@@ -412,7 +423,7 @@ export function Step5Abilities() {
       </Panel>
 
       {d.agg.featSlots.length > 0 && (
-        <Panel title={t('Talentai ir savybių pagerinimai', 'Feats and Ability Score Improvements')} aside={<InfoPopover title={t('Talentai', 'Feats')}><p>{t('Pasiekę savybių pagerinimo lygį (4, 8, 12, 16, 19; kariui dar 6 ir 14, plėšikui — 10), galite vieną savybę padidinti +2, dvi savybes — po +1 arba pasirinkti talentą. Žmogaus variantas ir Sava giminė talentą gauna jau 1 lygyje.', 'At an Ability Score Improvement level (4, 8, 12, 16, 19; fighters also 6 and 14, rogues 10) you can raise one ability by +2, two abilities by +1, or take a feat. Variant Human and Custom Lineage get a feat at level 1.')}</p></InfoPopover>}>
+        <Panel title={t('Talentai ir savybių pagerinimai', 'Feats and Ability Score Improvements')} aside={<InfoPopover title={t('Talentai', 'Feats')}><p>{t('Pasiekę savybių pagerinimo lygį (4, 8, 12, 16, 19; kariui dar 6 ir 14, šelmiui — 10), galite vieną savybę padidinti +2, dvi savybes — po +1 arba pasirinkti talentą. Pasirinktinis žmogus ir Savita giminė talentą gauna jau 1 lygyje.', 'At an Ability Score Improvement level (4, 8, 12, 16, 19; fighters also 6 and 14, rogues 10) you can raise one ability by +2, two abilities by +1, or take a feat. Variant Human and Custom Lineage get a feat at level 1.')}</p></InfoPopover>}>
           <div className="search-wrap max-w-xs mb-3">
             <Icon name="search" size={16} className="search-icon" />
             <input type="search" className="field" placeholder={t('Ieškoti talento…', 'Search feats…')} value={featQuery} onChange={(e) => setFeatQuery(e.target.value)} aria-label={t('Ieškoti talento', 'Search feats')} />
@@ -461,7 +472,7 @@ export function Step5Abilities() {
                           <button key={f.id} type="button" aria-pressed={on} disabled={(!!blocked || taken) && !on} onClick={() => setFeat(on ? '' : f.id)}
                             className={`ink-card text-left p-2.5 cursor-pointer ${on ? 'is-selected' : ''} ${(blocked || taken) && !on ? 'opacity-50' : ''}`}>
                             <div className="flex justify-between gap-1"><b>{on ? '✓ ' : ''}{L(f.name)}</b><SourcePill source={f.source} /></div>
-                            {f.halfFeat && <span className="pill pill-moss mt-1">{t('Pusinis +1', 'Half feat +1')}</span>}
+                            {f.halfFeat && <span className="pill pill-moss mt-1">{t('+1 savybei', 'Half feat +1')}</span>}
                             <div className="mt-1"><AbilityLine source={featCard(f)} /></div>
                             <div className="text-sm mt-1">{f.summary}</div>
                             {blocked && <div className="text-xs text-crimson mt-1">{t('Reikalavimas', 'Prerequisite')}: {blocked}</div>}

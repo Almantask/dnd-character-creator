@@ -58,8 +58,8 @@ export function RestDialog({ kind, c, d, play, onClose }: {
           <li>{t(`Gyvybės atkuriamos iki maksimumo (${d.hpMax}).`, `HP restored to maximum (${d.hpMax}).`)}</li>
           {d.casting && <li>{t('Visi burtų lizdai atsinaujina.', 'All spell slots come back.')}</li>}
           {d.resources.length > 0 && <li>{t('Visi ištekliai atsinaujina', 'All resources come back')}: {d.resources.map((r) => r.label).join(', ')}.</li>}
-          <li>{t(`Atgaunate ${regainHd} gyvybės kauliuk(-ą/-us) (pusę visų, bent 1).`, `You regain ${regainHd} hit dice (half your total, at least 1).`)}</li>
-          <li>{t('Laikinos gyvybės ir mirties metimai nunulinami.', 'Temporary HP and death saves are cleared.')}</li>
+          <li>{t(`Atgaunate ${regainHd} ${regainHd % 10 === 1 && regainHd % 100 !== 11 ? 'gyvybės kauliuką' : regainHd % 10 >= 2 && regainHd % 10 <= 9 && (regainHd % 100 < 10 || regainHd % 100 >= 20) ? 'gyvybės kauliukus' : 'gyvybės kauliukų'} (pusę visų, bent 1).`, `You regain ${regainHd} hit dice (half your total, at least 1).`)}</li>
+          <li>{t('Laikinos gyvybės ir mirties metimai išvalomi.', 'Temporary HP and death saves are cleared.')}</li>
         </ul>
       ) : (
         <div className="space-y-3 text-sm">

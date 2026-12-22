@@ -6,7 +6,7 @@ import { parseAbilityRows } from './types';
  * key | kinds | target | range | area | roll | effect | visual
  */
 export const WEAPON_CARDS = parseAbilityRows(`
-unarmed|dmg|1 padaras|1,5 m (5 pėdos)||atk:unarmed; dmg:max(1,1+str):bludgeoning|Smūgis kumščiu, alkūne ar kaktu: 1 + JĖG smūginės žalos.|Kumštis į žandikaulį — trumpai ir aiškiai.
+unarmed|dmg|1 padaras|1,5 m (5 pėdos)||atk:unarmed; dmg:max(1,1+str):bludgeoning|Smūgis kumščiu, alkūne ar kakta: 1 + JĖG smūginės žalos.|Kumštis į žandikaulį — trumpai ir aiškiai.
 club|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Paprastas ąžuolinis vėzdas, nugludintas delnų.
 dagger|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Trumpas ašmuo, kuris blyksteli ir dingsta — rankoje ar ore.
 greatclub|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Sunki kuoka, galinti sutraiškyti šalmą kartu su galva.
@@ -17,7 +17,7 @@ mace|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Geležinė buožė, kuriai nė mot
 quarterstaff|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Kelioninė lazda sukasi kaip vėjo malūnas.
 sickle|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Pjautuvas, kuris pjauna ne tik rugius.
 spear|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Ietis su ąžuoliniu kotu ir aštriu geležiniu smaigaliu.
-crossbowLight|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Spragtelėjimas — ir varžtas perskrodžia orą.
+crossbowLight|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Spragtelėjimas — ir arbaleto strėlė perskrodžia orą.
 dart|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Plonas smiginys, mestas iš riešo.
 shortbow|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Trumpas lankas, greitas kaip kregždė.
 sling|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Akmuo švilpia ir trinksi į šalmą.
@@ -41,7 +41,7 @@ warhammer|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Karo plaktukas, lankstantis �
 whip|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Rimbas sušvilpia ir pliaukšteli per riešą.
 blowgun|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Tylus pūstelėjimas — ir adata jau įsmigusi.
 crossbowHand|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Mažas arbaletas, telpantis po apsiaustu.
-crossbowHeavy|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Sunkusis arbaletas, kurio varžtas perskrodžia grandinius šarvus.
+crossbowHeavy|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Sunkusis arbaletas, kurio strėlė perskrodžia grandinius šarvus.
 longbow|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Aukštas kukmedžio lankas — strėlė lekia toli už akies ribos.
 net|cc|1 padaras (Didelis ar mažesnis)|||atk:weapon; their:Pataikytas sukaustomas, išsilaisvina JĖG patikrinimu SK 10 arba 5 kertamosios žalos tinklui|Pataikius taikinys sukaustomas, kol išsilaisvins.|Tinklas išsiskleidžia ore ir apgaubia priešą.
 pistol|dmg|1 padaras|||atk:weapon; dmg:weapon|=|Parako dūmai, trenksmas, ir švino kulka.

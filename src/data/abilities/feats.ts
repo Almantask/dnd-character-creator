@@ -5,7 +5,7 @@ import { parseAbilityRows } from './types';
  * key | kinds | target | range | area | roll | effect | visual
  */
 export const FEAT_CARDS = parseAbilityRows(`
-actor|social|Tu pats / klausytojai|||check:deception:Apgaulė apsimetant (su pranašumu); vs:insight:Įžvalga prieš tavo Apgaulę|=|Pakeiti balsą, laikyseną, net eiseną — ir prieš tave stovi visai kitas žmogus.
+actor|social|Tu pats / klausytojai|||check:deception:Apgaulė apsimetant (su pranašumu); vs:insight:Įžvalgumas prieš tavo Apgaulę|=|Pakeiti balsą, laikyseną, net eiseną — ir prieš tave stovi visai kitas žmogus.
 alert|def|Tu pats|||check:init:Iniciatyva (jau su +5)|=|Miegi viena akimi; nė vienas šešėlis neprasmunka pro tave.
 athlete|move|Tu pats|||check:athletics|=|Užšoki ant sienos ir persiverti per ją, net neatsikvėpęs.
 charger|dmg,cc|1 padaras|Pasiekiamumas||atk:weapon/melee; dmg:weapon; bonus:5:Žalai po įsibėgėjimo; contest:athletics/athletics,acrobatics|=|Įsibėgėji kaip jautis ir trenkiesi į priešą visu svoriu.

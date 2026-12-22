@@ -22,12 +22,12 @@ function spellChanges(before: Derived, after: Derived): string[] {
     if (n > was) out.push(tr(`Burtų lizdai (${ord(i + 1)}): ${was} → ${n}`, `Spell slots (${ord(i + 1)}): ${was} → ${n}`));
   });
   if (b.pact && (!a?.pact || b.pact.count !== a.pact.count || b.pact.level !== a.pact.level)) {
-    out.push(tr(`Pakto lizdai: ${b.pact.count} × ${b.pact.level} lygio`, `Pact slots: ${b.pact.count} × level ${b.pact.level}`));
+    out.push(tr(`Sandėrio lizdai: ${b.pact.count} × ${b.pact.level} lygio`, `Pact slots: ${b.pact.count} × level ${b.pact.level}`));
   }
   if (b.maxSpellLevel > (a?.maxSpellLevel ?? 0)) out.push(tr(`Dabar galite rinktis ${b.maxSpellLevel} lygio burtus`, `You can now pick level ${b.maxSpellLevel} spells`));
-  if (b.cantrips > (a?.cantrips ?? 0)) out.push(tr(`Triukai: ${a?.cantrips ?? 0} → ${b.cantrips}`, `Cantrips: ${a?.cantrips ?? 0} → ${b.cantrips}`));
+  if (b.cantrips > (a?.cantrips ?? 0)) out.push(tr(`Burteliai: ${a?.cantrips ?? 0} → ${b.cantrips}`, `Cantrips: ${a?.cantrips ?? 0} → ${b.cantrips}`));
   if (b.known !== undefined && b.known > (a?.known ?? 0)) out.push(tr(`Žinomi burtai: ${a?.known ?? 0} → ${b.known}`, `Spells known: ${a?.known ?? 0} → ${b.known}`));
-  if (b.prepared !== undefined && b.prepared !== (a?.prepared ?? 0)) out.push(tr(`Ruošiamų burtų skaičius: ${a?.prepared ?? 0} → ${b.prepared}`, `Spells you can prepare: ${a?.prepared ?? 0} → ${b.prepared}`));
+  if (b.prepared !== undefined && b.prepared !== (a?.prepared ?? 0)) out.push(tr(`Paruošiamų burtų skaičius: ${a?.prepared ?? 0} → ${b.prepared}`, `Spells you can prepare: ${a?.prepared ?? 0} → ${b.prepared}`));
   if (b.spellbookSize !== undefined && b.spellbookSize > (a?.spellbookSize ?? 0)) out.push(tr(`Į burtų knygą įrašote ${b.spellbookSize - (a?.spellbookSize ?? 0)} naujus burtus`, `Add ${b.spellbookSize - (a?.spellbookSize ?? 0)} new spells to your spellbook`));
   const had = new Set(before.agg.spellGrants.flatMap((g) => g.spells));
   const gained = after.agg.spellGrants.filter((g) => g.mode === 'alwaysPrepared').flatMap((g) => g.spells).filter((id) => !had.has(id));

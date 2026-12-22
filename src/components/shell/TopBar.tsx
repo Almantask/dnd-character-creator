@@ -9,7 +9,7 @@ import { tl, t } from '../../i18n';
 const TOGGLES: [keyof Omit<RulesOptions, 'sources'>, { lt: string; en: string }, { lt: string; en: string }][] = [
   ['customizingOrigin', { lt: 'Kilmės pritaikymas', en: 'Customizing Your Origin' }, { lt: 'TCoE: rasės suteikiamus savybių padidinimus galima perskirstyti.', en: 'TCoE: racial ability score increases can be reassigned.' }],
   ['optionalClassFeatures', { lt: 'Pasirenkamos klasių savybės', en: 'Optional Class Features' }, { lt: 'Papildomos klasių savybės iš TCoE.', en: 'Extra class features from TCoE.' }],
-  ['earlyFirearms', { lt: 'Ankstyvieji šaunamieji ginklai', en: 'Early Firearms' }, { lt: 'Pistoletas ir muškieta iš DMG — 1398 m. parakas jau žinomas.', en: 'Pistol and musket from the DMG — gunpowder is already known in 1398.' }],
+  ['earlyFirearms', { lt: 'Ankstyvieji parako ginklai', en: 'Early Firearms' }, { lt: 'Rankinė bombardelė ir arkebuza (DMG) — 1398 m. parakas jau žinomas.', en: 'Pistol and musket from the DMG — gunpowder is already known in 1398.' }],
   ['fantasyLanguages', { lt: 'Fantastinės kalbos', en: 'Fantasy Languages' }, { lt: 'Į kalbų sąrašą įtraukiamos elfų, nykštukų ir kitos kalbos.', en: 'Adds Elvish, Dwarvish and other fantasy languages to the list.' }],
 ];
 

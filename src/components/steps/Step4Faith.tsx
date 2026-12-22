@@ -1,51 +1,33 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { CLASS_BY_ID } from '../../data/classes';
-import { DEITIES, DEITY_BY_SLUG, DEITY_COUNTS, ROLE_LABELS } from '../../data/deities';
-import type { Deity } from '../../data/types';
+import { DEITIES, DEITY_BY_SLUG } from '../../data/deities';
 import { activeSubclass } from '../../engine/effectsReducer';
 import { useStore } from '../../store/characterStore';
-import { CardPicker } from '../carousel/CardPicker';
-import { Ornament, ORNAMENTS, Panel, StepHeading } from '../ui';
-import { getLang, tl, t } from '../../i18n';
+import { GameCard, Icon, Ornament, ORNAMENTS, Panel, StepHeading } from '../ui';
+import { StepGuide } from './shared';
+import { tl, t } from '../../i18n';
 
 const MOTIF_ORNAMENT: Record<string, keyof typeof ORNAMENTS> = {
   thunder: 'perkunas', sun: 'saulute', fire: 'ugnis', creature: 'zaltys', water: 'zaltys', moon: 'saulute', fate: 'juosta', earth: 'saulute', person: 'perkunas',
 };
 
-type Tab = 'major' | 'all' | 'other';
-
 export function Step4Faith() {
   const draft = useStore((s) => s.draft);
   const update = useStore((s) => s.update);
-  const [tab, setTab] = useState<Tab>('major');
-  const [role, setRole] = useState<'all' | Deity['role']>('all');
   const cls = CLASS_BY_ID[draft.classId];
   const sub = activeSubclass(draft, cls);
   const plannedSub = cls?.subclasses.find((s) => s.id === draft.subclassByClass[cls.id]);
   const synergy = new Set(sub?.deitySynergy ?? plannedSub?.deitySynergy ?? []);
 
-  const tabItems = useMemo(() => {
-    if (tab === 'major') return DEITIES.filter((d) => d.major && (d.role === 'God' || d.role === 'Creature' || d.role === 'Person'));
-    if (tab === 'other') return DEITIES.filter((d) => d.role === 'Christian' || d.role === 'None');
-    return DEITIES.filter((d) => d.role !== 'Christian' && d.role !== 'None');
-  }, [tab]);
-
-  const tabRoleCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: tabItems.length };
-    for (const d of tabItems) counts[d.role] = (counts[d.role] ?? 0) + 1;
-    return counts;
-  }, [tabItems]);
-
   const items = useMemo(() => {
-    const list = role === 'all' ? tabItems : tabItems.filter((d) => d.role === role);
-    return [...list].sort((a, b) => Number(synergy.has(b.slug)) - Number(synergy.has(a.slug)));
+    const list = DEITIES.filter((d) => d.major || d.slug === draft.deitySlug);
+    const rank = (d: (typeof DEITIES)[number]) =>
+      d.role === 'Christian' ? 2 : d.role === 'None' ? 3 : synergy.has(d.slug) ? 0 : 1;
+    return [...list].sort((a, b) => rank(a) - rank(b));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tabItems, role, [...synergy].join()]);
-  const fields = useCallback((d: Deity) => [d.name, d.altNames, d.epithet.lt, d.epithet.en, ...d.keywords], []);
-  const selected = DEITY_BY_SLUG[draft.deitySlug];
-  const majorCount = DEITIES.filter((d) => d.major && ['God', 'Creature', 'Person'].includes(d.role)).length;
-  const total = (DEITY_COUNTS.God ?? 0) + (DEITY_COUNTS.Creature ?? 0) + (DEITY_COUNTS.Person ?? 0);
+  }, [draft.deitySlug, [...synergy].join()]);
 
+  const selected = DEITY_BY_SLUG[draft.deitySlug];
   // Subclasses (Cleric domains, Warlock patrons, Paladin oaths) matching the chosen deity.
   const matchingSubs = selected && cls ? cls.subclasses.filter((s) => s.deitySynergy?.includes(selected.slug)) : [];
 
@@ -53,80 +35,99 @@ export function Step4Faith() {
     <div className="space-y-5">
       <StepHeading title={t('4. Tikėjimas', '4. Faith')} subtitle={t('Baltų panteonas iš baltic-gods.lt — ar kitas tikėjimas', 'The Baltic pantheon from baltic-gods.lt — or another faith')} />
 
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('Panteono rodinys', 'Pantheon view')}>
-        {([['major', `${t('Svarbiausi', 'Major')} (${majorCount})`], ['all', `${t('Visas archyvas', 'Full archive')} (${total})`], ['other', t('Krikščionybė ir kt.', 'Christianity & other')]] as [Tab, string][]).map(([id, label]) => (
-          <button key={id} role="tab" aria-selected={tab === id} type="button" className={`btn ${tab === id ? 'btn-primary' : 'btn-hud'}`}
-            onClick={() => { setTab(id); if (id === 'other') setRole('all'); }}>{label}</button>
-        ))}
-      </div>
-      {tab !== 'other' && (
-        <div className="flex flex-wrap gap-2 items-center" role="group" aria-label={t('Filtruoti pagal vaidmenį', 'Filter by role')}>
-          <span className="ui text-sm text-linen/85">{t('Vaidmuo', 'Role')}:</span>
-          {(['all', 'God', 'Creature', 'Person'] as const).map((r) => {
-            const count = tabRoleCounts[r] ?? 0;
-            return (
-              <button key={r} type="button" className="chip" aria-pressed={role === r} disabled={r !== 'all' && count === 0}
-                onClick={() => setRole(r)} title={r === 'all' ? '' : tl(ROLE_LABELS[r].hint)}>
-                {r === 'all' ? `${t('Visi', 'All')} (${count})` : `${tl(ROLE_LABELS[r])} (${count})`}
-              </button>
-            );
-          })}
-        </div>
-      )}
-      {role !== 'all' && <p className="text-linen/85 italic text-sm">{tl(ROLE_LABELS[role].hint)}</p>}
-
-      <CardPicker
-        label={t('Dievai ir būtybės', 'Gods and beings')}
-        items={items}
-        getId={(d) => d.slug}
-        getTitle={(d) => d.name}
-        getTier={(d) => (synergy.has(d.slug) ? 'gold' : d.major ? 'bronze' : 'silver')}
-        selectedId={draft.deitySlug}
-        searchFields={fields}
-        searchPlaceholder={t('Ieškoti dievo ar srities (pvz. Perkūnas, žemė, ugnis)…', 'Search a god or domain (e.g. Perkūnas, earth, fire)…')}
-        onSelect={(id) => update({ deitySlug: id })}
-        renderCard={(d, isSelected, titleTrigger) => (
-          <div className="p-4 flex flex-col h-full">
-            <div className="flex items-start gap-3">
-              <div className="w-12 h-12 rounded-full grid place-items-center border-2 border-ink-line shrink-0" style={{ background: d.accent, color: '#1c150e' }} aria-hidden="true">
-                <Ornament name={MOTIF_ORNAMENT[d.motif] ?? 'saulute'} size={24} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h3 className="display text-lg leading-tight break-words">{titleTrigger}</h3>
-                <div className="flex flex-wrap gap-1 mt-1.5">
-                  {isSelected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
-                  <span className={`pill ${d.role === 'God' ? 'pill-moss' : d.role === 'Creature' ? 'pill-lantern' : 'pill-indigo'}`}>{tl(ROLE_LABELS[d.role])}</span>
-                  {synergy.has(d.slug) && <span className="pill pill-amber">{t('Dera su subklase', 'Fits your subclass')}</span>}
-                </div>
-              </div>
-            </div>
-            <p className="text-sm italic text-bark mt-2.5">{tl(d.epithet)}</p>
-            <p className="text-sm mt-1 line-clamp-3">{tl(d.summary)}</p>
-          </div>
+      <StepGuide
+        character={t(
+          '1398 m. Žemaitija — paskutinė pagoniška Europos žemė, tad santykis su baltų dievais, krikščionybe ar abejonėmis formuoja tavo priesaikas, prietarus ir požiūrį į artėjančią kryžiuočių grėsmę.',
+          'In 1398, Samogitia is Europe’s last pagan land, so your stance toward Baltic gods, Christianity, or doubt shapes your oaths, superstitions, and view of the encroaching Order.',
+        )}
+        gameplay={t(
+          'Pirmiausia — vaidybos ir istorijos įrankis. Dvasininkams, šventiesiems riteriams, žyniams ir raganiams padeda susieti magijos šaltinį su derančia subklase; kitoms klasėms tai neprivaloma detalė, kurią gali plėtoti tiek, kiek nori.',
+          'Primarily a roleplay and backstory anchor. For clerics, paladins, druids, and warlocks it connects your magic to a fitting subclass; for other classes it is simply narrative color you can lean into as much or as little as you like.',
+        )}
+        note={t(
+          'Jei tikėjimas nėra tavo veikėjo istorijos centras, sąrašo pabaigoje gali pasirinkti „Netikintis / Abejojantis“.',
+          'If religion is not central to your character’s backstory, you can pick “Unbeliever / Doubter” at the end of the list.',
         )}
       />
 
-      {selected && (
-        <Panel title={selected.name}>
-          <p className="italic text-bark">{tl(selected.epithet)}</p>
-          <p className="mt-2">{tl(selected.summary)}</p>
-          {selected.altNames && <p className="text-sm mt-2"><span className="label">{t('Kiti vardai', 'Other names')}:</span> {selected.altNames}</p>}
-          {/* Keywords exist only in English in the source data, so they are shown in English mode only. */}
-          {getLang() === 'en' && selected.keywords.length > 0 && <p className="text-sm mt-1"><span className="label">{t('Sritys ir simboliai', 'Domains and symbols')}:</span> {selected.keywords.join(', ')}</p>}
-          {selected.url && <a className="inline-block mt-3 text-indigo underline" href={selected.url} target="_blank" rel="noreferrer">{t('Plačiau baltic-gods.lt', 'More on baltic-gods.lt')} →</a>}
-          {matchingSubs.length > 0 && (
-            <div className="mt-3 inset-scroll p-3">
-              <div className="label mb-1">{t('Šiai dievybei tinka', 'Suits this deity')} ({tl(cls!.name)}):</div>
-              <div className="flex flex-wrap gap-2">
-                {matchingSubs.map((s) => (
-                  <button key={s.id} type="button" className="chip" aria-pressed={draft.subclassByClass[cls!.id] === s.id}
-                    onClick={() => update((c) => ({ subclassByClass: { ...c.subclassByClass, [cls!.id]: s.id } }))}>
-                    {tl(s.name)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
+      <section aria-label={t('Dievybės', 'Deities')}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+          {items.map((d) => {
+            const isSelected = d.slug === draft.deitySlug;
+            const fitsSub = synergy.has(d.slug);
+            return (
+              <GameCard
+                key={d.slug}
+                tier={fitsSub ? 'gold' : 'bronze'}
+                selected={isSelected}
+                className="h-full"
+              >
+                <div className="p-5 flex flex-col h-full">
+                  <div className="flex items-start gap-3.5">
+                    <div
+                      className="w-12 h-12 rounded-full grid place-items-center border-2 border-ink-line shrink-0"
+                      style={{ background: d.accent, color: '#1c150e' }}
+                      aria-hidden="true"
+                    >
+                      {isSelected
+                        ? <Icon name="check" size={22} strokeWidth={2.5} />
+                        : <Ornament name={MOTIF_ORNAMENT[d.motif] ?? 'saulute'} size={24} />}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="display text-xl leading-tight break-words">
+                        <button
+                          type="button"
+                          className="card-select-btn"
+                          aria-pressed={isSelected}
+                          onClick={() => update({ deitySlug: d.slug })}
+                        >
+                          {d.name}
+                        </button>
+                      </h3>
+                      <p className="text-sm italic text-bark mt-1 leading-snug">{tl(d.epithet)}</p>
+                    </div>
+                  </div>
+
+                  <p className="text-[0.94rem] leading-relaxed mt-3.5">{tl(d.summary)}</p>
+
+                  {(d.altNames || d.url) && (
+                    <div className="mt-auto pt-3.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-xs text-bark border-t border-ink-line/15">
+                      {d.altNames && <span className="min-w-0">{d.altNames}</span>}
+                      {d.url && (
+                        <a
+                          className="card-action-slot ml-auto text-indigo underline hover:text-ink whitespace-nowrap"
+                          href={d.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          baltic-gods.lt →
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </GameCard>
+            );
+          })}
+        </div>
+      </section>
+
+      {selected && matchingSubs.length > 0 && (
+        <Panel title={`${selected.name} — ${t('derančios subklasės', 'matching subclasses')} (${tl(cls!.name)})`}>
+          <div className="flex flex-wrap gap-2">
+            {matchingSubs.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className="chip"
+                aria-pressed={draft.subclassByClass[cls!.id] === s.id}
+                onClick={() => update((c) => ({ subclassByClass: { ...c.subclassByClass, [cls!.id]: s.id } }))}
+              >
+                {tl(s.name)}
+              </button>
+            ))}
+          </div>
         </Panel>
       )}
     </div>

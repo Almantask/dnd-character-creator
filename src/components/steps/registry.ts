@@ -6,6 +6,7 @@ import { backgroundLabel, deityLabel } from '../../engine/character';
 import { findDuplicates } from '../../engine/proficiencies';
 import { validateSpells } from '../../engine/spellcasting';
 import { RACE_BY_ID } from '../../data/races';
+import { parseStoryTraits, TRAIT_LIMIT, traitConfigForHook } from '../../data/storyTraits';
 import { tl, t } from '../../i18n';
 
 /** A proficiency id ("insight", "smithsTools") as its name in the active language. */
@@ -24,6 +25,9 @@ export interface StepDef {
   missing: (c: Character, d: Derived) => string[];
   summary: (c: Character, d: Derived) => string;
 }
+
+/** 0-based story hook indices that are optional backstory hints (3: "Klausimas apie dievus"). */
+export const OPTIONAL_STORY_HOOKS = new Set([2]);
 
 const pendingMissing = (d: Derived, origins: string[]) =>
   d.agg.pending.filter((p) => origins.includes(p.origin) && p.selected.length < p.effect.count).map((p) => `${p.source}: ${t('pasirinkite', 'choose')} (${p.selected.length}/${p.effect.count})`);
@@ -78,7 +82,7 @@ export const STEPS: StepDef[] = [
     summary: (c, d) => {
       if (!d.casting) return t('Papildomi', 'Bonus');
       const n = Object.values(c.spellsByClass[d.casting.classId] ?? {}).flat().length;
-      return `${n} ${t(n % 10 === 1 && n % 100 !== 11 ? 'burtas' : 'burtai', n === 1 ? 'spell' : 'spells')}`;
+      return `${n} ${t(n % 10 === 1 && n % 100 !== 11 ? 'burtas' : n % 10 >= 2 && n % 10 <= 9 && (n % 100 < 10 || n % 100 >= 20) ? 'burtai' : 'burtų', n === 1 ? 'spell' : 'spells')}`;
     },
   },
   {
@@ -90,8 +94,27 @@ export const STEPS: StepDef[] = [
   },
   {
     id: 'story', get title() { return t('1398 istorija', '1398 Story'); }, get short() { return t('Istorija', 'Story'); }, visible: () => true,
-    missing: (c) => c.story.hooks.map((h, i) => (h.trim() ? '' : t(`${i + 1} klausimas`, `Question ${i + 1}`))).filter(Boolean),
-    summary: (c) => `${c.story.hooks.filter((h) => h.trim()).length}/7`,
+    missing: (c) => c.story.hooks.map((h, i) => {
+      if (OPTIONAL_STORY_HOOKS.has(i)) return '';
+      const cfg = traitConfigForHook(i);
+      if (cfg) {
+        const count = parseStoryTraits(h, cfg.options).length;
+        if (count >= TRAIT_LIMIT) return '';
+        const label = cfg.kind === 'quirk' ? t('6. Dvi keistenybės', '6. Two quirks') : t('7. Dvi stiprybės', '7. Two strengths');
+        return `${label} (${count}/${TRAIT_LIMIT})`;
+      }
+      return h.trim() ? '' : t(`${i + 1} klausimas`, `Question ${i + 1}`);
+    }).filter(Boolean),
+    summary: (c) => {
+      const reqTotal = c.story.hooks.length - OPTIONAL_STORY_HOOKS.size;
+      const doneReq = c.story.hooks.filter((h, i) => {
+        if (OPTIONAL_STORY_HOOKS.has(i)) return false;
+        const cfg = traitConfigForHook(i);
+        return cfg ? parseStoryTraits(h, cfg.options).length >= TRAIT_LIMIT : !!h.trim();
+      }).length;
+      const doneOpt = c.story.hooks.filter((h, i) => OPTIONAL_STORY_HOOKS.has(i) && !!h.trim()).length;
+      return doneOpt > 0 ? `${doneReq}/${reqTotal} (+${doneOpt})` : `${doneReq}/${reqTotal}`;
+    },
   },
   { id: 'name', get title() { return t('Vardas ir eksportas', 'Name & Export'); }, get short() { return t('Vardas', 'Name'); }, visible: () => true, missing: (c) => (c.name.trim() ? [] : [t('Įrašykite vardą', 'Enter a name')]), summary: (c) => c.name },
 ];

@@ -18,7 +18,15 @@
   .spellbook-wrap[data-spread='double'] { padding-right: 2.85rem; }
 
   /* ---------- Top tabs (cantrips / known / spellbook / prepared) ---------- */
-  .spellbook-tabs { display: flex; flex-wrap: wrap; gap: .35rem; padding-inline: .75rem; }
+  .spellbook-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .35rem .5rem; padding-inline: .75rem; }
+  .spellbook-tabs { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .spellbook-help { display: inline-flex; align-items: center; padding-bottom: .42rem; }
+  .spellbook-help .info-btn {
+    width: 1.65rem; height: 1.65rem; font-size: .74rem;
+    border-color: var(--color-gold);
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  }
+  .spellbook-help .info-btn::after { inset: -9px; }
   .spellbook-tab {
     display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem;
     font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .04em;
@@ -39,6 +47,7 @@
 
   @media (pointer: coarse), (max-width: 640px) {
     .spellbook-tab { min-height: 2.75rem; padding: .45rem .75rem; font-size: .76rem; }
+    .spellbook-help { padding-bottom: .55rem; }
   }
 
   /* ---------- Leather cover ---------- */

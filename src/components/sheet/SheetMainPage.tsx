@@ -165,7 +165,7 @@ function AttackTableRow({ attack, item, unarmedBonus }: { attack?: Attack; item?
         <button
           type="button"
           className="sheet-atk-cell sheet-roll-inline text-center num"
-          title={t('Ridenti atakos metimą', 'Roll attack')}
+          title={t('Mesti atakai', 'Roll attack')}
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
@@ -178,7 +178,7 @@ function AttackTableRow({ attack, item, unarmedBonus }: { attack?: Attack; item?
           <button
             type="button"
             className="sheet-atk-cell sheet-roll-inline text-left"
-            title={t('Ridenti žalą', 'Roll damage')}
+            title={t('Mesti žalos kauliukus', 'Roll damage')}
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
@@ -722,7 +722,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                 <button
                   type="button"
                   className="sheet-caption sheet-roll-inline w-full"
-                  title={t('Ridenti mirties gelbėjimosi metimą (d20)', 'Roll a death saving throw (d20)')}
+                  title={t('Mesti mirties gelbėjimosi metimą (d20)', 'Roll a death saving throw (d20)')}
                   onClick={() => dice?.rollD20(t('Mirties gelbėjimosi metimas', 'Death saving throw'), 0, t('Mirties metimas', 'Death save'), t('10+ sėkmė', '10+ success'))}
                 >
                   {t('Mirties metimai', 'Death saves')}
@@ -765,7 +765,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
                     <button
                       type="button"
                       className="sheet-roll-inline"
-                      title={t('Ridenti burtų ataką', 'Roll a spell attack')}
+                      title={t('Mesti burtų atakai', 'Roll a spell attack')}
                       onClick={() => dice?.rollD20(d.casting!.label, d.casting!.attack, t('Burtų ataka', 'Spell attack'))}
                     >
                       {t('Ataka', 'Attack')} <b>{fmt(d.casting.attack)}</b>

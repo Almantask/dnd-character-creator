@@ -41,23 +41,23 @@ export const barbarian: Class = {
     f(20, 'Pirmapradis čempionas', 'Primal Champion', 'JĖG ir IŠT +4 (iki 24).', [{ type: 'statBonus', ability: 'str', value: 4 }, { type: 'statBonus', ability: 'con', value: 4 }]),
   ],
   subclasses: [
-    { id: 'berserker', name: { lt: 'Pasiutėlio kelias', en: 'Path of the Berserker' }, source: 'PHB', summary: 'Siautulys: papildoma ataka papildomu veiksmu įniršio metu.', features: [f(3, 'Siautulys', 'Frenzy'), f(6, 'Akla neapykanta', 'Mindless Rage'), f(10, 'Bauginanti laikysena', 'Intimidating Presence'), f(14, 'Atpildas', 'Retaliation')], lore: 'Vilkatių kraujo kariai, kuriuos apima žvėries siautulys.' },
+    { id: 'berserker', name: { lt: 'Berserko kelias', en: 'Path of the Berserker' }, source: 'PHB', summary: 'Siautulys: papildoma ataka papildomu veiksmu įniršio metu.', features: [f(3, 'Siautulys', 'Frenzy'), f(6, 'Aklas įniršis', 'Mindless Rage'), f(10, 'Bauginanti laikysena', 'Intimidating Presence'), f(14, 'Atpildas', 'Retaliation')], lore: 'Vilkatių kraujo kariai, kuriuos apima žvėries siautulys.' },
     {
       id: 'totemWarrior', name: { lt: 'Totemo kario kelias', en: 'Path of the Totem Warrior' }, source: 'PHB', summary: 'Gyvūno dvasios vedamas karys: lokys, erelis ar vilkas.', lore: 'Girių karys, vedamas lokio, erelio ar vilko dvasios.',
       features: [
-        f(3, 'Dvasios ieškotojas', 'Spirit Seeker', 'Ritualais: Beast Sense, Speak with Animals.'),
+        f(3, 'Dvasios ieškotojas', 'Spirit Seeker', 'Ritualais: Žvėries pojūtis ir Kalba su žvėrimis.'),
         f(3, 'Totemo dvasia', 'Totem Spirit', undefined, [choice('totemSpirit', { lt: 'Totemo dvasia', en: 'Totem Spirit' }, 1, [
           opt('bear', 'Lokys', 'Bear', 'Įniršio metu atsparumas visai žalai, išskyrus psichinę.'),
-          opt('eagle', 'Erelis', 'Eagle', 'Papildomu veiksmu Dash; priešai turi nepalankumą progos atakoms.'),
+          opt('eagle', 'Erelis', 'Eagle', 'Papildomu veiksmu spurtas; priešai turi nepalankumą progos atakoms.'),
           opt('wolf', 'Vilkas', 'Wolf', 'Sąjungininkai turi pranašumą atakuoti šalia tavęs esančius priešus.'),
         ])]),
-        f(6, 'Žvėries aspektas', 'Aspect of the Beast'), f(10, 'Dvasių vaikštūnas', 'Spirit Walker'), f(14, 'Totemo sąsaja', 'Totemic Attunement'),
+        f(6, 'Žvėries aspektas', 'Aspect of the Beast'), f(10, 'Dvasių keliautojas', 'Spirit Walker'), f(14, 'Totemo sąsaja', 'Totemic Attunement'),
       ],
     },
   ],
   startingEquipment: {
     choices: [
-      [{ label: 'Bardišius', items: [{ id: 'greataxe' }] }, { label: 'Bet kuris kariškasis artimos kovos ginklas', items: [{ id: 'any:martialMelee' }] }],
+      [{ label: 'Bardišius', items: [{ id: 'greataxe' }] }, { label: 'Bet kuris karo artimos kovos ginklas', items: [{ id: 'any:martialMelee' }] }],
       [{ label: 'Du kirveliai', items: [{ id: 'handaxe', qty: 2 }] }, { label: 'Bet kuris paprastasis ginklas', items: [{ id: 'any:simple' }] }],
     ],
     fixed: [{ id: 'explorersPack' }, { id: 'javelin', qty: 4 }],
@@ -84,8 +84,8 @@ export const fighter: Class = {
     f(1, 'Antrasis kvėpavimas', 'Second Wind', 'Papildomu veiksmu atgauna 1d10 + lygis gyvybių.', [
       { type: 'resourcePool', id: 'secondWind', label: { lt: 'Antrasis kvėpavimas', en: 'Second Wind' }, max: '1', resetsOn: 'short' },
     ]),
-    f(2, 'Veiksmo antplūdis', 'Action Surge', 'Dar vienas veiksmas per ėjimą (nuo 17 lyg. — du kartus).', [
-      { type: 'resourcePool', id: 'actionSurge', label: { lt: 'Veiksmo antplūdis', en: 'Action Surge' }, max: 'table:0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2', resetsOn: 'short' },
+    f(2, 'Jėgų antplūdis', 'Action Surge', 'Dar vienas veiksmas per ėjimą (nuo 17 lyg. — du kartus).', [
+      { type: 'resourcePool', id: 'actionSurge', label: { lt: 'Jėgų antplūdis', en: 'Action Surge' }, max: 'table:0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2', resetsOn: 'short' },
     ]),
     asi(4), extraAttack(5), asi(6), asi(8),
     f(9, 'Nepalaužiamas', 'Indomitable', 'Permeta nepavykusį gelbėjimąsi.'),
@@ -93,7 +93,7 @@ export const fighter: Class = {
     asi(19), f(20, 'Papildoma ataka (3)', 'Extra Attack (3)', 'Keturios atakos.'),
   ],
   subclasses: [
-    { id: 'champion', name: { lt: 'Čempionas', en: 'Champion' }, source: 'PHB', summary: 'Kritiniai smūgiai ant 19–20, fizinis tobulumas.', lore: 'Bajoras raitelis, išgarsėjęs turnyruose ir mūšiuose.', features: [f(3, 'Patobulintas kritinis smūgis', 'Improved Critical'), f(7, 'Puikus atletas', 'Remarkable Athlete'), f(10, 'Papildomas kovos stilius', 'Additional Fighting Style'), f(15, 'Tobulas kritinis smūgis', 'Superior Critical'), f(18, 'Išlikėjas', 'Survivor')] },
+    { id: 'champion', name: { lt: 'Čempionas', en: 'Champion' }, source: 'PHB', summary: 'Kritiniai smūgiai išmetus 19–20, fizinis tobulumas.', lore: 'Bajoras raitelis, išgarsėjęs turnyruose ir mūšiuose.', features: [f(3, 'Patobulintas kritinis smūgis', 'Improved Critical'), f(7, 'Puikus atletas', 'Remarkable Athlete'), f(10, 'Papildomas kovos stilius', 'Additional Fighting Style'), f(15, 'Tobulas kritinis smūgis', 'Superior Critical'), f(18, 'Išlikėjas', 'Survivor')] },
     {
       id: 'battleMaster', name: { lt: 'Mūšio meistras', en: 'Battle Master' }, source: 'PHB', summary: 'Manevrai ir manevrų kauliukai.', lore: 'Ordino perbėgėlis, išmokęs riterių taktikos.',
       features: [
@@ -131,8 +131,8 @@ export const fighter: Class = {
   startingEquipment: {
     choices: [
       [{ label: 'Grandininiai šarvai', items: [{ id: 'chainMail' }] }, { label: 'Odiniai šarvai, ilgasis lankas ir 20 strėlių', items: [{ id: 'leather' }, { id: 'longbow' }, { id: 'arrows' }] }],
-      [{ label: 'Kariškasis ginklas ir skydas', items: [{ id: 'any:martial' }, { id: 'shield' }] }, { label: 'Du kariškieji ginklai', items: [{ id: 'any:martial' }, { id: 'any:martial' }] }],
-      [{ label: 'Lengvasis arbaletas ir 20 strėlyčių', items: [{ id: 'crossbowLight' }, { id: 'bolts' }] }, { label: 'Du kirveliai', items: [{ id: 'handaxe', qty: 2 }] }],
+      [{ label: 'Karo ginklas ir skydas', items: [{ id: 'any:martial' }, { id: 'shield' }] }, { label: 'Du karo ginklai', items: [{ id: 'any:martial' }, { id: 'any:martial' }] }],
+      [{ label: 'Lengvasis arbaletas ir 20 arbaleto strėlių', items: [{ id: 'crossbowLight' }, { id: 'bolts' }] }, { label: 'Du kirveliai', items: [{ id: 'handaxe', qty: 2 }] }],
       [{ label: 'Urvų tyrinėtojo rinkinys', items: [{ id: 'dungeoneersPack' }] }, { label: 'Keliautojo rinkinys', items: [{ id: 'explorersPack' }] }],
     ],
     fixed: [],
@@ -170,11 +170,11 @@ export const monk: Class = {
     f(6, 'Ki sustiprinti smūgiai', 'Ki-Empowered Strikes'), f(7, 'Išsisukinėjimas', 'Evasion'), f(7, 'Proto ramybė', 'Stillness of Mind'), asi(8),
     monkMove(10, 20), f(10, 'Kūno tyrumas', 'Purity of Body'), asi(12), f(13, 'Saulės ir mėnulio kalba', 'Tongue of the Sun and Moon'),
     monkMove(14, 25), f(14, 'Deimantinė siela', 'Diamond Soul'), f(15, 'Amžinasis kūnas', 'Timeless Body'), asi(16),
-    monkMove(18, 30), f(18, 'Tuščias kūnas', 'Empty Body'), asi(19), f(20, 'Tobula savitvarda', 'Perfect Self'),
+    monkMove(18, 30), f(18, 'Bekūnis pavidalas', 'Empty Body'), asi(19), f(20, 'Tobula savitvarda', 'Perfect Self'),
   ],
   subclasses: [
-    { id: 'openHand', name: { lt: 'Atviros rankos kelias', en: 'Way of the Open Hand' }, source: 'PHB', summary: 'Parvertimai, nustūmimai ir gydymas.', lore: 'Bizantijos piligrimų atneštas kovos be ginklo menas.', features: [f(3, 'Atviros rankos technika', 'Open Hand Technique'), f(6, 'Kūno atkūrimas', 'Wholeness of Body'), f(11, 'Ramybė', 'Tranquility'), f(17, 'Virpantis delnas', 'Quivering Palm')] },
-    { id: 'shadow', name: { lt: 'Šešėlio kelias', en: 'Way of Shadow' }, source: 'PHB', summary: 'Šešėlių magija ir teleportacija tamsoje.', lore: '„Kūlgrindų bėgikas“, nematomas naktį.', features: [f(3, 'Šešėlio menai', 'Shadow Arts'), f(6, 'Šešėlio žingsnis', 'Shadow Step'), f(11, 'Šešėlio apsiaustas', 'Cloak of Shadows'), f(17, 'Oportunistas', 'Opportunist')] },
+    { id: 'openHand', name: { lt: 'Atviro delno kelias', en: 'Way of the Open Hand' }, source: 'PHB', summary: 'Parvertimai, nustūmimai ir gydymas.', lore: 'Bizantijos piligrimų atneštas kovos be ginklo menas.', features: [f(3, 'Atviro delno technika', 'Open Hand Technique'), f(6, 'Kūno atkūrimas', 'Wholeness of Body'), f(11, 'Ramybė', 'Tranquility'), f(17, 'Virpantis delnas', 'Quivering Palm')] },
+    { id: 'shadow', name: { lt: 'Šešėlio kelias', en: 'Way of Shadow' }, source: 'PHB', summary: 'Šešėlių magija ir teleportacija tamsoje.', lore: '„Kūlgrindų bėgikas“, nematomas naktį.', features: [f(3, 'Šešėlio menai', 'Shadow Arts'), f(6, 'Šešėlio žingsnis', 'Shadow Step'), f(11, 'Šešėlio apsiaustas', 'Cloak of Shadows'), f(17, 'Akimirkos meistras', 'Opportunist')] },
     { id: 'fourElements', name: { lt: 'Keturių stichijų kelias', en: 'Way of the Four Elements' }, source: 'PHB', summary: 'Ki paverčiamas stichijų magija.', lore: 'Ugnies, vandens, vėjo ir žemės kelias — senųjų žynių mokinys.', features: [f(3, 'Stichijų mokinys', 'Disciple of the Elements')] },
   ],
   startingEquipment: {
@@ -205,20 +205,20 @@ export const rogue: Class = {
     f(1, 'Meistriškumas', 'Expertise', 'Dviguba įgudimo premija dviem įgūdžiams (arba vagies įrankiams).', [{ type: 'expertiseChoice', id: 'rogueExpertise1', count: 2, includeThievesTools: true }]),
     f(1, 'Klastingas smūgis', 'Sneak Attack', 'Papildoma žala ⌈lygis/2⌉d6.'),
     f(1, 'Kontrabandininkų šnekta', "Thieves' Cant", 'Slapta kalba.', [{ type: 'proficiencyGrant', kind: 'language', ids: ['thievesCant'] }]),
-    f(2, 'Gudrus veiksmas', 'Cunning Action', 'Papildomu veiksmu Dash, Disengage ar Hide.'),
+    f(2, 'Gudrus veiksmas', 'Cunning Action', 'Papildomu veiksmu — spurtas, atsitraukimas arba slėpimasis.'),
     asi(4), f(5, 'Nepaprastas išsisukimas', 'Uncanny Dodge'),
     f(6, 'Meistriškumas', 'Expertise', 'Dar du įgūdžiai.', [{ type: 'expertiseChoice', id: 'rogueExpertise6', count: 2, includeThievesTools: true }]),
     f(7, 'Išsisukinėjimas', 'Evasion'), asi(8), asi(10), f(11, 'Patikimas talentas', 'Reliable Talent'), asi(12),
-    f(14, 'Aklasis pojūtis', 'Blindsense'), f(15, 'Slidus protas', 'Slippery Mind', 'IŠM gelbėjimasis.', [{ type: 'proficiencyGrant', kind: 'save', ids: ['wis'] }]),
+    f(14, 'Aklasis pojūtis', 'Blindsense'), f(15, 'Nepavaldi sąmonė', 'Slippery Mind', 'IŠM gelbėjimasis.', [{ type: 'proficiencyGrant', kind: 'save', ids: ['wis'] }]),
     asi(16), f(18, 'Nepagaunamas', 'Elusive'), asi(19), f(20, 'Sėkmės smūgis', 'Stroke of Luck'),
   ],
   subclasses: [
     { id: 'thief', name: { lt: 'Vagis', en: 'Thief' }, source: 'PHB', summary: 'Greitos rankos, laipiojimas, stebuklingų daiktų naudojimas.', lore: 'Arklių vagis ar kontrabandininkas pelkių takais.', features: [f(3, 'Greitos rankos', 'Fast Hands'), f(3, 'Laipiotojas', 'Second-Story Work'), f(9, 'Tobulas sėlinimas', 'Supreme Sneak'), f(13, 'Stebuklingų daiktų naudojimas', 'Use Magic Device'), f(17, 'Vagies refleksai', "Thief's Reflexes")] },
     { id: 'assassin', name: { lt: 'Žudikas', en: 'Assassin' }, source: 'PHB', summary: 'Pasalos, nuodai ir svetimos tapatybės.', lore: 'Ordino ar bajorų tarybos samdomas peilis.', features: [f(3, 'Papildomi įgudimai', 'Bonus Proficiencies', 'Persirengimo ir nuodytojo rinkiniai.', [{ type: 'proficiencyGrant', kind: 'tool', ids: ['disguiseKit', 'poisonersKit'] }]), f(3, 'Žudymas', 'Assassinate'), f(9, 'Įsiskverbimas', 'Infiltration Expertise'), f(13, 'Apsimetėlis', 'Impostor'), f(17, 'Mirtinas smūgis', 'Death Strike')] },
     {
-      id: 'arcaneTrickster', name: { lt: 'Mistinis apgavikas', en: 'Arcane Trickster' }, source: 'PHB', summary: 'Iliuzijos ir kerėjimai (INT) bei Mage Hand gudrybės.', lore: 'Klajojantis „žynys“, mokantis tikrų kerų.',
+      id: 'arcaneTrickster', name: { lt: 'Mistinis apgavikas', en: 'Arcane Trickster' }, source: 'PHB', summary: 'Iliuzijos ir kerėjimai (INT) bei Mago rankos gudrybės.', lore: 'Klajojantis „žynys“, mokantis tikrų kerų.',
       spellcasting: { ability: 'int', model: 'known', progression: 'third', list: 'wizard', schools: ['ill', 'enc'], cantrips: steps([3, 3], [10, 4]), spellsKnown: [0, 0, 3, 4, 4, 4, 5, 6, 6, 7, 8, 8, 9, 10, 10, 11, 11, 11, 12, 13] },
-      features: [f(3, 'Burtai', 'Spellcasting', 'Mage Hand + dar du triukai.', [{ type: 'spellGrant', spells: ['mageHand'], mode: 'known', ability: 'int' }]), f(3, 'Mage Hand gudrybės', 'Mage Hand Legerdemain'), f(9, 'Magiška pasala', 'Magical Ambush'), f(13, 'Universalus apgavikas', 'Versatile Trickster'), f(17, 'Burtų vagis', 'Spell Thief')],
+      features: [f(3, 'Burtai', 'Spellcasting', 'Mago ranka ir dar du burteliai.', [{ type: 'spellGrant', spells: ['mageHand'], mode: 'known', ability: 'int' }]), f(3, 'Mago rankos gudrybės', 'Mage Hand Legerdemain'), f(9, 'Magiška pasala', 'Magical Ambush'), f(13, 'Universalus apgavikas', 'Versatile Trickster'), f(17, 'Burtų vagis', 'Spell Thief')],
     },
   ],
   startingEquipment: {
@@ -234,7 +234,7 @@ export const rogue: Class = {
 
 export const ranger: Class = {
   id: 'ranger',
-  name: { lt: 'Pėdsekys', en: 'Ranger' },
+  name: { lt: 'Šaulys', en: 'Ranger' },
   source: 'PHB',
   hitDie: 10,
   primary: ['dex', 'wis'],
@@ -244,11 +244,11 @@ export const ranger: Class = {
   tools: [],
   skillChoices: { count: 3, from: ['animalHandling', 'athletics', 'insight', 'investigation', 'nature', 'perception', 'stealth', 'survival'] },
   subclassLevel: 3,
-  subclassLabel: { lt: 'Pėdsekio archetipas', en: 'Ranger Archetype' },
+  subclassLabel: { lt: 'Šaulio archetipas', en: 'Ranger Archetype' },
   multiclassPrereq: { all: ['dex', 'wis'] },
   spellcasting: { ability: 'wis', model: 'known', progression: 'half', list: 'ranger', spellsKnown: [0, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11] },
   features: [
-    f(1, 'Prisiekęs priešas', 'Favored Enemy', 'Pranašumas sekant pasirinktus priešus; papildoma kalba. (Arba TCoE Favored Foe.)', [
+    f(1, 'Prisiekęs priešas', 'Favored Enemy', 'Pranašumas sekant pasirinktus priešus; papildoma kalba. (Arba TCoE Pažymėtas priešas.)', [
       { type: 'languageSlots', count: 1 },
       choice('favoredEnemy', { lt: 'Prisiekęs priešas', en: 'Favored Enemy' }, 1, [
         opt('humanoidsOrder', 'Ordino riteriai ir kirtėjai', 'Humanoids (two races)', 'Du humanoidų tipai, pvz., žmonės ir…'),
@@ -260,7 +260,7 @@ export const ranger: Class = {
         opt('favoredFoe', 'Pažymėtas priešas (TCoE)', 'Favored Foe (TCoE)', 'Pažymėtas taikinys gauna papildomą žalą d4.'),
       ]),
     ]),
-    f(1, 'Gamtos tyrinėtojas', 'Natural Explorer', 'Gimtasis kraštovaizdis (arba TCoE Deft Explorer).', [
+    f(1, 'Gamtos tyrinėtojas', 'Natural Explorer', 'Gimtasis kraštovaizdis (arba TCoE Miklus tyrinėtojas).', [
       choice('favoredTerrain', { lt: 'Gimtasis kraštovaizdis', en: 'Favored Terrain' }, 1, [
         opt('forest', 'Giria', 'Forest', 'Žemaičių girios.'), opt('swamp', 'Pelkės', 'Swamp', 'Kūlgrindos ir pelkės.'),
         opt('coast', 'Pajūris', 'Coast', 'Baltijos pakrantė ir Kuršių marios.'), opt('grassland', 'Lygumos', 'Grassland', 'Laukai ir pievos.'),
@@ -274,8 +274,8 @@ export const ranger: Class = {
     asi(16), f(18, 'Laukiniai pojūčiai', 'Feral Senses'), asi(19), f(20, 'Priešų naikintojas', 'Foe Slayer'),
   ],
   subclasses: [
-    { id: 'hunter', name: { lt: 'Medžiotojas', en: 'Hunter' }, source: 'PHB', summary: 'Specializacija prieš milžinus, ordas ir kolosus.', lore: 'Drevių bitininkas ir vilkų medžiotojas.', features: [f(3, 'Medžiotojo grobis', "Hunter's Prey"), f(7, 'Gynybos taktika', 'Defensive Tactics'), f(11, 'Daugybinė ataka', 'Multiattack'), f(15, 'Aukščiausias išsisukinėjimas', "Superior Hunter's Defense")] },
-    { id: 'beastMaster', name: { lt: 'Žvėrių valdovas', en: 'Beast Master' }, source: 'PHB', summary: 'Kovoja kartu su žvėrimi palydovu.', lore: 'Pėdsekys su vilku, lūšimi ar sakalu.', features: [f(3, 'Pėdsekio palydovas', "Ranger's Companion"), f(7, 'Išskirtinis dresavimas', 'Exceptional Training'), f(11, 'Žvėriškas įniršis', 'Bestial Fury'), f(15, 'Bendri burtai', 'Share Spells')] },
+    { id: 'hunter', name: { lt: 'Medžiotojas', en: 'Hunter' }, source: 'PHB', summary: 'Specializacija prieš milžinus, ordas ir kolosus.', lore: 'Drevių bitininkas ir vilkų medžiotojas.', features: [f(3, 'Medžiotojo grobis', "Hunter's Prey"), f(7, 'Gynybos taktika', 'Defensive Tactics'), f(11, 'Daugybinė ataka', 'Multiattack'), f(15, 'Aukščiausioji medžiotojo gynyba', "Superior Hunter's Defense")] },
+    { id: 'beastMaster', name: { lt: 'Žvėrių valdovas', en: 'Beast Master' }, source: 'PHB', summary: 'Kovoja kartu su žvėrimi palydovu.', lore: 'Šaulys su vilku, lūšimi ar sakalu.', features: [f(3, 'Šaulio palydovas', "Ranger's Companion"), f(7, 'Išskirtinis dresavimas', 'Exceptional Training'), f(11, 'Žvėriškas įniršis', 'Bestial Fury'), f(15, 'Bendri burtai', 'Share Spells')] },
   ],
   startingEquipment: {
     choices: [
@@ -291,7 +291,7 @@ export const ranger: Class = {
 const oath = (id: string, lt: string, en: string, summary: string, lore: string, spells: string[][], deities: string[]) => ({
   id, name: { lt, en }, source: 'PHB' as const, summary, lore, deitySynergy: deities,
   bonusSpells: spells.map((s, i) => ({ level: [3, 5, 9, 13, 17][i], spells: s })),
-  features: [f(3, 'Priesaikos burtai', 'Oath Spells'), f(3, 'Dieviškasis kanalas', 'Channel Divinity', 'Kartą per trumpą ar ilgą poilsį.', [{ type: 'resourcePool', id: 'channelDivinity', label: { lt: 'Dieviškasis kanalas', en: 'Channel Divinity' }, max: '1', resetsOn: 'short' }]), f(7, 'Aura', 'Aura'), f(15, 'Priesaikos savybė', 'Oath Feature'), f(20, 'Galutinis pavidalas', 'Capstone')],
+  features: [f(3, 'Priesaikos burtai', 'Oath Spells'), f(3, 'Dieviškoji galia', 'Channel Divinity', 'Kartą per trumpą ar ilgą poilsį.', [{ type: 'resourcePool', id: 'channelDivinity', label: { lt: 'Dieviškoji galia', en: 'Channel Divinity' }, max: '1', resetsOn: 'short' }]), f(7, 'Aura', 'Aura'), f(15, 'Priesaikos savybė', 'Oath Feature'), f(20, 'Galutinis pavidalas', 'Capstone')],
 });
 
 export const paladin: Class = {
@@ -311,7 +311,7 @@ export const paladin: Class = {
   spellcasting: { ability: 'cha', model: 'prepared', progression: 'half', list: 'paladin' },
   features: [
     f(1, 'Dieviškasis pojūtis', 'Divine Sense', '1 + CHA kartų per ilgą poilsį.', [{ type: 'resourcePool', id: 'divineSense', label: { lt: 'Dieviškasis pojūtis', en: 'Divine Sense' }, max: '1+mod:cha', resetsOn: 'long' }]),
-    f(1, 'Rankų uždėjimas', 'Lay on Hands', 'Gydymo telkinys = 5 × lygis.', [{ type: 'resourcePool', id: 'layOnHands', label: { lt: 'Rankų uždėjimas', en: 'Lay on Hands' }, max: 'level*5', resetsOn: 'long' }]),
+    f(1, 'Rankų uždėjimas', 'Lay on Hands', 'Gydymo atsarga = 5 × lygis.', [{ type: 'resourcePool', id: 'layOnHands', label: { lt: 'Rankų uždėjimas', en: 'Lay on Hands' }, max: 'level*5', resetsOn: 'long' }]),
     f(2, 'Kovos stilius', 'Fighting Style', undefined, [choice('paladinStyle', { lt: 'Kovos stilius', en: 'Fighting Style' }, 1, [FS.defense, FS.dueling, FS.greatWeapon, FS.protection, FS.blindFighting, FS.interception, FS.blessedWarrior])]),
     f(2, 'Burtai', 'Spellcasting'), f(2, 'Dieviškasis smūgis', 'Divine Smite'), f(3, 'Dieviška sveikata', 'Divine Health'),
     asi(4), extraAttack(5), f(6, 'Apsaugos aura', 'Aura of Protection', '+CHA gelbėjimuisi sąjungininkams.'), asi(8),
@@ -328,7 +328,7 @@ export const paladin: Class = {
   ],
   startingEquipment: {
     choices: [
-      [{ label: 'Kariškasis ginklas ir skydas', items: [{ id: 'any:martial' }, { id: 'shield' }] }, { label: 'Du kariškieji ginklai', items: [{ id: 'any:martial' }, { id: 'any:martial' }] }],
+      [{ label: 'Karo ginklas ir skydas', items: [{ id: 'any:martial' }, { id: 'shield' }] }, { label: 'Du karo ginklai', items: [{ id: 'any:martial' }, { id: 'any:martial' }] }],
       [{ label: 'Penkios sulicos', items: [{ id: 'javelin', qty: 5 }] }, { label: 'Paprastasis artimos kovos ginklas', items: [{ id: 'any:simpleMelee' }] }],
       [{ label: 'Vaidilos rinkinys', items: [{ id: 'priestsPack' }] }, { label: 'Keliautojo rinkinys', items: [{ id: 'explorersPack' }] }],
     ],

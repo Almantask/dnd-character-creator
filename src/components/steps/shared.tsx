@@ -1,13 +1,14 @@
 import { useMemo } from 'react';
 import glossary from '../../data/glossary-lt.json';
 import { SPELLS } from '../../data/spells';
+import type { ChoiceGuide } from '../../data/choiceGuides';
 import type { Ability, EffectOrigin, ProficiencyKind } from '../../data/types';
 import { ABILITIES } from '../../data/types';
 import { derive } from '../../engine/calculator';
 import type { PendingChoice } from '../../engine/effectsReducer';
 import { heldElsewhere } from '../../engine/proficiencies';
 import { useStore } from '../../store/characterStore';
-import { ChipSelect, InfoPopover, abilityName, skillLabel, toolLabel, useLabel } from '../ui';
+import { ChipSelect, Icon, InfoPopover, abilityName, skillLabel, toolLabel, useLabel } from '../ui';
 import { t, tl } from '../../i18n';
 import { ARTISAN_TOOLS, GAMING_TOOLS, INSTRUMENT_TOOLS } from '../../data/backgrounds';
 import { MARTIAL_WEAPONS, SIMPLE_WEAPONS, ITEM_BY_ID } from '../../data/equipment';
@@ -138,7 +139,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
           const list = SPELLS.filter((s) => s.level === e.level && (!p.spellClass || s.classes.includes(p.spellClass)) && (!e.schools || e.schools.includes(s.school)));
           return (
             <div key={p.key}>
-              {head(e.level === 0 ? t('Triukas', 'Cantrip') : t(`${e.level} lygio burtas`, `Level ${e.level} spell`))}
+              {head(e.level === 0 ? t('Burtelis', 'Cantrip') : t(`${e.level} lygio burtas`, `Level ${e.level} spell`))}
               {!p.spellClass && e.fromClass?.startsWith('$') ? (
                 <p className="text-sm italic text-bark">{t('Pirmiausia pasirinkite klasę aukščiau.', 'Choose a class above first.')}</p>
               ) : (
@@ -165,13 +166,134 @@ export function LoreBox({ archetype, note, hook }: { archetype: string; note?: s
       <div className="flex items-center gap-1"><span className="pill pill-indigo">Žemaitija 1398</span></div>
       <div className="mt-1 font-semibold text-indigo">{archetype}</div>
       {note && <div className="italic text-bark">{note}</div>}
-      {hook && <div className="mt-1"><span className="label">{t('Kabliukas istorijai', 'Story hook')}:</span> <span className="italic">{hook}</span></div>}
+      {hook && <div className="mt-1"><span className="label">{t('Istorijos užuomazga', 'Story hook')}:</span> <span className="italic">{hook}</span></div>}
+    </div>
+  );
+}
+
+/**
+ * Structured explanation block ("Kas tai" / "Kam tinka" / "Lore") used on race, class,
+ * and background cards, popovers, and selected summary panels.
+ */
+export function ChoiceGuideBlock({
+  guide,
+  archetype,
+  hook,
+  unmappedNote,
+  hideLore = false,
+  variant = 'card',
+}: {
+  guide?: ChoiceGuide;
+  archetype?: string;
+  hook?: string;
+  unmappedNote?: boolean;
+  hideLore?: boolean;
+  variant?: 'card' | 'panel' | 'popover';
+}) {
+  const L = useLabel();
+  const loreSection = !hideLore && (archetype || guide?.lore || hook) && (
+    <div className="guide-lore">
+      <div className="flex items-center gap-1.5 flex-wrap">
+        <span className="pill pill-indigo">Žemaitija 1398</span>
+        <span className="guide-tag text-indigo">{t('Lore', 'Lore')}</span>
+      </div>
+      {archetype && <div className="mt-1 font-semibold text-indigo text-sm leading-snug">{archetype}</div>}
+      {guide?.lore && <p className="mt-1 text-sm text-ink/90 leading-snug">{L(guide.lore)}</p>}
+      {hook && (
+        <p className="mt-1.5 text-xs leading-snug">
+          <span className="label">{t('Istorijos užuomazga', 'Story hook')}:</span>{' '}
+          <span className="italic text-bark">{hook}</span>
+        </p>
+      )}
+      {unmappedNote && (
+        <p className="mt-1 text-xs italic text-bark">
+          {t('Rasei be fiksuoto atitikmens vietą pasaulyje galima laisvai priderinti kartu su vedėju.', 'A race without a fixed campaign entry can be freely woven into the world with your DM.')}
+        </p>
+      )}
+    </div>
+  );
+
+  if (!guide?.what && !guide?.goodFor && !loreSection) return null;
+
+  if (variant === 'panel') {
+    const cols = [guide?.what, guide?.goodFor, loreSection].filter(Boolean).length;
+    const gridCols = cols >= 3 ? 'md:grid-cols-3' : cols === 2 ? 'md:grid-cols-2' : '';
+    return (
+      <div className={`grid grid-cols-1 ${gridCols} gap-2.5 mb-4`}>
+        {guide?.what && (
+          <div className="guide-box guide-box-what">
+            <div className="guide-tag text-bark">{t('Kas tai', 'What it is')}</div>
+            <p className="text-sm text-ink leading-snug mt-0.5">{L(guide.what)}</p>
+          </div>
+        )}
+        {guide?.goodFor && (
+          <div className="guide-box guide-box-fit">
+            <div className="guide-tag text-moss">{t('Kam tinka', 'Good for')}</div>
+            <p className="text-sm text-ink leading-snug mt-0.5">{L(guide.goodFor)}</p>
+          </div>
+        )}
+        {loreSection}
+      </div>
+    );
+  }
+
+  return (
+    <div className={variant === 'popover' ? 'space-y-2 mb-3' : 'flex flex-col flex-1 gap-2 mt-2.5'}>
+      {guide?.what && (
+        <div className="guide-box guide-box-what">
+          <div className="guide-tag text-bark">{t('Kas tai', 'What it is')}</div>
+          <p className="text-sm text-ink leading-snug mt-0.5">{L(guide.what)}</p>
+        </div>
+      )}
+      {guide?.goodFor && (
+        <div className="guide-box guide-box-fit">
+          <div className="guide-tag text-moss">{t('Kam tinka', 'Good for')}</div>
+          <p className="text-sm text-ink leading-snug mt-0.5">{L(guide.goodFor)}</p>
+        </div>
+      )}
+      {loreSection && <div className={variant === 'card' ? 'mt-auto' : undefined}>{loreSection}</div>}
     </div>
   );
 }
 
 export function NoMapping() {
   return <p className="mt-2 text-xs italic text-bark">{t('„Rasei ar klasei be atitikmens vietą sugalvosime kartu.“', '“We will find a place in the setting for this together.”')}</p>;
+}
+
+/** Compact stage guide explaining what this step means for the character and for D&D 5e gameplay. */
+export function StepGuide({ character, gameplay, note }: { character: string; gameplay: string; note?: string }) {
+  return (
+    <details className="hud-panel step-guide" open>
+      <summary className="step-guide-head">
+        <span className="inline-flex items-center gap-2 min-w-0">
+          <Icon name="book" size={15} className="text-gold-bright shrink-0" />
+          <span className="hud-title">{t('Ką lemia šis žingsnis', 'Why this step matters')}</span>
+        </span>
+        <span className="step-guide-toggle ui text-xs text-scroll/85 inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+          <Icon name="down" size={14} className="step-guide-chevron" />
+        </span>
+      </summary>
+      <div className="step-guide-body">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="step-guide-col">
+            <div className="step-guide-label">
+              <Icon name="hero" size={14} className="text-gold-bright shrink-0" />
+              <span>{t('Veikėjui', 'For your character')}</span>
+            </div>
+            <p className="text-sm text-linen/90 leading-relaxed">{character}</p>
+          </div>
+          <div className="step-guide-col">
+            <div className="step-guide-label">
+              <Icon name="pb" size={14} className="text-gold-bright shrink-0" />
+              <span>{t('Žaidimui', 'For gameplay')}</span>
+            </div>
+            <p className="text-sm text-linen/90 leading-relaxed">{gameplay}</p>
+          </div>
+        </div>
+        {note && <p className="step-guide-note text-xs text-scroll italic">{note}</p>}
+      </div>
+    </details>
+  );
 }
 
 export { InfoPopover };

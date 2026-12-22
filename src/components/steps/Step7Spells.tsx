@@ -6,7 +6,7 @@ import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { Counter, Icon, InfoPopover, Panel, StepHeading, abilityShort, useLabel } from '../ui';
 import { Spellbook, type SpellbookTab } from '../spells/Spellbook';
-import { useDerived } from './shared';
+import { StepGuide, useDerived } from './shared';
 import { spellCard } from '../../data/abilities';
 import { AbilityLine, AbilityPopover } from '../abilities/AbilityCard';
 import { tl, t } from '../../i18n';
@@ -26,8 +26,8 @@ export function Step7Spells() {
   const tabs: SpellbookTab[] = [];
   if (info) {
     const v = validateSpells(draft, info);
-    if (info.cantrips > 0) tabs.push({ id: 'cantrips', label: t('Triukai', 'Cantrips'), have: v.cantrips.have, need: v.cantrips.need });
-    if (info.known !== undefined && info.maxSpellLevel > 0 && v.known) tabs.push({ id: 'known', label: t('Žinomi', 'Known'), have: v.known.have, need: v.known.need });
+    if (info.cantrips > 0) tabs.push({ id: 'cantrips', label: t('Burteliai', 'Cantrips'), have: v.cantrips.have, need: v.cantrips.need });
+    if (info.known !== undefined && info.maxSpellLevel > 0 && v.known) tabs.push({ id: 'known', label: t('Burtai', 'Spells'), have: v.known.have, need: v.known.need });
     if (info.spellbookSize !== undefined && v.spellbook) tabs.push({ id: 'spellbook', label: t('Burtų knyga', 'Spellbook'), have: v.spellbook.have, need: v.spellbook.need });
     if (info.prepared !== undefined && info.maxSpellLevel > 0 && v.prepared) {
       const preparedSet = new Set(sel.prepared);
@@ -78,6 +78,16 @@ export function Step7Spells() {
     return (
       <div className="space-y-5">
         <StepHeading title={t('7. Burtai', '7. Spells')} subtitle={t('Rasės ir talentų burtai', 'Spells from race and feats')} />
+        <StepGuide
+          character={t(
+            'Nors tavo klasė nemoka įprastos magijos, rasė arba talentas suteikia kelis išskirtinius įgimtus burtus — jie puikiai pabrėžia veikėjo neįprastą prigimtį.',
+            'Even though your class is not a regular spellcaster, your race or feat grants a few innate spells that highlight your character’s unusual nature.',
+          )}
+          gameplay={t(
+            'Papildomi burtai jau pridėti prie tavo lapo ir turi aiškius panaudojimo limitus (dažniausiai kartą per ilgą poilsį arba neribotai, jei tai burtelis).',
+            'These bonus spells are already added to your sheet with clear usage limits (usually once per long rest, or at will for cantrips).',
+          )}
+        />
         <BonusDrawer bonus={bonus} />
       </div>
     );
@@ -109,9 +119,20 @@ export function Step7Spells() {
         </div>
       </StepHeading>
 
+      <StepGuide
+        character={t(
+          'Atskleidžia, kaip tavo veikėjas valdo magiją — per išmoktą burtų knygą, kasdienes maldas dievams, įgimtą galią ar sandėrį — ir kokia jo stichija: gydymas, apsauga, iliuzija ar naikinimas.',
+          'Expresses how your hero channels magic — through a studied spellbook, daily prayer, innate talent, or a pact — and what defines their craft: healing, warding, trickery, or raw force.',
+        )}
+        gameplay={t(
+          'Formuoja tavo kovinį ir tyrinėjimo arsenalą. Burtelius gali burti neribotai, aukštesnio lygio burtai naudoja burtų lizdus, o ritualus [R] galima atlikti be lizdo (tik ilgiau). Atkreipk dėmesį į susikaupimo [S] burtus — vienu metu išlaikysi tik vieną.',
+          'Builds your tactical and utility toolkit. Cantrips are cast at will, leveled spells spend spell slots, and rituals [R] can be cast without a slot (taking extra time). Watch Concentration [C] spells — you can hold only one at a time.',
+        )}
+      />
+
       <div className="flex flex-wrap gap-2">
-        <Counter have={v.cantrips.have} need={v.cantrips.need} label={t('Triukai', 'Cantrips')} />
-        {v.known && <Counter have={v.known.have} need={v.known.need} label={t('Žinomi', 'Known')} />}
+        <Counter have={v.cantrips.have} need={v.cantrips.need} label={t('Burteliai', 'Cantrips')} />
+        {v.known && <Counter have={v.known.have} need={v.known.need} label={t('Burtai', 'Spells')} />}
         {v.spellbook && <Counter have={v.spellbook.have} need={v.spellbook.need} label={t('Knygoje', 'In book')} />}
         {v.prepared && <Counter have={v.prepared.have} need={v.prepared.need} label={t('Paruošti', 'Prepared')} />}
         {v.offSchool && <span className={`pill ${v.offSchool.have <= v.offSchool.allowed ? 'pill-moss' : 'pill-crimson'}`}>{t('Ne iš', 'Not from')} {info.sc.schools!.map((s) => tl(SCHOOLS[s as SpellSchool])).join('/')}: {v.offSchool.have}/{v.offSchool.allowed}</span>}
@@ -170,7 +191,7 @@ export function Step7Spells() {
         onTab={(t) => setTab(t as Tab)}
         heading={
           isPreparedTab
-            ? <>{t('Paruošti', 'Prepared')} · L{preparedLevel} <span className="num">{current.length}/{cap}</span></>
+            ? <>{t('Paruošti', 'Prepared')} · {t(`${preparedLevel} lyg.`, `L${preparedLevel}`)} <span className="num">{current.length}/{cap}</span></>
             : <>{tabs.find((t) => t.id === activeTab)?.label}{typeof effectiveLevel === 'number' ? ` · L${effectiveLevel}` : ''} <span className="num">{current.length}/{cap}</span></>
         }
         emptyText={

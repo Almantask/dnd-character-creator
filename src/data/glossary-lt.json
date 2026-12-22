@@ -9,7 +9,7 @@
   },
   "skills": {
     "acrobatics": { "lt": "Akrobatika", "en": "Acrobatics", "ability": "dex" },
-    "animalHandling": { "lt": "Gyvūnų valdymas", "en": "Animal Handling", "ability": "wis" },
+    "animalHandling": { "lt": "Gyvūnų suvaldymas", "en": "Animal Handling", "ability": "wis" },
     "arcana": { "lt": "Mistika", "en": "Arcana", "ability": "int" },
     "athletics": { "lt": "Atletika", "en": "Athletics", "ability": "str" },
     "deception": { "lt": "Apgaulė", "en": "Deception", "ability": "cha" },
@@ -20,10 +20,10 @@
     "medicine": { "lt": "Gydymas", "en": "Medicine", "ability": "wis" },
     "nature": { "lt": "Gamta", "en": "Nature", "ability": "int" },
     "perception": { "lt": "Pastabumas", "en": "Perception", "ability": "wis" },
-    "performance": { "lt": "Atlikimas", "en": "Performance", "ability": "cha" },
+    "performance": { "lt": "Pasirodymas", "en": "Performance", "ability": "cha" },
     "persuasion": { "lt": "Įtikinėjimas", "en": "Persuasion", "ability": "cha" },
     "religion": { "lt": "Religija", "en": "Religion", "ability": "int" },
-    "sleightOfHand": { "lt": "Miklios rankos", "en": "Sleight of Hand", "ability": "dex" },
+    "sleightOfHand": { "lt": "Rankų miklumas", "en": "Sleight of Hand", "ability": "dex" },
     "stealth": { "lt": "Sėlinimas", "en": "Stealth", "ability": "dex" },
     "survival": { "lt": "Išgyvenimas", "en": "Survival", "ability": "wis" }
   },
@@ -32,7 +32,7 @@
     "advantage": { "lt": "Pranašumas", "en": "Advantage" },
     "disadvantage": { "lt": "Nepalankumas", "en": "Disadvantage" },
     "spellSlot": { "lt": "Burtų lizdas", "en": "Spell Slot" },
-    "cantrip": { "lt": "Triukas", "en": "Cantrip" },
+    "cantrip": { "lt": "Burtelis", "en": "Cantrip" },
     "spellsKnown": { "lt": "Žinomi burtai", "en": "Spells Known" },
     "preparedSpells": { "lt": "Paruošti burtai", "en": "Prepared Spells" },
     "spellbook": { "lt": "Burtų knyga", "en": "Spellbook" },
@@ -60,28 +60,28 @@
     "alignment": { "lt": "Pasaulėžiūra", "en": "Alignment" },
     "exhaustion": { "lt": "Išsekimas", "en": "Exhaustion" },
     "darkvision": { "lt": "Tamsoregė", "en": "Darkvision" },
-    "attunement": { "lt": "Suderinimas", "en": "Attunement" }
+    "attunement": { "lt": "Prisiderinimas", "en": "Attunement" }
   },
   "schools": {
     "abj": { "lt": "Apsauga", "en": "Abjuration" },
-    "con": { "lt": "Iššaukimas", "en": "Conjuration" },
+    "con": { "lt": "Iškvietimas", "en": "Conjuration" },
     "div": { "lt": "Būrimas", "en": "Divination" },
     "enc": { "lt": "Kerėjimas", "en": "Enchantment" },
     "evo": { "lt": "Stichijos", "en": "Evocation" },
     "ill": { "lt": "Iliuzija", "en": "Illusion" },
     "nec": { "lt": "Nekromantija", "en": "Necromancy" },
-    "trs": { "lt": "Pavertimas", "en": "Transmutation" }
+    "trs": { "lt": "Virsmai", "en": "Transmutation" }
   },
   "alignments": {
-    "LG": { "lt": "Teisėtas gėris", "en": "Lawful Good" },
+    "LG": { "lt": "Tvarkos gėris", "en": "Lawful Good" },
     "NG": { "lt": "Neutralus gėris", "en": "Neutral Good" },
-    "CG": { "lt": "Chaotiškas gėris", "en": "Chaotic Good" },
-    "LN": { "lt": "Teisėtas neutralumas", "en": "Lawful Neutral" },
-    "N": { "lt": "Tikras neutralumas", "en": "True Neutral" },
-    "CN": { "lt": "Chaotiškas neutralumas", "en": "Chaotic Neutral" },
-    "LE": { "lt": "Teisėtas blogis", "en": "Lawful Evil" },
+    "CG": { "lt": "Chaoso gėris", "en": "Chaotic Good" },
+    "LN": { "lt": "Tvarkos neutralumas", "en": "Lawful Neutral" },
+    "N": { "lt": "Visiškas neutralumas", "en": "True Neutral" },
+    "CN": { "lt": "Chaoso neutralumas", "en": "Chaotic Neutral" },
+    "LE": { "lt": "Tvarkos blogis", "en": "Lawful Evil" },
     "NE": { "lt": "Neutralus blogis", "en": "Neutral Evil" },
-    "CE": { "lt": "Chaotiškas blogis", "en": "Chaotic Evil" }
+    "CE": { "lt": "Chaoso blogis", "en": "Chaotic Evil" }
   },
   "armorCategories": {
     "light": { "lt": "Lengvieji šarvai", "en": "Light Armor" },
@@ -91,13 +91,13 @@
   },
   "weaponCategories": {
     "simple": { "lt": "Paprastieji ginklai", "en": "Simple Weapons" },
-    "martial": { "lt": "Kariškieji ginklai", "en": "Martial Weapons" },
+    "martial": { "lt": "Karo ginklai", "en": "Martial Weapons" },
     "firearms": { "lt": "Parako ginklai", "en": "Firearms" }
   },
   "tools": {
     "thievesTools": { "lt": "Vagies įrankiai", "en": "Thieves' Tools" },
     "smithsTools": { "lt": "Kalvio įrankiai", "en": "Smith's Tools" },
-    "tinkersTools": { "lt": "Mechaniko įrankiai", "en": "Tinker's Tools" },
+    "tinkersTools": { "lt": "Meistro įrankiai", "en": "Tinker's Tools" },
     "herbalismKit": { "lt": "Žolininko rinkinys", "en": "Herbalism Kit" },
     "disguiseKit": { "lt": "Persirengimo rinkinys", "en": "Disguise Kit" },
     "forgeryKit": { "lt": "Klastotojo rinkinys", "en": "Forgery Kit" },
@@ -114,7 +114,7 @@
     "carpentersTools": { "lt": "Dailidės įrankiai", "en": "Carpenter's Tools" },
     "cartographersTools": { "lt": "Kartografo įrankiai", "en": "Cartographer's Tools" },
     "cobblersTools": { "lt": "Batsiuvio įrankiai", "en": "Cobbler's Tools" },
-    "cooksUtensils": { "lt": "Virėjo indai", "en": "Cook's Utensils" },
+    "cooksUtensils": { "lt": "Virėjo reikmenys", "en": "Cook's Utensils" },
     "glassblowersTools": { "lt": "Stiklapūčio įrankiai", "en": "Glassblower's Tools" },
     "jewelersTools": { "lt": "Juvelyro (gintaro) įrankiai", "en": "Jeweler's Tools" },
     "leatherworkersTools": { "lt": "Odininko įrankiai", "en": "Leatherworker's Tools" },
