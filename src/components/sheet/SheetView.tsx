@@ -64,7 +64,7 @@ function SheetViewInner({ c, d }: { c: Character; d: Derived }) {
                 <button type="button" className={`${small} btn-dark`} onClick={() => setRest('short')} title={t('Trumpas poilsis (1 val.): gyvybės kauliukai, kai kurie ištekliai', 'Short rest (1 hour): hit dice, some resources')}>
                   ☕ {t('Trumpas', 'Short')}
                 </button>
-                <button type="button" className={`${small} btn-dark`} onClick={() => setRest('long')} title={t('Ilgas poilsis (8 val.): visos gyvybės, burtų lizdai ir ištekliai', 'Long rest (8 hours): all HP, spell slots and resources')}>
+                <button type="button" className={`${small} btn-dark`} onClick={() => setRest('long')} title={t('Ilgas poilsis (8 val.): visos gyvybės, burtų krūviai ir ištekliai', 'Long rest (8 hours): all HP, spell slots and resources')}>
                   🌙 {t('Ilgas', 'Long')}
                 </button>
               </div>

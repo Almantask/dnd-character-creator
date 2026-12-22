@@ -500,7 +500,7 @@ export const CLASS_GUIDES: Record<string, ChoiceGuide> = {
   },
   warlock: {
     what: {
-      lt: 'Su galinga anapusine esybe sandėrį sudaręs kerėtojas: turi patikimą Mistinį spindulį, keičiamus užkalbėjimus ir burtų lizdus, atsinaujinančius po trumpo poilsio.',
+      lt: 'Su galinga anapusine esybe sandėrį sudaręs kerėtojas: turi patikimą Mistinį spindulį, keičiamus užkalbėjimus ir burtų krūvius, atsinaujinančius po trumpo poilsio.',
       en: 'A pact-bound caster granted eldritch power: a reliable Eldritch Blast, customizable Invocations, and spell slots that recharge on a short rest.',
     },
     goodFor: {

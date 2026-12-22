@@ -19,10 +19,10 @@ function spellChanges(before: Derived, after: Derived): string[] {
   const ord = (n: number) => tr(`${n} lygio`, `level ${n}`);
   b.slots.forEach((n, i) => {
     const was = a?.slots[i] ?? 0;
-    if (n > was) out.push(tr(`Burtų lizdai (${ord(i + 1)}): ${was} → ${n}`, `Spell slots (${ord(i + 1)}): ${was} → ${n}`));
+    if (n > was) out.push(tr(`Burtų krūviai (${ord(i + 1)}): ${was} → ${n}`, `Spell slots (${ord(i + 1)}): ${was} → ${n}`));
   });
   if (b.pact && (!a?.pact || b.pact.count !== a.pact.count || b.pact.level !== a.pact.level)) {
-    out.push(tr(`Sandėrio lizdai: ${b.pact.count} × ${b.pact.level} lygio`, `Pact slots: ${b.pact.count} × level ${b.pact.level}`));
+    out.push(tr(`Sandėrio krūviai: ${b.pact.count} × ${b.pact.level} lygio`, `Pact slots: ${b.pact.count} × level ${b.pact.level}`));
   }
   if (b.maxSpellLevel > (a?.maxSpellLevel ?? 0)) out.push(tr(`Dabar galite rinktis ${b.maxSpellLevel} lygio burtus`, `You can now pick level ${b.maxSpellLevel} spells`));
   if (b.cantrips > (a?.cantrips ?? 0)) out.push(tr(`Burteliai: ${a?.cantrips ?? 0} → ${b.cantrips}`, `Cantrips: ${a?.cantrips ?? 0} → ${b.cantrips}`));

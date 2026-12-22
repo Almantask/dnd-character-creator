@@ -41,7 +41,7 @@ describe('resolveAbility', () => {
     const r = resolveAbility(SPELL_CARDS.fireball, wizard(5));
     expect(r.theirs[0]).toMatchObject({ value: 'SK 14', note: 'pavykus — perpus žalos' });
     expect(r.yours[0]).toMatchObject({ value: '8d6 ugnies', note: 'vid. 28' });
-    expect(r.upcast).toBe('+1d6 už kiekvieną aukštesnį lizdo lygį');
+    expect(r.upcast).toBe('+1d6 už kiekvieną aukštesnį krūvio lygį');
   });
 
   it('a granted spell uses the grant ability instead of the class one', () => {

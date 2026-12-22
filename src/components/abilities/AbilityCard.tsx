@@ -106,7 +106,7 @@ export function AbilityFacts({ r, compact = false }: { r: ResolvedAbility; compa
         <Rolls title={t('Tavo metimas', 'Your roll')} lines={r.yours} />
         <Rolls title={t('Taikinys meta', 'Target rolls')} lines={r.theirs} />
       </div>
-      {r.upcast && <div className="af-upcast">{t('Naudojant aukštesnio lygio lizdą', 'At higher levels')}: {r.upcast}</div>}
+      {r.upcast && <div className="af-upcast">{t('Naudojant aukštesnio lygio krūvį', 'At higher levels')}: {r.upcast}</div>}
       {r.visual && <p className="af-visual">{r.visual}</p>}
     </div>
   );

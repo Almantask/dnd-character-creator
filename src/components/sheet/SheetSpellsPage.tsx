@@ -165,18 +165,18 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
       {pact && (
         <div className="sheet-pact-bar" {...tip({ ...CORE_HELP.pactSlots, detail: t(`Liko ${pact.count - spentPact} iš ${pact.count} (${pact.level} lygio)`, `${pact.count - spentPact} of ${pact.count} left (level ${pact.level})`) })}>
           <div className="ui text-xs font-bold uppercase tracking-wider">
-            {t(`Sandėrio lizdai (${pact.level} lygio) · atsinaujina po trumpo poilsio`, `Pact slots (level ${pact.level}) · recharge on a short rest`)}
+            {t(`Sandėrio krūviai (${pact.level} lygio) · atsinaujina po trumpo poilsio`, `Pact slots (level ${pact.level}) · recharge on a short rest`)}
           </div>
           <div className="flex items-center gap-2">
             <span className="ui text-xs sheet-muted num">{t('Išnaudota', 'Used')} {spentPact}/{pact.count}</span>
-            <div className="sheet-pip-group" role="group" aria-label={t('Sandėrio burtų lizdai', 'Pact spell slots')}>
+            <div className="sheet-pip-group" role="group" aria-label={t('Sandėrio burtų krūviai', 'Pact spell slots')}>
               {Array.from({ length: pact.count }, (_, i) => (
                 <button
                   key={i}
                   type="button"
                   className="sheet-pip is-square"
                   aria-pressed={i < spentPact}
-                  aria-label={`${t('Sandėrio lizdas', 'Pact slot')} ${i + 1}`}
+                  aria-label={`${t('Sandėrio krūvis', 'Pact slot')} ${i + 1}`}
                   onClick={() => setSpentPact(toggleCount(spentPact, i))}
                 />
               ))}
@@ -200,7 +200,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                     ? CORE_HELP.cantrips
                     : {
                         ...CORE_HELP.spellSlots,
-                        detail: slotMax > 0 && !pact ? t(`${lvl} lygio lizdai: liko ${slotMax - spent} iš ${slotMax}`, `Level ${lvl} slots: ${slotMax - spent} of ${slotMax} left`) : undefined,
+                        detail: slotMax > 0 && !pact ? t(`${lvl} lygio krūviai: liko ${slotMax - spent} iš ${slotMax}`, `Level ${lvl} slots: ${slotMax - spent} of ${slotMax} left`) : undefined,
                       },
                 )}
               >
@@ -209,15 +209,15 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                   <span>{lvl === 0 ? t('Burteliai', 'Cantrips') : t(`${lvl} lygio burtai`, `Level ${lvl} spells`)}</span>
                   {lvl > 0 && slotMax > 0 && !pact && (
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="text-[0.68rem] sheet-muted num">{t('Lizdai', 'Slots')}: {slotMax - spent}/{slotMax}</span>
-                      <span className="sheet-pip-group sheet-no-print" role="group" aria-label={t(`${lvl} lygio burtų lizdai`, `Level ${lvl} spell slots`)}>
+                      <span className="text-[0.68rem] sheet-muted num">{t('Krūviai', 'Slots')}: {slotMax - spent}/{slotMax}</span>
+                      <span className="sheet-pip-group sheet-no-print" role="group" aria-label={t(`${lvl} lygio burtų krūviai`, `Level ${lvl} spell slots`)}>
                         {Array.from({ length: slotMax }, (_, i) => (
                           <button
                             key={i}
                             type="button"
                             className="sheet-pip is-square"
                             aria-pressed={i < spent}
-                            aria-label={t(`${lvl} lygio lizdas ${i + 1}`, `Level ${lvl} slot ${i + 1}`)}
+                            aria-label={t(`${lvl} lygio krūvis ${i + 1}`, `Level ${lvl} slot ${i + 1}`)}
                             onClick={() => play.set({ spentSlots: { ...spentSlots, [lvl]: toggleCount(spent, i) } })}
                           />
                         ))}
@@ -268,7 +268,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                               ritual={row.spell.ritual}
                               slotsLeft={play.slotsLeft}
                               onCast={(slot) => {
-                                if (play.useSlot(slot)) dice?.note(L(row.spell.name), t(`Panaudotas ${slot} lygio lizdas`, `Used a level ${slot} slot`));
+                                if (play.useSlot(slot)) dice?.note(L(row.spell.name), t(`Panaudotas ${slot} lygio krūvis`, `Used a level ${slot} slot`));
                               }}
                             />
                           )}
@@ -311,14 +311,14 @@ function CastButtons({ level, ritual, slotsLeft, onCast }: {
   return (
     <div className="flex flex-wrap items-center gap-1.5 my-1.5 sheet-no-print">
       <span className="ui text-xs font-semibold">{t('Burti:', 'Cast:')}</span>
-      {levels.length === 0 && <span className="ui text-xs sheet-muted">{t('nėra laisvų lizdų', 'no slots left')}</span>}
+      {levels.length === 0 && <span className="ui text-xs sheet-muted">{t('nėra laisvų krūvių', 'no slots left')}</span>}
       {levels.map((l) => (
         <button key={l} type="button" className="btn btn-dark !min-h-[2.2rem] !py-0.5 !px-2 !text-xs" onClick={() => onCast(l)}>
-          {l === level ? t(`${l} lyg. lizdu`, `Level ${l} slot`) : t(`${l} lyg. (sustiprintas)`, `Level ${l} (upcast)`)}
+          {l === level ? t(`${l} lyg. krūviu`, `Level ${l} slot`) : t(`${l} lyg. (sustiprintas)`, `Level ${l} (upcast)`)}
           <span className="sheet-muted ml-1 num">({slotsLeft(l)})</span>
         </button>
       ))}
-      {ritual && <span className="ui text-xs sheet-muted">{t('arba kaip ritualą (+10 min., be lizdo)', 'or as a ritual (+10 min, no slot)')}</span>}
+      {ritual && <span className="ui text-xs sheet-muted">{t('arba kaip ritualą (+10 min., be krūvio)', 'or as a ritual (+10 min, no slot)')}</span>}
     </div>
   );
 }

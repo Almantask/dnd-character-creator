@@ -56,7 +56,7 @@ export function RestDialog({ kind, c, d, play, onClose }: {
       {kind === 'long' ? (
         <ul className="list-disc pl-5 space-y-1 text-sm">
           <li>{t(`Gyvybės atkuriamos iki maksimumo (${d.hpMax}).`, `HP restored to maximum (${d.hpMax}).`)}</li>
-          {d.casting && <li>{t('Visi burtų lizdai atsinaujina.', 'All spell slots come back.')}</li>}
+          {d.casting && <li>{t('Visi burtų krūviai atsinaujina.', 'All spell slots come back.')}</li>}
           {d.resources.length > 0 && <li>{t('Visi ištekliai atsinaujina', 'All resources come back')}: {d.resources.map((r) => r.label).join(', ')}.</li>}
           <li>{t(`Atgaunate ${regainHd} ${regainHd % 10 === 1 && regainHd % 100 !== 11 ? 'gyvybės kauliuką' : regainHd % 10 >= 2 && regainHd % 10 <= 9 && (regainHd % 100 < 10 || regainHd % 100 >= 20) ? 'gyvybės kauliukus' : 'gyvybės kauliukų'} (pusę visų, bent 1).`, `You regain ${regainHd} hit dice (half your total, at least 1).`)}</li>
           <li>{t('Laikinos gyvybės ir mirties metimai išvalomi.', 'Temporary HP and death saves are cleared.')}</li>
@@ -71,7 +71,7 @@ export function RestDialog({ kind, c, d, play, onClose }: {
               )}
             </li>
             {shortRes.length > 0 && <li>{t('Atsinaujina', 'Recharges')}: {shortRes.join(', ')}.</li>}
-            {hasPact && <li>{t('Sandėrio burtų lizdai atsinaujina.', 'Pact spell slots come back.')}</li>}
+            {hasPact && <li>{t('Sandėrio burtų krūviai atsinaujina.', 'Pact spell slots come back.')}</li>}
             {!shortRes.length && !hasPact && <li>{t('Trumpo poilsio metu atsinaujinančių išteklių nėra panaudota.', 'Nothing that recharges on a short rest has been used.')}</li>}
           </ul>
           {arcane && arcaneLeft > 0 && d.casting && (
@@ -79,7 +79,7 @@ export function RestDialog({ kind, c, d, play, onClose }: {
               <legend className="ui text-xs font-bold uppercase tracking-wider px-1">{t('Mistinis atsigavimas', 'Arcane Recovery')}</legend>
               <p className="mb-2">
                 {t(
-                  `Atgaukite panaudotus lizdus, kurių lygių suma ≤ ${budget} (ne aukštesnius nei 5 lygio). Pasirinkta: ${used}/${budget}.`,
+                  `Atgaukite panaudotus krūvius, kurių lygių suma ≤ ${budget} (ne aukštesnius nei 5 lygio). Pasirinkta: ${used}/${budget}.`,
                   `Recover spent slots with a combined level of up to ${budget} (none above 5th). Chosen: ${used}/${budget}.`,
                 )}
               </p>
@@ -97,7 +97,7 @@ export function RestDialog({ kind, c, d, play, onClose }: {
                     </span>
                   );
                 })}
-                {![1, 2, 3, 4, 5].some((l) => play.spentSlots[l]) && <span className="ui text-xs">{t('Panaudotų lizdų nėra.', 'No spent slots.')}</span>}
+                {![1, 2, 3, 4, 5].some((l) => play.spentSlots[l]) && <span className="ui text-xs">{t('Panaudotų krūvių nėra.', 'No spent slots.')}</span>}
               </div>
             </fieldset>
           )}

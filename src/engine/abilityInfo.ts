@@ -50,7 +50,7 @@ export interface ResolvedAbility {
   visual: string;
   yours: RollLine[];
   theirs: RollLine[];
-  /** "+1d6 už kiekvieną aukštesnį lizdo lygį". */
+  /** "+1d6 už kiekvieną aukštesnį krūvio lygį". */
   upcast?: string;
 }
 
@@ -318,7 +318,7 @@ export function resolveAbility(
       case 'up': {
         const p = evalOr(arg);
         if (!p) break;
-        upcast = t(`+${formatDice(p)} už kiekvieną aukštesnį lizdo lygį`, `+${formatDice(p)} per slot level above`);
+        upcast = t(`+${formatDice(p)} už kiekvieną aukštesnį krūvio lygį`, `+${formatDice(p)} per slot level above`);
         // Cast from a higher slot: fold the extra dice into every damage/heal line of the card.
         for (const lp of extraLevels ? pools : []) {
           const dice = new Map(lp.pool.dice);
@@ -330,7 +330,7 @@ export function resolveAbility(
             ...line,
             value: `${pt.value} ${lp.suffix}`.trim(),
             roll: hasDice(merged) || line.roll ? formatDice(merged) : undefined,
-            note: [pt.note, t(`${ctx.castLevel} lygio lizdu`, `at slot level ${ctx.castLevel}`)].filter(Boolean).join(' · '),
+            note: [pt.note, t(`${ctx.castLevel} lygio krūviu`, `at slot level ${ctx.castLevel}`)].filter(Boolean).join(' · '),
           };
         }
         break;

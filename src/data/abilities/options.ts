@@ -80,18 +80,18 @@ metamagic:twinned|buff|Antras taikinys|Burto||| Kerėjimo taškų tiek, kiek bur
 
 # --- Raganiaus kvietimai ---
 invocations:agonizingBlast|dmg|Mistinio spindulio taikinys|Burto||bonus:cha:Prie kiekvieno Mistinio spindulio žalos|Prie kiekvieno Mistinio spindulio žalos pridedi CHA modifikatorių.|Spindulys smigdamas dar ir sudrasko, palikdamas juodus ugnies pėdsakus.
-invocations:armorOfShadows|def|Tu pats|||val:13+dex:ŠK su Mago šarvais|Mago šarvai sau bet kada, be lizdo.|Šešėliai apsiveja kūną kaip antras apsiaustas.
-invocations:beastSpeech|social|Žvėrys||||Kalba su žvėrimis bet kada, be lizdo.|Varnas ant tvoros atsako tau balsu, kurį girdi tik tu.
+invocations:armorOfShadows|def|Tu pats|||val:13+dex:ŠK su Mago šarvais|Mago šarvai sau bet kada, be krūvio.|Šešėliai apsiveja kūną kaip antras apsiaustas.
+invocations:beastSpeech|social|Žvėrys||||Kalba su žvėrimis bet kada, be krūvio.|Varnas ant tvoros atsako tau balsu, kurį girdi tik tu.
 invocations:beguilingInfluence|social|Tu pats||||Įgudimas Apgaule ir Įtikinėjimu.|Tavo balsas medaus saldumo — ir kiekvienas žodis atrodo tiesa.
 invocations:devilsSight|sense|Tu pats|36 m (120 pėdų)|||Matai įprastoje ir magiškoje tamsoje.|Tavo akys nušvinta pragaro raudoniu, ir tamsa tampa skaidri.
-invocations:eldritchSight|sense|Tu pats||||Aptikti magiją bet kada, be lizdo.|Magija aplink švyti spalvotomis gijomis.
+invocations:eldritchSight|sense|Tu pats||||Aptikti magiją bet kada, be krūvio.|Magija aplink švyti spalvotomis gijomis.
 invocations:eldritchSpear|dmg|Mistinio spindulio taikinys|90 m (300 pėdų)|||Mistinio spindulio nuotolis — 90 m.|Spindulys tįsta per visą lauką lyg mesta ietis.
 invocations:eyesOfRuneKeeper|util|Tu pats||||Skaitai bet kokį raštą.|Svetimi ženklai persirikiuoja tavo akyse į pažįstamus žodžius.
-invocations:fiendishVigor|def|Tu pats|||thp:1:Laikinos gyvybės (Netikra gyvybė, kas kart 1d4 + 4 1 lygio lizdu)|Netikra gyvybė sau bet kada, be lizdo.|Pragaro šiluma užlieja gyslas ir užpildo kūną svetimu gyvybingumu.
-invocations:maskOfManyFaces|social|Tu pats||||Persikūnijimas bet kada, be lizdo.|Veidas susiraibuliuoja kaip vanduo ir tampa svetimu.
-invocations:mistyVisions|util|Tu pats||||Tylus vaizdas bet kada, be lizdo.|Iš rūko iškyla vaizdai, kurių nėra.
+invocations:fiendishVigor|def|Tu pats|||thp:1:Laikinos gyvybės (Netikra gyvybė, kas kart 1d4 + 4 1 lygio krūviu)|Netikra gyvybė sau bet kada, be krūvio.|Pragaro šiluma užlieja gyslas ir užpildo kūną svetimu gyvybingumu.
+invocations:maskOfManyFaces|social|Tu pats||||Persikūnijimas bet kada, be krūvio.|Veidas susiraibuliuoja kaip vanduo ir tampa svetimu.
+invocations:mistyVisions|util|Tu pats||||Tylus vaizdas bet kada, be krūvio.|Iš rūko iškyla vaizdai, kurių nėra.
 invocations:repellingBlast|cc|Mistinio spindulio taikinys|Burto|||Kiekvienas pataikęs spindulys nustumia taikinį iki 3 m nuo tavęs.|Spindulys smogia kaip taranas, nubloškiantis priešą atgal.
-invocations:thiefOfFiveFates|debuff|1 padaras|Burto||save:cha:neg|Pražūtis kartą per ilgą poilsį raganiaus lizdu.|Ištari jo vardą, ir likimo siūlai aplink jį susipainioja.
+invocations:thiefOfFiveFates|debuff|1 padaras|Burto||save:cha:neg|Pražūtis kartą per ilgą poilsį raganiaus krūviu.|Ištari jo vardą, ir likimo siūlai aplink jį susipainioja.
 
 # --- Sandėrio dovana ---
 pactBoon:chain|summon|Ypatinga dvasia palydovė||||Dvasios palydovės iškvietimas ypatingu pavidalu (velniūkštis, pseudoslibinas, kvazitas, fėja); ji gali atakuoti tavo vietoje.|Ant peties tupi mažas padaras su per daug protingomis akimis.

@@ -31,7 +31,7 @@
     "savingThrow": { "lt": "Gelbėjimosi metimas", "en": "Saving Throw" },
     "advantage": { "lt": "Pranašumas", "en": "Advantage" },
     "disadvantage": { "lt": "Nepalankumas", "en": "Disadvantage" },
-    "spellSlot": { "lt": "Burtų lizdas", "en": "Spell Slot" },
+    "spellSlot": { "lt": "Burtų krūvis", "en": "Spell Slot" },
     "cantrip": { "lt": "Burtelis", "en": "Cantrip" },
     "spellsKnown": { "lt": "Žinomi burtai", "en": "Spells Known" },
     "preparedSpells": { "lt": "Paruošti burtai", "en": "Prepared Spells" },

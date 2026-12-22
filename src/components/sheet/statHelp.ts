@@ -299,7 +299,7 @@ export const CORE_HELP = {
   },
   spellClass: {
     get title() { return t('Burtų klasė ir modelis', 'Spellcasting class and model'); },
-    get body() { return t('Klasė, iš kurios gauni burtus, ir kaip jie tvarkomi: Žinomi (fiksuotas sąrašas), Paruošiami (keičiami po ilgo poilsio), Burtų knyga (Burtininkas) arba sandėrio magija (lizdai atsinaujina po trumpo poilsio).', 'The class you get spells from and how they are handled: Known (a fixed list), Prepared (changed after a long rest), Spellbook (Wizard) or pact magic (slots recharge after a short rest).'); },
+    get body() { return t('Klasė, iš kurios gauni burtus, ir kaip jie tvarkomi: Žinomi (fiksuotas sąrašas), Paruošiami (keičiami po ilgo poilsio), Burtų knyga (Burtininkas) arba sandėrio magija (krūviai atsinaujina po trumpo poilsio).', 'The class you get spells from and how they are handled: Known (a fixed list), Prepared (changed after a long rest), Spellbook (Wizard) or pact magic (slots recharge after a short rest).'); },
   },
   spellAbility: {
     get title() { return t('Burtų savybė', 'Spellcasting ability'); },
@@ -315,14 +315,14 @@ export const CORE_HELP = {
   },
   cantrips: {
     get title() { return t('Burteliai (0 lygis)', 'Cantrips (level 0)'); },
-    get body() { return t('Paprasčiausi burtai, kuriuos gali burti kiek nori — jiems nereikia burtų lizdų, o jų galia auga 5, 11 ir 17 veikėjo lygyje.', 'The simplest spells, which you can cast at will — they need no spell slots and grow stronger at character levels 5, 11 and 17.'); },
+    get body() { return t('Paprasčiausi burtai, kuriuos gali burti kiek nori — jiems nereikia burtų krūvių, o jų galia auga 5, 11 ir 17 veikėjo lygyje.', 'The simplest spells, which you can cast at will — they need no spell slots and grow stronger at character levels 5, 11 and 17.'); },
   },
   spellSlots: {
-    get title() { return t('Burtų lizdai', 'Spell Slots'); },
-    get body() { return t('Magiškos energijos atsargos. Kiekvienam 1 ar aukštesnio lygio burtui sunaudojamas to paties ar aukštesnio lygio lizdas. Po ilgo poilsio visi lizdai atsinaujina.', 'Your store of magical energy. Each spell of 1st level or higher uses a slot of the same or higher level. All slots recharge after a long rest.'); },
+    get title() { return t('Burtų krūviai', 'Spell Slots'); },
+    get body() { return t('Magiškos energijos atsargos. Kiekvienam 1 ar aukštesnio lygio burtui sunaudojamas to paties ar aukštesnio lygio krūvis. Po ilgo poilsio visi krūviai atsinaujina.', 'Your store of magical energy. Each spell of 1st level or higher uses a slot of the same or higher level. All slots recharge after a long rest.'); },
   },
   pactSlots: {
-    get title() { return t('Sandėrio burtų lizdai', 'Pact Magic'); },
-    get body() { return t('Raganius visus burtus buria aukščiausio turimo sandėrio lizdų lygiu, o panaudoti lizdai atsinaujina jau po trumpo poilsio (1 val.).', 'A warlock casts every spell at their highest pact slot level, and spent slots recharge after just a short rest (1 hour).'); },
+    get title() { return t('Sandėrio burtų krūviai', 'Pact Magic'); },
+    get body() { return t('Raganius visus burtus buria aukščiausio turimo sandėrio krūvių lygiu, o panaudoti krūviai atsinaujina jau po trumpo poilsio (1 val.).', 'A warlock casts every spell at their highest pact slot level, and spent slots recharge after just a short rest (1 hour).'); },
   },
 } as const;

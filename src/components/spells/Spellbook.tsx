@@ -130,20 +130,20 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
             <p>
               <b>{t('Burteliai (0 lygio burtai)', 'Cantrips (level 0 spells)')}</b> —{' '}
               {t(
-                'paprasčiausi burtai, kuriuos moki visada ir gali burti kiek tik nori kartų. Jiems nereikia burtų lizdų, o žalos burteliai automatiškai stiprėja 5, 11 ir 17 veikėjo lygyje.',
+                'paprasčiausi burtai, kuriuos moki visada ir gali burti kiek tik nori kartų. Jiems nereikia burtų krūvių, o žalos burteliai automatiškai stiprėja 5, 11 ir 17 veikėjo lygyje.',
                 'simple spells you always know and can cast as many times as you like. They do not use spell slots, and damage cantrips automatically grow stronger at character levels 5, 11 and 17.',
               )}
             </p>
             <p>
               <b>{t('Burtai (1–9 lygio)', 'Spells (levels 1–9)')}</b> —{' '}
               {t(
-                'galingesnė magija, kuriai kiekvieną kartą reikia sunaudoti atitinkamo arba aukštesnio lygio burtų lizdą. Išnaudoti lizdai atsinaujina po ilgo poilsio (raganiui — po trumpo).',
+                'galingesnė magija, kuriai kiekvieną kartą reikia sunaudoti atitinkamo arba aukštesnio lygio burtų krūvį. Išnaudoti krūviai atsinaujina po ilgo poilsio (raganiui — po trumpo).',
                 'stronger magic that spends a spell slot of the spell’s level or higher each time you cast it. Spent slots recharge after a long rest (or a short rest for warlocks).',
               )}
             </p>
             <p className="text-bark text-sm">
               {t(
-                'Ritualus [R] galima burti be lizdo, pridedant 10 minučių. Susikaupimo [S] burtai trunka tol, kol nenutrauki dėmesio — vienu metu galima laikyti tik vieną tokį burtą.',
+                'Ritualus [R] galima burti be krūvio, pridedant 10 minučių. Susikaupimo [S] burtai trunka tol, kol nenutrauki dėmesio — vienu metu galima laikyti tik vieną tokį burtą.',
                 'Rituals [R] can be cast without a slot by adding 10 minutes. Concentration [C] spells last as long as you hold focus — you can maintain only one at a time.',
               )}
             </p>

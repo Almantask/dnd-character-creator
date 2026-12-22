@@ -84,7 +84,7 @@ knowledge:Divine Strike / Potent Spellcasting|dmg|Burtelių taikiniai|||val:wis:
 light:Divine Strike / Potent Spellcasting|dmg|Burtelių taikiniai|||val:wis:Prie vaidilos burtelių žalos|Galingi burteliai.|Šventoji ugnis tavo rankose dega kaitriau nei bet kada.
 grave:Divine Strike / Potent Spellcasting|dmg|Burtelių taikiniai|||val:wis:Prie vaidilos burtelių žalos|Galingi burteliai.|Mirties varpo dūžis tavo lūpose skamba dvigubai grėsmingiau.
 Domain Capstone|passive|Tu pats||||17 lygio srities savybė (žr. srities aprašą).|Tu tampi gyvu savo dievo įsikūnijimu.
-Disciple of Life|heal|Gydomi padarai|||heal:3:Papildomai su 1 lygio burtu (+1 už kiekvieną lizdo lygį)|=|Tavo gydomoji šviesa ryškesnė — Žemyna pati laimina žaizdas.
+Disciple of Life|heal|Gydomi padarai|||heal:3:Papildomai su 1 lygio burtu (+1 už kiekvieną krūvio lygį)|=|Tavo gydomoji šviesa ryškesnė — Žemyna pati laimina žaizdas.
 Warding Flare|def|Tave atakuojantis padaras|30 pėd.||val:max(1, wis):Kartų per ilgą poilsį; their:Puolantis atakuoja su nepalankumu|Reakcija prieš ataką (ne prieš matantį nematomus).|Prieš pat smūgį tarp tavęs ir priešo sužimba akinantis blyksnis.
 Acolyte of Nature|passive|Tu pats||||=|Žyniai išmokė tave girios kalbos ir mažų stebuklų.
 Wrath of the Storm|dmg|Tave pataikęs padaras|5 pėd.||dc:8+pb+wis; save:dex:half; dmg:2d8:var:Žaibo ar griaustinio|Reakcija; IŠM kartų per ilgą poilsį.|Kai tave kerta, iš dangaus trenkia žaibas tiesiai į užpuoliką.
@@ -100,15 +100,15 @@ Wild Shape|move,util|Tu pats|||val:max(1, floor(lvl/2)):Valandų trukmė|Veiksmu
 druid:Timeless Body|passive|Tu pats||||Senėji 10 kartų lėčiau.|Laikas tavęs nebeliečia — kaip ąžuolo, augančio šimtmečiais.
 Beast Spells|util|Tu pats||||Gali burti būdamas laukiniu pavidalu.|Net vilko pavidalu tavo kauksmas tampa burtažodžiu.
 Archdruid|buff|Tu pats||||Neribotas laukinis pavidalas; ignoruoji burtų komponentus be kainos.|Gamta ir tu tampate viena — kiekvienas lapas tau paklūsta.
-Natural Recovery|util|Tu pats|||val:ceil(lvl/2):Atgaunamų lizdų lygių suma (ne 6+ lygio)|Kartą per dieną per trumpą poilsį atgauni burtų lizdus.|Pasėdėjęs ant samanų prie šaltinio jauti, kaip magija vėl pripildo tave.
+Natural Recovery|util|Tu pats|||val:ceil(lvl/2):Atgaunamų krūvių lygių suma (ne 6+ lygio)|Kartą per dieną per trumpą poilsį atgauni burtų krūvius.|Pasėdėjęs ant samanų prie šaltinio jauti, kaip magija vėl pripildo tave.
 Circle Spells|util|Tu pats||||Pagal kraštovaizdį visada paruošti papildomi burtai.|Tavo giraitės dvasia moko tave savo burtų.
 Nature's Ward|def|Tu pats||||Imunitetas ligoms ir nuodams; stichijos ir laumės negali tavęs apžavėti ar išgąsdinti.|Gamta tave pripažįsta savu — nuodai ir ligos tavęs nebeliečia.
 Nature's Sanctuary|def|Tave puolantis žvėris ar augalas|||save:wis:Pavykus gali pulti, nepavykus renkasi kitą taikinį|Žvėrys ir augalai dvejoja tave pulti.|Vilkai sustoja kelyje, o vijokliai nusuka ūglius nuo tavęs.
-Combat Wild Shape|heal|Tu pats|||heal:1d8:Už kiekvieną išleisto lizdo lygį|Pavidalą įgauni papildomu veiksmu; laukiniame pavidale eikvoji lizdą gydymui.|Žvėries žaizdos užsitraukia, kai įkvepi magijos.
+Combat Wild Shape|heal|Tu pats|||heal:1d8:Už kiekvieną išleisto krūvio lygį|Pavidalą įgauni papildomu veiksmu; laukiniame pavidale eikvoji krūvį gydymui.|Žvėries žaizdos užsitraukia, kai įkvepi magijos.
 Circle Forms|util|Tu pats|||val:max(1, floor(lvl/3)):Didžiausias žvėries CR|Galingesni laukiniai pavidalai.|Virsti lokiu — dideliu, gauruotu ir pavojingu.
 Primal Strike|dmg|Tu pats||||Laukinio pavidalo atakos laikomos magiškomis.|Tavo nagai ir iltys švyti silpna mėnulio šviesa.
 Elemental Wild Shape|summon,move|Tu pats||||Už du laukinio pavidalo panaudojimus virsti oro, žemės, ugnies ar vandens stichija.|Kūnas suyra į liepsnas, akmenį ar sūkurį — tu tampi pačia stichija.
-Thousand Forms|util|Tu pats||||Kūno permainą gali burti bet kada, be lizdo.|Tavo veidas ir kūnas keičiasi taip lengvai, kaip debesys danguje.
+Thousand Forms|util|Tu pats||||Kūno permainą gali burti bet kada, be krūvio.|Tavo veidas ir kūnas keičiasi taip lengvai, kaip debesys danguje.
 
 # --- Karys ---
 Second Wind|heal|Tu pats|||heal:1d10+lvl|Papildomu veiksmu atgauni gyvybių; kartą per trumpą poilsį.|Giliai įkvepi, sukandi dantis — ir jėgos sugrįžta.
@@ -161,7 +161,7 @@ Disciple of the Elements|dmg,util|Pagal discipliną|||val:8+pb+wis:Ki SK|Ki pave
 # --- Paladinas ---
 Divine Sense|sense|Tu pats|60 pėd.||val:1+max(0, cha):Kartų per ilgą poilsį|Veiksmu iki kito ėjimo pabaigos jauti dangiškuosius, velnius ir numirėlius.|Užmerki akis ir jauti: šventumas kvepia smilkalais, blogis — sieros dvoku.
 Lay on Hands|heal|1 padaras (prisilietimas)|||val:5*lvl:Gydymo atsarga|Veiksmu gydai iš atsargos; už 5 taškus išgydai ligą ar nuodus.|Uždedi rankas — iš delnų sklinda šiluma ir šviesa, sutraukianti žaizdas.
-Divine Smite|dmg|Pataikytas padaras|||dmg:2d8:radiant:Su 1 lygio lizdu (+1d8 už lygį, iki 5d8); dmg:1d8:radiant:Papildomai prieš numirėlius ir velnius|Pataikius artimoje kovoje, eikvoji lizdą.|Ginklas sužimba šventa šviesa ir smogia su dievišku griausmu.
+Divine Smite|dmg|Pataikytas padaras|||dmg:2d8:radiant:Su 1 lygio krūviu (+1d8 už lygį, iki 5d8); dmg:1d8:radiant:Papildomai prieš numirėlius ir velnius|Pataikius artimoje kovoje, eikvoji krūvį.|Ginklas sužimba šventa šviesa ir smogia su dievišku griausmu.
 Divine Health|def|Tu pats||||Imunitetas ligoms.|Dievo palaima saugo tavo kūną nuo bet kokio maro.
 Aura of Protection|def|Tu ir sąjungininkai auroje|10 pėd.||val:max(1, cha):Gelbėjimosi metimų priedas|=|Aplink tave švyti šilta šviesa — draugai jaučiasi saugūs šalia tavęs.
 Aura of Courage|def|Tu ir sąjungininkai auroje|10 pėd.|||Tavęs ir šalia esančių sąjungininkų negalima išgąsdinti, kol esi sąmoningas.|Šalia tavęs net bailys stovi tvirtai.
@@ -179,7 +179,7 @@ Capstone|buff|Tu pats||||20 lygio priesaikos virsmas (1 min, kartą per ilgą po
 # --- Šaulys ---
 Favored Enemy|sense,social|Pasirinkto tipo priešai||||Pranašumas juos sekant ir prisimenant apie juos; papildoma kalba.|Žinai jų pėdsakus, kvapą ir įpročius kaip savo delną.
 Natural Explorer|move,sense|Tu pats||||Gimtajame kraštovaizdyje keliauji greitai, nepasiklysti, randi dvigubai maisto.|Giria tau kaip namai: kiekvienas takas ir brastas pažįstamas.
-Primeval Awareness|sense|Tu pats|1 mylia (6 — gimtojoje vietovėje)|||Už burtų lizdą jauti aberacijas, dangiškuosius, slibinus, stichijas, laumes, velnius ir numirėlius.|Klausaisi girios — ir ji pasakoja apie svetimas būtybes.
+Primeval Awareness|sense|Tu pats|1 mylia (6 — gimtojoje vietovėje)|||Už burtų krūvį jauti aberacijas, dangiškuosius, slibinus, stichijas, laumes, velnius ir numirėlius.|Klausaisi girios — ir ji pasakoja apie svetimas būtybes.
 Hide in Plain Sight|util|Tu pats|||val:10:Sėlinimo priedas, kol nejudi|Per 1 min pasiruošęs maskuojiesi.|Purvas, samanos ir lapai paverčia tave miško dalimi.
 Vanish|util|Tu pats||||Slėpimasis — papildomu veiksmu; nepalieki pėdsakų.|Mirktelėjus akimis tavęs jau nebėra.
 Feral Senses|sense|Tu pats|30 pėd.|||Atakuoji nematomus be nepalankumo; jauti juos šalia.|Jauti priešo kvapą ir kvėpavimą net tamsoje.
@@ -218,7 +218,7 @@ Versatile Trickster|buff|1 padaras šalia Mago rankos|5 pėd.|||Papildomu veiksm
 Spell Thief|util|Tave užkerėjęs padaras|||their:Gelbėjasi savo burtų savybe prieš tavo burtų SK|Reakcija: burtas tavęs nepaveikia, o tu 8 val. gali jį burti pats.|Ištiesi ranką ir išsiurbi priešo burtą lyg dūmą.
 
 # --- Kerėtojas ---
-Font of Magic|util|Tu pats|||val:lvl:Kerėjimo taškai|Kerėjimo taškus keiti į lizdus ir atgal.|Magija verda tavo kraujyje ir liejasi per kraštus.
+Font of Magic|util|Tu pats|||val:lvl:Kerėjimo taškai|Kerėjimo taškus keiti į krūvius ir atgal.|Magija verda tavo kraujyje ir liejasi per kraštus.
 Metamagic|util|Tu pats||||Kerėjimo taškais keiti burtų savybes (žr. pasirinkimus).|Lenki ir tempi burtą kaip karštą stiklą.
 Sorcerous Restoration|util|Tu pats|||val:4:Kerėjimo taškai po trumpo poilsio|=|Trumpas atokvėpis — ir magija vėl kunkuliuoja.
 Dragon Ancestor|social|Tu pats||||Slibinų kalba; dviguba ĮP CHA patikrinimams su slibinais.|Ant odos kartais sužiba žvynelių atšvaitai.
@@ -233,11 +233,11 @@ Controlled Chaos|util|Tu pats||||Antplūdžio lentelėje meti du kartus ir renki
 Spell Bombardment|dmg|Tu pats||||Išmetus didžiausią žalos kauliuko reikšmę, metamas dar vienas toks kauliukas (kartą per ėjimą).|Tavo burtai sprogsta stipriau nei turėtų.
 
 # --- Raganius ---
-Pact Magic|util|Tu pats|||val:8+pb+mod:Burtų SK (taikiniai gelbėjasi prieš jį); val:pb+mod:Burto atakos premija|Visi lizdai to paties lygio ir atsinaujina po trumpo poilsio.|Globėjo dovanota galia pulsuoja tavyje kaip svetima širdis.
+Pact Magic|util|Tu pats|||val:8+pb+mod:Burtų SK (taikiniai gelbėjasi prieš jį); val:pb+mod:Burto atakos premija|Visi krūviai to paties lygio ir atsinaujina po trumpo poilsio.|Globėjo dovanota galia pulsuoja tavyje kaip svetima širdis.
 Eldritch Invocations|buff|Tu pats||||Mistiniai užkalbėjimai (žr. pasirinkimus).|Ant odos išryškėja globėjo ženklai, suteikiantys naujų galių.
 Pact Boon|util|Tu pats||||Sandėrio dovana (žr. pasirinkimą).|Globėjas įteikia dovaną — ginklą, knygą ar ištikimą dvasią palydovę.
 Mystic Arcanum|util|Tu pats||||Po vieną 6, 7, 8, 9 lygio burtą kartą per ilgą poilsį.|Globėjas atskleidžia tau paslaptį, kurią moka tik dievai.
-Eldritch Master|util|Tu pats||||Kartą per ilgą poilsį per 1 min atgauni visus sandėrio lizdus.|Maldauji globėjo — ir jis vėl pripildo tave galia.
+Eldritch Master|util|Tu pats||||Kartą per ilgą poilsį per 1 min atgauni visus sandėrio krūvius.|Maldauji globėjo — ir jis vėl pripildo tave galia.
 Fey Presence|cc|Padarai kube|10 pėd. kubas nuo tavęs||save:wis:neg|Veiksmu apžavi arba išgąsdini iki tavo kito ėjimo pabaigos; kartą per trumpą poilsį.|Akimirkai tampi tokia gražia ar baisia kaip pati laumė.
 Misty Escape|def,move|Tu pats|60 pėd.|||Reakcija gavus žalos: tampi nematomas ir teleportuojiesi.|Ištirpsti sidabriniame rūke ir dingsti iš akių.
 Beguiling Defenses|def|Tave kerintis padaras|||save:wis:Pavykus išvengia, nepavykus 1 min apžavėtas tavęs|Imunitetas apžavams; reakcija atsuki apžavą atgal.|Svetimi kerai atšoka nuo tavęs ir apgaubia patį kerėtoją.
@@ -252,9 +252,9 @@ Thought Shield|def|Tu pats||||Tavo mintys neperskaitomos; atsparumas psichinei �
 Create Thrall|cc|Bejėgis humanoidas|Prisilietimas|||Prisilietimu apžavi, kol nutrauks Prakeiksmo nuėmimas; telepatija.|Prisilieti prie kaktos — ir jo akyse įsikuria tavo valia.
 
 # --- Burtininkas ---
-Arcane Recovery|util|Tu pats|||val:ceil(lvl/2):Atgaunamų lizdų lygių suma (ne 6+ lygio)|Kartą per dieną po trumpo poilsio.|Atsiverti burtų knygą, ir raidės pripildo tave magija.
-Spell Mastery|util|Tu pats||||Po vieną 1 ir 2 lygio burtą buri be lizdo.|Šiuos burtus moki taip gerai, kad jie nebeeikvoja jėgų.
-Signature Spells|util|Tu pats||||Du 3 lygio burtai visada paruošti; kiekvieną iš jų kartą per trumpą poilsį buri be lizdo.|Tavo vardas siejamas su šiais burtais — jie tavo parašas.
+Arcane Recovery|util|Tu pats|||val:ceil(lvl/2):Atgaunamų krūvių lygių suma (ne 6+ lygio)|Kartą per dieną po trumpo poilsio.|Atsiverti burtų knygą, ir raidės pripildo tave magija.
+Spell Mastery|util|Tu pats||||Po vieną 1 ir 2 lygio burtą buri be krūvio.|Šiuos burtus moki taip gerai, kad jie nebeeikvoja jėgų.
+Signature Spells|util|Tu pats||||Du 3 lygio burtai visada paruošti; kiekvieną iš jų kartą per trumpą poilsį buri be krūvio.|Tavo vardas siejamas su šiais burtais — jie tavo parašas.
 School Savant|util|Tu pats||||Savo mokyklos burtus perrašai į knygą perpus pigiau ir greičiau.|Tavo mokyklos burtai lengvai įsirašo į knygą, lyg patys žinotų kelią.
 School Feature|passive|Tu pats||||Mokyklos savybė (žr. mokyklos aprašą).|Tavo tradicijos paslaptys atsiskleidžia vis giliau.
 School Capstone|passive|Tu pats||||14 lygio mokyklos viršūnė.|Tampi savo mokyklos meistru, apie kurį kalba kiti burtininkai.

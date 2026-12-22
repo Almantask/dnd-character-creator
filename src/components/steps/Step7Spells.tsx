@@ -115,7 +115,7 @@ export function Step7Spells() {
         <div className="ink-card px-3.5 py-2 ui text-sm flex flex-wrap gap-3 num">
           <span>{t('SK', 'DC')} <b>{info.dc}</b></span>
           <span>{t('Ataka', 'Attack')} <b>{info.attack >= 0 ? '+' : ''}{info.attack}</b></span>
-          {info.pact ? <span>{t('Sandėrio lizdai', 'Pact slots')}: <b>{info.pact.count} × {t(`${info.pact.level} lyg.`, `level ${info.pact.level}`)}</b></span> : <span>{t('Lizdai', 'Slots')}: <b>{info.slots.map((n, i) => `${i + 1}:${n}`).join(' ')}</b></span>}
+          {info.pact ? <span>{t('Sandėrio krūviai', 'Pact slots')}: <b>{info.pact.count} × {t(`${info.pact.level} lyg.`, `level ${info.pact.level}`)}</b></span> : <span>{t('Krūviai', 'Slots')}: <b>{info.slots.map((n, i) => `${i + 1}:${n}`).join(' ')}</b></span>}
         </div>
       </StepHeading>
 
@@ -125,7 +125,7 @@ export function Step7Spells() {
           'Expresses how your hero channels magic — through a studied spellbook, daily prayer, innate talent, or a pact — and what defines their craft: healing, warding, trickery, or raw force.',
         )}
         gameplay={t(
-          'Formuoja tavo kovinį ir tyrinėjimo arsenalą. Burtelius gali burti neribotai, aukštesnio lygio burtai naudoja burtų lizdus, o ritualus [R] galima atlikti be lizdo (tik ilgiau). Atkreipk dėmesį į susikaupimo [S] burtus — vienu metu išlaikysi tik vieną.',
+          'Formuoja tavo kovinį ir tyrinėjimo arsenalą. Burtelius gali burti neribotai, aukštesnio lygio burtai naudoja burtų krūvius, o ritualus [R] galima atlikti be krūvio (tik ilgiau). Atkreipk dėmesį į susikaupimo [S] burtus — vienu metu išlaikysi tik vieną.',
           'Builds your tactical and utility toolkit. Cantrips are cast at will, leveled spells spend spell slots, and rituals [R] can be cast without a slot (taking extra time). Watch Concentration [C] spells — you can hold only one at a time.',
         )}
       />
