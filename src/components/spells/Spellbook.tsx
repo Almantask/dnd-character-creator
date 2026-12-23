@@ -193,6 +193,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                             <span className="spell-seal" aria-hidden="true">
                               <Icon name={SCHOOL_ICON[s.school]} size={34} strokeWidth={1.5} />
                               <span className="spell-level">{s.level === 0 ? t('B', '0') : s.level}</span>
+                              {s.recommended && <span className="spell-rec" title={t('Rekomenduojamas burtas', 'Recommended spell')}>★</span>}
                               {(s.concentration || s.ritual) && (
                                 <span className="spell-flags">{s.concentration && <span title={t('Susikaupimas', 'Concentration')}>{t('S', 'C')}</span>}{s.ritual && <span title={t('Ritualas', 'Ritual')}>R</span>}</span>
                               )}
@@ -201,7 +202,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                             <span className="spell-name">{name(s)}</span>
                             <span className="spell-meta">{s.level === 0 ? t('Burtelis', 'Cantrip') : t(`${s.level} lyg.`, `Lvl ${s.level}`)} · {timeLabel(s.castingTime)}</span>
                             <span className="visually-hidden">
-                              {tl(SCHOOLS[s.school], lang)}. {s.concentration ? t('Susikaupimas. ', 'Concentration. ') : ''}{s.ritual ? t('Ritualas. ', 'Ritual. ') : ''}{s.range}, {s.duration}. {s.summary}{cantripScaling(s)}
+                              {s.recommended ? t('Rekomenduojamas. ', 'Recommended. ') : ''}{tl(SCHOOLS[s.school], lang)}. {s.concentration ? t('Susikaupimas. ', 'Concentration. ') : ''}{s.ritual ? t('Ritualas. ', 'Ritual. ') : ''}{s.range}, {s.duration}. {s.summary}{cantripScaling(s)}
                             </span>
                           </button>
                         </li>
@@ -234,6 +235,9 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
             <>
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <b className="display">{name(detail)}</b>
+                {detail.recommended
+                  ? <span className="pill pill-amber">★ {t('Rekomenduojamas', 'Recommended')}</span>
+                  : <span className="pill pill-src">{t('Situacinis', 'Situational')}</span>}
                 <span className="pill pill-indigo">{tl(SCHOOLS[detail.school], lang)}</span>
                 <span className="pill pill-lantern">{detail.level === 0 ? t('Burtelis', 'Cantrip') : t(`${detail.level} lyg.`, `Level ${detail.level}`)}</span>
                 {detail.concentration && <span className="pill pill-amber" title={t('Reikia susikaupimo', 'Requires concentration')}>{t('Susikaupimas', 'Concentration')}</span>}
@@ -243,15 +247,29 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
               <SpellFacts spell={detail} />
               <div className="ui text-xs text-bark mt-1">{timeLabel(detail.castingTime)} · {detail.range} · {detail.components} · {detail.duration}</div>
               <p className="text-sm mt-1">{detail.summary}{cantripScaling(detail)}</p>
+              <SpellRecommendationNote spell={detail} />
             </>
           ) : (
             <div className="space-y-1.5">
               <p className="italic text-bark text-sm">{t('Užveskite pelę, fokusuokite arba bakstelėkite burtą, kad pamatytumėte jo aprašymą ir metimus. Puslapius verskite apatiniais kampais arba ← →.', 'Hover, focus or tap a spell to see its description and rolls. Turn pages with the bottom corners or ← →.')}</p>
-              <p className="ui text-xs text-bark"><b>{t('Žymėjimai', 'Legend')}:</b> <b>{t('B', '0')}</b> — {t('Burtelis', 'Cantrip')} · <b>{t('S', 'C')}</b> — {t('Susikaupimas', 'Concentration')} · <b>R</b> — {t('Ritualas', 'Ritual')}</p>
+              <p className="ui text-xs text-bark"><b>{t('Žymėjimai', 'Legend')}:</b> <b>★</b> — {t('Rekomenduojamas', 'Recommended')} · <b>{t('B', '0')}</b> — {t('Burtelis', 'Cantrip')} · <b>{t('S', 'C')}</b> — {t('Susikaupimas', 'Concentration')} · <b>R</b> — {t('Ritualas', 'Ritual')}</p>
             </div>
           )}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Recommendation verdict and rationale for any spell. */
+export function SpellRecommendationNote({ spell }: { spell: Spell }) {
+  const lang = useStore((s) => s.lang);
+  return (
+    <div className="spell-rec-box" data-recommended={spell.recommended || undefined}>
+      <span className="spell-rec-label">
+        {spell.recommended ? `★ ${t('Rekomenduojamas', 'Recommended')}:` : `${t('Situacinis', 'Situational')}:`}
+      </span>{' '}
+      <span>{tl(spell.recommendation, lang)}</span>
     </div>
   );
 }

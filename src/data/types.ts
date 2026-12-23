@@ -234,6 +234,8 @@ export interface Spell {
   classes: string[];
   source: SourceCode;
   summary: string;
+  recommended: boolean;
+  recommendation: Label;
   dunamancy?: boolean;
 }
 

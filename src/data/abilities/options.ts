@@ -69,14 +69,14 @@ favoredTerrain:arctic|move,sense|Grupė||||Žiemą ir šaltyje: sunki vietovė n
 favoredTerrain:deftExplorer|passive,move|Tu pats||||Meistriškumas viename įgūdyje ir dvi kalbos; vėliau greitis ir laipiojimas/plaukimas, galiausiai išsekimo mažinimas.|Keliauji lengvai ir greitai, kalbiesi su kiekvienu sutiktu.
 
 # --- Burtininko metamagija ---
-metamagic:careful|buff|Iki CHA modifikatoriaus sąjungininkų|Burto||val:max(1, cha):Kiek padarų apsaugoti|1 kerėjimo taškas: pasirinkti padarai automatiškai išsigelbsti nuo tavo burto.|Ugnis apteka draugus lyg upė akmenis.
-metamagic:distant|buff|Burto taikinys|Dvigubas||| 1 kerėjimo taškas: dvigubas burto nuotolis (lietimo burtai — 9 m).|Burto gija ištįsta per visą kovos lauką.
-metamagic:empowered|dmg|Burto taikiniai|Burto||val:max(1, cha):Kiek žalos kauliukų permesti|1 kerėjimo taškas: permeti dalį burto žalos kauliukų.|Magija sutvinksi stipriau, liepsnos tampa baltos.
-metamagic:extended|buff|Burtas|Burto|||1 kerėjimo taškas: dviguba trukmė (iki 24 val.).|Burtas tvyro ilgiau, lyg nenorėtų paleisti tavo valios.
-metamagic:heightened|debuff|1 burto taikinys|Burto||their:Pirmajam gelbėjimuisi nuo burto — nepalankumas|3 kerėjimo taškai: vienas taikinys pirmąjį gelbėjimąsi meta su nepalankumu.|Kerų žodis nuskamba taip galingai, kad priešo valia sudreba.
-metamagic:quickened|buff|Tu pats||||2 kerėjimo taškai: burtą, kuriam reikia veiksmo, buri papildomu veiksmu.|Burtas išsprūsta iš pirštų galiukų akimirksniu.
-metamagic:subtle|util|Tu pats||||1 kerėjimo taškas: burtas be žodžių ir gestų — niekas nemato, kad buri.|Nė vieno žodžio, nė vieno judesio — tik šiek tiek suvirpa oras.
-metamagic:twinned|buff|Antras taikinys|Burto||| Kerėjimo taškų tiek, kiek burto lygis (burteliui — 1): vienam taikiniui skirtas burtas paveikia du.|Burtas suskyla į dvi gijas, kiekviena randa savo taikinį.
+metamagic:careful|buff|Iki CHA modifikatoriaus sąjungininkų|Burto||val:max(1, cha):Kiek padarų apsaugoti|1 kerėjimo taškas: pasirinkti padarai automatiškai išsigelbsti nuo tavo burto.|Tavo pirštų mostu liepsnos ar žaibo srovė prasiskiria aplink draugus tarsi upė aplink akmenis, palikdama juos saugius.
+metamagic:distant|buff|Burto taikinys|Dvigubas||| 1 kerėjimo taškas: dvigubas burto nuotolis (lietimo burtai — 9 m).|Ore tarp tavo delno ir tolimo taikinio ištįsta švytinti magijos gija, nunešanti burtą per visą mūšio lauką.
+metamagic:empowered|dmg|Burto taikiniai|Burto||val:max(1, cha):Kiek žalos kauliukų permesti|1 kerėjimo taškas: permeti dalį burto žalos kauliukų.|Magija tavo delnuose staiga sutvinksi baltu karščiu, sustiprindama burto smūgį iki akinančios jėgos.
+metamagic:extended|buff|Burtas|Burto|||1 kerėjimo taškas: dviguba trukmė (iki 24 val.).|Burtas įsitvirtina ore gilesniu švytėjimu, atsisakydamas išsisklaidyti dvigubai ilgiau nei įprastai.
+metamagic:heightened|debuff|1 burto taikinys|Burto||their:Pirmajam gelbėjimuisi nuo burto — nepalankumas|3 kerėjimo taškai: vienas taikinys pirmąjį gelbėjimąsi meta su nepalankumu.|Tavo kerų žodis nuskamba dvigubu aidu, tiesiogiai prislėgdamas priešo valią ir suardydamas jo gynybą.
+metamagic:quickened|buff|Tu pats||||2 kerėjimo taškai: burtą, kuriam reikia veiksmo, buri papildomu veiksmu.|Burtas išsprūsta nuo pirštų galiukų per pusę įkvėpimo — greičiau, nei priešas spėja pastebėti tavo judesį.
+metamagic:subtle|util|Tu pats||||1 kerėjimo taškas: burtas be žodžių ir gestų — niekas nemato, kad buri.|Tavo rankos lieka ramios, lūpos sučiauptos — tik akimirką vos suvirpa oras, ir burtas suveikia niekam neįtariant.
+metamagic:twinned|buff|Antras taikinys|Burto||| Kerėjimo taškų tiek, kiek burto lygis (burteliui — 1): vienam taikiniui skirtas burtas paveikia du.|Paleistas burtas ore sublyksi ir suskyla į dvi vienodas švytinčias gijas, vienu metu pataikančias į du taikinius.
 
 # --- Raganiaus kvietimai ---
 invocations:agonizingBlast|dmg|Mistinio spindulio taikinys|Burto||bonus:cha:Prie kiekvieno Mistinio spindulio žalos|Prie kiekvieno Mistinio spindulio žalos pridedi CHA modifikatorių.|Spindulys smigdamas dar ir sudrasko, palikdamas juodus ugnies pėdsakus.

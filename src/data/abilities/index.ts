@@ -108,3 +108,39 @@ export function skillCard(skill: SkillId): CardSource | undefined {
   const info = SKILL_CARDS[skill];
   return info && { info, fallback: {} };
 }
+
+const RESOURCE_FEATURE_KEY: Record<string, string> = {
+  rage: 'Rage',
+  secondWind: 'Second Wind',
+  actionSurge: 'Action Surge',
+  superiority: 'Combat Superiority',
+  ki: 'Ki',
+  channelDivinity: 'Channel Divinity',
+  divineSense: 'Divine Sense',
+  layOnHands: 'Lay on Hands',
+  bardicInspiration: 'Bardic Inspiration',
+  wrathOfStorm: 'Wrath of the Storm',
+  warPriest: 'War Priest',
+  wildShape: 'Wild Shape',
+  sorceryPoints: 'Font of Magic',
+  arcaneRecovery: 'Arcane Recovery',
+};
+
+const RESOURCE_FEAT_KEY: Record<string, string> = {
+  luck: 'lucky',
+  martialAdept: 'martialAdept',
+};
+
+export function resourceCard(resourceId: string, classId?: string, subclassId?: string): CardSource | undefined {
+  const featKey = RESOURCE_FEAT_KEY[resourceId];
+  if (featKey && FEAT_CARDS[featKey]) return { info: FEAT_CARDS[featKey], fallback: {} };
+  const en = RESOURCE_FEATURE_KEY[resourceId];
+  if (!en) return undefined;
+  const keys = [
+    ...(subclassId ? [`${subclassId}:${en}`] : []),
+    ...(classId ? [`${classId}:${en}`] : []),
+    en,
+  ];
+  const info = first(FEATURE_CARDS, keys);
+  return info && { info, fallback: {} };
+}

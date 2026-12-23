@@ -1223,6 +1223,18 @@
     color: var(--sh-muted);
   }
 
+  .sheet-scope .sheet-res-visual {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.32;
+    font-style: italic;
+    color: var(--sh-muted);
+  }
+
+  .sheet-scope .spell-rec-box {
+    color: var(--sh-ink);
+  }
+
   .sheet-link {
     color: var(--sh-accent);
     text-decoration: underline;

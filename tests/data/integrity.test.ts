@@ -8,6 +8,8 @@ import { ITEM_BY_ID, ITEMS } from '../../src/data/equipment';
 import { FEATS } from '../../src/data/feats';
 import { RACES, raceAgePresets } from '../../src/data/races';
 import { SPELL_BY_ID, SPELLS } from '../../src/data/spells';
+import { SPELL_GUIDES } from '../../src/data/spells/guides';
+import contentEn from '../../src/data/content-en.json';
 import type { ChoiceEffect } from '../../src/data/types';
 import { SOURCEBOOKS } from '../../src/data/sourcebooks';
 import { CAMPAIGN } from '../../src/data/zemaiciai-1398';
@@ -146,5 +148,23 @@ describe('content integrity', () => {
       checkGuide(BACKGROUND_GUIDES[b.id], `background:${b.id}`);
     }
     checkGuide(BACKGROUND_GUIDES[CUSTOM_BACKGROUND_ID], `background:${CUSTOM_BACKGROUND_ID}`);
+  });
+
+  it('every spell has a recommendation verdict, bilingual rationale, and English summary translation', () => {
+    const dict = contentEn as Record<string, string>;
+    const ids = new Set(SPELLS.map((s) => s.id));
+    expect(Object.keys(SPELL_GUIDES).filter((id) => !ids.has(id))).toEqual([]);
+
+    const missingEn: string[] = [];
+    for (const s of SPELLS) {
+      expect(typeof s.recommended, s.id).toBe('boolean');
+      expect(s.recommendation.lt.trim().length, `${s.id}.rec.lt`).toBeGreaterThan(15);
+      expect(s.recommendation.en.trim().length, `${s.id}.rec.en`).toBeGreaterThan(15);
+      expect(s.summary.trim().length, `${s.id}.summary`).toBeGreaterThan(20);
+      if (!(s.summary in dict)) missingEn.push(s.id);
+    }
+    expect(missingEn).toEqual([]);
+    expect(SPELLS.some((s) => s.recommended)).toBe(true);
+    expect(SPELLS.some((s) => !s.recommended)).toBe(true);
   });
 });

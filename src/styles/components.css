@@ -471,6 +471,18 @@
   .af-roll-note { color: var(--color-bark); font-size: .82rem; }
   .af-upcast { font-family: var(--font-ui); font-size: .75rem; color: var(--color-bark); }
   .af-visual { margin: 0; font-style: italic; color: var(--color-bark); border-top: 1px dashed rgb(84 61 43 / 0.4); padding-top: .35rem; }
+  .af-visual-tag { font-style: normal; font-family: var(--font-ui); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--color-indigo); }
+  .spell-rec-box {
+    margin-top: .45rem; padding: .4rem .6rem; border-radius: 6px; font-size: .84rem; line-height: 1.38;
+    border-left: 3px solid rgb(84 61 43 / 0.5); background: rgb(84 61 43 / 0.08); color: var(--color-ink);
+  }
+  .spell-rec-box[data-recommended='true'] {
+    border-left-color: var(--color-moss); background: rgb(47 96 63 / 0.11);
+  }
+  .spell-rec-label {
+    font-family: var(--font-ui); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--color-bark);
+  }
+  .spell-rec-box[data-recommended='true'] .spell-rec-label { color: var(--color-moss); }
   .ability-facts.is-compact { font-size: .82rem; gap: .25rem; }
   .ability-facts.is-compact .af-rolls { padding: .15rem .4rem; }
   .ability-line { display: inline-flex; flex-wrap: wrap; gap: .25rem .35rem; align-items: baseline; font-family: var(--font-ui); font-size: .72rem; color: var(--color-bark); }

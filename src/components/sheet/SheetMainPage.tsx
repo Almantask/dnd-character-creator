@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import {
-  backgroundCard, featCard, featureCard, optionCard, traitCard, weaponCard,
+  backgroundCard, featCard, featureCard, optionCard, resourceCard, traitCard, weaponCard,
 } from '../../data/abilities';
 import { BACKGROUND_BY_ID, CUSTOM_BACKGROUND_ID } from '../../data/backgrounds';
 import { CLASS_BY_ID } from '../../data/classes';
@@ -783,35 +783,43 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             {d.resources.length > 0 && (
               <div className="mt-3 pt-2" style={{ borderTop: '1px solid var(--sh-border-soft)' }} {...tip(CORE_HELP.resources)}>
                 <div className="sheet-sublabel mb-1.5">{t('Ištekliai', 'Resources')}</div>
-                <ul className="space-y-1.5 text-sm">
+                <ul className="space-y-2 text-sm">
                   {d.resources.map((r) => {
                     const spent = spentRes[r.id] ?? 0;
+                    const card = resourceCard(r.id, c.classId, subId);
                     return (
-                      <li key={r.id} className="flex flex-wrap items-center justify-between gap-2">
-                        <span>
-                          <b>{r.label}</b>
-                          {r.die && <span className="ui text-xs sheet-muted ml-1">({r.die})</span>}
-                          <span className="ui text-[0.7rem] sheet-muted ml-1.5">/ {r.id === 'arcaneRecovery' ? t('1 k. per dieną, po trumpo poilsio', 'once per day, after a short rest') : REST[r.resetsOn] ? tl(REST[r.resetsOn]) : r.resetsOn}</span>
-                        </span>
-                        {r.max <= 10 ? (
-                          <span className="sheet-pip-group" role="group" aria-label={r.label}>
-                            {Array.from({ length: r.max }, (_, i) => (
-                              <button
-                                key={i}
-                                type="button"
-                                className="sheet-pip is-square"
-                                aria-pressed={i < spent}
-                                aria-label={`${r.label} ${i + 1}`}
-                                onClick={() => play.set({ spentRes: { ...spentRes, [r.id]: toggleCount(spent, i) } })}
-                              />
-                            ))}
+                      <li key={r.id} className="space-y-0.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span>
+                            <b>{r.label}</b>
+                            {r.die && <span className="ui text-xs sheet-muted ml-1">({r.die})</span>}
+                            <span className="ui text-[0.7rem] sheet-muted ml-1.5">/ {r.id === 'arcaneRecovery' ? t('1 k. per dieną, po trumpo poilsio', 'once per day, after a short rest') : REST[r.resetsOn] ? tl(REST[r.resetsOn]) : r.resetsOn}</span>
                           </span>
-                        ) : (
-                          <span className="inline-flex items-center gap-1">
-                            <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t(`Panaudoti: ${r.label}`, `Use: ${r.label}`)} disabled={spent >= r.max} onClick={() => play.set({ spentRes: { ...spentRes, [r.id]: Math.min(r.max, spent + 1) } })}>−</button>
-                            <span className="ui text-xs font-bold num min-w-[3.2rem] text-center">{r.max - spent}/{r.max}</span>
-                            <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t(`Atgauti: ${r.label}`, `Regain: ${r.label}`)} disabled={spent <= 0} onClick={() => play.set({ spentRes: { ...spentRes, [r.id]: Math.max(0, spent - 1) } })}>+</button>
-                          </span>
+                          {r.max <= 10 ? (
+                            <span className="sheet-pip-group" role="group" aria-label={r.label}>
+                              {Array.from({ length: r.max }, (_, i) => (
+                                <button
+                                  key={i}
+                                  type="button"
+                                  className="sheet-pip is-square"
+                                  aria-pressed={i < spent}
+                                  aria-label={`${r.label} ${i + 1}`}
+                                  onClick={() => play.set({ spentRes: { ...spentRes, [r.id]: toggleCount(spent, i) } })}
+                                />
+                              ))}
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1">
+                              <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t(`Panaudoti: ${r.label}`, `Use: ${r.label}`)} disabled={spent >= r.max} onClick={() => play.set({ spentRes: { ...spentRes, [r.id]: Math.min(r.max, spent + 1) } })}>−</button>
+                              <span className="ui text-xs font-bold num min-w-[3.2rem] text-center">{r.max - spent}/{r.max}</span>
+                              <button type="button" className="sheet-step-btn sheet-no-print" aria-label={t(`Atgauti: ${r.label}`, `Regain: ${r.label}`)} disabled={spent <= 0} onClick={() => play.set({ spentRes: { ...spentRes, [r.id]: Math.max(0, spent - 1) } })}>+</button>
+                            </span>
+                          )}
+                        </div>
+                        {card?.info.visual && (
+                          <p className="sheet-res-visual">
+                            <span className="af-visual-tag">✦</span> {card.info.visual}
+                          </p>
                         )}
                       </li>
                     );

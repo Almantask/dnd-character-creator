@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import glossary from '../../src/data/glossary-lt.json';
+import contentEn from '../../src/data/content-en.json';
 import {
   ABILITY_KIND_LABEL, BACKGROUND_CARDS, FEAT_CARDS, FEATURE_CARDS, OPTION_CARDS, SKILL_CARDS, SPELL_CARDS, TRAIT_CARDS, WEAPON_CARDS,
-  backgroundCard, featCard, featureCard, optionCard, skillCard, spellCard, traitCard, weaponCard, NON_CARD_CHOICES,
+  backgroundCard, featCard, featureCard, optionCard, resourceCard, skillCard, spellCard, traitCard, weaponCard, NON_CARD_CHOICES,
 } from '../../src/data/abilities';
 import type { AbilityInfo } from '../../src/data/abilities';
 import { BACKGROUNDS } from '../../src/data/backgrounds';
@@ -123,5 +124,44 @@ describe('ability cards', () => {
   it('has no orphan spell cards', () => {
     const ids = new Set(SPELLS.map((s) => s.id));
     expect(Object.keys(SPELL_CARDS).filter((k) => !ids.has(k))).toEqual([]);
+  });
+
+  it('every resource pool maps to a card with a visual description', () => {
+    const missing: string[] = [];
+    const scan = (effects: ChoiceEffect[] | undefined, classId?: string, subId?: string) => {
+      for (const e of effects ?? []) {
+        if (e.type === 'resourcePool') {
+          const card = resourceCard(e.id, classId, subId);
+          if (!card?.info.visual) missing.push(`${classId ?? 'feat'}:${e.id}`);
+        }
+        if (e.type === 'featureChoice') e.options.forEach((o) => scan(o.effects, classId, subId));
+      }
+    };
+    for (const c of CLASSES) {
+      c.features.forEach((f) => scan(f.effects, c.id));
+      c.subclasses.forEach((s) => s.features.forEach((f) => scan(f.effects, c.id, s.id)));
+    }
+    FEATS.forEach((f) => scan(f.effects));
+    expect(missing).toEqual([]);
+  });
+
+  it('every spell, feature, and option visual has an English translation and wizard subclass visuals are unique', () => {
+    const dict = contentEn as Record<string, string>;
+    const missing: string[] = [];
+    for (const [table, rows] of Object.entries({ spells: SPELL_CARDS, features: FEATURE_CARDS, options: OPTION_CARDS })) {
+      for (const [key, info] of Object.entries(rows)) {
+        if (!(info.visual in dict)) missing.push(`${table}/${key}`);
+      }
+    }
+    expect(missing).toEqual([]);
+
+    const wizardSubFeatures = [
+      'Arcane Ward', 'Projected Ward', 'Minor Conjuration', 'Benign Transposition', 'Portent', 'The Third Eye',
+      'Hypnotic Gaze', 'Instinctive Charm', 'Sculpt Spells', 'Overchannel', 'Illusory Self', 'Illusory Reality',
+      'Grim Harvest', 'Command Undead', 'Minor Alchemy', 'Bladesong', 'Song of Defense', 'Manifest Mind',
+      'Arcane Deflection', 'Power Surge',
+    ];
+    const visuals = wizardSubFeatures.map((k) => FEATURE_CARDS[k]?.visual);
+    expect(new Set(visuals).size).toBe(wizardSubFeatures.length);
   });
 });

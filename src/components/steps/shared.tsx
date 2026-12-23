@@ -14,6 +14,7 @@ import { ARTISAN_TOOLS, GAMING_TOOLS, INSTRUMENT_TOOLS } from '../../data/backgr
 import { MARTIAL_WEAPONS, SIMPLE_WEAPONS, ITEM_BY_ID } from '../../data/equipment';
 import { optionCard, spellCard } from '../../data/abilities';
 import { AbilityCard, AbilityLine, AbilityRow } from '../abilities/AbilityCard';
+import { SpellRecommendationNote } from '../spells/Spellbook';
 
 export function useDerived() {
   const draft = useStore((s) => s.draft);
@@ -108,6 +109,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
                 {e.options.map((o) => {
                   const on = p.selected.includes(o.id);
                   const blocked = !on && e.count > 1 && p.selected.length >= e.count;
+                  const card = optionCard(e.id, o);
                   return (
                     <button
                       key={o.id}
@@ -118,8 +120,9 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
                       className={`inset-scroll text-left p-2 ${on ? 'ring-3 ring-amber' : ''} ${blocked ? 'opacity-50' : ''}`}
                     >
                       <div className="font-bold">{on ? '✓ ' : ''}{L(o.name)}</div>
-                      <AbilityLine source={optionCard(e.id, o)} />
+                      <AbilityLine source={card} />
                       {o.summary && <div className="text-sm text-bark">{o.summary}</div>}
+                      {card?.info.visual && <div className="text-xs italic text-bark/90 mt-1">✦ {card.info.visual}</div>}
                     </button>
                   );
                 })}
@@ -143,12 +146,13 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
               {!p.spellClass && e.fromClass?.startsWith('$') ? (
                 <p className="text-sm italic text-bark">{t('Pirmiausia pasirinkite klasę aukščiau.', 'Choose a class above first.')}</p>
               ) : (
-                <ChipSelect options={list.map((s) => s.id)} selected={p.selected} max={e.count} onChange={(v) => setChoice(p.key, v)} render={(id) => L(SPELLS.find((s) => s.id === id)!.name)} />
+                <ChipSelect options={list.map((s) => s.id)} selected={p.selected} max={e.count} onChange={(v) => setChoice(p.key, v)} render={(id) => { const sp = SPELLS.find((s) => s.id === id)!; return `${sp.recommended ? '★ ' : ''}${L(sp.name)}`; }} />
               )}
               {p.selected.map((id) => SPELLS.find((s) => s.id === id)).filter((s) => !!s).map((s) => (
-                <AbilityRow key={s.id} title={L(s.name)} source={spellCard(s)} opts={{ spellAbility: e.ability }}>
+                <AbilityRow key={s.id} title={L(s.name)} lead={s.recommended ? <span className="pill pill-amber">★</span> : undefined} source={spellCard(s)} opts={{ spellAbility: e.ability }}>
                   <p className="ui text-xs text-bark">{s.range} · {s.components} · {s.duration}</p>
                   <p>{s.summary}</p>
+                  <SpellRecommendationNote spell={s} />
                 </AbilityRow>
               ))}
             </div>

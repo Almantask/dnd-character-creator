@@ -6,7 +6,7 @@ import { searchBy } from '../../engine/search';
 import { bonusSpells, preparedPool, selectableSpells, spellRows, type CastingInfo } from '../../engine/spellcasting';
 import { useStore } from '../../store/characterStore';
 import { AbilityRow } from '../abilities/AbilityCard';
-import { cantripScaling, Spellbook, type SpellbookTab } from '../spells/Spellbook';
+import { cantripScaling, Spellbook, SpellRecommendationNote, type SpellbookTab } from '../spells/Spellbook';
 import { Counter, Icon, Modal, SCHOOL_ICON, abilityName, abilityShort, useLabel } from '../ui';
 import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
 import { CORE_HELP } from './statHelp';
@@ -248,6 +248,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                                 </span>
                               )}
                               {schoolIcon && <Icon name={schoolIcon} size={13} className="sheet-muted shrink-0" />}
+                              {row.spell.recommended && <span className="pill pill-amber" title={t('Rekomenduojamas burtas', 'Recommended spell')}>★</span>}
                               {row.spell.concentration && <span className="pill pill-lantern" title={t('Susikaupimas', 'Concentration')}>{t('S', 'C')}</span>}
                               {row.spell.ritual && <span className="pill pill-indigo" title={t('Ritualas', 'Ritual')}>R</span>}
                               {row.source && <span className="pill pill-moss">{row.source}</span>}
@@ -273,6 +274,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                             />
                           )}
                           <p>{row.spell.summary}{cantripScaling(row.spell)}</p>
+                          <SpellRecommendationNote spell={row.spell} />
                         </AbilityRow>
                       </li>
                     );
@@ -352,9 +354,14 @@ function CopySpellModal({ c, casting, onClose }: { c: Character; casting: Castin
         <label className="label block" htmlFor="copy-spell">{t('Burtas', 'Spell')}</label>
         <select id="copy-spell" className="field" value={pick} onChange={(e) => setPick(e.target.value)}>
           <option value="">— {t('pasirinkite', 'choose')} —</option>
-          {options.map((s) => <option key={s.id} value={s.id}>{tl(s.name)} ({t(`${s.level} lyg.`, `level ${s.level}`)})</option>)}
+          {options.map((s) => <option key={s.id} value={s.id}>{s.recommended ? '★ ' : ''}{tl(s.name)} ({t(`${s.level} lyg.`, `level ${s.level}`)})</option>)}
         </select>
-        {spell && <p className="text-sm">{spell.summary} · <b>{t(`Kaina: ${spell.level * 50} auks., ${spell.level * 2} val.`, `Cost: ${spell.level * 50} gp, ${spell.level * 2} h.`)}</b></p>}
+        {spell && (
+          <div className="space-y-1.5">
+            <p className="text-sm">{spell.summary} · <b>{t(`Kaina: ${spell.level * 50} auks., ${spell.level * 2} val.`, `Cost: ${spell.level * 50} gp, ${spell.level * 2} h.`)}</b></p>
+            <SpellRecommendationNote spell={spell} />
+          </div>
+        )}
         {extra.length > 0 && (
           <div>
             <div className="label mb-1">{t('Jau įrašyti papildomai', 'Already copied')}</div>
@@ -387,6 +394,7 @@ function PreparedSpellsModal({ c, d, casting, open, onClose }: {
   const sel = c.spellsByClass[casting.classId] ?? EMPTY_SEL;
   const [draftPrepared, setDraftPrepared] = useState<string[]>(sel.prepared);
   const [q, setQ] = useState('');
+  const [onlyRec, setOnlyRec] = useState(false);
   const [level, setLevel] = useState<number>(1);
   const [school, setSchool] = useState<SpellSchool | 'all'>('all');
 
@@ -396,10 +404,10 @@ function PreparedSpellsModal({ c, d, casting, open, onClose }: {
 
   const filtered = useMemo(
     () =>
-      searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary])
-        .filter((s) => s.level === effectiveLevel)
+      searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary, s.recommendation.lt, s.recommendation.en])
+        .filter((s) => s.level === effectiveLevel && (!onlyRec || s.recommended))
         .sort((a, b) => a.level - b.level || a.name.lt.localeCompare(b.name.lt, 'lt')),
-    [pool, q, effectiveLevel],
+    [pool, q, effectiveLevel, onlyRec],
   );
 
   const selectedSet = new Set(draftPrepared);
@@ -441,6 +449,14 @@ function PreparedSpellsModal({ c, d, casting, open, onClose }: {
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Counter have={draftPrepared.length} need={cap} label={t('Paruošti', 'Prepared')} />
+          <button
+            type="button"
+            aria-pressed={onlyRec}
+            className={`btn !min-h-[2.2rem] !py-1 !px-2.5 !text-xs ${onlyRec ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => setOnlyRec((v) => !v)}
+          >
+            ★ {t('Rekomenduojami', 'Recommended')}
+          </button>
           <div className="search-wrap flex-1 min-w-[12rem] max-w-sm">
             <Icon name="search" size={16} className="search-icon" />
             <input

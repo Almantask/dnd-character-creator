@@ -5,7 +5,7 @@ import { bonusSpells, preparedPool, selectableSpells, validateSpells } from '../
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { Counter, Icon, InfoPopover, Panel, StepHeading, abilityShort, useLabel } from '../ui';
-import { Spellbook, type SpellbookTab } from '../spells/Spellbook';
+import { Spellbook, SpellRecommendationNote, type SpellbookTab } from '../spells/Spellbook';
 import { StepGuide, useDerived } from './shared';
 import { spellCard } from '../../data/abilities';
 import { AbilityLine, AbilityPopover } from '../abilities/AbilityCard';
@@ -48,7 +48,7 @@ export function Step7Spells() {
   const [q, setQ] = useState('');
   const [level, setLevel] = useState<number | 'all'>('all');
   const [school, setSchool] = useState<SpellSchool | 'all'>('all');
-  const [flag, setFlag] = useState<'all' | 'conc' | 'ritual'>('all');
+  const [flag, setFlag] = useState<'all' | 'rec' | 'conc' | 'ritual'>('all');
   const [time, setTime] = useState<'all' | 'A' | 'BA' | 'R'>('all');
 
   const bonus = bonusSpells(d.agg);
@@ -68,9 +68,9 @@ export function Step7Spells() {
 
   const effectiveLevel = !info || activeTab === 'cantrips' || isPreparedTab || (typeof level === 'number' && level > info.maxSpellLevel) ? 'all' : level;
 
-  const filtered = searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary])
+  const filtered = searchBy(pool, q, (s) => [s.name.lt, s.name.en, s.summary, s.recommendation.lt, s.recommendation.en])
     .filter((s) => (isPreparedTab ? s.level === preparedLevel : effectiveLevel === 'all' || s.level === effectiveLevel))
-    .filter((s) => flag === 'all' || (flag === 'conc' ? s.concentration : s.ritual))
+    .filter((s) => flag === 'all' || (flag === 'rec' ? s.recommended : flag === 'conc' ? s.concentration : s.ritual))
     .filter((s) => time === 'all' || s.castingTime === time)
     .sort((a, b) => a.level - b.level || a.name.lt.localeCompare(b.name.lt, 'lt'));
 
@@ -168,8 +168,11 @@ export function Step7Spells() {
             {Array.from({ length: info.maxSpellLevel }, (_, i) => i + 1).map((l) => <option key={l} value={l}>{t(`${l} lygis`, `Level ${l}`)}</option>)}
           </select>
         )}
-        <select className="field lg:!w-40" value={flag} onChange={(e) => setFlag(e.target.value as typeof flag)} aria-label={t('Ypatybės', 'Properties')}>
-          <option value="all">{t('Visos ypatybės', 'All properties')}</option><option value="conc">{t('Susikaupimas', 'Concentration')}</option><option value="ritual">{t('Ritualai', 'Rituals')}</option>
+        <select className="field lg:!w-44" value={flag} onChange={(e) => setFlag(e.target.value as typeof flag)} aria-label={t('Ypatybės', 'Properties')}>
+          <option value="all">{t('Visos ypatybės', 'All properties')}</option>
+          <option value="rec">★ {t('Rekomenduojami', 'Recommended')}</option>
+          <option value="conc">{t('Susikaupimas', 'Concentration')}</option>
+          <option value="ritual">{t('Ritualai', 'Rituals')}</option>
         </select>
         <select className="field lg:!w-40" value={time} onChange={(e) => setTime(e.target.value as typeof time)} aria-label={t('Burimo laikas', 'Casting time')}>
           <option value="all">{t('Bet koks laikas', 'Any time')}</option><option value="A">{t('Veiksmas', 'Action')}</option><option value="BA">{t('Papildomas veiksmas', 'Bonus action')}</option><option value="R">{t('Reakcija', 'Reaction')}</option>
@@ -224,6 +227,7 @@ function BonusDrawer({ bonus }: { bonus: ReturnType<typeof bonusSpells> }) {
               <AbilityPopover title={L(b.spell.name)} source={spellCard(b.spell)} opts={{ spellAbility: b.ability }}>
                 <p className="ui text-xs text-bark">{b.spell.range} · {b.spell.components} · {b.spell.duration}</p>
                 <p>{b.spell.summary}</p>
+                <SpellRecommendationNote spell={b.spell} />
               </AbilityPopover>
             )}
           </li>
