@@ -37,7 +37,7 @@ export function Step10Name() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('10. Vardas, peržiūra ir eksportas', '10. Name, Review & Export')} />
+      <StepHeading scene="name" title={t('10. Vardas, peržiūra ir eksportas', '10. Name, Review & Export')} />
 
       <StepGuide
         character={t(

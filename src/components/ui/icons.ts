@@ -20,19 +20,7 @@ export const ICONS = {
   perception: 'M2 12s4-7 10-7s10 7 10 7s-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6',
 
   // Classes
-  barbarian: 'M12 3v18M12 6c-3-2-7-1-8 2c2 1 4 4 3 7c3-1 5-3 5-6M12 6c3-2 7-1 8 2c-2 1-4 4-3 7c-3-1-5-3-5-6',
-  bard: 'M7 4c-2 4-2 10 1 15h8c3-5 3-11 1-15M7 4c2 1 3 3 3 5M17 4c-2 1-3 3-3 5M10 9v10M12 9v10M14 9v10M9 9h6',
-  cleric: 'M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8',
-  druid: 'M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l9-9M10 14h4M10 14v-4',
   fighter: 'M4 4l11 11M14 18l4-4M17 17l3 3M20 4L9 15M6 14l4 4M7 17l-3 3',
-  monk: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 3a4.5 4.5 0 0 1 0 9a4.5 4.5 0 0 0 0 9',
-  paladin: 'M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6zM12 7v10M8 11h8',
-  ranger: 'M6 3c6 3 6 15 0 18M6 3v18M3 12h17M17 9l3 3l-3 3',
-  rogue: 'M20 4l-9 9l3 3l9-9V4zM8 13l3 3M11 16l-6 6M9.5 14.5l-6 6',
-  sorcerer: 'M12 22c-4 0-6-3-6-6c0-4 4-6 4-10c3 2 4 4 4 6c1-1 2-2 2-4c2 2 2 5 2 8c0 3-2 6-6 6z',
-  warlock: 'M12 3l9 16H3zM12 10a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5',
-  wizard: 'M3 20h18M6 20l5-16l3 6l4 10M9 14h7',
-  artificer: 'M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
 
   // Spell-school seals (spellbook tiles and bookmarks)
   abjuration: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7l4 2.5v5L12 17l-4-2.5v-5z',
@@ -67,11 +55,6 @@ export const ICONS = {
 } as const;
 
 export type IconName = keyof typeof ICONS;
-
-export const CLASS_ICON: Record<string, IconName> = {
-  barbarian: 'barbarian', bard: 'bard', cleric: 'cleric', druid: 'druid', fighter: 'fighter', monk: 'monk',
-  paladin: 'paladin', ranger: 'ranger', rogue: 'rogue', sorcerer: 'sorcerer', warlock: 'warlock', wizard: 'wizard', artificer: 'artificer',
-};
 
 export const SCHOOL_ICON: Record<string, IconName> = {
   abj: 'abjuration', con: 'conjuration', div: 'divination', enc: 'enchantment',

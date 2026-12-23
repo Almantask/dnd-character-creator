@@ -9,7 +9,7 @@ import { damageTypeLabel, fmt } from '../../engine/calculator';
 import { buildStartingInventory, uid } from '../../engine/character';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { Icon, InfoPopover, Panel, StepHeading, coinShort } from '../ui';
+import { Icon, InfoPopover, ItemArt, Panel, StepHeading, coinShort } from '../ui';
 import { StepGuide, useDerived } from './shared';
 import { weaponCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
@@ -90,7 +90,7 @@ export function Step8Equipment() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('8. Įranga ir monetos', '8. Equipment & Coins')} subtitle={t('Auksinai, grašiai ir denarai — Vytauto laikų pinigai', 'Gold, groats and deniers — the money of Vytautas’s time')}>
+      <StepHeading scene="equipment" title={t('8. Įranga ir monetos', '8. Equipment & Coins')} subtitle={t('Auksinai, grašiai ir denarai — Vytauto laikų pinigai', 'Gold, groats and deniers — the money of Vytautas’s time')}>
         <InfoPopover title={t('LDK pinigai ir 5e atitikmenys', 'Grand Duchy coins and their 5e equivalents')}>
           <p>{t('1 Auksinas = 10 Grašių = 100 Denarų.', '1 GP = 10 SP = 100 CP.')}</p>
           <p>{t('Denaras — kasdienė duona ar bokalas; Grašis — soti vakarienė; Auksinas — pirklių ir bajorų pinigas.', 'A denier (CP) buys daily bread or a mug of ale; a groat (SP) a hearty supper; gold (GP) is the coin of merchants and nobles.')}</p>
@@ -190,9 +190,9 @@ export function Step8Equipment() {
                   const affordable = price <= draft.coins.gp * 100 + draft.coins.sp * 10 + draft.coins.cp;
                   return (
                     <tr key={i.id} className="border-t border-ink-line/20">
-                      <td className="py-2 pr-2">{itemName(i)}</td>
-                      <td className="ui num whitespace-nowrap px-2">{i.cost.amount} {coinShort(i.cost.unit)}</td>
-                      <td className="text-right py-1"><button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1" disabled={!affordable} onClick={() => buy(i)}>{t('Pirkti', 'Buy')}</button></td>
+                      <td className="py-1 pr-1 sm:pr-2"><span className="flex flex-col sm:flex-row sm:items-center sm:gap-2"><ItemArt item={i} />{itemName(i)}</span></td>
+                      <td className="ui num whitespace-nowrap px-1 sm:px-2">{i.cost.amount} {coinShort(i.cost.unit)}</td>
+                      <td className="text-right py-1"><button type="button" className="btn btn-dark !min-h-[2.25rem] !py-1 !px-2.5 sm:!px-4" disabled={!affordable} onClick={() => buy(i)}>{t('Pirkti', 'Buy')}</button></td>
                     </tr>
                   );
                 })}
@@ -213,16 +213,21 @@ export function Step8Equipment() {
         {draft.inventory.length === 0 ? <p className="italic text-bark text-sm">{t('Inventorius tuščias — paspauskite „Sudėti į inventorių“ aukščiau arba apsipirkite turguje.', 'Your inventory is empty — press “Add to inventory” above or shop at the market.')}</p> : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
-              <thead><tr className="text-left text-bark ui border-b border-ink-line/25"><th className="py-1.5 pr-2">{t('Daiktas', 'Item')}</th><th className="py-1.5 px-2">{t('Kiekis', 'Qty')}</th><th className="py-1.5 px-2">{t('Užsidėta', 'Equipped')}</th><th className="py-1.5" /></tr></thead>
+              <thead><tr className="text-left text-bark ui border-b border-ink-line/25"><th className="py-1.5 pr-1 sm:pr-2">{t('Daiktas', 'Item')}</th><th className="py-1.5 px-1 sm:px-2">{t('Kiekis', 'Qty')}</th><th className="py-1.5 px-1 sm:px-2">{t('Užsidėta', 'Equipped')}</th><th className="py-1.5" /></tr></thead>
               <tbody>
                 {draft.inventory.map((e) => {
                   const item = e.itemId ? ITEM_BY_ID[e.itemId] : undefined;
                   const equippable = !!(item?.weapon || item?.armor);
                   return (
                     <tr key={e.uid} className="border-t border-ink-line/15">
-                      <td className="py-2 pr-2">{e.name ?? (item ? itemName(item) : '?')}{item?.contents && <div className="text-xs text-bark mt-0.5">{item.contents}</div>}</td>
-                      <td className="py-1.5 px-2"><input type="number" min={1} className="field !w-16 !min-h-[2.25rem] !py-1 num text-center" value={e.qty} aria-label={t('Kiekis', 'Quantity')} onChange={(ev) => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, qty: Math.max(1, Number(ev.target.value) || 1) } : x)) })} /></td>
-                      <td className="py-1.5 px-2">
+                      <td className="py-1 pr-1 sm:pr-2">
+                        <span className="flex flex-col sm:flex-row sm:items-center sm:gap-2">
+                          <ItemArt item={item} />
+                          <span className="min-w-0">{e.name ?? (item ? itemName(item) : '?')}{item?.contents && <span className="block text-xs text-bark mt-0.5">{item.contents}</span>}</span>
+                        </span>
+                      </td>
+                      <td className="py-1.5 px-1 sm:px-2"><input type="number" min={1} className="field !w-12 sm:!w-16 !px-1 !min-h-[2.25rem] !py-1 num text-center" value={e.qty} aria-label={t('Kiekis', 'Quantity')} onChange={(ev) => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, qty: Math.max(1, Number(ev.target.value) || 1) } : x)) })} /></td>
+                      <td className="py-1.5 px-1 sm:px-2">
                         <div className="flex flex-wrap items-center gap-2">
                           {equippable && <input type="checkbox" checked={e.equipped} aria-label={t('Užsidėta', 'Equipped')} onChange={() => update({ inventory: draft.inventory.map((x) => (x.uid === e.uid ? { ...x, equipped: !x.equipped } : x)) })} />}
                           {item?.weapon?.versatile && e.equipped && (

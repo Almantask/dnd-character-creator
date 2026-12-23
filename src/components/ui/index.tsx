@@ -5,7 +5,9 @@ import { useStore } from '../../store/characterStore';
 import { abilityShortFor, tl, t } from '../../i18n';
 import { CURRENCY } from '../../data/zemaiciai-1398';
 export { Icon, HudPanel, StatBadge, Meter, Seal, GameCard, type SealState, type CardTier } from './hud';
-export { ICONS, CLASS_ICON, SCHOOL_ICON, type IconName } from './icons';
+export { ICONS, SCHOOL_ICON, type IconName } from './icons';
+import { Scene } from './art';
+export { Art, ItemArt } from './art';
 
 /** Label in the selected language only — "Ugnies kamuolys" or "Fireball", never both. Subscribes to the LT/EN toggle. */
 export function useLabel() {
@@ -131,28 +133,29 @@ export function Modal({ open, onClose, title, children, footer, wide }: { open: 
   );
 }
 
-export function StepHeading({ title, subtitle, children }: { title: string; subtitle?: string; children?: ReactNode }) {
+export function StepHeading({ title, subtitle, scene, children }: { title: string; subtitle?: string; scene?: string; children?: ReactNode }) {
   return (
     <header className="mb-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="min-w-0">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div className="step-title">
           {/* No "7." prefix: step numbers shift when steps are hidden, so only the step list shows them. */}
           <h1 className="display text-3xl md:text-4xl leading-tight">{title.replace(/^\d+\.\s*/, '')}</h1>
           {subtitle && <p className="text-bark text-lg italic mt-1 leading-snug">{subtitle}</p>}
         </div>
         {children}
+        {scene && <Scene id={scene} frieze={!!children} />}
       </div>
       <Divider />
     </header>
   );
 }
 
-export function Panel({ title, children, className = '', aside }: { title?: string; children: ReactNode; className?: string; aside?: ReactNode }) {
+export function Panel({ title, children, className = '', aside, art }: { title?: string; children: ReactNode; className?: string; aside?: ReactNode; art?: ReactNode }) {
   return (
     <section className={`ink-card p-4 sm:p-5 ${className}`}>
       {title && (
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 className="display text-lg leading-snug">{title}</h2>
+          <h2 className="display text-lg leading-snug flex items-center gap-2.5 min-w-0">{art}{title}</h2>
           {aside}
         </div>
       )}

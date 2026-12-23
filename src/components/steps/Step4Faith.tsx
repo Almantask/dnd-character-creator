@@ -3,19 +3,9 @@ import { CLASS_BY_ID } from '../../data/classes';
 import { DEITIES, DEITY_BY_SLUG } from '../../data/deities';
 import { activeSubclass } from '../../engine/effectsReducer';
 import { useStore } from '../../store/characterStore';
-import { GameCard, Icon, Ornament, ORNAMENTS, Panel, StepHeading } from '../ui';
+import { Art, GameCard, Icon, Panel, StepHeading } from '../ui';
 import { StepGuide } from './shared';
 import { tl, t } from '../../i18n';
-
-const MOTIF_ORNAMENT: Record<string, keyof typeof ORNAMENTS> = {
-  thunder: 'perkunas', sun: 'saulute', fire: 'ugnis', creature: 'zaltys', water: 'zaltys', moon: 'saulute', fate: 'juosta', earth: 'saulute', person: 'perkunas',
-};
-
-/** Motif drawing for the round badge. Bands (juosta, žaltys) are four times wider than tall, so they get a smaller size to fit. */
-function MotifBadge({ motif }: { motif: string }) {
-  const name = MOTIF_ORNAMENT[motif] ?? 'saulute';
-  return <Ornament name={name} size={name === 'juosta' || name === 'zaltys' ? 10 : 24} />;
-}
 
 export function Step4Faith() {
   const draft = useStore((s) => s.draft);
@@ -39,7 +29,7 @@ export function Step4Faith() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('4. Tikėjimas', '4. Faith')} subtitle={t('Baltų panteonas iš baltic-gods.lt — ar kitas tikėjimas', 'The Baltic pantheon from baltic-gods.lt — or another faith')} />
+      <StepHeading scene="faith" title={t('4. Tikėjimas', '4. Faith')} subtitle={t('Baltų panteonas iš baltic-gods.lt — ar kitas tikėjimas', 'The Baltic pantheon from baltic-gods.lt — or another faith')} />
 
       <StepGuide
         character={t(
@@ -69,18 +59,12 @@ export function Step4Faith() {
                 className="h-full"
               >
                 <div className="p-5 flex flex-col h-full">
-                  <div className="flex items-start gap-3.5">
-                    <div
-                      className="w-12 h-12 rounded-full grid place-items-center border-2 border-ink-line shrink-0"
-                      style={{ background: d.accent, color: '#1c150e' }}
-                      aria-hidden="true"
-                    >
-                      {isSelected
-                        ? <Icon name="check" size={22} strokeWidth={2.5} />
-                        : <MotifBadge motif={d.motif} />}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="display text-xl leading-tight break-words">
+                  <div className="deity-art">
+                    <Art kind="deity" id={d.slug} fallback={d.motif} className="art-emblem" />
+                    {isSelected && <span className="deity-check" aria-hidden="true"><Icon name="check" size={18} strokeWidth={3} /></span>}
+                  </div>
+                  <div className="text-center">
+                      <h3 className="display text-2xl leading-tight break-words">
                         <button
                           type="button"
                           className="card-select-btn"
@@ -91,7 +75,6 @@ export function Step4Faith() {
                         </button>
                       </h3>
                       <p className="text-sm italic text-bark mt-1 leading-snug">{tl(d.epithet)}</p>
-                    </div>
                   </div>
 
                   <p className="text-[0.94rem] leading-relaxed mt-3.5">{tl(d.summary)}</p>
@@ -120,7 +103,7 @@ export function Step4Faith() {
       </section>
 
       {selected && matchingSubs.length > 0 && (
-        <Panel title={`${selected.name} — ${t('derančios subklasės', 'matching subclasses')} (${tl(cls!.name)})`}>
+        <Panel art={<Art kind="deity" id={selected.slug} fallback={selected.motif} className="art-title" />} title={`${selected.name} — ${t('derančios subklasės', 'matching subclasses')} (${tl(cls!.name)})`}>
           <div className="flex flex-wrap gap-2">
             {matchingSubs.map((s) => (
               <button

@@ -2,7 +2,7 @@ import { useRef, useState, type DragEvent, type ReactNode } from 'react';
 import type { Character } from '../../data/types';
 import { compressPortrait } from '../../engine/portrait';
 import { useStore } from '../../store/characterStore';
-import { Icon, Ornament } from '../ui';
+import { Art, Icon, Ornament } from '../ui';
 import { t } from '../../i18n';
 
 /**
@@ -102,7 +102,7 @@ export function SheetPortraitFrame({ c }: { c: Character }) {
           {...drag}
         >
           <span className="text-center sheet-muted p-6">
-            <Ornament name="saulute" size={48} className="mx-auto mb-2 opacity-60" />
+            {c.classId ? <Art kind="class" id={c.classId} className="w-32 h-32 mx-auto mb-2" /> : <Ornament name="saulute" size={48} className="mx-auto mb-2 opacity-60" />}
             <span className="ui text-xs block">{t('Portretas neįkeltas', 'No portrait yet')}</span>
             <span className="ui text-sm font-bold sheet-no-print mt-2 inline-flex items-center gap-1.5" style={{ color: 'var(--sh-accent)' }}>
               <Icon name="upload" size={16} /> {t('Įkelti portretą', 'Upload portrait')}

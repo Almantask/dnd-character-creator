@@ -6,7 +6,7 @@ import { ABILITIES } from '../../data/types';
 import { fmt, mod, POINT_BUY_BUDGET, POINT_BUY_COST, pointBuySpent, roll4d6DropLowest, STANDARD_ARRAY, type Derived } from '../../engine/calculator';
 import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
-import { abilityName, abilityShort, Icon, InfoPopover, Meter, Panel, SourcePill, StepHeading, useLabel } from '../ui';
+import { abilityName, abilityShort, Art, Icon, InfoPopover, Meter, Panel, SourcePill, StepHeading, useLabel } from '../ui';
 import { ChoiceList, StepGuide, useDerived } from './shared';
 import { featCard } from '../../data/abilities';
 import { AbilityCard, AbilityLine } from '../abilities/AbilityCard';
@@ -133,7 +133,7 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
               onClick={() => { if (pickedIdx !== null) set(a, pickedIdx); }}
             >
               <div className="flex items-center justify-center gap-1 label">
-                <Icon name={a} size={14} className="text-bark shrink-0" />
+                <Art kind="ability" id={a} className="art-row" />
                 <span>{abilityName(a)}</span>
                 {isPrimary && <span className="text-crimson" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
               </div>
@@ -192,7 +192,7 @@ export function Step5Abilities() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('5. Savybės ir talentai', '5. Abilities & Feats')} subtitle={t('Savybių reikšmės, gyvybės ir talentai', 'Ability scores, hit points and feats')} />
+      <StepHeading scene="abilities" title={t('5. Savybės ir talentai', '5. Abilities & Feats')} subtitle={t('Savybių reikšmės, gyvybės ir talentai', 'Ability scores, hit points and feats')} />
 
       <StepGuide
         character={t(
@@ -253,7 +253,7 @@ export function Step5Abilities() {
                 return (
                   <div key={a} className="inset-scroll p-2.5 text-center flex flex-col items-center gap-1.5">
                     <div className="flex items-center justify-center gap-1 label">
-                      <Icon name={a} size={14} className="text-bark shrink-0" />
+                      <Art kind="ability" id={a} className="art-row" />
                       <span>{abilityName(a)}</span>
                       {isPrimary && <span className="text-crimson" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
                     </div>
@@ -300,7 +300,7 @@ export function Step5Abilities() {
             {ABILITIES.map((a) => (
               <label key={a} className="inset-scroll p-2.5 text-center flex flex-col gap-1.5">
                 <span className="flex items-center justify-center gap-1 label">
-                  <Icon name={a} size={14} className="text-bark shrink-0" />
+                  <Art kind="ability" id={a} className="art-row" />
                   <span>{abilityName(a)}</span>
                   {primary.includes(a) && <span className="text-crimson" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
                 </span>
@@ -328,7 +328,8 @@ export function Step5Abilities() {
             const unassigned = usesAssign && !assignedMap[a];
             return (
               <li key={a} className="inset-scroll p-3 flex items-center justify-between gap-3">
-                <div className="min-w-0">
+                <Art kind="ability" id={a} className="art-row" />
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-1.5 font-semibold ui text-sm">
                     <span>{abilityName(a)}</span>
                     {isPrimary && <span className="pill pill-amber">★ {t('pagr.', 'prim.')}</span>}
@@ -372,6 +373,7 @@ export function Step5Abilities() {
                   <tr key={a} className="border-t border-ink-line/15">
                     <td className="py-2 pr-3 font-semibold">
                       <span className="inline-flex items-center gap-1.5">
+                        <Art kind="ability" id={a} className="art-row" />
                         <span>{abilityName(a)}</span>
                         {isPrimary && <span className="pill pill-amber" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★ {t('pagrindinė', 'primary')}</span>}
                       </span>

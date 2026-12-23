@@ -7,7 +7,7 @@ import { CAMPAIGN, LANGUAGE_POOL, NATIVE_LANGUAGE, languageName } from '../../da
 import { findDuplicates } from '../../engine/proficiencies';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
-import { ChipSelect, InfoPopover, Panel, SourcePill, StepHeading, useLabel } from '../ui';
+import { Art, ChipSelect, InfoPopover, Panel, SourcePill, StepHeading, useLabel } from '../ui';
 import { ChoiceGuideBlock, ChoiceList, StepGuide, profLabel, useDerived } from './shared';
 import { backgroundCard } from '../../data/abilities';
 import { AbilityCard } from '../abilities/AbilityCard';
@@ -50,7 +50,7 @@ export function Step3Background() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('3. Kilmė ir kalbos', '3. Background & Languages')} subtitle={t('Kuo veikėjas buvo prieš nuotykius?', 'Who was your character before adventuring?')} />
+      <StepHeading scene="background" title={t('3. Kilmė ir kalbos', '3. Background & Languages')} subtitle={t('Kuo veikėjas buvo prieš nuotykius?', 'Who was your character before adventuring?')} />
 
       <StepGuide
         character={t(
@@ -88,10 +88,9 @@ export function Step3Background() {
         )}
         renderCard={(b, selected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
-            <div className="pr-9">
-              <h3 className="display text-lg leading-tight">{titleTrigger}</h3>
-            </div>
-            <div className="flex flex-wrap gap-1.5 mt-2">
+            <Art kind="background" id={b.id} fallback="custom" className="art-emblem" />
+            <h3 className="display text-2xl leading-tight text-center">{titleTrigger}</h3>
+            <div className="flex flex-wrap justify-center gap-1.5 mt-2">
               {selected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
               <SourcePill source={b.source} />
               {b.settingBonus && <span className="pill pill-lantern">Setting Bonus</span>}
@@ -109,7 +108,7 @@ export function Step3Background() {
       />
 
       {draft.backgroundId === CUSTOM_BACKGROUND_ID && (
-        <Panel title={t('Sava kilmė', 'Custom Background')} aside={<InfoPopover title={t('Sava kilmė', 'Custom Background')}><p>{CAMPAIGN.customBackgroundNote}</p></InfoPopover>}>
+        <Panel art={<Art kind="background" id="custom" className="art-title" />} title={t('Sava kilmė', 'Custom Background')} aside={<InfoPopover title={t('Sava kilmė', 'Custom Background')}><p>{CAMPAIGN.customBackgroundNote}</p></InfoPopover>}>
           <ChoiceGuideBlock guide={BACKGROUND_GUIDES.custom} hideLore variant="panel" />
           <label className="block mb-3"><span className="label">{t('Pavadinimas', 'Title')}</span>
             <input className="field mt-1" value={cb.title} onChange={(e) => update({ customBackground: { ...cb, title: e.target.value } })} placeholder={t('pvz. Drevių bitininkas', 'e.g. Forest beekeeper')} />
@@ -137,7 +136,7 @@ export function Step3Background() {
         const selectedBg = BACKGROUNDS.find((b) => b.id === draft.backgroundId);
         const featBg = BACKGROUNDS.find((b) => b.id === (draft.backgroundId === CUSTOM_BACKGROUND_ID ? cb.featureFrom : draft.backgroundId));
         return featBg ? (
-          <Panel title={selectedBg ? `${L(selectedBg.name)} — ${t('kilmės savybė', 'background feature')}` : t('Kilmės savybė', 'Background feature')}>
+          <Panel art={<Art kind="background" id={selectedBg?.id ?? 'custom'} fallback="custom" className="art-title" />} title={selectedBg ? `${L(selectedBg.name)} — ${t('kilmės savybė', 'background feature')}` : t('Kilmės savybė', 'Background feature')}>
             {selectedBg && (
               <ChoiceGuideBlock guide={BACKGROUND_GUIDES[selectedBg.id]} hideLore variant="panel" />
             )}

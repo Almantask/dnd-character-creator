@@ -9,7 +9,7 @@ import { fmt, SKILLS } from '../../engine/calculator';
 import { useStepProgress } from '../../hooks/useStepProgress';
 import { useStore } from '../../store/characterStore';
 import { useDerived } from '../steps/shared';
-import { abilityName, CLASS_ICON, Icon, skillLabel, StatBadge } from '../ui';
+import { abilityName, Art, Icon, skillLabel, StatBadge } from '../ui';
 
 /** The six live combat numbers as HUD badges. Render inside a <dl>. */
 export function HeroStats() {
@@ -96,7 +96,7 @@ export function HeroPanel() {
       <div className="flex items-center gap-3">
         <div className="hero-portrait">
           {draft.portrait ? <img src={draft.portrait} alt="" /> : (
-            <Icon name={(cls && CLASS_ICON[cls.id]) || 'hero'} size={48} strokeWidth={1.4} />
+            cls ? <Art kind="class" id={cls.id} className="art-portrait" /> : <Icon name="hero" size={48} strokeWidth={1.4} />
           )}
         </div>
         <div className="min-w-0">

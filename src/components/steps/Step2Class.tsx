@@ -6,7 +6,7 @@ import { DEITY_BY_SLUG } from '../../data/deities';
 import { BACKGROUND_BY_ID } from '../../data/backgrounds';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
-import { abilityName, abilityShort, CLASS_ICON, Icon, InfoPopover, Panel, skillLabel, SourcePill, StepHeading, toolLabel, useLabel } from '../ui';
+import { abilityName, abilityShort, Art, InfoPopover, Panel, skillLabel, SourcePill, StepHeading, toolLabel, useLabel } from '../ui';
 import { ChoiceGuideBlock, ChoiceList, StepGuide } from './shared';
 import { featureCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
@@ -42,7 +42,7 @@ export function Step2Class() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('2. Klasė, subklasė ir lygis', '2. Class, Subclass & Level')} subtitle={t('Kuo tavo veikėjas užsiima ir kokio jis patyrimo?', 'What does your character do, and how experienced are they?')}>
+      <StepHeading scene="class" title={t('2. Klasė, subklasė ir lygis', '2. Class, Subclass & Level')} subtitle={t('Kuo tavo veikėjas užsiima ir kokio jis patyrimo?', 'What does your character do, and how experienced are they?')}>
         <label className="flex items-center gap-2 ink-card px-3 py-2">
           <span className="label">{t('Lygis', 'Level')}</span>
           <select className="field !w-20" value={draft.level} onChange={(e) => update({ level: Number(e.target.value) })} aria-label={t('Veikėjo lygis', 'Character level')}>
@@ -92,13 +92,9 @@ export function Step2Class() {
         )}
         renderCard={(c, selected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
-            <div className="flex items-start gap-2.5 pr-9">
-              <div className="w-10 h-10 rounded-full bg-linen border-2 border-ink-line grid place-items-center text-ink shrink-0" aria-hidden="true">
-                <Icon name={CLASS_ICON[c.id] ?? 'hero'} size={22} />
-              </div>
-              <h3 className="display text-lg leading-tight min-w-0">{titleTrigger}</h3>
-            </div>
-            <div className="flex flex-wrap gap-1.5 mt-2">
+            <Art kind="class" id={c.id} className="art-emblem" />
+            <h3 className="display text-2xl leading-tight text-center">{titleTrigger}</h3>
+            <div className="flex flex-wrap justify-center gap-1.5 mt-2">
               {selected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
               <SourcePill source={c.source} />
               {c.spellcasting && <span className="pill pill-lantern">{t('Burtai', 'Spells')}</span>}
@@ -123,7 +119,7 @@ export function Step2Class() {
 
       {cls && (
         <>
-          <Panel title={`${L(cls.name)} — ${t('apžvalga', 'overview')}`}>
+          <Panel art={<Art kind="class" id={cls.id} className="art-title" />} title={`${L(cls.name)} — ${t('apžvalga', 'overview')}`}>
             <ChoiceGuideBlock guide={CLASS_GUIDES[cls.id]} archetype={cls.lore?.archetype} variant="panel" />
             <div className="flex flex-wrap gap-x-5 gap-y-1 ui text-sm text-bark">
               <span><b>{t('Gelbėjimasis', 'Saves')}:</b> {cls.saves.map((a) => abilityName(a)).join(', ')}</span>

@@ -149,6 +149,7 @@
     display: grid; place-items: center; color: var(--color-moss);
   }
   .hero-portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .hero-portrait .art-portrait { width: 88%; height: 88%; object-fit: contain; }
   .hero-abilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem .3rem; }
   .hero-chip {
     display: inline-flex; align-items: center; gap: .25rem; padding: .1rem .5rem; border-radius: 4px;

@@ -3,7 +3,7 @@ import glossary from '../../data/glossary-lt.json';
 import type { Alignment } from '../../data/types';
 import { ALIGNMENT_QUIZ, alignmentFromScores } from '../../data/zemaiciai-1398';
 import { useStore } from '../../store/characterStore';
-import { Icon, Meter, Ornament, Panel, StepHeading } from '../ui';
+import { Art, Icon, Meter, Panel, StepHeading } from '../ui';
 import { StepGuide } from './shared';
 import { tl, t } from '../../i18n';
 
@@ -43,7 +43,7 @@ export function Step6Alignment() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('6. Pasaulėžiūra', '6. Alignment')} subtitle={t('Ką darytų tavo veikėjas 1398 m. rudenį?', 'What would your character do in the autumn of 1398?')}>
+      <StepHeading scene="alignment" title={t('6. Pasaulėžiūra', '6. Alignment')} subtitle={t('Ką darytų tavo veikėjas 1398 m. rudenį?', 'What would your character do in the autumn of 1398?')}>
         <div className="seg-group" role="group" aria-label={t('Pasirinkimo būdas', 'Selection mode')}>
           <button type="button" className="btn btn-hud" aria-pressed={mode === 'quiz'} onClick={() => setMode('quiz')}>{t('1398 scenarijai', '1398 scenarios')}</button>
           <button type="button" className="btn btn-hud" aria-pressed={mode === 'grid'} onClick={() => setMode('grid')}>{t('Tiesioginis pasirinkimas', 'Pick directly')}</button>
@@ -73,7 +73,10 @@ export function Step6Alignment() {
             />
           }
         >
-          <p className="mb-4 text-lg leading-relaxed">{tl(q.text)}</p>
+          <div className="flex flex-col sm:flex-row items-center gap-x-5 gap-y-2 mb-4">
+            <Art kind="quiz" id={String(answers.length)} className="art-quiz" />
+            <p className="text-lg leading-relaxed">{tl(q.text)}</p>
+          </div>
           <div className="grid gap-3 md:grid-cols-3">
             {q.choices.map((c, i) => (
               <button
@@ -100,9 +103,7 @@ export function Step6Alignment() {
       {mode === 'quiz' && result && (
         <Panel title={t('Tavo pasaulėžiūra', 'Your alignment')}>
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-3 border-ink-line grid place-items-center bg-linen text-ink shrink-0" aria-hidden="true">
-              <Ornament name="saulute" size={48} />
-            </div>
+            <Art kind="alignment" id={result} className="art-quiz" />
             <div>
               <div className="display text-2xl sm:text-3xl">{tl(AL[result])}</div>
               <p className="text-sm text-bark mt-1">{BLURB[result]()}</p>
@@ -126,6 +127,7 @@ export function Step6Alignment() {
                 onClick={() => update({ alignment: a })}
                 className={`ink-card p-4 text-center cursor-pointer transition-transform hover:-translate-y-0.5 ${on ? 'is-selected' : ''}`}
               >
+                <Art kind="alignment" id={a} className="art-cell" />
                 <div className="display text-lg">{on ? '✓ ' : ''}{tl(AL[a])}</div>
                 <div className="text-xs text-bark mt-1">{BLURB[a]()}</div>
               </button>

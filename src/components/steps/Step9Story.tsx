@@ -4,7 +4,7 @@ import { AGE_MILESTONES, CAMPAIGN, SECRET_WARNING } from '../../data/zemaiciai-1
 import { RACE_BY_ID, raceAgePresets } from '../../data/races';
 import { parseStoryTraits, TRAIT_LIMIT, traitConfigForHook } from '../../data/storyTraits';
 import { useStore } from '../../store/characterStore';
-import { Icon, Panel, StepHeading, useLabel } from '../ui';
+import { Art, Icon, Panel, StepHeading, useLabel } from '../ui';
 import { StoryTraitPicker } from './StoryTraitPicker';
 import { OPTIONAL_STORY_HOOKS } from './registry';
 import { StepGuide } from './shared';
@@ -52,7 +52,7 @@ export function Step9Story() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('9. Žemaitijos 1398 istorija', '9. Samogitia 1398 Story')} subtitle={CAMPAIGN.questionnaire && t('Šeši pagrindiniai punktai prieš pirmą sesiją (ir neprivaloma idėja apie dievus) – iš jų pinsiu jūsų istorijas.', 'Six core prompts before the first session (plus an optional idea about the gods) – I will weave your stories from them.')}>
+      <StepHeading scene="story" title={t('9. Žemaitijos 1398 istorija', '9. Samogitia 1398 Story')} subtitle={CAMPAIGN.questionnaire && t('Šeši pagrindiniai punktai prieš pirmą sesiją (ir neprivaloma idėja apie dievus) – iš jų pinsiu jūsų istorijas.', 'Six core prompts before the first session (plus an optional idea about the gods) – I will weave your stories from them.')}>
         <span className={`pill num ${filledRequired === requiredTotal ? 'pill-moss' : 'pill-amber'}`}>
           {t('Užpildyta', 'Filled')}: {filledRequired}/{requiredTotal}{filledOptional > 0 ? ` (+${filledOptional})` : ''}
         </span>
@@ -90,6 +90,7 @@ export function Step9Story() {
           return (
             <Panel
               key={r.number}
+              art={<Art kind="story" id={String(i)} className="art-title" />}
               title={`${r.number}. ${r.title}`}
               aside={
                 <span className={`pill num ${done ? 'pill-moss' : pickedCount > 0 ? 'pill-amber' : 'pill-src'}`}>
@@ -115,6 +116,7 @@ export function Step9Story() {
         return (
           <Panel
             key={r.number}
+            art={<Art kind="story" id={String(i)} className="art-title" />}
             title={`${r.number}. ${r.title}`}
             aside={
               filled
@@ -161,7 +163,7 @@ export function Step9Story() {
         );
       })}
 
-      <Panel title={t('Išvaizda, būdas ir amžius', 'Appearance, personality and age')}>
+      <Panel art={<Art kind="story" id="look" className="art-title" />} title={t('Išvaizda, būdas ir amžius', 'Appearance, personality and age')}>
         <div className="grid md:grid-cols-2 gap-4">
           <div>
             <label className="block">
@@ -249,7 +251,7 @@ export function Step9Story() {
         </div>
       </Panel>
 
-      <Panel title={t('🔒 Paslaptys ir asmeniniai užrašai', '🔒 Secrets and private notes')}>
+      <Panel art={<Art kind="story" id="secret" className="art-title" />} title={t('Paslaptys ir asmeniniai užrašai', 'Secrets and private notes')}>
         <p className="text-sm text-bark mb-2">{t('Saugoma tik šioje naršyklėje. Niekada neįtraukiama į „Kopijuoti anketą“.', 'Stored only in this browser. Never included in “Copy questionnaire”.')}</p>
         <textarea className="field" value={story.secrets} onChange={(e) => setStory({ secrets: e.target.value })} aria-label={t('Paslaptys ir asmeniniai užrašai', 'Secrets and private notes')} />
       </Panel>

@@ -5,17 +5,12 @@ import { HOMELANDS, SETTING_BRIEF } from '../../data/zemaiciai-1398';
 import { usesFlexibleAsi } from '../../engine/effectsReducer';
 import { useStore } from '../../store/characterStore';
 import { CardPicker } from '../carousel/CardPicker';
-import { InfoPopover, Panel, SourcePill, StepHeading, abilityShort, sizeLabel, useLabel } from '../ui';
+import { Art, InfoPopover, Panel, SourcePill, StepHeading, abilityShort, sizeLabel, useLabel } from '../ui';
 import { ChoiceGuideBlock, ChoiceList, StepGuide } from './shared';
 import { traitCard } from '../../data/abilities';
 import { AbilityRow } from '../abilities/AbilityCard';
 import { t } from '../../i18n';
 import { ct } from '../../data/localize';
-
-/** Hand-drawn emblem per race, keyed by race id. */
-const EMBLEMS = import.meta.glob<string>('../../assets/zolynas/race/*.webp', { eager: true, query: '?url', import: 'default' });
-const raceEmblem = (id: string) => EMBLEMS[`../../assets/zolynas/race/${id}.webp`];
-
 
 function asiSummary(r: Race): string {
   const parts = r.effects.filter((e) => e.type === 'statBonus').map((e) => (e.type === 'statBonus' ? `${abilityShort(e.ability)} +${e.value}` : ''));
@@ -42,7 +37,7 @@ export function Step1Race() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('1. Kraštas ir rasė', '1. Homeland & Race')} subtitle={t('Iš kur tavo veikėjas ir kokio jis kraujo?', 'Where is your character from, and what blood runs in their veins?')} />
+      <StepHeading scene="race" title={t('1. Kraštas ir rasė', '1. Homeland & Race')} subtitle={t('Iš kur tavo veikėjas ir kokio jis kraujo?', 'Where is your character from, and what blood runs in their veins?')} />
 
       <StepGuide
         character={t(
@@ -98,7 +93,7 @@ export function Step1Race() {
         )}
         renderCard={(r, selected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
-            {raceEmblem(r.id) && <img src={raceEmblem(r.id)} alt="" width={440} height={440} loading="lazy" className="race-emblem" />}
+            <Art kind="race" id={r.id} className="art-emblem" />
             <h3 className="display text-2xl leading-tight text-center">{titleTrigger}</h3>
             <div className="flex flex-wrap justify-center gap-1.5 mt-2">
               {selected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
@@ -117,7 +112,7 @@ export function Step1Race() {
       />
 
       {race && (
-        <Panel title={`${L(race.name)} — ${t('pasirinkimai', 'choices')}`}>
+        <Panel art={<Art kind="race" id={race.id} className="art-title" />} title={`${L(race.name)} — ${t('pasirinkimai', 'choices')}`}>
           <ChoiceGuideBlock guide={RACE_GUIDES[race.id]} archetype={race.lore?.archetype} unmappedNote={!race.lore} variant="panel" />
 
           {race.subraces && (

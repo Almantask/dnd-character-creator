@@ -2,7 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import glossary from '../../data/glossary-lt.json';
 import type { Spell, SpellSchool } from '../../data/types';
 import { useStore } from '../../store/characterStore';
-import { Icon, InfoPopover, SCHOOL_ICON, SourcePill } from '../ui';
+import { Art, Icon, InfoPopover, SCHOOL_ICON, SourcePill } from '../ui';
+import { SpellArt } from './SpellArt';
 import { spellCard } from '../../data/abilities';
 import { AbilityFacts, useAbility } from '../abilities/AbilityCard';
 import { t, tl } from '../../i18n';
@@ -154,7 +155,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
       <div className="spellbook">
         <div className="spellbook-marks" role="group" aria-label={t('Burtų mokykla', 'School of magic')}>
           <button type="button" className="spellbook-mark" data-school="all" aria-pressed={school === 'all'} onClick={() => onSchool('all')} title={`${t('Visos mokyklos', 'All schools')} (${spells.length})`}>
-            <Icon name="book" size={18} />
+            <Art kind="school" id="all" className="art-mark" />
             <span className="spellbook-mark-label">{t('Visos', 'All')} ({spells.length})</span>
             <span className="visually-hidden">{t('Visos mokyklos', 'All schools')} ({spells.length})</span>
           </button>
@@ -163,7 +164,7 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
             return (
               <button key={k} type="button" className="spellbook-mark" data-school={k} aria-pressed={school === k} disabled={n === 0 && school !== k}
                 onClick={() => onSchool(school === k ? 'all' : k)} title={`${tl(SCHOOLS[k], lang)} — ${n}`}>
-                <Icon name={SCHOOL_ICON[k]} size={18} />
+                <Art kind="school" id={k} className="art-mark" />
                 <span className="spellbook-mark-label">{tl(SCHOOLS[k], lang)} ({n})</span>
                 <span className="visually-hidden">{tl(SCHOOLS[k], lang)} ({n})</span>
               </button>
@@ -191,7 +192,8 @@ export function Spellbook({ spells, selected, full, onToggle, school, onSchool, 
                             onClick={() => { setHoverId(s.id); if (!blocked) onToggle(s.id); }}
                             onMouseEnter={() => setHoverId(s.id)} onFocus={() => setHoverId(s.id)}>
                             <span className="spell-seal" aria-hidden="true">
-                              <Icon name={SCHOOL_ICON[s.school]} size={34} strokeWidth={1.5} />
+                              <SpellArt id={s.id} />
+                              <span className="spell-school"><Icon name={SCHOOL_ICON[s.school]} size={13} strokeWidth={2} /></span>
                               <span className="spell-level">{s.level === 0 ? t('B', '0') : s.level}</span>
                               {s.recommended && <span className="spell-rec" title={t('Rekomenduojamas burtas', 'Recommended spell')}>★</span>}
                               {(s.concentration || s.ritual) && (

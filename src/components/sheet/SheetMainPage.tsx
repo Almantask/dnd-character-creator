@@ -17,7 +17,7 @@ import { backgroundLabel, classLabel, deityLabel, raceLabel } from '../../engine
 import { activeSubclass } from '../../engine/effectsReducer';
 import { AbilityFacts, AbilityRow, useAbility } from '../abilities/AbilityCard';
 import { itemName } from '../steps/Step8Equipment';
-import { CLASS_ICON, Icon, Ornament, abilityName, abilityShort, coinShort, skillLabel, toolLabel, useLabel } from '../ui';
+import { Art, Icon, Ornament, abilityName, abilityShort, coinShort, skillLabel, toolLabel, useLabel } from '../ui';
 import { AcShieldFrame, D20Icon, HitDieIcon, PageFerns, TaperedRule, WaxSeal } from './SheetOrnaments';
 import { ABILITY_HELP, CORE_HELP, SAVE_HELP, SKILL_HELP } from './statHelp';
 import { usePortraitUpload } from './SheetPortrait';
@@ -216,7 +216,6 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
   const race = RACE_BY_ID[c.raceId];
   const bg = BACKGROUND_BY_ID[c.backgroundId === CUSTOM_BACKGROUND_ID ? c.customBackground.featureFrom : c.backgroundId];
   const hd = cls?.hitDie ?? 8;
-  const classIcon = cls ? CLASS_ICON[cls.id] : undefined;
 
   // Table-play trackers, saved with the character (survive reloads and navigation)
   const play = usePlay(c, d);
@@ -284,7 +283,7 @@ export function SheetMainPage({ c, d, onOpenSpells }: {
             aria-label={c.portrait ? t('Keisti portretą', 'Change portrait') : t('Įkelti portretą', 'Upload portrait')}
             title={c.portrait ? t('Keisti portretą', 'Change portrait') : t('Įkelti portretą', 'Upload portrait')}
           >
-            {c.portrait ? <img src={c.portrait} alt="" /> : classIcon ? <Icon name={classIcon} size={30} /> : <Ornament name="perkunas" size={30} />}
+            {c.portrait ? <img src={c.portrait} alt="" /> : cls ? <Art kind="class" id={cls.id} className="art-portrait" /> : <Ornament name="perkunas" size={30} />}
           </button>
           <div className="min-w-0 flex-1">
             <h1 className="sheet-name-value" style={{ '--len': heroName.length } as CSSProperties}>{heroName}</h1>

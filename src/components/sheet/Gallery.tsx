@@ -4,7 +4,7 @@ import { classLabel, raceLabel } from '../../engine/character';
 import { PdfExportButton } from './PdfExportButton';
 import { useStore } from '../../store/characterStore';
 import { useImport } from '../layout/TimberHeader';
-import { Icon, Modal, Ornament, StepHeading } from '../ui';
+import { Art, Icon, Modal, Ornament, StepHeading } from '../ui';
 import { t } from '../../i18n';
 
 export function Gallery() {
@@ -19,7 +19,7 @@ export function Gallery() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('Mano veikėjai', 'My characters')} subtitle={t('Veikėjai saugomi tik šioje naršyklėje. Atsarginę kopiją pasidarykite eksportuodami PDF — jį vėliau galima vėl importuoti.', 'Characters are stored only in this browser. Make a backup by exporting a PDF — you can import it again later.')}>
+      <StepHeading scene="name" title={t('Mano veikėjai', 'My characters')} subtitle={t('Veikėjai saugomi tik šioje naršyklėje. Atsarginę kopiją pasidarykite eksportuodami PDF — jį vėliau galima vėl importuoti.', 'Characters are stored only in this browser. Make a backup by exporting a PDF — you can import it again later.')}>
         <div className="flex gap-2">
           <button type="button" className="btn btn-primary" onClick={() => { reset(); setView('creator'); }}>+ {t('Naujas veikėjas', 'New character')}</button>
           <button type="button" className="btn btn-dark" onClick={imp.open} disabled={imp.busy}>{imp.busy ? t('Skaitoma…', 'Reading…') : t('Importuoti PDF', 'Import PDF')}</button>
@@ -49,7 +49,7 @@ export function Gallery() {
                 <img src={c.portrait} alt="" className="w-16 h-16 rounded-full border-2 border-ink-line object-cover shrink-0" />
               ) : (
                 <div className="w-16 h-16 rounded-full border-2 border-ink-line bg-linen text-moss grid place-items-center shrink-0" aria-hidden="true">
-                  <Ornament name="perkunas" size={34} />
+                  {c.classId ? <Art kind="class" id={c.classId} className="w-13 h-13" /> : <Ornament name="perkunas" size={34} />}
                 </div>
               )}
               <div className="min-w-0 flex-1">

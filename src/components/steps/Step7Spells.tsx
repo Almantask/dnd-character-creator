@@ -6,6 +6,7 @@ import { searchBy } from '../../engine/search';
 import { useStore } from '../../store/characterStore';
 import { Counter, Icon, InfoPopover, Panel, StepHeading, abilityShort, useLabel } from '../ui';
 import { Spellbook, SpellRecommendationNote, type SpellbookTab } from '../spells/Spellbook';
+import { SpellArt } from '../spells/SpellArt';
 import { StepGuide, useDerived } from './shared';
 import { spellCard } from '../../data/abilities';
 import { AbilityLine, AbilityPopover } from '../abilities/AbilityCard';
@@ -77,7 +78,7 @@ export function Step7Spells() {
   if (!info) {
     return (
       <div className="space-y-5">
-        <StepHeading title={t('7. Burtai', '7. Spells')} subtitle={t('Rasės ir talentų burtai', 'Spells from race and feats')} />
+        <StepHeading scene="spells" title={t('7. Burtai', '7. Spells')} subtitle={t('Rasės ir talentų burtai', 'Spells from race and feats')} />
         <StepGuide
           character={t(
             'Nors tavo klasė nemoka įprastos magijos, rasė arba talentas suteikia kelis išskirtinius įgimtus burtus — jie puikiai pabrėžia veikėjo neįprastą prigimtį.',
@@ -111,7 +112,7 @@ export function Step7Spells() {
 
   return (
     <div className="space-y-5">
-      <StepHeading title={t('7. Burtai', '7. Spells')} subtitle={`${info.label}: ${info.sc.model === 'prepared' ? t('burtus ruošia kasdien', 'prepares spells daily') : info.sc.model === 'spellbook' ? t('burtų knyga', 'spellbook') : info.sc.model === 'pact' ? t('sandėrio magija', 'pact magic') : t('žinomi burtai', 'known spells')}`}>
+      <StepHeading scene="spells" title={t('7. Burtai', '7. Spells')} subtitle={`${info.label}: ${info.sc.model === 'prepared' ? t('burtus ruošia kasdien', 'prepares spells daily') : info.sc.model === 'spellbook' ? t('burtų knyga', 'spellbook') : info.sc.model === 'pact' ? t('sandėrio magija', 'pact magic') : t('žinomi burtai', 'known spells')}`}>
         <div className="ink-card px-3.5 py-2 ui text-sm flex flex-wrap gap-3 num">
           <span>{t('SK', 'DC')} <b>{info.dc}</b></span>
           <span>{t('Ataka', 'Attack')} <b>{info.attack >= 0 ? '+' : ''}{info.attack}</b></span>
@@ -217,6 +218,7 @@ function BonusDrawer({ bonus }: { bonus: ReturnType<typeof bonusSpells> }) {
       <ul className="grid gap-1 text-sm" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(16rem, 1fr))' }}>
         {bonus.map((b, i) => (
           <li key={`${b.id}-${i}`} className="flex gap-2 items-start">
+            {b.spell && <SpellArt id={b.id} className="art-row" />}
             <div className="min-w-0 flex-1">
               <b>{b.spell ? L(b.spell.name) : b.id}</b>{' '}
               <span className="pill pill-moss">{b.mode === 'alwaysPrepared' ? t('Visada paruoštas burtas', 'Always prepared') : b.mode === 'innate' ? t('Įgimtas', 'Innate') : t('Žinomas', 'Known')}</span>{' '}

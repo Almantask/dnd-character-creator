@@ -96,7 +96,7 @@
 
   /* ---------- Spell tile: seal + name ---------- */
   .spell-tile {
-    display: flex; flex-direction: column; align-items: center; gap: .3rem; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; gap: .4rem; width: 100%; height: 100%;
     padding: .55rem .25rem .35rem; text-align: center; cursor: pointer;
     background: transparent; border: 0; border-radius: 6px; color: inherit;
     transition: background-color var(--dur-fast);
@@ -104,17 +104,21 @@
   .spell-tile:hover { background: rgb(36 82 58 / 0.14); }
   .spell-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; }
 
+  /* A vellum slip with the spell's own picture, framed in the colour of its school. */
   .spell-seal {
-    position: relative; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 8px;
-    color: #fbeed0;
-    background:
-      radial-gradient(circle at 35% 28%, color-mix(in oklab, var(--school) 55%, white) 0%, var(--school) 52%, color-mix(in oklab, var(--school) 55%, black) 100%);
-    border: 2px solid var(--color-gold);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45), inset 0 0 12px rgb(0 0 0 / 0.35), 0 0 0 1px #5a3d14, 0 3px 0 #1a120c;
-    transition: box-shadow var(--dur-med), border-color var(--dur-fast), filter var(--dur-med);
+    position: relative; display: grid; place-items: center; width: 4.75rem; height: 4.75rem; border-radius: 8px;
+    background: radial-gradient(circle at 50% 42%, #f6ecd0 0%, #eadcb4 62%, #cdb888 100%);
+    border: 3px solid var(--school);
+    box-shadow: 0 0 0 1.5px var(--color-ink), inset 0 0 0 1px rgb(36 26 16 / 0.55), 0 3px 0 1px rgb(36 26 16 / 0.7);
+    transition: box-shadow var(--dur-med), filter var(--dur-med);
   }
-  .spell-seal svg { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.6)); }
-  .spell-tile:hover .spell-seal { border-color: var(--color-gold-bright); }
+  .spell-seal .art { width: 4.05rem; height: 4.05rem; }
+  .spell-tile:hover .spell-seal { filter: brightness(1.06) saturate(1.1); }
+  .spell-school {
+    position: absolute; top: -.62rem; left: 50%; translate: -50% 0; display: grid; place-items: center;
+    width: 1.35rem; height: 1.2rem; border-radius: 0 0 7px 7px; background: var(--school); color: #fff6df;
+    border: 1px solid var(--color-ink);
+  }
 
   .spell-level, .spell-check {
     position: absolute; display: grid; place-items: center; border-radius: 999px;
@@ -142,13 +146,12 @@
   .spell-meta { font-family: var(--font-ui); font-size: .82rem; color: var(--color-bark); }
 
   .spell-tile[aria-pressed='true'] .spell-seal {
-    border-color: var(--color-gold-bright);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45), 0 0 0 4px var(--color-wax), 0 3px 0 #1a120c;
+    box-shadow: inset 0 0 0 1px rgb(36 26 16 / 0.55), 0 0 0 1.5px var(--color-ink), 0 0 0 5.5px var(--color-wax);
     @media (prefers-reduced-motion: no-preference) { animation: card-slam var(--dur-med) var(--ease-out-back); }
   }
   .spell-tile[aria-pressed='true'] .spell-name { color: var(--color-crimson); }
   .spell-tile[aria-disabled='true'] { cursor: not-allowed; }
-  .spell-tile[aria-disabled='true'] .spell-seal { filter: grayscale(.85) brightness(.85); }
+  .spell-tile[aria-disabled='true'] .spell-seal { filter: saturate(.35); opacity: .62; }
   .spell-tile[aria-disabled='true'] .spell-name, .spell-tile[aria-disabled='true'] .spell-meta { opacity: .6; }
 
   /* ---------- Page foot: number + dog-ear corners ---------- */
@@ -180,6 +183,7 @@
     translate: -.35rem 0;
     transition: translate var(--dur-fast) var(--ease-snappy), box-shadow var(--dur-fast), filter var(--dur-fast);
   }
+  .art-mark { width: 1.75rem; height: 1.75rem; padding: 1px; mix-blend-mode: normal; background: #f1e5c4; border-radius: 6px; }
   .spellbook-mark-label { display: none; font-family: var(--font-ui); font-size: .86rem; font-weight: 600; white-space: nowrap; }
   .spellbook-mark:hover:not(:disabled) { translate: -.08rem 0; filter: brightness(1.15); }
   .spellbook-mark[aria-pressed='true'] { translate: 0 0; border-color: var(--color-gold-bright); box-shadow: 0 0 12px rgb(255 160 60 / 0.6); }

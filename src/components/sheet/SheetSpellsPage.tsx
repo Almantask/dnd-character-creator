@@ -7,7 +7,8 @@ import { bonusSpells, preparedPool, selectableSpells, spellRows, type CastingInf
 import { useStore } from '../../store/characterStore';
 import { AbilityRow } from '../abilities/AbilityCard';
 import { cantripScaling, Spellbook, SpellRecommendationNote, type SpellbookTab } from '../spells/Spellbook';
-import { Counter, Icon, Modal, SCHOOL_ICON, abilityName, abilityShort, useLabel } from '../ui';
+import { Counter, Icon, Modal, abilityName, abilityShort, useLabel } from '../ui';
+import { SpellArt } from '../spells/SpellArt';
 import { PageFerns, TaperedRule } from './SheetOrnaments';
 import { CORE_HELP } from './statHelp';
 import { useDiceRoll } from './DiceRollLog';
@@ -230,13 +231,12 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
               {list.length > 0 ? (
                 <ul className="text-sm">
                   {list.map((row) => {
-                    const schoolIcon = SCHOOL_ICON[row.spell.school];
                     return (
                       <li key={row.spell.id}>
                         <AbilityRow
                           title={L(row.spell.name)}
                           lead={
-                            <span className="inline-flex items-center gap-1 shrink-0">
+                            <span className="inline-flex items-center self-center gap-1 shrink-0">
                               {lvl > 0 && (
                                 <span
                                   className="text-xs"
@@ -247,7 +247,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                                   {row.prepared ? '●' : '○'}
                                 </span>
                               )}
-                              {schoolIcon && <Icon name={schoolIcon} size={13} className="sheet-muted shrink-0" />}
+                              <SpellArt id={row.spell.id} className="art-spell-row" />
                               {row.spell.recommended && <span className="pill pill-amber" title={t('Rekomenduojamas burtas', 'Recommended spell')}>★</span>}
                               {row.spell.concentration && <span className="pill pill-lantern" title={t('Susikaupimas', 'Concentration')}>{t('S', 'C')}</span>}
                               {row.spell.ritual && <span className="pill pill-indigo" title={t('Ritualas', 'Ritual')}>R</span>}
