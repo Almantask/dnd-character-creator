@@ -66,7 +66,7 @@ export function Ornament({ name, className = '', size = 24 }: { name: keyof type
 
 export function Divider() {
   return (
-    <div className="flex items-center justify-center gap-2 text-amber/70 my-3" aria-hidden="true">
+    <div className="flex items-center justify-center gap-2 text-moss my-3" aria-hidden="true">
       <Ornament name="zaltys" size={12} />
       <Ornament name="saulute" size={18} />
       <Ornament name="zaltys" size={12} />
@@ -91,7 +91,7 @@ export function InfoPopover({ title, children, label = t('Daugiau informacijos',
       <div id={id} popover="auto" className="info-pop text-left" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3 mb-2">
           <h3 className="display text-lg leading-snug">{title}</h3>
-          <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-ghost icon-btn !min-w-9 !min-h-9 -mt-1 -mr-1" aria-label={t('Uždaryti', 'Close')}>✕</button>
+          <button type="button" popoverTarget={id} popoverTargetAction="hide" className="btn btn-ghost icon-btn !min-w-9 !min-h-9 -mt-1 -mr-1 shrink-0" aria-label={t('Uždaryti', 'Close')}>✕</button>
         </div>
         <div className="text-[0.95rem] leading-relaxed space-y-2">{children}</div>
         <div className="mt-4 flex justify-end">
@@ -137,8 +137,8 @@ export function StepHeading({ title, subtitle, children }: { title: string; subt
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           {/* No "7." prefix: step numbers shift when steps are hidden, so only the step list shows them. */}
-          <h1 className="display text-2xl md:text-3xl text-parchment leading-tight">{title.replace(/^\d+\.\s*/, '')}</h1>
-          {subtitle && <p className="text-linen/85 italic mt-1">{subtitle}</p>}
+          <h1 className="display text-3xl md:text-4xl leading-tight">{title.replace(/^\d+\.\s*/, '')}</h1>
+          {subtitle && <p className="text-bark text-lg italic mt-1 leading-snug">{subtitle}</p>}
         </div>
         {children}
       </div>
@@ -191,7 +191,7 @@ export function ChipSelect({
             disabled={blocked}
             onClick={() => onChange(on ? selected.filter((x) => x !== id) : max === 1 ? [id] : [...selected, id])}
           >
-            {on ? '✓ ' : ''}{render(id)}
+            {render(id)}
           </button>
         );
       })}

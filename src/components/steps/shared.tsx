@@ -117,7 +117,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
                       aria-pressed={on}
                       disabled={blocked}
                       onClick={() => setChoice(p.key, on ? p.selected.filter((x) => x !== o.id) : e.count === 1 ? [o.id] : [...p.selected, o.id])}
-                      className={`inset-scroll text-left p-2 ${on ? 'ring-3 ring-amber' : ''} ${blocked ? 'opacity-50' : ''}`}
+                      className={`inset-scroll text-left p-2 ${on ? 'ring-3 ring-wax' : ''} ${blocked ? 'opacity-50' : ''}`}
                     >
                       <div className="font-bold">{on ? '✓ ' : ''}{L(o.name)}</div>
                       <AbilityLine source={card} />
@@ -166,7 +166,7 @@ export function ChoiceList({ origins, exclude = [] }: { origins: EffectOrigin[];
 
 export function LoreBox({ archetype, note, hook }: { archetype: string; note?: string; hook?: string }) {
   return (
-    <div className="mt-2 rounded border-l-4 border-indigo bg-linen/80 p-2 text-sm">
+    <div className="mt-2 guide-lore text-sm">
       <div className="flex items-center gap-1"><span className="pill pill-indigo">Žemaitija 1398</span></div>
       <div className="mt-1 font-semibold text-indigo">{archetype}</div>
       {note && <div className="italic text-bark">{note}</div>}
@@ -226,13 +226,13 @@ export function ChoiceGuideBlock({
       <div className={`grid grid-cols-1 ${gridCols} gap-2.5 mb-4`}>
         {guide?.what && (
           <div className="guide-box guide-box-what">
-            <div className="guide-tag text-bark">{t('Kas tai', 'What it is')}</div>
+            <div className="guide-tag text-crimson">{t('Kas tai', 'What it is')}</div>
             <p className="text-sm text-ink leading-snug mt-0.5">{L(guide.what)}</p>
           </div>
         )}
         {guide?.goodFor && (
           <div className="guide-box guide-box-fit">
-            <div className="guide-tag text-moss">{t('Kam tinka', 'Good for')}</div>
+            <div className="guide-tag text-crimson">{t('Kam tinka', 'Good for')}</div>
             <p className="text-sm text-ink leading-snug mt-0.5">{L(guide.goodFor)}</p>
           </div>
         )}
@@ -245,13 +245,13 @@ export function ChoiceGuideBlock({
     <div className={variant === 'popover' ? 'space-y-2 mb-3' : 'flex flex-col flex-1 gap-2 mt-2.5'}>
       {guide?.what && (
         <div className="guide-box guide-box-what">
-          <div className="guide-tag text-bark">{t('Kas tai', 'What it is')}</div>
+          <div className="guide-tag text-crimson">{t('Kas tai', 'What it is')}</div>
           <p className="text-sm text-ink leading-snug mt-0.5">{L(guide.what)}</p>
         </div>
       )}
       {guide?.goodFor && (
         <div className="guide-box guide-box-fit">
-          <div className="guide-tag text-moss">{t('Kam tinka', 'Good for')}</div>
+          <div className="guide-tag text-crimson">{t('Kam tinka', 'Good for')}</div>
           <p className="text-sm text-ink leading-snug mt-0.5">{L(guide.goodFor)}</p>
         </div>
       )}
@@ -270,10 +270,10 @@ export function StepGuide({ character, gameplay, note }: { character: string; ga
     <details className="hud-panel step-guide" open>
       <summary className="step-guide-head">
         <span className="inline-flex items-center gap-2 min-w-0">
-          <Icon name="book" size={15} className="text-gold-bright shrink-0" />
+          <Icon name="book" size={17} className="text-moss shrink-0" />
           <span className="hud-title">{t('Ką lemia šis žingsnis', 'Why this step matters')}</span>
         </span>
-        <span className="step-guide-toggle ui text-xs text-scroll/85 inline-flex items-center gap-1 shrink-0" aria-hidden="true">
+        <span className="step-guide-toggle ui inline-flex items-center gap-1 shrink-0" aria-hidden="true">
           <Icon name="down" size={14} className="step-guide-chevron" />
         </span>
       </summary>
@@ -281,20 +281,20 @@ export function StepGuide({ character, gameplay, note }: { character: string; ga
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           <div className="step-guide-col">
             <div className="step-guide-label">
-              <Icon name="hero" size={14} className="text-gold-bright shrink-0" />
+              <Icon name="hero" size={15} className="shrink-0" />
               <span>{t('Veikėjui', 'For your character')}</span>
             </div>
-            <p className="text-sm text-linen/90 leading-relaxed">{character}</p>
+            <p className="text-sm leading-normal">{character}</p>
           </div>
           <div className="step-guide-col">
             <div className="step-guide-label">
-              <Icon name="pb" size={14} className="text-gold-bright shrink-0" />
+              <Icon name="pb" size={15} className="shrink-0" />
               <span>{t('Žaidimui', 'For gameplay')}</span>
             </div>
-            <p className="text-sm text-linen/90 leading-relaxed">{gameplay}</p>
+            <p className="text-sm leading-normal">{gameplay}</p>
           </div>
         </div>
-        {note && <p className="step-guide-note text-xs text-scroll italic">{note}</p>}
+        {note && <p className="step-guide-note text-sm text-bark italic">{note}</p>}
       </div>
     </details>
   );

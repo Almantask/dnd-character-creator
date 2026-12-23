@@ -64,7 +64,7 @@ export function Step2Class() {
       />
 
       {staleKit && (
-        <p role="status" className="ink-card p-3 text-sm border-amber">
+        <p role="status" className="note-slip p-3 text-sm">
           ⚠ {t('Pakeitėte klasę. Inventoriuje liko ankstesnės klasės daiktai — peržiūrėkite juos Įrangos žingsnyje.', 'You changed class. The inventory still holds items from the previous class — review them in the Equipment step.')}
         </p>
       )}
@@ -93,7 +93,7 @@ export function Step2Class() {
         renderCard={(c, selected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
             <div className="flex items-start gap-2.5 pr-9">
-              <div className="w-10 h-10 rounded-lg bg-scroll border border-ink-line/60 grid place-items-center text-ink shrink-0" aria-hidden="true">
+              <div className="w-10 h-10 rounded-full bg-linen border-2 border-ink-line grid place-items-center text-ink shrink-0" aria-hidden="true">
                 <Icon name={CLASS_ICON[c.id] ?? 'hero'} size={22} />
               </div>
               <h3 className="display text-lg leading-tight min-w-0">{titleTrigger}</h3>
@@ -141,19 +141,19 @@ export function Step2Class() {
                 const on = subclassId === s.id;
                 const goodFor = SUBCLASS_GOOD_FOR[`${cls.id}:${s.id}`];
                 return (
-                  <button key={s.id} type="button" aria-pressed={on} className={`inset-scroll text-left p-3 flex flex-col gap-1.5 ${on ? 'ring-3 ring-amber' : ''}`}
+                  <button key={s.id} type="button" aria-pressed={on} className={`inset-scroll text-left p-3 flex flex-col gap-1.5 ${on ? 'ring-3 ring-wax' : ''}`}
                     onClick={() => update((c) => ({ subclassByClass: { ...c.subclassByClass, [cls.id]: s.id } }))}>
                     <div className="flex items-center justify-between gap-1">
                       <span className="font-bold">{on ? '✓ ' : ''}{L(s.name)}</span>
                       <SourcePill source={s.source} />
                     </div>
                     <div className="text-sm leading-snug">
-                      <span className="guide-tag text-bark mr-1.5">{t('Kas tai', 'What')}:</span>
+                      <span className="guide-tag text-crimson mr-1.5">{t('Kas tai', 'What')}:</span>
                       {s.summary}
                     </div>
                     {goodFor && (
                       <div className="text-sm leading-snug">
-                        <span className="guide-tag text-moss mr-1.5">{t('Kam tinka', 'Good for')}:</span>
+                        <span className="guide-tag text-crimson mr-1.5">{t('Kam tinka', 'Good for')}:</span>
                         {L(goodFor)}
                       </div>
                     )}

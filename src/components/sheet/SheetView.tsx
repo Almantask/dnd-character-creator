@@ -5,7 +5,6 @@ import { derive } from '../../engine/calculator';
 import { canLevelUp, MAX_LEVEL } from '../../engine/levelUp';
 import { useStore } from '../../store/characterStore';
 import { AbilityCharacterProvider } from '../abilities/AbilityCard';
-import { HudPanel } from '../ui';
 import { DiceRollProvider } from './DiceRollLog';
 import { LevelUpDialog } from './LevelUpDialog';
 import { PdfExportButton } from './PdfExportButton';
@@ -54,7 +53,7 @@ function SheetViewInner({ c, d }: { c: Character; d: Derived }) {
         <DiceRollProvider hp={{ heal: play.heal, tempHp: play.tempHp, damage: play.damage }}>
           <div className="space-y-4">
         {/* ---------- HUD Toolbar ---------- */}
-        <HudPanel as="div" className="sheet-toolbar">
+        <div className="sheet-toolbar">
           <div className="sheet-toolbar-row">
             <button type="button" className={`${small} btn-hud`} onClick={() => setView('gallery')}>
               ← {t('Mano veikėjai', 'My characters')}
@@ -83,14 +82,14 @@ function SheetViewInner({ c, d }: { c: Character; d: Derived }) {
               <PdfExportButton c={c} className={`${small} btn-dark`} label={`⬇ PDF`} secretsToggle />
             </div>
           </div>
-        </HudPanel>
+        </div>
         <LevelUpDialog c={c} open={levelUpOpen} onClose={() => setLevelUpOpen(false)} />
         {rest && <RestDialog kind={rest} c={c} d={d} play={play} onClose={() => setRest(null)} />}
 
         {/* ---------- Rules warnings (armor prof, encumbrance, etc.) ---------- */}
         {d.warnings.length > 0 && (
-          <div role="status" className="ink-card !border-crimson p-3 text-sm sheet-no-print">
-            <div className="ui text-xs font-bold uppercase tracking-wider text-crimson mb-1">{t('Įspėjimai', 'Warnings')}</div>
+          <div role="status" data-tone="danger" className="note-slip p-3 text-sm sheet-no-print">
+            <div className="ui font-bold text-crimson mb-1">{t('Įspėjimai', 'Warnings')}</div>
             <ul className="list-disc pl-4 space-y-0.5">
               {d.warnings.map((w, i) => <li key={i}>{w}</li>)}
             </ul>

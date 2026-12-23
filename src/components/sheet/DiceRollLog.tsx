@@ -196,7 +196,7 @@ export function DiceRollProvider({ children, hp }: { children: ReactNode; hp?: H
             aria-expanded={!minimized}
           >
             <D20Icon size={15} className="shrink-0" />
-            <span className="font-bold tracking-wide">{t('Metimų žurnalas', 'Roll log')}</span>
+            <span className="font-bold">{t('Metimų žurnalas', 'Roll log')}</span>
             {entries.length > 0 && (
               <span className="sheet-roll-log-count num">{entries.length}</span>
             )}

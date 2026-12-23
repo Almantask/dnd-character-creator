@@ -10,7 +10,7 @@ export function Icon({ name, size = 20, className = '', strokeWidth = 1.7 }: { n
   );
 }
 
-/** Dark glass HUD panel with gold hairline and carved corners (chrome, not content). */
+/** Vellum slip with an ink rule: summaries and status, as opposed to the framed `Panel` for choices. */
 export function HudPanel({ title, aside, children, className = '', as: Tag = 'section', ...rest }: { title?: string; aside?: ReactNode; children: ReactNode; className?: string; as?: 'section' | 'div' | 'aside' | 'nav' } & Omit<HTMLAttributes<HTMLElement>, 'title'>) {
   return (
     <Tag className={`hud-panel ${className}`} {...rest}>
@@ -25,8 +25,8 @@ export function HudPanel({ title, aside, children, className = '', as: Tag = 'se
   );
 }
 
-/** Icon + label + value; shows a floating +/− delta whenever `numeric` changes. */
-export function StatBadge({ icon, label, title, value, numeric }: { icon: IconName; label: string; title?: string; value: ReactNode; numeric?: number }) {
+/** Combat box: value over label, with AC in its shield; shows a floating +/− delta whenever `numeric` changes. */
+export function StatBadge({ icon, stat, label, title, value, numeric }: { icon: IconName; stat?: 'ac'; label: string; title?: string; value: ReactNode; numeric?: number }) {
   const prev = useRef(numeric);
   const [delta, setDelta] = useState<{ id: number; diff: number } | null>(null);
   useEffect(() => {
@@ -42,7 +42,7 @@ export function StatBadge({ icon, label, title, value, numeric }: { icon: IconNa
   }, [delta]);
 
   return (
-    <div className={`stat-badge ${delta ? 'is-changed' : ''}`} title={title}>
+    <div className={`stat-badge ${delta ? 'is-changed' : ''}`} data-stat={stat} title={title}>
       <Icon name={icon} size={22} className="stat-badge-icon" />
       <dt className="stat-badge-label">{label}</dt>
       <dd className="stat-badge-value num">{value}</dd>
@@ -55,7 +55,7 @@ export function StatBadge({ icon, label, title, value, numeric }: { icon: IconNa
   );
 }
 
-/** Gold-foil progress meter with milestone ticks. `value` is 0..1. */
+/** Progress meter with milestone ticks. `value` is 0..1. */
 export function Meter({ value, label, valueText, ticks = [], className = '' }: { value: number; label: string; valueText: string; ticks?: number[]; className?: string }) {
   const v = Math.max(0, Math.min(1, value));
   return (
@@ -80,7 +80,7 @@ export function Seal({ state, children, fresh = false }: { state: SealState; chi
 
 export type CardTier = 'gold' | 'bronze' | 'silver' | 'indigo';
 
-/** Collectible-card frame around parchment content. */
+/** Ink-framed choice card. */
 export function GameCard({ tier, selected = false, className = '', children, ...rest }: { tier?: CardTier; selected?: boolean } & HTMLAttributes<HTMLDivElement>) {
   return (
     <div {...rest} data-tier={tier} className={`ink-card game-card ${selected ? 'is-selected' : ''} ${className}`}>

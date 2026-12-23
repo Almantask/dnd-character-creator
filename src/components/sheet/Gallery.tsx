@@ -27,13 +27,13 @@ export function Gallery() {
       </StepHeading>
       {imp.ui}
       {saved.length === 0 && (
-        <div className="hud-panel p-8 sm:p-10 text-center max-w-xl mx-auto space-y-4">
-          <div className="w-16 h-16 mx-auto rounded-full border border-gold/60 bg-oak/80 grid place-items-center text-gold-bright">
+        <div className="ink-card p-6 sm:p-9 text-center max-w-xl mx-auto space-y-4">
+          <div className="w-16 h-16 mx-auto rounded-full border-2 border-ink-line bg-linen grid place-items-center text-moss">
             <Ornament name="saulute" size={36} />
           </div>
           <div className="space-y-1">
-            <h2 className="display text-xl text-parchment">{t('Herojų salė dar tuščia', 'The hall of heroes is still empty')}</h2>
-            <p className="text-sm text-scroll">{t('Sukurkite pirmąjį Žemaitijos 1398 veikėją arba importuokite anksčiau išsaugotą PDF lapą.', 'Create your first Samogitia 1398 character or import a previously saved PDF sheet.')}</p>
+            <h2 className="display text-xl">{t('Herojų salė dar tuščia', 'The hall of heroes is still empty')}</h2>
+            <p className="text-sm text-bark">{t('Sukurkite pirmąjį Žemaitijos 1398 veikėją arba importuokite anksčiau išsaugotą PDF lapą.', 'Create your first Samogitia 1398 character or import a previously saved PDF sheet.')}</p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5 pt-1">
             <button type="button" className="btn btn-primary" onClick={() => { reset(); setView('creator'); }}>+ {t('Kurti pirmą veikėją', 'Create your first character')}</button>
@@ -46,9 +46,9 @@ export function Gallery() {
           <li key={c.id} className="ink-card p-4 flex flex-col gap-3">
             <div className="flex items-center gap-3">
               {c.portrait ? (
-                <img src={c.portrait} alt="" className="w-16 h-16 rounded-lg border-2 border-ink-line object-cover shrink-0" />
+                <img src={c.portrait} alt="" className="w-16 h-16 rounded-full border-2 border-ink-line object-cover shrink-0" />
               ) : (
-                <div className="w-16 h-16 rounded-lg border-2 border-ink-line bg-scroll grid place-items-center shrink-0" aria-hidden="true">
+                <div className="w-16 h-16 rounded-full border-2 border-ink-line bg-linen text-moss grid place-items-center shrink-0" aria-hidden="true">
                   <Ornament name="perkunas" size={34} />
                 </div>
               )}

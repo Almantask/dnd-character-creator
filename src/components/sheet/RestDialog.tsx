@@ -76,7 +76,7 @@ export function RestDialog({ kind, c, d, play, onClose }: {
           </ul>
           {arcane && arcaneLeft > 0 && d.casting && (
             <fieldset className="ink-card p-3">
-              <legend className="ui text-xs font-bold uppercase tracking-wider px-1">{t('Mistinis atsigavimas', 'Arcane Recovery')}</legend>
+              <legend className="ui font-bold px-1">{t('Mistinis atsigavimas', 'Arcane Recovery')}</legend>
               <p className="mb-2">
                 {t(
                   `Atgaukite panaudotus krūvius, kurių lygių suma ≤ ${budget} (ne aukštesnius nei 5 lygio). Pasirinkta: ${used}/${budget}.`,

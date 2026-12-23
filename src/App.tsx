@@ -18,7 +18,6 @@ import { Step7Spells } from './components/steps/Step7Spells';
 import { Step8Equipment } from './components/steps/Step8Equipment';
 import { Step9Story } from './components/steps/Step9Story';
 import { Step10Name } from './components/steps/Step10Name';
-import { HudPanel } from './components/ui';
 import { useStepProgress } from './hooks/useStepProgress';
 import { useStore } from './store/characterStore';
 import { t } from './i18n';
@@ -56,20 +55,21 @@ export default function App() {
       <div className={`shell-body ${creator ? 'has-rails' : 'is-narrow'}`}>
         {creator && (
           <aside className="quest-rail rail" aria-label={t('Užduočių knyga', 'Quest log')}>
-            <HudPanel as="div" className="p-3"><QuestLog /></HudPanel>
+            <div className="vellum rail-leaf"><QuestLog /></div>
           </aside>
         )}
 
         <div className="min-w-0">
           {creator && <HudStrip className="xl:hidden mb-4" />}
-          <main id="main-content" ref={mainRef} tabIndex={-1} className="stage outline-none">
+          <main id="main-content" ref={mainRef} tabIndex={-1} className={`stage outline-none ${view === 'sheet' ? '' : 'vellum stage-leaf'}`}>
+            {view !== 'sheet' && <span className="leaf-fern" aria-hidden="true" />}
             {creator ? <Current /> : view === 'gallery' ? <Gallery /> : <SheetView />}
           </main>
         </div>
 
         {creator && (
           <aside className="hero-rail rail" aria-label={t('Herojaus suvestinė', 'Hero summary')}>
-            <HudPanel as="div" className="p-4"><HeroPanel /></HudPanel>
+            <div className="vellum rail-leaf"><HeroPanel /></div>
           </aside>
         )}
       </div>
@@ -82,7 +82,7 @@ export default function App() {
             onOpenChange={setQuestOpen}
             side="left"
             label={t('Užduočių knyga', 'Quest log')}
-            aside={<span className="num text-xs text-scroll">{done}/{total}</span>}
+            aside={<span className="num text-sm font-semibold">{done}/{total}</span>}
           >
             <QuestLog hideHeading onNavigate={() => setQuestOpen(false)} />
           </Drawer>

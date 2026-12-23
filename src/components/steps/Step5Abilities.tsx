@@ -91,7 +91,7 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
               <button
                 key={i}
                 type="button"
-                className={`chip num ${isPicked ? '!bg-amber !text-timber !border-ink-line' : ''}`}
+                className={`chip num ${isPicked ? '!bg-moss !text-parchment' : ''}`}
                 aria-pressed={isPicked}
                 onClick={() => setPickedIdx(isPicked ? null : key)}
                 title={owner ? `${t('Priskirta', 'Assigned')}: ${abilityName(owner)}` : t('Spustelėkite, tada pasirinkite savybę apačioje', 'Click, then pick an ability below')}
@@ -117,7 +117,7 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
       )}
 
       {unassignedCount > 0 && (
-        <p className="ui text-xs text-bark bg-scroll/80 border border-amber/60 rounded-lg px-3 py-1.5" role="status">
+        <p className="ui text-xs note-slip px-3 py-1.5" role="status">
           {t('Dar nepriskirta reikšmių', 'Scores not yet assigned')}: <b className="num">{unassignedCount} {t('iš', 'of')} 6</b>. {t('Kol reikšmė nepriskirta, savybė laikoma lygia 8.', 'Until assigned, an ability counts as 8.')}
         </p>
       )}
@@ -129,13 +129,13 @@ function AssignFromPool({ pool, primary }: { pool: number[]; primary: Ability[] 
           return (
             <div
               key={a}
-              className={`inset-scroll p-2.5 text-center flex flex-col gap-1.5 ${pickedIdx !== null ? 'ring-2 ring-amber/70 cursor-pointer' : ''} ${!hasVal ? 'border-dashed' : ''}`}
+              className={`inset-scroll p-2.5 text-center flex flex-col gap-1.5 ${pickedIdx !== null ? 'ring-2 ring-moss cursor-pointer' : ''} ${!hasVal ? 'border-dashed' : ''}`}
               onClick={() => { if (pickedIdx !== null) set(a, pickedIdx); }}
             >
               <div className="flex items-center justify-center gap-1 label">
                 <Icon name={a} size={14} className="text-bark shrink-0" />
                 <span>{abilityName(a)}</span>
-                {isPrimary && <span className="text-amber" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
+                {isPrimary && <span className="text-crimson" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
               </div>
               <select
                 className="field text-center num font-semibold"
@@ -255,7 +255,7 @@ export function Step5Abilities() {
                     <div className="flex items-center justify-center gap-1 label">
                       <Icon name={a} size={14} className="text-bark shrink-0" />
                       <span>{abilityName(a)}</span>
-                      {isPrimary && <span className="text-amber" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
+                      {isPrimary && <span className="text-crimson" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
                     </div>
                     <div className="flex items-center justify-center gap-1.5">
                       <button type="button" className="btn btn-dark icon-btn !min-w-[2.5rem] !min-h-[2.5rem]" aria-label={`${t('Mažinti', 'Decrease')} ${abilityName(a)}`} disabled={v <= 8} onClick={() => update({ baseScores: { ...draft.baseScores, [a]: v - 1 } })}>−</button>
@@ -302,7 +302,7 @@ export function Step5Abilities() {
                 <span className="flex items-center justify-center gap-1 label">
                   <Icon name={a} size={14} className="text-bark shrink-0" />
                   <span>{abilityName(a)}</span>
-                  {primary.includes(a) && <span className="text-amber" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
+                  {primary.includes(a) && <span className="text-crimson" title={t('Pagrindinė klasės savybė', 'Primary class ability')}>★</span>}
                 </span>
                 <input
                   type="number"
@@ -393,7 +393,7 @@ export function Step5Abilities() {
           </table>
         </div>
         <p className="ui text-xs text-bark mt-3 flex flex-wrap gap-x-4 gap-y-1">
-          <span><b className="text-amber">★</b> {t('Pagrindinė klasės savybė', 'Primary class ability')}</span>
+          <span><b className="text-crimson">★</b> {t('Pagrindinė klasės savybė', 'Primary class ability')}</span>
           <span><b className="text-moss">●</b> {t(`Įgudęs gelbėjimosi metimas (+${d.pb} ĮP)`, `Proficient saving throw (+${d.pb} PB)`)}</span>
         </p>
       </Panel>

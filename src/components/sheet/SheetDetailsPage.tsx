@@ -7,7 +7,7 @@ import { parseStoryTraits, traitConfigForHook } from '../../data/storyTraits';
 import { formatAnketa } from '../../engine/anketaFormatter';
 import { backgroundLabel, deityLabel, raceLabel } from '../../engine/character';
 import { useLabel } from '../ui';
-import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
+import { PageFerns, TaperedRule } from './SheetOrnaments';
 import { SheetPortraitFrame } from './SheetPortrait';
 import { CORE_HELP } from './statHelp';
 import { useStatTip } from './StatTip';
@@ -39,8 +39,8 @@ export function SheetDetailsPage({ c }: { c: Character }) {
   };
 
   return (
-    <article className="sheet-page" aria-label={t('Veikėjo aprašymas ir istorija — 2 puslapis', 'Character description and story — page 2')}>
-      <PageCornerOrnaments />
+    <article className="sheet-page vellum" aria-label={t('Veikėjo aprašymas ir istorija — 2 puslapis', 'Character description and story — page 2')}>
+      <PageFerns />
       <div className="sheet-page-tag">{t('2 puslapis · Aprašymas, portretas ir istorija', 'Page 2 · Description, portrait and story')}</div>
 
       {/* ---------- Standard 5e Page 2 Header ---------- */}
@@ -111,7 +111,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
 
           {c.story.secrets && (
             <details className="sheet-box sheet-no-print">
-              <summary className="cursor-pointer ui text-xs font-bold uppercase tracking-wider sheet-danger-text">
+              <summary className="cursor-pointer ui font-bold sheet-danger-text">
                 {t('Paslaptys (matote tik jūs — spustelėkite, kad atskleistumėte)', 'Secrets (only you see these — click to reveal)')}
               </summary>
               <p className="text-xs sheet-muted italic mt-1.5">{ct(SECRET_WARNING)}</p>
@@ -125,7 +125,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
           <section className="sheet-box" aria-label={t('Išvaizda', 'Appearance')}>
             <div className="sheet-box-head">{t('Išvaizda', 'Appearance')}</div>
             <p className="text-sm whitespace-pre-wrap leading-relaxed">
-              {c.story.appearance || <span className="sheet-muted italic opacity-75">{t('Išvaizda neaprašyta.', 'Appearance not described.')}</span>}
+              {c.story.appearance || <span className="sheet-muted italic">{t('Išvaizda neaprašyta.', 'Appearance not described.')}</span>}
             </p>
           </section>
 
@@ -161,7 +161,7 @@ export function SheetDetailsPage({ c }: { c: Character }) {
                         </div>
                       ) : (
                         <span className="whitespace-pre-wrap leading-snug">
-                          {c.story.hooks[i] || <span className="sheet-muted italic opacity-60">—</span>}
+                          {c.story.hooks[i] || <span className="sheet-muted italic">—</span>}
                         </span>
                       )}
                     </dd>

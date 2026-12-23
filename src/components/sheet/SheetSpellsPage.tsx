@@ -8,7 +8,7 @@ import { useStore } from '../../store/characterStore';
 import { AbilityRow } from '../abilities/AbilityCard';
 import { cantripScaling, Spellbook, SpellRecommendationNote, type SpellbookTab } from '../spells/Spellbook';
 import { Counter, Icon, Modal, SCHOOL_ICON, abilityName, abilityShort, useLabel } from '../ui';
-import { PageCornerOrnaments, TaperedRule } from './SheetOrnaments';
+import { PageFerns, TaperedRule } from './SheetOrnaments';
 import { CORE_HELP } from './statHelp';
 import { useDiceRoll } from './DiceRollLog';
 import { useStatTip } from './StatTip';
@@ -79,8 +79,8 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
   );
 
   return (
-    <article className="sheet-page" aria-label={t('Burtų lapas — 3 puslapis', 'Spell sheet — page 3')}>
-      <PageCornerOrnaments />
+    <article className="sheet-page vellum" aria-label={t('Burtų lapas — 3 puslapis', 'Spell sheet — page 3')}>
+      <PageFerns />
 
       <div className="sheet-page-tag">
         <Icon name="book" size={14} />
@@ -127,10 +127,10 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
               detail: casting ? `${abilityName(casting.sc.ability)}: ${t('modifikatorius', 'modifier')} ${fmt(d.mods[casting.sc.ability])}` : undefined,
             })}
           >
-            <div className="display text-xl font-bold">
+            <div className="sheet-combat-num is-word">
               {casting ? abilityShort(casting.sc.ability) : '—'}
             </div>
-            {casting && <div className="ui text-[0.66rem] sheet-muted">{abilityName(casting.sc.ability)}</div>}
+            {casting && <div className="ui text-xs sheet-muted">{abilityName(casting.sc.ability)}</div>}
             <div className="sheet-caption">{t('Burtų savybė', 'Spellcasting ability')}</div>
           </button>
           <div
@@ -140,7 +140,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
               detail: casting ? `8 + ${d.pb} (${t('ĮP', 'PB')}) + ${d.mods[casting.sc.ability]} (${abilityShort(casting.sc.ability)}) = ${casting.dc}` : undefined,
             })}
           >
-            <div className="display text-2xl font-bold num">{casting ? casting.dc : '—'}</div>
+            <div className="sheet-combat-num num">{casting ? casting.dc : '—'}</div>
             <div className="sheet-caption">{t('Gelbėjimosi SK', 'Spell save DC')}</div>
           </div>
           <button
@@ -153,7 +153,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
               detail: casting ? `${t('Metimas', 'Roll')}: d20 ${fmt(casting.attack)} (${d.pb} ${t('ĮP', 'PB')} + ${d.mods[casting.sc.ability]} ${abilityShort(casting.sc.ability)})` : undefined,
             })}
           >
-            <div className="display text-2xl font-bold num">{casting ? fmt(casting.attack) : '—'}</div>
+            <div className="sheet-combat-num num">{casting ? fmt(casting.attack) : '—'}</div>
             <div className="sheet-caption">{t('Burtų ataka', 'Spell attack bonus')}</div>
           </button>
         </div>
@@ -164,7 +164,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
       {/* Warlock Pact Magic Slot Bar */}
       {pact && (
         <div className="sheet-pact-bar" {...tip({ ...CORE_HELP.pactSlots, detail: t(`Liko ${pact.count - spentPact} iš ${pact.count} (${pact.level} lygio)`, `${pact.count - spentPact} of ${pact.count} left (level ${pact.level})`) })}>
-          <div className="ui text-xs font-bold uppercase tracking-wider">
+          <div className="ui font-bold">
             {t(`Sandėrio krūviai (${pact.level} lygio) · atsinaujina po trumpo poilsio`, `Pact slots (level ${pact.level}) · recharge on a short rest`)}
           </div>
           <div className="flex items-center gap-2">
@@ -209,7 +209,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                   <span>{lvl === 0 ? t('Burteliai', 'Cantrips') : t(`${lvl} lygio burtai`, `Level ${lvl} spells`)}</span>
                   {lvl > 0 && slotMax > 0 && !pact && (
                     <span className="inline-flex items-center gap-1.5">
-                      <span className="text-[0.68rem] sheet-muted num">{t('Krūviai', 'Slots')}: {slotMax - spent}/{slotMax}</span>
+                      <span className="text-xs sheet-muted num">{t('Krūviai', 'Slots')}: {slotMax - spent}/{slotMax}</span>
                       <span className="sheet-pip-group sheet-no-print" role="group" aria-label={t(`${lvl} lygio burtų krūviai`, `Level ${lvl} spell slots`)}>
                         {Array.from({ length: slotMax }, (_, i) => (
                           <button
@@ -281,7 +281,7 @@ export function SheetSpellsPage({ c, d }: { c: Character; d: Derived }) {
                   })}
                 </ul>
               ) : (
-                <p className="text-xs sheet-muted italic opacity-75 py-1">—</p>
+                <p className="text-xs sheet-muted italic py-1">—</p>
               )}
             </section>
           );

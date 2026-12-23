@@ -146,10 +146,10 @@ export function Step7Spells() {
       )}
 
       {info.sc.model === 'prepared' && (
-        <p className="text-linen/90 italic text-sm">{t('Galite rinktis iš viso klasės burtų sąrašo. Paruoštus burtus', 'You can choose from your whole class spell list. Prepared spells')} ({t('lygis', 'level')}{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {abilityShort(info.sc.ability)}, min. 1) {t('galėsite keisti po kiekvieno ilgo poilsio.', 'can be changed after each long rest.')}</p>
+        <p className="italic">{t('Galite rinktis iš viso klasės burtų sąrašo. Paruoštus burtus', 'You can choose from your whole class spell list. Prepared spells')} ({t('lygis', 'level')}{info.sc.progression === 'half' ? '/2' : info.sc.progression === 'artificer' ? '/2↑' : ''} + {abilityShort(info.sc.ability)}, min. 1) {t('galėsite keisti po kiekvieno ilgo poilsio.', 'can be changed after each long rest.')}</p>
       )}
       {info.sc.model === 'spellbook' && (
-        <p className="text-linen/90 italic text-sm">{t('Skirtuke „Burtų knyga“ įrašykite burtus (6 burtai 1 lygyje, +2 kiekvienam lygiui), tada skirtuke „Paruošti“ paruoškite iš knygos. [R] Ritualus iš knygos galima burti ir jų neparuošus.', 'Write spells on the “Spellbook” tab (6 spells at level 1, +2 per level), then prepare from the book on the “Prepared” tabs. [R] Rituals in your book can be cast without preparing them.')}</p>
+        <p className="italic">{t('Skirtuke „Burtų knyga“ įrašykite burtus (6 burtai 1 lygyje, +2 kiekvienam lygiui), tada skirtuke „Paruošti“ paruoškite iš knygos. [R] Ritualus iš knygos galima burti ir jų neparuošus.', 'Write spells on the “Spellbook” tab (6 spells at level 1, +2 per level), then prepare from the book on the “Prepared” tabs. [R] Rituals in your book can be cast without preparing them.')}</p>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-2 items-center ink-card p-3">

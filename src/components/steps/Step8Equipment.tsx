@@ -114,7 +114,7 @@ export function Step8Equipment() {
       </div>
 
       {notice && (
-        <div role="status" aria-live="polite" className="hud-panel px-4 py-2.5 inline-flex items-center gap-2 ui text-sm text-moss-light font-semibold">
+        <div role="status" aria-live="polite" className="hud-panel px-4 py-2.5 inline-flex items-center gap-2 ui text-sm text-moss font-semibold">
           <Icon name="check" size={16} /><span>{notice}</span>
         </div>
       )}
@@ -150,10 +150,10 @@ export function Step8Equipment() {
             )}
             {bg && <p className="text-sm"><span className="label">{t('Kilmės rinkinys', 'Background kit')} ({tl(bg.name)}):</span> {bg.equipment.map((e) => e.label ?? (ITEM_BY_ID[e.id] ? itemName(ITEM_BY_ID[e.id]) : e.id)).join(', ')} + {bg.gold} {coinShort('gp')}</p>}
             <div className="flex flex-wrap items-center gap-3 pt-1">
-              <button type="button" className={`btn btn-primary ${draft.inventory.length === 0 ? 'ring-2 ring-gold-bright ring-offset-2' : ''}`} onClick={applyBundle}>
+              <button type="button" className={`btn btn-primary ${draft.inventory.length === 0 ? 'ring-3 ring-wax ring-offset-2 ring-offset-linen' : ''}`} onClick={applyBundle}>
                 <Icon name="check" size={18} /> {draft.inventory.length === 0 ? t('Sudėti į inventorių', 'Add to inventory') : t('Sudėti iš naujo (pakeis inventorių)', 'Add again (replaces inventory)')}
               </button>
-              {draft.inventory.length === 0 && <span className="text-sm text-gold-bright">{t('← Paspauskite, kad pasirinkti daiktai atsirastų inventoriuje.', '← Press to put the chosen items into your inventory.')}</span>}
+              {draft.inventory.length === 0 && <span className="text-sm font-semibold text-crimson">{t('← Paspauskite, kad pasirinkti daiktai atsirastų inventoriuje.', '← Press to put the chosen items into your inventory.')}</span>}
             </div>
           </div>
         </Panel>

@@ -11,6 +11,12 @@ const MOTIF_ORNAMENT: Record<string, keyof typeof ORNAMENTS> = {
   thunder: 'perkunas', sun: 'saulute', fire: 'ugnis', creature: 'zaltys', water: 'zaltys', moon: 'saulute', fate: 'juosta', earth: 'saulute', person: 'perkunas',
 };
 
+/** Motif drawing for the round badge. Bands (juosta, žaltys) are four times wider than tall, so they get a smaller size to fit. */
+function MotifBadge({ motif }: { motif: string }) {
+  const name = MOTIF_ORNAMENT[motif] ?? 'saulute';
+  return <Ornament name={name} size={name === 'juosta' || name === 'zaltys' ? 10 : 24} />;
+}
+
 export function Step4Faith() {
   const draft = useStore((s) => s.draft);
   const update = useStore((s) => s.update);
@@ -71,7 +77,7 @@ export function Step4Faith() {
                     >
                       {isSelected
                         ? <Icon name="check" size={22} strokeWidth={2.5} />
-                        : <Ornament name={MOTIF_ORNAMENT[d.motif] ?? 'saulute'} size={24} />}
+                        : <MotifBadge motif={d.motif} />}
                     </div>
                     <div className="min-w-0 flex-1">
                       <h3 className="display text-xl leading-tight break-words">

@@ -43,7 +43,7 @@ export function QuestLog({ onNavigate, hideHeading = false }: { onNavigate?: () 
       {!hideHeading && (
         <div className="flex items-center justify-between gap-2 mb-2 px-1">
           <h2 className="hud-title">{t('Užduočių knyga', 'Quest log')}</h2>
-          <span className="num text-xs text-scroll">{done}/{total}</span>
+          <span className="num text-sm font-semibold">{done}/{total}</span>
         </div>
       )}
       <ol className="quest-list">

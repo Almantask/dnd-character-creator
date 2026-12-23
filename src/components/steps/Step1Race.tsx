@@ -12,6 +12,10 @@ import { AbilityRow } from '../abilities/AbilityCard';
 import { t } from '../../i18n';
 import { ct } from '../../data/localize';
 
+/** Hand-drawn emblem per race, keyed by race id. */
+const EMBLEMS = import.meta.glob<string>('../../assets/zolynas/race/*.webp', { eager: true, query: '?url', import: 'default' });
+const raceEmblem = (id: string) => EMBLEMS[`../../assets/zolynas/race/${id}.webp`];
+
 
 function asiSummary(r: Race): string {
   const parts = r.effects.filter((e) => e.type === 'statBonus').map((e) => (e.type === 'statBonus' ? `${abilityShort(e.ability)} +${e.value}` : ''));
@@ -94,10 +98,9 @@ export function Step1Race() {
         )}
         renderCard={(r, selected, titleTrigger) => (
           <div className="p-4 flex flex-col h-full">
-            <div className="pr-9">
-              <h3 className="display text-xl leading-tight">{titleTrigger}</h3>
-            </div>
-            <div className="flex flex-wrap gap-1.5 mt-2">
+            {raceEmblem(r.id) && <img src={raceEmblem(r.id)} alt="" width={440} height={440} loading="lazy" className="race-emblem" />}
+            <h3 className="display text-2xl leading-tight text-center">{titleTrigger}</h3>
+            <div className="flex flex-wrap justify-center gap-1.5 mt-2">
               {selected && <span className="pill pill-amber">✓ {t('Pasirinkta', 'Selected')}</span>}
               {r.isDefault && <span className="pill pill-moss">{t('Numatytoji', 'Default')}</span>}
               <SourcePill source={r.source} />
@@ -130,7 +133,7 @@ export function Step1Race() {
                       key={s.id}
                       type="button"
                       aria-pressed={on}
-                      className={`inset-scroll text-left p-3 flex flex-col gap-1.5 ${on ? 'ring-3 ring-amber' : ''}`}
+                      className={`inset-scroll text-left p-3 flex flex-col gap-1.5 ${on ? 'ring-3 ring-wax' : ''}`}
                       onClick={() => update({ subraceId: s.id })}
                     >
                       <div className="flex items-start justify-between gap-2">
@@ -140,11 +143,11 @@ export function Step1Race() {
                       {subGuide && (
                         <>
                           <div className="text-sm leading-snug">
-                            <span className="guide-tag text-bark mr-1.5">{t('Kas tai', 'What')}:</span>
+                            <span className="guide-tag text-crimson mr-1.5">{t('Kas tai', 'What')}:</span>
                             {L(subGuide.what)}
                           </div>
                           <div className="text-sm leading-snug">
-                            <span className="guide-tag text-moss mr-1.5">{t('Kam tinka', 'Good for')}:</span>
+                            <span className="guide-tag text-crimson mr-1.5">{t('Kam tinka', 'Good for')}:</span>
                             {L(subGuide.goodFor)}
                           </div>
                           <div className="text-xs italic text-indigo leading-snug mt-auto pt-1">

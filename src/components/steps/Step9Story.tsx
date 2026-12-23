@@ -214,7 +214,7 @@ export function Step9Story() {
               {draft.portrait ? (
                 <img src={draft.portrait} alt={t('Veikėjo portretas', 'Character portrait')} className="w-24 h-24 rounded-lg border-2 border-ink-line object-cover shrink-0" />
               ) : (
-                <div className="w-24 h-24 rounded-lg border-2 border-dashed border-bark/70 bg-scroll/60 grid place-items-center text-bark text-xs shrink-0">{t('nėra', 'none')}</div>
+                <div className="w-24 h-24 rounded border-2 border-dashed border-bark/70 bg-linen/60 grid place-items-center text-bark text-xs shrink-0">{t('nėra', 'none')}</div>
               )}
               <div className="flex flex-col items-start gap-2 min-w-0">
                 <input

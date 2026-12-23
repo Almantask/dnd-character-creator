@@ -34,16 +34,16 @@ export function PdfExportButton({ c, className = 'btn btn-dark', label = `⬇ ${
       <button type="button" className={className} onClick={() => void run()} disabled={busy} aria-busy={busy}>
         {busy ? <><span className="spinner" aria-hidden="true" /> {t('Ruošiamas PDF…', 'Preparing PDF…')}</> : label}
       </button>
-      <span role="status" aria-live="polite" className="text-sm text-linen">
+      <span role="status" aria-live="polite" className="text-sm">
         {done && <>✓ {t('PDF atsisiųstas', 'PDF downloaded')}: <b>{done}</b> {t('(žr. atsisiuntimų aplanką)', '(see your downloads folder)')}</>}
       </span>
       {secretsToggle && c.story.secrets && (
-        <label className="text-sm text-linen flex items-center gap-1">
+        <label className="text-sm flex items-center gap-1">
           <input type="checkbox" checked={includeSecrets} onChange={(e) => setIncludeSecrets(e.target.checked)} />
           {t('su paslaptimis (tik sau)', 'with secrets (for yourself only)')}
         </label>
       )}
-      {error && <span role="alert" className="text-sm text-crimson">{t('PDF nepavyko', 'PDF failed')}: {error}</span>}
+      {error && <span role="alert" className="note-slip px-2 py-1 text-sm text-crimson">{t('PDF nepavyko', 'PDF failed')}: {error}</span>}
     </span>
   );
 }

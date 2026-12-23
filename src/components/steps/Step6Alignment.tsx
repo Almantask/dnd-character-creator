@@ -79,7 +79,7 @@ export function Step6Alignment() {
               <button
                 key={i}
                 type="button"
-                className="inset-scroll p-4 text-left flex flex-col justify-between gap-2 hover:ring-2 hover:ring-amber"
+                className="inset-scroll p-4 text-left flex flex-col justify-between gap-2 "
                 onClick={() => setAnswers([...answers, i])}
               >
                 <span className="leading-snug">{tl(c.text)}</span>
@@ -100,7 +100,7 @@ export function Step6Alignment() {
       {mode === 'quiz' && result && (
         <Panel title={t('Tavo pasaulėžiūra', 'Your alignment')}>
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-4 border-ink-line grid place-items-center bg-scroll text-ink shrink-0" aria-hidden="true">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full border-3 border-ink-line grid place-items-center bg-linen text-ink shrink-0" aria-hidden="true">
               <Ornament name="saulute" size={48} />
             </div>
             <div>
@@ -135,9 +135,9 @@ export function Step6Alignment() {
       )}
 
       {draft.alignment && (
-        <div className="hud-panel px-4 py-2.5 inline-flex items-center gap-2 ui text-sm text-linen" role="status">
-          <span className="text-moss-light font-bold">✓</span>
-          <span>{t('Pasirinkta pasaulėžiūra', 'Chosen alignment')}: <b className="text-parchment">{tl(AL[draft.alignment as Alignment])}</b></span>
+        <div className="hud-panel px-4 py-2.5 inline-flex items-center gap-2 ui text-sm" role="status">
+          <span className="text-moss font-bold">✓</span>
+          <span>{t('Pasirinkta pasaulėžiūra', 'Chosen alignment')}: <b>{tl(AL[draft.alignment as Alignment])}</b></span>
         </div>
       )}
     </div>

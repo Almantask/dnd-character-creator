@@ -90,8 +90,8 @@ export function TopBar() {
     <header className="top-bar hud-band">
       <div className="mx-auto max-w-[1680px] px-2.5 sm:px-4 h-[var(--topbar-h)] flex items-center gap-2 sm:gap-5 min-w-0">
         <button type="button" className="flex items-center gap-1.5 sm:gap-2 text-parchment shrink-0 min-h-[2.5rem] rounded-lg px-0.5 sm:px-1" onClick={() => goView('creator')} aria-label={t('Žemaitija 1398 — veikėjo kūrimas', 'Žemaitija 1398 — character creator')}>
-          <Ornament name="saulute" size={26} className="text-flame drop-shadow-[0_0_6px_rgb(255_138_61/0.7)] shrink-0" />
-          <span className="display text-base sm:text-xl tracking-wide leading-none whitespace-nowrap">Žemaitija 1398</span>
+          <Ornament name="saulute" size={26} className="text-gold-bright shrink-0" />
+          <span className="display text-lg sm:text-2xl leading-none whitespace-nowrap">Žemaitija 1398</span>
         </button>
 
         {view === 'creator' && <LegendMeter />}

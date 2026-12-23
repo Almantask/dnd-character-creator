@@ -162,7 +162,7 @@ export function CardPicker<T>({
       >
         <Icon name="left" size={compact ? 16 : 18} />
       </button>
-      <span className="ui text-xs text-linen num min-w-[3.25rem] text-center">{Math.min(current + 1, filtered.length)} / {filtered.length}</span>
+      <span className="ui text-sm font-semibold num min-w-[3.25rem] text-center">{Math.min(current + 1, filtered.length)} / {filtered.length}</span>
       <button
         type="button"
         className={`btn btn-hud icon-btn ${compact ? 'picker-nav-btn' : ''}`}
@@ -183,7 +183,7 @@ export function CardPicker<T>({
             <Icon name="search" size={16} className="search-icon" />
             <input
               type="search"
-              className="field !bg-parchment"
+              className="field"
               placeholder={searchPlaceholder}
               aria-label={`${tr('Ieškoti', 'Search')}: ${label}`}
               value={query}
@@ -195,13 +195,13 @@ export function CardPicker<T>({
               </button>
             )}
           </div>
-          <div className="ui text-sm text-linen/85 num" aria-live="polite">{filtered.length} / {items.length}</div>
+          <div className="ui text-sm font-semibold num" aria-live="polite">{filtered.length} / {items.length}</div>
           {viewToggle}
         </div>
       ) : (
-        <div className={`hud-panel picker-bar ${layout === 'carousel' ? 'mb-1' : 'mb-2'}`}>
+        <div className={`picker-bar ${layout === 'carousel' ? 'mb-1' : 'mb-2'}`}>
           <div className="flex flex-wrap items-center gap-2 min-w-0">
-            <span className="hud-title">{label}</span>
+            <h2 className="display picker-title">{label}</h2>
             <span className="picker-count num">{items.length}</span>
             {selectedItem && (
               layout === 'carousel' ? (
@@ -218,7 +218,7 @@ export function CardPicker<T>({
               )
             )}
             {layout === 'carousel' && filtered.length > 0 && (
-              <span className="picker-hint ui text-xs text-scroll">· {tr('Slinkite arba naudokite rodykles', 'Scroll or use the arrows')}</span>
+              <span className="picker-hint ui text-sm text-bark">· {tr('Slinkite arba naudokite rodykles', 'Scroll or use the arrows')}</span>
             )}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2 w-full sm:w-auto sm:ml-auto">
@@ -230,7 +230,7 @@ export function CardPicker<T>({
 
       {filtered.length === 0 && (
         <div className="hud-panel p-6 text-center space-y-2">
-          <p className="text-linen/90 italic">{emptyText}</p>
+          <p className="italic">{emptyText}</p>
           {searchable && query && (
             <button type="button" className="btn btn-hud" onClick={() => setQuery('')}>{tr('Išvalyti paiešką', 'Clear search')}</button>
           )}
@@ -241,7 +241,7 @@ export function CardPicker<T>({
         <>
           {searchable && (
             <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="ui text-xs text-scroll">{tr('Slinkite arba naudokite rodykles', 'Scroll or use the arrows')}</span>
+              <span className="ui text-sm text-bark">{tr('Slinkite arba naudokite rodykles', 'Scroll or use the arrows')}</span>
               {carouselNav(false)}
             </div>
           )}

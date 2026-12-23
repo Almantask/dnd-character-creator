@@ -71,7 +71,7 @@ export function Step10Name() {
           >
             <div className="label">{f.t}</div>
             <div className="display text-center text-base sm:text-lg leading-tight break-words">{f.v || '—'}</div>
-            <div className="text-center text-amber" aria-hidden="true">✦</div>
+            <div className="text-center text-crimson" aria-hidden="true">✦</div>
           </div>
         ))}
       </div>
@@ -101,8 +101,8 @@ export function Step10Name() {
         <PdfExportButton c={draft} secretsToggle />
         <button type="button" className="btn btn-ghost text-crimson ml-auto" onClick={() => setConfirmReset(true)}>{t('Pradėti iš naujo', 'Start over')}</button>
       </div>
-      <p className="text-linen/70 text-sm italic">{t('Veikėjai saugomi tik šioje naršyklėje. Atsarginę kopiją pasidarykite eksportuodami PDF — jį vėliau galima vėl importuoti.', 'Characters are stored only in this browser. Make a backup by exporting a PDF — you can import it again later.')}</p>
-      <p role="status" aria-live="polite" className="ui text-flame">{toast}</p>
+      <p className="text-bark text-sm italic">{t('Veikėjai saugomi tik šioje naršyklėje. Atsarginę kopiją pasidarykite eksportuodami PDF — jį vėliau galima vėl importuoti.', 'Characters are stored only in this browser. Make a backup by exporting a PDF — you can import it again later.')}</p>
+      <p role="status" aria-live="polite" className="ui font-semibold text-moss">{toast}</p>
 
       <details className="ink-card p-3">
         <summary className="cursor-pointer label">{t('Anketos peržiūra', 'Questionnaire preview')}</summary>
@@ -112,7 +112,7 @@ export function Step10Name() {
       <Modal open={confirmReset} onClose={() => setConfirmReset(false)} title={t('Pradėti iš naujo?', 'Start over?')}
         footer={<>
           <button type="button" className="btn btn-dark" autoFocus onClick={() => setConfirmReset(false)}>{t('Atšaukti', 'Cancel')}</button>
-          <button type="button" className="btn btn-primary !bg-crimson !text-parchment" onClick={() => { reset(); setConfirmReset(false); }}>{t('Išvalyti juodraštį', 'Clear draft')}</button>
+          <button type="button" className="btn btn-danger" onClick={() => { reset(); setConfirmReset(false); }}>{t('Išvalyti juodraštį', 'Clear draft')}</button>
         </>}>
         <p>{t('Dabartinis juodraštis bus išvalytas. Išsaugoti veikėjai „Mano veikėjai“ sąraše liks nepaliesti.', 'The current draft will be cleared. Saved characters in “My characters” stay untouched.')}</p>
       </Modal>
